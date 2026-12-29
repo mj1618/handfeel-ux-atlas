@@ -90,8 +90,8 @@ One column. The order folds to a line with the total; open it to change quantiti
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
 - Alternative to [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- Alternative to [Price with or without tax](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/with-or-without-tax.md) in Prices and sale badges: One switch in the header decides which price is large on every page.
 - Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
-- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

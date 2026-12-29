@@ -81,6 +81,7 @@ One column. Side fields become buttons under the title, or plain text for people
 
 - tablet: List at the left, the task at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - phone: The task as a sheet over the list, half or full height. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- Equivalent to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Also consider
 
@@ -91,7 +92,6 @@ One column. Side fields become buttons under the title, or plain text for people
 - [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
 - Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
-- Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
 ## Tested by agents, not by people
 

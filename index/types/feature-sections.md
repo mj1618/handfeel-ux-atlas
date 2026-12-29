@@ -3,8 +3,8 @@
 
 Show visitors what a product does for them, so they can find the part they care about.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: features section, feature grid, feature list, benefits section, bento grid, how it works, product tour section, zigzag layout, scrollytelling, all features page, capabilities, what is included.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: feature-sections/integrations-section.
+8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: features section, feature grid, feature list, benefits section, bento grid, how it works, product tour section, zigzag layout, scrollytelling, all features page, capabilities, what is included, integrations grid, works with, logo grid, app integrations, connected apps section, partner logos, compatible with, integration logos.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two or three features carry the product and must be seen: **Alternating feature rows** (`alternating-feature-rows`). Each claim stands beside its proof, with room for three facts.
 - If people do not know how a product like yours works: **How it works steps** (`how-it-works-steps`). Order and time answer the first worry: how much work is this for me?
 - If three to five features belong to one product and space is short: **Feature tabs with screenshot** (`feature-tabs-with-screenshot`). One large picture serves all of them. The claims stay readable without a press.
+- If buyers ask "Does it work with what we already have?": **Integrations section** (`integrations-section`). They find their own tool by mark or by search and read what moves between the two.
 - If one feature matters most and four or five others support it: **Bento feature grid** (`bento-feature-grid`). Size says what is important before anybody reads.
 - If buyers arrive with a checklist, or you have more than twelve features: **Grouped feature list** (`grouped-feature-list`). They look one thing up. Nothing needs selling at that point.
 - If one thing changes in stages, and visitors have time to read: **Sticky scroll features** (`sticky-scroll-features`). The picture stays, so people see what changed. Do not use it for unrelated features.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Feature grid | Three to six | Scan | A title and one line each | None, or small icons | Low | One short column |
 | Alternating feature rows | Two or three | Read down | Claim, three facts, picture | One good one per feature | High | Long: text, picture, text |
 | How it works steps | Three or four steps | Follow the order | What happens and how long | Helpful, not required | Medium | Vertical line with numbers |
+| Integrations section | Six or more other tools | Look for their own | Name and one line, details inside | A mark for each tool | Medium | Rows, six at first |
 | Feature tabs with screenshot | Three to five | Press to compare | All claims, one picture | One per feature, same size | Low | Becomes an accordion |
 | Bento feature grid | Four to six | Look around | One big, others small | Cropped to fit each tile | Medium | Stacks: as long as rows |
 | Grouped feature list | Twelve or more | Search or jump | Everything, very briefly | None | Very high | Groups fold up |
@@ -46,22 +48,27 @@ Text and picture side by side, one feature per row, changing sides. Best for: Tw
 Three or four numbered steps from start to result, each with its time. Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too. Avoid when: Everybody knows how it goes, or the features have no order. In the test: Takes away the worry about effort. You know what you do, what they do, and how long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/how-it-works-steps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/how-it-works-steps.html)
 
-### 4. Feature tabs with screenshot (`feature-tabs-with-screenshot`)
+### 4. Integrations section (`integrations-section`)
+
+A grid of the other tools it works with, each with one line, and a search for your own. Best for: Products that have to fit beside other software: accounting, CRM, shops, projects. Avoid when: You have three integrations or fewer: name them in a sentence. Never list ones that are only planned.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/integrations-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/integrations-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/integrations-section.html)
+
+### 5. Feature tabs with screenshot (`feature-tabs-with-screenshot`)
 
 Press a feature on the left and the large picture on the right changes. Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long. Avoid when: Everybody must see every picture, or the features have nothing to do with each other. In the test: Compact and quick. The claims are all there, and the picture follows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/feature-tabs-with-screenshot.html)
 
-### 5. Bento feature grid (`bento-feature-grid`)
+### 6. Bento feature grid (`bento-feature-grid`)
 
 Tiles of different sizes, each with a cropped picture; the biggest matters most. Best for: Four to six features of clearly different weight, with a product that looks good in small pieces. Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile. Take card-grids/planned-mosaic when the tiles show live content, such as figures and lists; this one when the tiles sell a product on a public page. In the test: Lively, and you see at once what matters most. On a phone it is just a long stack.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/bento-feature-grid.html)
 
-### 6. Grouped feature list (`grouped-feature-list`)
+### 7. Grouped feature list (`grouped-feature-list`)
 
 Every feature by name and one line, in groups, with a search box. Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features. Avoid when: It is the first thing visitors see. Lead with a few features and link here. In the test: Dry but dependable: type your own word and get a yes, a no or a "costs extra".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/grouped-feature-list.html)
 
-### 7. Sticky scroll features (`sticky-scroll-features`)
+### 8. Sticky scroll features (`sticky-scroll-features`)
 
 Texts scroll past while one picture stays in place and changes with them. Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page. Avoid when: Features are unrelated, visitors come to look something up, or most of them are on a phone. In the test: A clear little story if you go along with it. Slow if you came with a question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/sticky-scroll-features.html)
@@ -80,6 +87,7 @@ Texts scroll past while one picture stays in place and changes with them. Best f
 - Features that are planned, or only in a dearer plan, shown as if everybody had them.
 - Every item ending in "Learn more". Make the title the link, or name the subject: "More about reminders".
 - No way on for people whose feature is not in the section. End it with a quiet link to the full list: "All 26 features".
+- Marks of tools that only work through a third service or by copying a file, shown as if they were connected. Say how.
 
 ## Test results
 
@@ -112,6 +120,6 @@ Goals:
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Hero designs](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md), [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md), [Long text sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Services sections and pages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md), [Hero designs](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md), [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md), [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=feature-sections. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.json

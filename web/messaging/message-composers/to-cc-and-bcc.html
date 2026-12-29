@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To, Cc and Bcc fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 40px 24px; }
+  .mail { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .mail[hidden] { display: none; }
+  .mail__title { margin: 0; padding: 12px 20px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .line { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: start; margin: 0 20px; padding: 8px 0; border-bottom: 1px solid var(--line); } .line[hidden] { display: none; }
+  .line > label { line-height: 30px; color: var(--text-muted); } .line:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .who { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; max-height: 170px; overflow-y: auto; cursor: text; }
+  .line input { flex: 1 1 150px; min-width: 0; width: 100%; height: 30px; padding: 0 4px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; } .line input::placeholder { color: var(--text-muted); opacity: 1; }
+  .who:not(:focus-within):has(.chip) input { flex-basis: 24px; }
+  .more { display: flex; gap: 2px; } .more .ui-btn { color: var(--text-muted); }
+  .ui-token.chip { height: 30px; padding: 0; font-weight: var(--fw-regular); font-size: var(--fs-14); } .ui-token.chip > button { height: 30px; }
+  .ui-token.chip > .chip__name { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; width: auto; min-width: 0; padding: 0 2px 0 10px; color: inherit; font: inherit; } .chip__name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .chip__name > .ui-icon { flex: none; } .chip > button:last-child { flex: none; }
+  .chip.is-lit { animation: lit 1.6s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); } }
+  .say { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .say:empty { display: none; } .say.is-bad { color: var(--bad); } .say > span { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; } .say .ui-btn { flex: none; }
+  .hits { position: absolute; z-index: 5; left: 60px; top: calc(100% + 4px); width: min(420px, calc(100% - 60px)); max-height: 300px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .hits[hidden] { display: none; } .hits .ui-option { min-height: 48px; }
+  .text { display: block; box-sizing: border-box; width: 100%; min-height: 216px; padding: 16px 20px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; line-height: 22px; field-sizing: content; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 20px; border-top: 1px solid var(--line); } .foot small { font-size: var(--fs-13); color: var(--text-muted); }
+  .sent { display: grid; justify-items: start; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sent[hidden] { display: none; } .sent h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .sent dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; } .sent dt { color: var(--text-muted); } .sent dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .stage { padding: 0; } .mail { border: 0; border-radius: 0; } .mail__title { border-radius: 0; padding: 14px 16px; } .line { margin: 0 16px; grid-template-columns: 60px minmax(0, 1fr) auto; } .line > label { line-height: 40px; } .line input { height: 40px; font-size: var(--fs-16); flex-basis: 110px; } .who { max-height: 212px; }
+    .more .ui-btn { min-width: 44px; padding-inline: 8px; } .ui-token.chip, .ui-token.chip > button { height: 40px; } .ui-token.chip > button:last-child { width: 36px; } .ui-token > button::before { display: none; }
+    .hits { left: 0; width: 100%; } .hits .ui-option { min-height: 52px; } .text { padding: 16px; font-size: var(--fs-16); line-height: 24px; } .foot { padding: 12px 16px; } .foot .ui-btn { flex: 1 1 100%; } .foot small { display: none; } .sent { margin: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<form class="mail" id="mail" novalidate aria-labelledby="mail-t">
+  <h1 class="mail__title" id="mail-t">New email</h1>
+  <div id="lines"></div>
+  <div class="line"><label for="subject">Subject</label><div class="who"><input id="subject" value="Your order #4182" autocomplete="off"></div></div>
+  <textarea class="text" id="text" aria-label="Text" spellcheck="false">Hi all,
+
+Order #4182 arrives on Wednesday 30 December, between 9 am and 1 pm. The driver can bring the chairs up to level 2.
+
+Kind regards,
+Sam Okoro
+Fernhill Office Furniture</textarea>
+  <div class="foot"><button class="ui-btn ui-btn--primary" id="send">Send</button><small id="count" role="status"></small></div>
+</form>
+<section class="sent" id="sent" hidden tabindex="-1"></section>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="chip" popover aria-label="This address"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const person = (name, mail, from, tint) => ({ name, mail, from, tint });
+/* Sorted by how lately you wrote to them. A group is one entry with people in it. */
+const BOOK = [
+  person('Dana Whitlock', 'dana@banksia.example', 'Banksia Dental Group', 4), person('Malik Osei', 'malik@fernhill.example', 'Warehouse', 2), person('Priya Raman', 'priya@fernhill.example', 'Support', 5), person('Tom Arden', 'tom@fernhill.example', 'Deliveries', 3),
+  person('Banksia Dental accounts', 'accounts@banksia.example', 'Banksia Dental Group', 4), person('Carla Marchetti', 'carla@marchetti.example', 'Marchetti Catering', 6), person('Daniel Ashworth', 'daniel.ashworth@kestrel.example', 'Kestrel Cycles', 1), person('Daniela Rossi', 'd.rossi@belbirdprimary.example', 'Belbird Primary School', 2),
+  person('Marek Nowak', 'marek@nowakinteriors.example', 'Nowak Interiors', 5), person('Alexandra Papadopoulos-Whitmore', 'a.papadopoulos-whitmore@bellweatherhousing.example', 'Bellweather Community Housing', 3), person('Ruth Adeyemi', 'ruth@belbirdprimary.example', 'Belbird Primary School', 6),
+];
+const byMail = (m) => BOOK.find((p) => p.mail?.toLowerCase() === m.toLowerCase());
+BOOK.splice(4, 0, { name: 'Delivery team', group: ['malik@fernhill.example', 'tom@fernhill.example', 'priya@fernhill.example'].map(byMail), tint: 1 });
+const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const okMail = (t) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(t);
+const key = (p) => (p.group ? p.name : p.mail).toLowerCase();
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* "Dana Whitlock <dana@…>", a bare address, or a name from the address book */
+function read(text) {
+  const t = text.trim().replace(/^["']|["']$/g, ''), m = /^(.*?)\s*<([^<>]+)>$/.exec(t), mail = (m ? m[2] : t).trim(), known = byMail(mail) ?? BOOK.find((p) => p.name.toLowerCase() === t.toLowerCase());
+  return known ?? (okMail(mail) ? { name: m?.[1].replace(/["']/g, '').trim() || mail, mail } : { name: t, mail: t, bad: true });
+}
+const NAMES = { to: 'To', cc: 'Cc', bcc: 'Bcc' }, L = {};
+let editing = null;
+
+function makeLine(k) {
+  const el = document.createElement('div'); el.className = 'line'; el.hidden = k !== 'to';
+  el.innerHTML = `<label for="in-${k}">${NAMES[k]}</label><div class="who" role="group" aria-label="${NAMES[k]}"><input id="in-${k}" type="text" inputmode="email" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="hits-${k}"${k === 'bcc' ? ' aria-describedby="bcc-h" placeholder="Hidden from everyone else"' : ''}></div>${k === 'to' ? `<div class="more"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-show="cc">Cc</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-show="bcc">Bcc</button></div>` : k === 'bcc' ? '<span class="ui-sr" id="bcc-h">Nobody else sees who is in Bcc</span>' : ''}<p class="say" role="status"></p><div class="hits ui-listbox" id="hits-${k}" role="listbox" aria-label="People" hidden></div>`;
+  $('#lines').append(el);
+  const input = $('input', el), who = $('.who', el), list = $('.hits', el), say = $('.say', el);
+  const line = L[k] = { k, el, input, items: [], open: false,
+    nav: ui.listbox(input, list, { pick: (o) => { input.value = ''; line.add([o.dataset.mail ? read(o.dataset.mail) : BOOK.find((p) => p.name === o.dataset.group)]); } }),
+    /* Only the chips are drawn again. The text box stays, so the cursor and undo stay right. */
+    draw() {
+      const had = document.activeElement?.closest?.('.chip')?.dataset.key; $$('.chip, .rest', who).forEach((n) => n.remove());
+      const fold = !line.open && line.items.length > 6 && !line.items.some((p) => p.bad), show = fold ? line.items.slice(0, 3) : line.items;
+      input.insertAdjacentHTML('beforebegin', show.map((p) => `<span class="ui-token chip${p.bad ? ' ui-token--bad' : ''}" data-key="${esc(key(p))}"><button class="chip__name" type="button" tabindex="-1" data-ui-menu="chip" title="${esc(p.group ? p.group.map((x) => x.name).join(', ') : p.mail)}">${p.bad ? icon('alert', 'sm') : p.group ? icon('users', 'sm') : ''}<span>${esc(p.name)}</span>${p.group ? `<small>${p.group.length}</small>` : ''}</button><button type="button" tabindex="-1" data-off aria-label="Remove ${esc(p.name)}">${icon('x', 'sm')}</button></span>`).join('') + (fold ? `<button class="ui-btn ui-btn--sm rest" type="button">and ${line.items.length - 3} more</button>` : ''));
+      if (had) $(`.chip[data-key="${CSS.escape(had)}"] .chip__name`, who)?.focus();
+      if (k === 'bcc') input.placeholder = line.items.length ? '' : 'Hidden from everyone else';
+      input.setAttribute('aria-label', `${NAMES[k]}${line.items.length ? `, ${plural(line.items.length, 'person', 'people')} added` : ''}`);
+      $(`[data-show="${k}"]`)?.toggleAttribute('hidden', !el.hidden); tell();
+    },
+    note(html, bad) { say.className = `say${bad ? ' is-bad' : ''}`; if (say.innerHTML !== html) say.innerHTML = html; },
+    add(people, { quiet } = {}) {
+      let added = 0, twice = []; const all = () => Object.values(L).flatMap((l) => l.items);
+      for (const p of people) { if (all().some((x) => key(x) === key(p))) twice.push(p); else { line.items.push(p); added++; } }
+      line.shut(); line.draw(); if (quiet) return;
+      const bad = line.items.filter((p) => p.bad), parts = [];
+      if (people.length > 1) parts.push(`${plural(added, 'person', 'people')} added`);
+      if (twice.length === 1 && people.length === 1) { parts.push(`${twice[0].name} is already in ${NAMES[Object.values(L).find((l) => l.items.some((x) => key(x) === key(twice[0]))).k]}`); flash(key(twice[0])); } else if (twice.length) parts.push(`${twice.length} ${twice.length === 1 ? 'was' : 'were'} already here`);
+      line.hint(parts.join('. ')); who.scrollTop = who.scrollHeight;
+      if (added === 1 && !bad.length) ui.say(`${people[0].name} added to ${NAMES[k]}`);
+    },
+    hint(first = '') {
+      const bad = line.items.filter((p) => p.bad);
+      if (bad.length) return line.note(`<span>${first ? `${esc(first)}. ` : ''}“${esc(bad[0].name)}” is not a complete email address.${bad.length > 1 ? ` ${bad.length - 1} more like it.` : ''}</span><button class="ui-btn ui-btn--sm" type="button" data-fix="${esc(key(bad[0]))}">Change it</button>${bad.length > 1 ? `<button class="ui-btn ui-btn--sm" type="button" data-clean>Take all ${bad.length} out</button>` : ''}`, true);
+      const seen = L.to.items.concat(L.cc?.items ?? []).reduce((n, p) => n + (p.group?.length ?? 1), 0);
+      if (k === 'to' && seen >= 10) return line.note(`<span>${first ? `${esc(first)}. ` : ''}All ${seen} people will see each other’s addresses.</span><button class="ui-btn ui-btn--sm" type="button" data-hide>Move them to Bcc</button>`);
+      line.note(first ? `<span>${esc(first)}</span>` : '');
+    },
+    remove(id, focus) {
+      const i = line.items.findIndex((p) => key(p) === id); if (i < 0) return; const [p] = line.items.splice(i, 1); line.draw(); line.hint(); ui.say(`${p.name} removed`);
+      const chips = $$('.chip', who); (focus === 'chip' && chips.length ? $('.chip__name', chips[Math.min(i, chips.length - 1)]) : input).focus();
+    },
+    /* A wrong or changed address goes back into the text box, to correct instead of typing it again */
+    edit(id) { const i = line.items.findIndex((p) => key(p) === id), [p] = line.items.splice(i, 1); line.draw(); line.hint(); input.value = p.mail; input.focus(); input.setSelectionRange(p.mail.length, p.mail.length); line.shut(); },
+    suggest() {
+      const q = input.value.trim(), here = new Set(Object.values(L).flatMap((l) => l.items.map(key))); if (!q && !line.browse) return line.shut();
+      const hits = BOOK.filter((p) => !here.has(key(p)) && fits(p, q)).sort((a, b) => starts(b, q) - starts(a, q)).slice(0, q ? 6 : 5);
+      const fresh = okMail(q) && !byMail(q);
+      list.innerHTML = (q ? '' : '<div class="ui-listbox__label">You wrote to them lately</div>') + hits.map((p) => (p.group ? `<div class="ui-option" role="option" data-group="${esc(p.name)}"><span class="ui-avatar ui-avatar--sm">${icon('users', 'sm')}</span><span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${p.group.map((x) => x.name.split(' ')[0]).join(', ')}</small></span></div>` : `<div class="ui-option" role="option" data-mail="${esc(p.mail)}"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.tint}" aria-hidden="true">${initials(p.name)}</span><span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${ui.mark(p.mail, q)}</small></span></div>`)).join('') + (fresh ? `<div class="ui-option" role="option" data-mail="${esc(q)}">${icon('mail')}<span class="ui-option__text">Use ${esc(q)}</span></div>` : '') + (!hits.length && !fresh ? `<p class="ui-listbox__none">Nobody found for “${esc(q)}”. Write the whole address, such as name@company.com.</p>` : '');
+      list.hidden = false; input.setAttribute('aria-expanded', true); line.nav.refresh();
+    },
+    shut() { line.browse = false; list.hidden = true; line.nav.set(null); input.setAttribute('aria-expanded', false); },
+    /* What is typed becomes a chip: at a comma, a semicolon, Tab, or on leaving */
+    commit() { const t = input.value.trim(); if (!t) return; input.value = ''; line.add([read(t)]); },
+  };
+  input.addEventListener('input', () => {
+    if (/[,;]/.test(input.value)) { const parts = input.value.split(/[,;]+/), rest = parts.pop(); input.value = rest.trimStart(); line.add(parts.filter((t) => t.trim()).map(read)); }
+    else if (/\S\s$/.test(input.value) && okMail(input.value.trim())) return line.commit();
+    line.suggest();
+  });
+  input.addEventListener('paste', (e) => {
+    const t = e.clipboardData.getData('text'); if (!/[,;\n\t]/.test(t.trim())) return; e.preventDefault();
+    const rows = t.split(/[,;\n\t]+/).map((x) => x.trim()).filter(Boolean), once = []; rows.map(read).forEach((p) => once.push(p)); input.value = ''; line.open = true; line.add(once);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    const start = input.selectionStart === 0 && input.selectionEnd === 0, last = $$('.chip__name', who).at(-1);
+    if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); line.shut(); }
+    else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && start && last) { e.preventDefault(); if (!e.repeat || e.key === 'ArrowLeft') last.focus(); }
+    else if (e.key === 'ArrowDown' && list.hidden) { e.preventDefault(); e.stopImmediatePropagation(); line.browse = true; line.suggest(); }
+    else if (e.key === 'Tab' && !e.shiftKey && !list.hidden && line.nav.active && input.value.trim()) { e.preventDefault(); line.nav.active.click(); }
+    else if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && (list.hidden || !line.nav.active)) { e.preventDefault(); line.commit(); }
+  }, true);
+  who.addEventListener('keydown', (e) => {
+    const chip = e.target.closest('.chip'); if (!chip) return; const all = $$('.chip__name', who), i = all.indexOf($('.chip__name', chip)), go = (n) => { e.preventDefault(); (all[n] ?? (n < 0 ? all[0] : input)).focus(); };
+    if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'Home') go(0); else if (e.key === 'End' || e.key === 'Escape') go(999);
+    else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); line.remove(chip.dataset.key, 'chip'); }
+  });
+  el.addEventListener('click', (e) => {
+    const on = (s) => e.target.closest(s), chip = on('.chip');
+    if (on('[data-off]')) return line.remove(chip.dataset.key);
+    if (on('.rest')) { line.open = true; line.draw(); return input.focus(); }
+    if (on('[data-show]')) return show(on('[data-show]').dataset.show);
+    if (on('[data-fix]')) return line.edit(on('[data-fix]').dataset.fix);
+    if (on('[data-clean]')) { line.items = line.items.filter((p) => !p.bad); line.draw(); line.hint(); return input.focus(); }
+    if (on('[data-hide]')) { show('bcc'); const all = [...L.to.items, ...L.cc.items]; L.to.items = []; L.cc.items = []; L.bcc.open = false; L.bcc.items.push(...all); Object.values(L).forEach((l) => { l.draw(); l.hint(); }); return L.bcc.note(`<span>${plural(all.length, 'person', 'people')} moved. Each of them sees only you.</span>`); }
+    if (e.target === who) input.focus();
+  });
+  who.addEventListener('focusin', () => { if (!line.open) { line.open = true; if (line.items.length > 6) line.draw(); } });
+  /* Leaving finishes what is typed and folds a long line. It waits for the finger to lift, so that nothing moves away under a press. */
+  el.addEventListener('focusout', () => settled(() => { if (el.contains(document.activeElement) || $('#chip').matches(':popover-open')) return; line.shut(); line.commit(); line.open = false; if (line.items.length > 6) line.draw(); if (k !== 'to' && !line.items.length && !$('#lines').contains(document.activeElement)) { el.hidden = true; line.draw(); } }));
+}
+let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const settled = (fn) => { if (down) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true, capture: true }); else setTimeout(fn, 30); };
+/* Found by the start of a word in the name or company, or of the address. Letters in the middle of an address are no match. */
+const fits = (p, q) => q.toLowerCase().split(/\s+/).every((w) => `${p.name} ${p.from ?? ''} ${p.mail ?? ''}`.toLowerCase().split(/[\s-]+/).some((x) => x.startsWith(w)));
+const starts = (p, q) => (q && p.name.toLowerCase().split(' ').some((w) => w.startsWith(q.toLowerCase())) ? 1 : 0);
+const flash = (id) => { const c = $(`.chip[data-key="${CSS.escape(id)}"]`); if (c) { c.classList.add('is-lit'); setTimeout(() => c.classList.remove('is-lit'), 1700); } };
+function show(k, focus = true) { L[k].el.hidden = false; $(`[data-show="${k}"]`).hidden = true; if (focus) L[k].input.focus(); }
+const total = () => new Set(Object.values(L).flatMap((l) => l.items).filter((p) => !p.bad).flatMap((p) => p.group ?? [p]).map(key)).size;
+const tell = () => { const n = total(), h = L.bcc?.items.filter((p) => !p.bad).length; $('#count').textContent = n ? `Goes to ${plural(n, 'person', 'people')}${h ? `, ${h} of them hidden` : ''}` : ''; };
+
+/* One menu for all chips, filled just before it opens */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('.chip__name'); if (!b) return; const id = b.closest('.chip').dataset.key, line = Object.values(L).find((l) => l.el.contains(b)), p = line.items.find((x) => key(x) === id); editing = { line, id, p };
+  const item = (act, ic, label) => `<button class="ui-menu__item" type="button" data-act="${act}">${icon(ic)}<span>${label}</span></button>`;
+  $('#chip').innerHTML = `<div class="ui-menu__label" style="overflow-wrap:anywhere">${esc(p.group ? p.group.map((x) => x.name).join(', ') : p.mail)}</div>${p.group ? item('split', 'users', `Show as ${p.group.length} people`) : item('edit', 'edit', 'Change address')}${p.bad || p.group ? '' : item('copy', 'copy', 'Copy address')}${Object.keys(L).filter((k) => k !== line.k).map((k) => item(`move-${k}`, 'arrow-right', `Move to ${NAMES[k]}`)).join('')}<div class="ui-menu__sep"></div>${item('off', 'x', 'Remove')}`;
+}, true);
+$('#chip').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; const { line, id, p } = editing; ui.hide($('#chip'));
+  setTimeout(() => {
+    if (act === 'edit') line.edit(id); if (act === 'off') line.remove(id);
+    if (act === 'copy') { navigator.clipboard?.writeText(p.mail).catch(() => {}); ui.toast('Address copied'); }
+    if (act === 'split') { line.items.splice(line.items.indexOf(p), 1, ...p.group.filter((x) => !Object.values(L).some((l) => l.items.includes(x)))); line.draw(); line.input.focus(); }
+    if (act.startsWith('move-')) { const to = L[act.slice(5)]; line.items.splice(line.items.indexOf(p), 1); show(to.k, false); to.items.push(p); line.draw(); line.hint(); to.draw(); to.hint(); to.input.focus(); flash(id); ui.say(`${p.name} moved to ${NAMES[to.k]}`); }
+  });
+});
+Object.keys(NAMES).forEach(makeLine);
+$('#mail').addEventListener('keydown', (e) => { for (const [k, c] of [['cc', 'c'], ['bcc', 'b']]) if (ui.isKey(e, `mod+shift+${c}`)) { e.preventDefault(); show(k); } if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#mail').requestSubmit(); } });
+$('#mail').addEventListener('submit', (e) => {
+  e.preventDefault(); Object.values(L).forEach((l) => l.commit()); const wrong = Object.values(L).find((l) => l.items.some((p) => p.bad));
+  if (wrong) { wrong.hint(); return $('[data-fix]', wrong.el).focus(); }
+  if (!total()) { L.to.note('<span>Add at least one person.</span>', true); return L.to.input.focus(); }
+  const rows = Object.values(L).filter((l) => l.items.length).map((l) => `<dt>${NAMES[l.k]}</dt><dd>${l.items.length > 6 ? `${l.items.slice(0, 3).map((p) => esc(p.name)).join(', ')} and ${l.items.length - 3} more` : l.items.map((p) => esc(p.name)).join(', ')}</dd>`).join('');
+  $('#mail').hidden = true; const s = $('#sent'); s.hidden = false; s.innerHTML = `<h1>Sent to ${plural(total(), 'person', 'people')}</h1><dl>${rows}</dl><button class="ui-btn" type="button" id="back">Undo</button>`; s.focus(); ui.settle(s);
+  $('#back').onclick = () => { s.hidden = true; $('#mail').hidden = false; $('#send').focus(); ui.say('Not sent. It is a draft again'); };
+});
+document.addEventListener('pointerdown', (e) => { for (const l of Object.values(L)) if (!l.el.contains(e.target)) l.shut(); });
+
+/* ---- states ---- */
+const MANY = 'Olivia Hart,Noah Bright,Amara Obi,Leo Santos,Mei Lin Tan,Jack Farrow,Sofia Lindgren,Omar Haddad,Grace Pell,Ivan Petrov,Zara Malik,Hugo Brandt,Nina Costa,Samuel Reid,Aisha Rahman,Ben Whitaker,Clara Yoon,Dylan Moss,Elena Vidal,Finn Gallagher,Hana Sato,Isaac Mensah,Julia Novak,Kofi Boateng,Lucy Trent,Mateo Ruiz,Nora Quinn,Oscar Dunn'.split(',').map((n) => ({ name: n, mail: `${n.toLowerCase().replace(/ /g, '.')}@customers.example` }));
+const who = (...m) => m.map((x) => byMail(x)), s = ui.state;
+if (s === 'cc-and-bcc') { show('cc', false); show('bcc', false); L.to.add(who('dana@banksia.example'), { quiet: true }); L.cc.add([BOOK.find((p) => p.group)], { quiet: true }); L.bcc.add(who('accounts@banksia.example'), { quiet: true }); }
+else if (s === 'wrong-address') L.to.add([byMail('dana@banksia.example'), read('carla@marchetti')]);
+else if (s === 'pasted-list') { L.to.open = true; L.to.add(who('dana@banksia.example'), { quiet: true }); L.to.add(['Carla Marchetti <carla@marchetti.example>', 'dana@banksia.example', 'ruth@belbirdprimary.example', 'daniel.ashworth@kestrel.example', 'orders@northbridgeclinic.example', 'marek@nowak'].map(read)); }
+else if (s === 'many-people') { L.to.items = [...who('carla@marchetti.example', 'ruth@belbirdprimary.example'), ...MANY]; L.to.draw(); L.to.hint(); }
+else { L.to.add(who('dana@banksia.example'), { quiet: true }); if (s === 'default' || s === 'no-match') { L.to.input.value = s === 'default' ? 'ma' : 'zoe'; L.to.suggest(); } }
+</script>
+</body>
+</html>

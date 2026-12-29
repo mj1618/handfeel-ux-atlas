@@ -3,7 +3,7 @@
 
 Name on top, then what is open now, then the history with details beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: The page behind every customer name in a shop admin, CRM, booking or support product
@@ -87,9 +87,9 @@ One column in this order: name, actions in one row, facts, open matters stacked,
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
 - [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
+- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
 - Alternative to [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
 - Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
-- Alternative to [Customer details to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md): During a call, asks you to check the three details that are old and needed soon.
 
 ## Tested by agents, not by people
 

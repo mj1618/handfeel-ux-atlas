@@ -1,0 +1,986 @@
+{
+ "id": "admin-panels",
+ "name": "Admin panels and customer accounts",
+ "section": "page-examples",
+ "job": "Find, check and correct the customers and records of your product from the staff side.",
+ "summary": "Record tables, an account list, an account page, search by ID, logging in as a user, and accounts at risk.",
+ "usefulness": 62,
+ "aka": [
+  "admin panel",
+  "back office",
+  "admin console",
+  "internal tool",
+  "admin dashboard",
+  "CRUD admin",
+  "tenants list",
+  "tenant management",
+  "customer account admin",
+  "super admin",
+  "staff tool",
+  "impersonation",
+  "login as user",
+  "support console",
+  "account health"
+ ],
+ "tags": [
+  "admin",
+  "staff",
+  "accounts",
+  "tenants",
+  "support",
+  "audit",
+  "impersonate",
+  "crud"
+ ],
+ "decide": [
+  {
+   "if": "You have no admin yet, and staff need to look up and correct all sorts of records",
+   "use": "tables-per-kind-of-record",
+   "because": "One pattern serves every kind of record, and a new kind takes an hour."
+  },
+  {
+   "if": "Your customers are firms with a plan, users and a state, and staff ask who is on what",
+   "use": "customer-accounts-list",
+   "because": "One row per firm answers plan, state, seats and last activity without opening it."
+  },
+  {
+   "if": "Support does the same few things for a customer every day: credit, extend, reset",
+   "use": "account-with-actions",
+   "because": "The facts and the actions stand together, and each action shows its effect first."
+  },
+  {
+   "if": "Staff start from something a customer sent: an email, an ID, a card number",
+   "use": "search-any-id",
+   "because": "One field takes it all, so nobody has to know which table it lives in."
+  },
+  {
+   "if": "Customers describe problems that staff cannot see from the data",
+   "use": "log-in-as-user",
+   "because": "Seeing their screen takes a minute. A look-only session keeps it safe."
+  },
+  {
+   "if": "You want to reach customers before they leave or call",
+   "use": "accounts-that-need-help",
+   "because": "It lists only those with a problem, with the reason and the next step in the row."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Staff begin with",
+   "Best at",
+   "Risk of a wrong change",
+   "On a phone",
+   "Work to build"
+  ],
+  "rows": {
+   "tables-per-kind-of-record": [
+    "A kind of record",
+    "Correcting any field",
+    "High: every field is open",
+    "Good for one record",
+    "Low: one screen, many tables"
+   ],
+   "customer-accounts-list": [
+    "All firms",
+    "Comparing and counting firms",
+    "Low: mostly reading",
+    "Good, one card each",
+    "Low"
+   ],
+   "account-with-actions": [
+    "One firm",
+    "Daily support actions",
+    "Low: effect shown first",
+    "Good, actions in a sheet",
+    "Medium: each action has rules"
+   ],
+   "search-any-id": [
+    "A pasted ID or email",
+    "Going from clue to customer",
+    "None: it only finds",
+    "Good, paste works",
+    "High: search across all records"
+   ],
+   "log-in-as-user": [
+    "One person",
+    "Seeing what they mean",
+    "High without look only",
+    "Works, bar takes room",
+    "High: every action needs a rule"
+   ],
+   "accounts-that-need-help": [
+    "Whoever has a problem",
+    "Acting before they leave",
+    "Low: messages and calls",
+    "Good, call from the row",
+    "Medium: rules and checks"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Kinds of record in a sidebar, in tabs or in a menu at the top",
+  "The record opens in a drawer, on its own page or in a pane beside the table",
+  "Which columns stand in the table, and whether people can choose them",
+  "Seats as a number, a bar or both",
+  "Actions as a list at the side, or in a menu beside the name when there are only three",
+  "The reason as free text, a list of reasons or a ticket number",
+  "A coloured frame, a bar at the top or both while logged in as a user",
+  "A strip that names the environment: live, staging, test",
+  "A health score per account beside the reason, if your team trusts it"
+ ],
+ "pitfalls": [
+  "An admin nobody designed. Staff use it all day: give it the same care as the product.",
+  "Changes with no trace. Write down who, when, old value, new value and why, and show it on the record itself.",
+  "A “Save” that hides what it does. Show what will change, in words, before it is saved.",
+  "Asking for a reason on every small edit. People then type “x”. Ask only for money, access, plan and state.",
+  "Delete within reach. Suspend first, delete later, and let a second person agree.",
+  "Logging in as a user with no visible sign of it. Somebody then sends an invoice to a real customer.",
+  "Showing card numbers, bank details or their customers’ data because staff “might need it”.",
+  "Every member of staff with every right. Show what a role may not do, with who to ask.",
+  "Saying “not found” when one part of the search failed. Say which part could not be searched.",
+  "Red for everything. If 40 of 48 accounts have a coloured label, nobody sees the 3 that matter.",
+  "No way to copy an ID. Staff paste them into tickets all day.",
+  "Live and test data that look the same. Say on every page which one it is."
+ ],
+ "usedIn": [
+  "app-shells",
+  "help-desk-screen",
+  "crm-screen"
+ ],
+ "goesWith": [
+  "data-tables",
+  "change-history",
+  "table-filters",
+  "permissions",
+  "team-members",
+  "confirmations",
+  "billing-pages",
+  "log-explorers",
+  "support-inboxes"
+ ],
+ "sources": [
+  {
+   "title": "Writing your first Django app, part 2: the admin",
+   "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial02/",
+   "publisher": "Django",
+   "howUsed": "A list of kinds of record, a list per kind, a form made from the fields, and a history with who and when for each record. Basis for tables-per-kind-of-record.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Overview of the Tenants page",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/lighthouse/m365-lighthouse-tenants-page-overview",
+   "publisher": "Microsoft",
+   "howUsed": "One list of all customer tenants with state, tags, search, filters and export; a tenant opens with facts, action items, users and product use. Basis for customer-accounts-list and account-with-actions.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Perform searches in the Dashboard",
+   "url": "https://docs.stripe.com/dashboard/search",
+   "publisher": "Stripe",
+   "howUsed": "One field takes an object ID, an email, the last four digits or a receipt number; an ID goes straight to its object, other results are grouped by kind. Basis for search-any-id.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Impersonation",
+   "url": "https://workos.com/docs/user-management/impersonation",
+   "publisher": "WorkOS",
+   "howUsed": "A reason is required, sessions end after 60 minutes, a frame with a stop button stays in view, and who did it is kept. It notes that the app itself must block sensitive actions. Basis for log-in-as-user.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Revenue recovery analytics",
+   "url": "https://docs.stripe.com/billing/revenue-recovery/recovery-analytics",
+   "publisher": "Stripe",
+   "howUsed": "Failed payments by reason, and a table of the largest customers still being retried, with the advice to contact them. Informed accounts-that-need-help.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Health scores",
+   "url": "https://docs.vitally.io/en/articles/9901284-health-scores",
+   "publisher": "Vitally",
+   "howUsed": "Accounts graded 0 to 10 as healthy, concerning or poor, shown as columns and filters in account tables. Informed accounts-that-need-help, which shows the reason in place of a score.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Web Dashboard",
+   "url": "https://docs.stripe.com/dashboard/basics",
+   "publisher": "Stripe",
+   "howUsed": "A customer list with filters; a customer opens with subscriptions, payments, methods and invoices on one page. Informed account-with-actions.",
+   "accessed": "2026-12-29",
+   "verified": true
+  }
+ ],
+ "created": "2026-12-29",
+ "variants": [
+  {
+   "id": "tables-per-kind-of-record",
+   "name": "Admin panel with a table per record type",
+   "usefulness": 62,
+   "idea": "Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.",
+   "bestFor": "The first admin of any product, and data that staff correct field by field",
+   "avoidWhen": "Staff do whole tasks, such as “extend the trial”, that touch several records at once",
+   "tradeoffs": {
+    "gains": [
+     "One screen serves every kind of record",
+     "Any field can be found and corrected",
+     "Links lead from an account to its users and payments"
+    ],
+    "costs": [
+     "Staff must know which table holds what",
+     "Shows the database, not the task",
+     "Every open field is a possible mistake"
+    ]
+   },
+   "seenIn": [
+    "Django admin",
+    "Rails admin panels",
+    "Retool"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Sidebar: product name with “Staff only, live data”, then the kinds of record: Accounts, Users, Subscriptions, Payments, Discount codes. At the bottom, who is signed in and the role",
+     "Page title is the kind. At the right “New account”, only for kinds that staff may create",
+     "Toolbar: search that says what it looks at (“Name, owner, email or ID”), one filter that fits the kind (state, access, monthly or yearly), and a chip when the list is limited to one account",
+     "Table: first column is the name with the ID or email under it; numbers and dates at the right. 12 rows, then “1 to 12 of 48”, Previous, Next",
+     "Record drawer from the right, 440 px: name, ID with Copy ID, link to its account, tabs Details and History, and a foot with Discard and Save changes that appears with the first change",
+     "Under the fields: “What will change”, a list of old and new values, and Reason when it is needed",
+     "Under an account: Users, Subscriptions and Payments with their numbers, as links"
+    ],
+    "flow": [
+     "Choose the kind in the menu. Search and filter start empty",
+     "Type a part of the name. The table narrows at every key",
+     "Press a row. The record opens in a drawer and the table stays where it was",
+     "Change a field. “What will change” appears with old value to new value, and so does the foot",
+     "If the field is about money, access, plan or state, write a reason. Press Save changes",
+     "The row changes, the drawer turns to History with the new entry on top, and a message offers Undo for 10 seconds",
+     "Press “Users 6” in an account. The Users table opens with a chip for that account; the cross on the chip shows all users again"
+    ],
+    "behaviour": [
+     "Sorting: first press ascending, second descending, third back to the usual order. For dates, newest comes first",
+     "Search looks at every field shown and at the ID",
+     "Changing the kind clears search, filter, sorting and page",
+     "A reason is asked for plan, state, seats, price, email, role and access. Not for a name or a staff note",
+     "Checks on save: an email needs its ending; seats cannot go below the people who use them (“6 people use this account. Give it 6 seats or more.”)",
+     "A history entry holds the field, old and new value, reason, who and when. Changes made by the system are in it too, with their cause",
+     "“Put back” in the history fills in the old value and a reason, and waits for Save",
+     "Undo writes its own line in the history. Nothing is ever removed from it",
+     "Payments cannot be edited. The drawer shows the facts and one staff note",
+     "With changes not yet saved, Escape and a press outside do not close the drawer: “Save or discard your changes first”"
+    ],
+    "states": [
+     "Default: accounts, 48 rows on 4 pages",
+     "Record open: the first tab with the fields",
+     "History: entries newest first, or “Nobody has changed this record.”",
+     "No results: names what was searched and where search looks, with one button that clears search and filters",
+     "Read only: a note names the role and who can give another; every field is off, no Save",
+     "Error: “Accounts could not be loaded. Nothing was changed.” with Try again",
+     "Empty: “No accounts yet. They turn up here when the first firm signs up.”"
+    ],
+    "keyboard": [
+     "/: go to the search field",
+     "Tab: menu, search, filter, column heads, names",
+     "Enter on a name: open the record",
+     "Left and right: change between Details and History",
+     "Enter in Reason: save",
+     "Escape: close the record when nothing is changed, and return to its row"
+    ],
+    "phone": "The menu becomes a row of buttons over the title that scrolls sideways, and also sits in the menu drawer. Rows turn into cards with name, ID, owner, plan and state. The record fills the screen with Save at the bottom.",
+    "a11y": [
+     "Column heads are buttons in a th with aria-sort",
+     "The number of rows is a polite live region",
+     "The drawer is a modal dialog named after the record, and focus returns to the row",
+     "Errors are tied to their field, and focus moves to the first one",
+     "Old and new values are written with “to” between them, so they do not depend on the strike-through"
+    ],
+    "copy": [
+     "Say where search looks: “Name, owner, email or ID”",
+     "“Kept in the history with your name.” under Reason",
+     "“Saved. Calder & Voss Architects was changed.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "record-pages-on-phone",
+     "how": "One record at a time, reached by search, with its next step at the thumb"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "record-pages-on-tablet",
+     "how": "Table and record side by side, with the record as a pane that stays"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "data-tables/sort-and-compare",
+     "how": "The table on its own, for lists that people compare more than they edit"
+    }
+   ],
+   "alternatives": [
+    "data-tables/read-and-open",
+    "editable-grids",
+    "search-any-id",
+    "change-history/record-history-panel"
+   ],
+   "states": [
+    "default",
+    "record-open",
+    "history",
+    "no-results",
+    "read-only",
+    "error",
+    "empty"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "admin-panels/account-with-actions",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/page-examples/admin-panels/tables-per-kind-of-record.html",
+   "preview": "web/page-examples/admin-panels/previews/tables-per-kind-of-record.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/tables-per-kind-of-record-phone.jpg"
+  },
+  {
+   "id": "customer-accounts-list",
+   "name": "Customer accounts list (tenants)",
+   "usefulness": 60,
+   "idea": "One row per client firm: plan, state, seats used, monthly price and last activity.",
+   "bestFor": "Software sold to firms, where staff ask who is on trial, who is late and who stopped using it",
+   "avoidWhen": "Customers are single people with one order each. A customers table fits better",
+   "tradeoffs": {
+    "gains": [
+     "State, plan and use of every firm in one look",
+     "The numbers on top are also the filters",
+     "A quick look answers most questions without leaving the list"
+    ],
+    "costs": [
+     "One more click to do anything serious",
+     "Last activity must be counted and kept",
+     "Says that something is wrong, not why"
+    ]
+   },
+   "seenIn": [
+    "Microsoft 365 Lighthouse",
+    "Stripe",
+    "Vitally"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title Accounts, Export at the right, and one line under it: “39 firms pay $5,481.00 a month in all.”",
+     "Five figures that are also tabs: All accounts, Trial, Past due, Suspended, Cancelled. Only Past due is red, and only above zero",
+     "Toolbar: search (“Firm, owner, city or ID”), plan, last active",
+     "Table: firm with owner and city under it, plan, state, users as “6 of 10” with a thin bar, price per month, last active, customer since, a menu with three dots",
+     "Trials say how long they have: “Trial, 10 days left”",
+     "Quick look, a drawer: state, ID, what is wrong if anything, six facts, then Open account page and Log in as the owner"
+    ],
+    "flow": [
+     "Read the figures. Press Past due: the table shows those three",
+     "Search or choose a plan inside that state",
+     "Press a row for the quick look. Press Open account page to work on it",
+     "Or press the three dots: Open account page, Log in as the owner, Give 14 more trial days (trials only), Suspend",
+     "Suspend shows what happens (17 people are signed out, sent invoices can still be paid, nothing is deleted) and asks for a reason",
+     "The state in the row and the figures on top change at once, with Undo for 10 seconds"
+    ],
+    "behaviour": [
+     "First order: last active, most recent on top. For equal days, by name",
+     "Search, plan and activity work inside the chosen state. The figures always count all accounts",
+     "“Not for 30 days” leaves out cancelled firms, and their dates are amber in every view",
+     "Active means that somebody signed in, not that a payment came",
+     "A trial and a cancelled firm pay $0.00, in grey",
+     "12 rows a page. Sorting and filters go back to page 1",
+     "Export takes what the filters show, not only this page"
+    ],
+    "states": [
+     "Default: all accounts",
+     "Past due: that tab chosen",
+     "Gone quiet: the filter for 30 days, longest first",
+     "Quick look: the drawer open",
+     "No results: says if only one state was searched, with a button to look in all",
+     "Loading: grey lines in the shape of the rows; heads and filters are already there",
+     "Empty: “Every firm that signs up gets a row here, from the first day of its trial.”"
+    ],
+    "keyboard": [
+     "/: go to the search field",
+     "Left and right: move between the figures",
+     "Enter on a firm: quick look",
+     "Enter on the dots, then arrows: choose an action",
+     "Escape: close the quick look or menu and return to the row"
+    ],
+    "phone": "Figures scroll sideways. Each firm is a card with name, owner, price, plan, last active and state. The dots go away: the actions are in the quick look, which fills the screen.",
+    "a11y": [
+     "The figures are tabs named with number and word",
+     "The seat bar has a label, and the numbers stand beside it",
+     "The dots are named after the firm: “Actions for Brandt Joinery”",
+     "State is always a word, never only a colour"
+    ],
+    "copy": [
+     "“6 of 10”, not “60%”",
+     "“Not for 30 days”, not “inactive”, which could mean switched off",
+     "Say what Suspend does not do: “Nothing is deleted”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "stacked-lists",
+     "how": "A list of firms by state, with search on top"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the count of past due firms, as a figure on the watch face"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The five figures large on a wall screen, without names"
+    }
+   ],
+   "alternatives": [
+    "customer-lists/companies-list",
+    "accounts-that-need-help",
+    "data-tables/read-and-open",
+    "saved-views/views-as-tabs"
+   ],
+   "states": [
+    "default",
+    "past-due",
+    "gone-quiet",
+    "quick-look",
+    "no-results",
+    "loading",
+    "empty"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/admin-panels/customer-accounts-list.html",
+   "preview": "web/page-examples/admin-panels/previews/customer-accounts-list.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/customer-accounts-list-phone.jpg"
+  },
+  {
+   "id": "account-with-actions",
+   "name": "Account page with admin actions",
+   "usefulness": 58,
+   "idea": "Everything about one firm, with Give credit, Change plan and Suspend at the side.",
+   "bestFor": "Support and success teams that do the same ten things for customers every day",
+   "avoidWhen": "Staff only correct data now and then. A record form does that",
+   "tradeoffs": {
+    "gains": [
+     "Facts and actions on one page",
+     "Every action shows its effect before it runs",
+     "What colleagues did is on the same page"
+    ],
+    "costs": [
+     "Each action is built and tested on its own",
+     "The page grows with every team that wants a part",
+     "Roles must be settled first"
+    ]
+   },
+   "seenIn": [
+    "Microsoft 365 Lighthouse",
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Breadcrumb, name, state, then “Business, $290.00 a month. Customer since March 2023.” and the ID",
+     "If something is wrong: one alert with what, since when, what happens next and the one button that helps",
+     "Wide column: Use this month (three meters with numbers), People (name, role, sign-in, last seen, dots), Errors they saw in the last 7 days, What staff did",
+     "Side column, 280 px, stays in view: actions under Billing, Access and Stop",
+     "Stop holds Suspend, in red words, and Delete all data, locked, with who can do it",
+     "Action window: title, the choice, “What happens” as three lines that change with the choice, Reason, and a button that says the result (“Give $29.00”)"
+    ],
+    "flow": [
+     "Read the state and the alert",
+     "Press an action, or the dots beside a person",
+     "Choose: how long, how much, which plan. “What happens” changes at once: “They sent 412 invoices this month. Team allows 200.”",
+     "Write a reason and press the button",
+     "The page changes, the action is on top of What staff did, and Undo stays for 10 seconds"
+    ],
+    "behaviour": [
+     "Give more time to pay shows only while a payment is late. On a trial it reads Give more trial days",
+     "A credit has a limit per role ($300.00 here). Above it: “Ask an administrator for more.”",
+     "A credit lowers the next bill and never pays money back. The window says so",
+     "A plan change starts at the next bill and names what would no longer fit",
+     "Emails cannot be undone, so they offer no Undo",
+     "A locked action stays visible and says why when pressed",
+     "Meters turn amber above 80% and red above the limit",
+     "An empty error list and a failed one look different: “This does not mean there were none.”",
+     "What staff did also holds what the system did and every log-in as a user"
+    ],
+    "states": [
+     "Default: past due, with an alert and Send card link",
+     "Trial: days left, no alert, Give more trial days",
+     "Suspended: who, why and how many cannot sign in; Suspend reads Switch on again",
+     "Give credit: the window open",
+     "Look only: role named, all actions locked",
+     "Errors failed: that part says so with Try again, the rest works"
+    ],
+    "keyboard": [
+     "Tab: alert button, people, actions",
+     "Up and down: change the choice in an action",
+     "Enter in Reason: do it",
+     "Escape: close without doing anything, back to the button",
+     "A press outside does not close an action, so typed text is not lost"
+    ],
+    "phone": "One column. A button Actions stays at the bottom and opens the same three groups as a sheet. Each action is then its own sheet.",
+    "a11y": [
+     "“What happens” is a polite live region",
+     "Locked actions use aria-disabled, so they can be reached and explained",
+     "Meters have a name and their numbers as text",
+     "Focus starts on the choice, or on Reason when there is none"
+    ],
+    "copy": [
+     "The button says the result: “Wait until 4 Jan”, “Change to Team”",
+     "Three lines at most under What happens, with real numbers",
+     "Say who is told: “Renske Calder gets an email with the new date”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "record-pages-on-phone",
+     "how": "Facts first, one likely action at the thumb, the rest in a sheet"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "record-pages-on-tablet",
+     "how": "Facts at the left, actions stay at the right"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Why can’t Calder and Voss send invoices?” is answered with the state and the next date. No actions by voice"
+    }
+   ],
+   "alternatives": [
+    "customer-profiles/company-page-with-contacts",
+    "record-pages",
+    "action-panels",
+    "tables-per-kind-of-record"
+   ],
+   "states": [
+    "default",
+    "trial",
+    "suspended",
+    "give-credit",
+    "look-only",
+    "errors-failed"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "admin-panels/log-in-as-user",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/page-examples/admin-panels/account-with-actions.html",
+   "preview": "web/page-examples/admin-panels/previews/account-with-actions.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/account-with-actions-phone.jpg"
+  },
+  {
+   "id": "search-any-id",
+   "name": "Search by any ID, email or number",
+   "usefulness": 52,
+   "idea": "Paste an email, payment ID or card digits and land on it, with all that belongs to it.",
+   "bestFor": "Support teams that start from a ticket, a screenshot or a bank statement",
+   "avoidWhen": "Staff browse and compare. They need a table with filters",
+   "tradeoffs": {
+    "gains": [
+     "Nobody needs to know which table to open",
+     "A clue leads to the whole customer in one step",
+     "Near misses are caught: two digits swapped"
+    ],
+    "costs": [
+     "Search must cover every kind of record",
+     "Useless without a clue",
+     "Easy access to personal data, so searches must be logged"
+    ]
+   },
+   "seenIn": [
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One large field in the middle: “Paste an ID, email or number”",
+     "Under it, what it takes, with a real example each: payment ID, email, phone, last 4 digits of a card, invoice number, error code. Pressing one runs it",
+     "You opened last: three or four records",
+     "While typing: up to six matches with kind at the right, then “See all 3 matches”, and a line “Looks like the last four digits of a card.”",
+     "Result, left: kind, what it is (“$290.00 declined”), ID with Copy, and its facts",
+     "Result, right: Belongs to, with the account and Open account page, then all users, payments, invoices, emails and errors of that account. The found one is marked"
+    ],
+    "flow": [
+     "Paste. If it is a whole ID or email, the record opens by itself, without Enter",
+     "Type a part, and choose from the matches with the arrows",
+     "Press Enter with several matches: a page with all of them, grouped by kind, each with its account",
+     "On a result, press anything in the right column. It becomes the found thing, and a button leads back to the one before",
+     "Clear the field to start again"
+    ],
+    "behaviour": [
+     "The kind is read from the shape: acc_, usr_, pay_, INV-, an @, four digits, an amount with cents, eight digits or more for a phone",
+     "Phone numbers match with or without spaces and with +61 in place of 0",
+     "Order: exact ID, exact email, name that starts with it, the rest",
+     "Nothing found: look for an ID that differs in up to two characters, or two swapped ones, and offer it",
+     "The same card on two accounts shows both, which is often the answer",
+     "What was opened last is kept per person. Searches are logged for audits",
+     "If one kind could not be searched, say so above the results and do not claim that nothing exists"
+    ],
+    "states": [
+     "Default: field, examples, opened last",
+     "First time: the same without opened last",
+     "Found payment: straight to the result",
+     "Several: grouped by kind with numbers",
+     "Almost right: “Nothing with pay_81290. One is almost the same:”",
+     "No access: the record is shown, its details are not, with who to ask",
+     "Part failed: “Payments could not be searched. Try again before you say that it does not exist.”"
+    ],
+    "keyboard": [
+     "/: go to the field from anywhere, with the old text marked",
+     "Up and down: move through the matches",
+     "Enter: open the marked match, or show all",
+     "Escape: close the matches and keep the text"
+    ],
+    "phone": "The same field on top. Examples stand in one column. The result shows the found thing first and what it belongs to under it.",
+    "a11y": [
+     "The field is a combobox with a listbox, and the marked match is announced",
+     "“Looks like a payment ID” is a polite live region",
+     "After opening a related record, focus moves to its heading",
+     "The marked row uses aria-current"
+    ],
+    "copy": [
+     "Say what a hit is before its ID: “$290.00 declined”, then pay_81920",
+     "Nothing found: say how it was read and what IDs begin with",
+     "Name the failure: “Payments could not be searched”, not “Something went wrong”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "search-boxes-on-phone",
+     "how": "The field sits above the keyboard, with paste as the first key"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "comboboxes-on-tablet",
+     "how": "Digits of a phone number or card on large keys"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "admin find pay_81920 prints the record and its account"
+    }
+   ],
+   "alternatives": [
+    "launchers/jump-box",
+    "search-boxes",
+    "log-explorers",
+    "tables-per-kind-of-record"
+   ],
+   "states": [
+    "default",
+    "first-time",
+    "found-payment",
+    "several",
+    "almost-right",
+    "no-access",
+    "part-failed"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/admin-panels/search-any-id.html",
+   "preview": "web/page-examples/admin-panels/previews/search-any-id.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/search-any-id-phone.jpg"
+  },
+  {
+   "id": "accounts-that-need-help",
+   "name": "Accounts at risk, by reason",
+   "usefulness": 48,
+   "idea": "Failed payments, stuck trials and quiet firms, each with why and the next step in the row.",
+   "bestFor": "Subscription products with a person who looks after customers, from about 50 accounts",
+   "avoidWhen": "Nobody has time to act on it. An unread list helps no one",
+   "tradeoffs": {
+    "gains": [
+     "Only accounts with a problem, never all of them",
+     "The reason and the date are in the row",
+     "The next step is one press, with the text ready"
+    ],
+    "costs": [
+     "Rules must be right, or people stop looking",
+     "Needs data on use, payments and errors",
+     "Says little about accounts that are fine"
+    ]
+   },
+   "seenIn": [
+    "Vitally",
+    "Stripe",
+    "Microsoft 365 Lighthouse"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line: “$1,102.00 a month depends on them. The nearest date is on top.”",
+     "Figures that are also filters: Everything, Payment failed, Set-up stuck, Same error again and again, Gone quiet",
+     "A group per reason. Its heading has one line with the rule: “Paying, but nobody signed in for 30 days.”",
+     "Row: firm, what happened in one sentence, the date that matters, price per month, the next step as a button, Later",
+     "After an action, the right half of the row says what was done and when it comes back, with Undo"
+    ],
+    "flow": [
+     "Start at the top: the nearest date in the first group",
+     "Press the step. An email opens with the text written, to change and send. A call shows the number and asks how it went: We spoke, or No answer",
+     "The row says “Sent just now. Comes back if nothing changes by 31 Dec.” and stays where it is",
+     "Or press Later and choose a day. Days after the date that matters say “Tries again 30 Dec comes first”",
+     "Or No help needed: it comes back only for a new reason"
+    ],
+    "behaviour": [
+     "Order inside a group: nearest date first. A date within two days is red",
+     "An account shows once, under its most urgent reason",
+     "Failed payment: card declined, and still being tried again. Set-up stuck: on trial, and one step not done for 3 days. Same error: 10 times in 7 days. Gone quiet: paying, nobody signed in for 30 days",
+     "It leaves by itself when the cause is gone: the card worked, somebody signed in",
+     "Handled rows stay until the page is opened again, so nothing moves under the pointer",
+     "The figures and the sum count only what is still open",
+     "Trials show the price “if they stay”, because nothing is paid yet",
+     "An error is reported to the engineers, and the row comes back when it is fixed, to tell the customer",
+     "No score. If your team has one, put it after the reason"
+    ],
+    "states": [
+     "Default: nine accounts in four groups",
+     "One reason: only that group",
+     "Some done: handled rows in place, with Undo",
+     "Part failed: the figure is “?”, and the group says that it could not be checked and when it last was",
+     "Nobody: “Nobody needs help right now”, with what would bring a firm here"
+    ],
+    "keyboard": [
+     "Left and right: move between the figures",
+     "Tab: firm, next step, Later, row by row",
+     "Enter on Later, then arrows: choose a day",
+     "After an action, focus is on Undo in the same row"
+    ],
+    "phone": "Each row is a card: firm, what happened, date and price, then the step and Later as two equal buttons. Calls and Later come up as sheets.",
+    "a11y": [
+     "Each group is a section with a heading",
+     "After an action, the firm and the result are announced",
+     "Later is named with the firm",
+     "Red dates also say what happens: “Trial ends 30 Dec”"
+    ],
+    "copy": [
+     "A fact with a number: “61 of 214 customers did not import”",
+     "Never “at risk of churn” in a row. Say what happened",
+     "Say when it comes back, not only that it is done"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "stacked-lists",
+     "how": "One account at a time with Call as the large button"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One notice in the morning: how many, and the first name with its date"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Who needs help today?” reads three firms with reason and date"
+    }
+   ],
+   "alternatives": [
+    "triage-queues/why-its-here",
+    "attention-insights",
+    "customer-accounts-list",
+    "getting-paid"
+   ],
+   "states": [
+    "default",
+    "one-reason",
+    "some-done",
+    "part-failed",
+    "nobody"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/admin-panels/accounts-that-need-help.html",
+   "preview": "web/page-examples/admin-panels/previews/accounts-that-need-help.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/accounts-that-need-help-phone.jpg"
+  },
+  {
+   "id": "log-in-as-user",
+   "name": "Log in as a user (impersonation)",
+   "usefulness": 45,
+   "idea": "See the product as that customer sees it, under a bar with a timer and a Stop button.",
+   "bestFor": "Products where “it does not work” can only be understood on the customer’s own screen",
+   "avoidWhen": "Screens hold health, bank or private messages that staff must not see, and you cannot hide them",
+   "tradeoffs": {
+    "gains": [
+     "Shows in a minute what a call cannot explain",
+     "Look only by default, so nothing is sent by accident",
+     "The customer is told, with the reason"
+    ],
+    "costs": [
+     "Every action in the product needs a rule: allowed or blocked",
+     "Private data must be hidden on every page",
+     "Laws and contracts may need the customer’s yes"
+    ]
+   },
+   "seenIn": [
+    "WorkOS",
+    "Clerk",
+    "Auth0"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Start page: person, reason, for how long (15, 30 or 60 minutes), three lines on what will be possible, and a button with the name: “Log in as Renske Calder”",
+     "Then the real product, inside a dark frame. The bar on top stays while scrolling: who you are logged in as and their firm, “Look only.”, time left, Allow changes, Stop",
+     "Hidden values say so in place: a lock and “Hidden from staff. Ends in 118.”",
+     "End page: how long, every page that was opened with the time, every change, how many presses were blocked, and a field “What did you find?” that goes to the ticket"
+    ],
+    "flow": [
+     "Start from the account page or the dots beside a person. Write what they asked",
+     "Press the button. The product opens as they see it",
+     "Go anywhere. Press something that would send, pay or change: a note beside the button says why it is blocked and what to tell the customer",
+     "If a setting must be corrected, press Allow changes, say what, and do it. The bar now reads “Changes are allowed.”",
+     "Press Stop. The end page lists what was done",
+     "The customer gets an email with who, when, why and what was changed"
+    ],
+    "behaviour": [
+     "Always look only at first, also when the last session allowed changes",
+     "Allow changes opens settings, drafts and customers. Sending, paying, deleting and bank details stay blocked for everybody",
+     "In the last two minutes the time is bold, is announced once, and Add 15 minutes appears",
+     "At zero the session ends by itself on the end page: “Time is up. You are yourself again.”",
+     "Buttons keep their normal look, so staff see what the customer sees. The block shows on the press",
+     "A customer who said no to staff logins is listed, but cannot be chosen. A firm that switched them off gets a question instead: one login, within 24 hours",
+     "The session opens in the same tab and signs the member of staff out of nothing else",
+     "All of it goes to the admin log and to the account page"
+    ],
+    "states": [
+     "Default: a running session, look only",
+     "Start: the form before it",
+     "Changes allowed: settings can be changed, the rest stays blocked",
+     "Almost over: under two minutes, with Add 15 minutes",
+     "Ended: the list of what was done",
+     "Refused: the firm does not allow it, with a button to ask"
+    ],
+    "keyboard": [
+     "The bar is first in the tab order on every page",
+     "Enter on Stop: ends at once, no question",
+     "Escape: close the note about a blocked press",
+     "All keys of the product work as they do for the customer"
+    ],
+    "phone": "The bar takes two rows: the name and the time, then Allow changes and Stop side by side. It stays on top, and the frame is 4 px wide.",
+    "a11y": [
+     "The bar is a region named “You are logged in as somebody else”",
+     "The reason for a block is announced as well as shown",
+     "Focus goes to Stop when the session starts, so it is heard first",
+     "The frame is an extra sign. The words in the bar carry the meaning"
+    ],
+    "copy": [
+     "“You are logged in as Renske Calder”, not “Impersonating user 9410”",
+     "A block says why and what to do: “This emails their customer. Tell her which button to press.”",
+     "End with “You are yourself again”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "app-shells-on-phone",
+     "how": "The customer’s own app with a coloured bar at the top edge; Stop is the only button on it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The product in its frame at the left, notes for the ticket at the right"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "permissions/view-as-user",
+     "how": "For admins of a workspace who check what a role may see, without logging in as anybody"
+    }
+   ],
+   "alternatives": [
+    "permissions/view-as-user",
+    "permissions/temporary-access",
+    "account-with-actions"
+   ],
+   "states": [
+    "default",
+    "start",
+    "changes-allowed",
+    "almost-over",
+    "ended",
+    "refused"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/admin-panels/log-in-as-user.html",
+   "preview": "web/page-examples/admin-panels/previews/log-in-as-user.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/page-examples/admin-panels/previews/log-in-as-user-phone.jpg"
+  }
+ ],
+ "linkedFrom": [
+  "staff-booking-lists"
+ ],
+ "path": "web/page-examples/admin-panels",
+ "doc": "index/types/admin-panels.md",
+ "devices": [],
+ "review": null
+}

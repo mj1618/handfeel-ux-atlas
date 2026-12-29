@@ -3,8 +3,8 @@
 
 Let someone ask an AI for something, with what it needs to know, and stay in charge.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: prompt-boxes/model-picker.
+9 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question, model picker, model selector, model switcher, LLM selector, reasoning effort, thinking level, auto mode.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is a general chat, or you need one box to start from: **Prompt box** (`standard-prompt-box`). Everybody knows it. The other options are additions to this box, so build it first.
 - If many people are new and do not know what they can ask: **Prompt suggestions** (`start-from-examples`). Two presses to an answer without typing, and a real request teaches more than an empty box.
 - If the answer must come from certain files or records: **Prompt with attached context** (`choose-what-it-reads`). People see exactly what is read, and what does not fit, before they send.
+- If quick look-ups and hard questions go through the same box, and waiting or cost differs a lot: **Model picker** (`model-picker`). Automatic suits most questions, and people can ask for more when an answer is too thin.
 - If it starts longer jobs, and a wrong guess means doing the job again: **Clarifying questions before it starts** (`asks-before-it-starts`). Two presses settle what only the person can decide. Clear requests start at once, without a question.
 - If one request runs for a minute or longer: **Interrupt and redirect** (`steer-while-it-works`). A forgotten detail can be added without losing the finished part.
 - If questions are about figures, and a wrong period or tax basis would go unnoticed: **Prompt with visible assumptions** (`shows-its-assumptions`). What was not said is shown before the answer. It was the only option that asked which of two customers was meant.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Clarifying questions before it starts | You, by answering its questions | Your text; it asks after sending | Answers to press | Stop, or change an answer | Very good: one question, big answers | High: knowing when to ask |
 | Prompt suggestions | The suggestion | A full request to change | Strong: requests to pick | Stop, then ask again | Very good: little typing | Low, plus good examples |
 | Prompt with attached context | You, item by item | Every item and its size | Search for things to add | Stop, then ask again | Fine up to three items | High: search, sizes, limits |
+| Model picker | You, in words | Which model answers | Says what each is for | Stop, then ask again | Good, menu in a sheet | Medium: choosing well automatically |
 | Interrupt and redirect | You, while it runs | What is waiting to be read | Progress shows what is happening | Change course, stop, carry on | Box stays under the list | High: work in small steps |
 | Voice input | You, by voice | The words it heard | None | Stop, then ask again | Best here | Medium: permission, errors, checking |
 | Prompt with visible assumptions | It fills the gaps | How it read you | Shows what can be set | Stop, then ask again | Fine, but tall | High: reading questions reliably |
@@ -58,17 +60,22 @@ Real requests under the box. Press one, change the marked word, send. Best for: 
 Type @ to add customers, reports or files to the question, and see how much still fits. Best for: Exact questions over certain papers: contracts, email threads, reports. Avoid when: Quick questions, or when the product can find the right source by itself. In the test: Exact and calm: you see what it will read, and the answer says what it used and what it did not need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/choose-what-it-reads.html)
 
-### 6. Interrupt and redirect (`steer-while-it-works`)
+### 6. Model picker (`model-picker`)
+
+A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for. Best for: General assistants where people ask both quick and hard questions, and cost or waiting differs. Avoid when: One model does it all, or people cannot tell the difference: choose for them and leave it out.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/model-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/model-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/model-picker.html)
+
+### 7. Interrupt and redirect (`steer-while-it-works`)
 
 Type while it works to change what comes next, or stop it and keep what is done. Best for: Work of one minute or more, in steps whose results are useful one by one. Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun. In the test: Correcting work that has already begun feels safe: you see when it was read and what it changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/steer-while-it-works.html)
 
-### 7. Voice input (`talk-to-it`)
+### 8. Voice input (`talk-to-it`)
 
 Press Speak, see your words appear, fix the doubtful one, then send. Best for: Phones, field work, busy hands, and long requests that are tiring to type. Avoid when: Open offices, private subjects, and codes or numbers that must be exact. In the test: Good for a long sentence. The check of the doubtful name is what makes it safe to use.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/talk-to-it.html)
 
-### 8. Prompt with visible assumptions (`shows-its-assumptions`)
+### 9. Prompt with visible assumptions (`shows-its-assumptions`)
 
 New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set. In the test: You see how you were understood before it answers. The idea held up on names as well as on figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/shows-its-assumptions.html)
@@ -91,6 +98,7 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 - Answering “I will keep that in mind” to a message that was not understood
 - Asking what could be looked up, or asking every time: people stop reading and press the way past it
 - Questions as text in the chat, which people must remember and answer in prose
+- A list of model names and version numbers without a word on what each is good for
 
 ## Test results
 

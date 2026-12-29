@@ -85,7 +85,7 @@ Rebuild it with the product's own components.
 - tablet: As on a desktop, with a handle of 44 px; a keyboard case adds the arrow keys.
 - terminal: An outline: Tab moves a line in, Shift + Tab out.
 - desktop: The same, with Alt + arrow keys on the marked row.
-- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md) in Categories and tags: Drag categories into one another; the menu beside it shows what customers will see.
+- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
 
 ## Also consider
 
@@ -93,6 +93,7 @@ Rebuild it with the product's own components.
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 
 ## Tested by agents, not by people
 

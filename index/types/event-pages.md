@@ -3,8 +3,8 @@
 
 Decide whether to go to an event, and get a place.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: event details page, event landing page, ticket page, conference page, invitation page, RSVP page, webinar registration page, event registration page, course dates page, tour dates, conference schedule, agenda page, event booking page, ticket sales page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: event-pages/add-to-calendar.
+6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: event details page, event landing page, ticket page, conference page, invitation page, RSVP page, webinar registration page, event registration page, course dates page, tour dates, conference schedule, agenda page, event booking page, ticket sales page, add to calendar, calendar button, ics download, save the date, subscribe to calendar, calendar feed, webcal link.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same event runs on several dates or in several cities: **Dates list for a repeating event** (`dates-list-for-a-repeating-event`). People choose a date, not an event, so each date needs its own places and button.
 - If you know who you are asking, and it costs them nothing: **Event invitation page** (`event-invitation-page`). Yes, Maybe or No takes one press. A price or a choice of tickets breaks it.
 - If several things run at once and people come for certain ones: **Schedule-first event page** (`schedule-first-event-page`). They see what overlaps and what they would miss before they pay.
+- If people have a place, or only a date to remember: **Add to calendar button** (`add-to-calendar`). It goes on every one of these pages, and into the confirmation email as links.
 - If each seat has its own price or view: **Event details with ticket box** (`event-details-with-ticket-box`). Keep this page and open a seat map (slot-pickers/place-on-a-plan) from the ticket box.
 
 ## Compare
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | First screen shows | Presses to a place | What people choose | Finding one talk | After booking the page is | On a phone |
 |---|---|---|---|---|---|---|
 | Event details with ticket box | Picture, story, price and button | 2: ticket, then pay | Kind and number of tickets | One screen down | Your ticket | Good: box first, then a bar |
+| Add to calendar button | A button under the date | None: comes after booking | Which calendar to use | No | The same, with the date kept | Good: a sheet from below |
 | Webinar registration page | Date, video frame and form | 1, after two fields | Nothing | Short list below the form | The live stream, then the recording | Good: form replaces the still |
 | Dates list for a repeating event | Every date with places left | 3: date, continue, pay | A date, then a ticket | Far down, below all dates | Your date, marked | Good: long, but plain rows |
 | Event invitation page | Who asks, when, where, answer | 1: Yes | Yes, Maybe or No | Folded away, one press | Your answer, still changeable | Best: answer on the first screen |
@@ -33,22 +35,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Read about the event on the left; date, price and button stay in a box on the right. Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences. Avoid when: The event repeats on many dates, or people come for single sessions of a large programme. In the test: Calm and familiar. The box answers day, place and price, then turns into the ticket.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/event-details-with-ticket-box.html)
 
-### 2. Webinar registration page (`webinar-registration-page`)
+### 2. Add to calendar button (`add-to-calendar`)
+
+One button opens a short menu: your web calendar, a calendar file, or follow all dates. Best for: Everything with a date that people have booked or want to remember: events, appointments, webinars, deadlines, deliveries. Avoid when: The confirmation email already is a calendar invitation that lands by itself, or people use one known calendar at work: write into that directly.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/add-to-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/add-to-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/add-to-calendar.html)
+
+### 3. Webinar registration page (`webinar-registration-page`)
 
 Sign up with name and email; the same page later plays the stream and the recording. Best for: Free online talks, product demos, trainings and town halls, live or recorded. Avoid when: People come in person, pay, or choose between kinds of ticket. In the test: Quick: two fields and done. The same page later plays the recording.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/webinar-registration-page.html)
 
-### 3. Dates list for a repeating event (`dates-list-for-a-repeating-event`)
+### 4. Dates list for a repeating event (`dates-list-for-a-repeating-event`)
 
 One description and a row for every date, each with places left and its own button. Best for: Courses, tours, shows and trainings that run again with the same content. Avoid when: There is one date, or there are so many that people think in days: then use a calendar with times. In the test: Like a timetable: find your town, press its button. The why comes last.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/dates-list-for-a-repeating-event.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/dates-list-for-a-repeating-event.html)
 
-### 4. Event invitation page (`event-invitation-page`)
+### 5. Event invitation page (`event-invitation-page`)
 
 Somebody invites you by name; answer Yes, Maybe or No with one press. Best for: Free events for people you know: members, customers, staff, partners, friends. Avoid when: People pay, choose between tickets, or find the page through search. In the test: A question from a person, answered with one press. Changing your mind is as easy.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-invitation-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-invitation-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/event-invitation-page.html)
 
-### 5. Schedule-first event page (`schedule-first-event-page`)
+### 6. Schedule-first event page (`schedule-first-event-page`)
 
 The programme by time and room fills the page; mark the talks you want. Best for: Conferences, festivals, open days and trade fairs with things running side by side. Avoid when: There is one talk or one stage, or the programme is not known yet. In the test: The talks sell it: you see at once what is on and what you would miss.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/schedule-first-event-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html)
@@ -68,6 +75,7 @@ The programme by time and room fills the page; mark the talks you want. Best for
 - Asking for company, role and phone number before a free event. Each extra field costs sign-ups.
 - Building entry, steps, parking and food needs hidden in a PDF.
 - A calendar entry with the wrong hour, because the file has no time zone.
+- A calendar entry added by link or file keeps the old date for ever. When the date moves, say so on the page and in an email, and offer the new one.
 
 ## Test results
 
@@ -97,6 +105,6 @@ Goals:
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Event page designs](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Event page designs](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=event-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.json

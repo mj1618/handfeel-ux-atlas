@@ -3,13 +3,14 @@
 
 Let people find and choose things they recognise by a picture or a few facts.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout, grid view, bento box, grid and list view, multi-select cards.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: card-grids/category-tabs-over-cards.
+7 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout, grid view, bento box, grid and list view, multi-select cards, category tabs, filterable gallery, filterable grid, tabbed cards, filter tabs, portfolio filter, category pills.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If things of one kind are chosen by picture and two or three facts: **Uniform card grid** (`even-grid`). Every fact sits in the same place, so eyes can run along a row. Start here.
+- If the cards fall into three to eight groups that everybody knows: **Category tabs over cards** (`category-tabs-over-cards`). One press leaves only that group, and the numbers say beforehand what is in it.
 - If each thing has a state and one usual next step: **Cards with actions** (`cards-with-work`). What needs doing is seen without a press, and done on the card.
 - If some people browse and others look up a name or a figure: **Grid and list toggle** (`grid-or-list`). The list sorts figures with one press on a heading; the grid keeps the pictures.
 - If people often do the same thing to many items: **Selectable cards** (`select-several`). Ticking pictures is quicker and safer than ticking names.
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What a press does | Card sizes | Good number | Comparing facts | Reading order | Work to build |
 |---|---|---|---|---|---|---|
 | Uniform card grid | Opens the item | All the same | 10 to 500 | Fair, by changing the order | Clear, row by row | Little |
+| Category tabs over cards | Opens; tabs narrow the cards | All the same | 20 to 200, in 3 to 8 groups | Fair, within one group | Clear, row by row | Little: groups and addresses |
 | Cards with actions | Head opens, buttons act | All the same | 3 to 30 | Fair, one state each | Clear, urgent ones first | Medium: saving, failing, undo |
 | Grid and list toggle | Opens the item | Same, or rows | 20 to 500 | Good: list sorts by heading | Clear in both | Medium: two layouts, kept place |
 | Selectable cards | Opens, or selects | All the same | 20 to 500 | Weak: read every card | Clear, row by row | Medium: selection and undo |
@@ -34,27 +36,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Cards of one size, with picture, name and facts always in the same place. Best for: Products, projects, templates, courses and people that are chosen by sight. Avoid when: People compare three or more figures between items: use a table. In the test: The calmest one. Pictures are large, facts line up along a row, and there is nothing to learn.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/even-grid.html)
 
-### 2. Cards with actions (`cards-with-work`)
+### 2. Category tabs over cards (`category-tabs-over-cards`)
+
+Tabs with a number each stand over the cards. Press one, and only its cards stay. Best for: Shops, template galleries, apps, projects and menus with three to eight well-known groups. Avoid when: People combine conditions, such as size and price: use product-listings/grid-with-filters. For more than about ten groups use a list at the side, and to see all groups on one page product-listings/menu-with-sticky-categories.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/category-tabs-over-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/category-tabs-over-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/category-tabs-over-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/category-tabs-over-cards.html)
+
+### 3. Cards with actions (`cards-with-work`)
 
 Each card shows a state and has its own switch, button and menu. Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after. Avoid when: The cards only lead somewhere, or there are hundreds of items. In the test: A to-do list with pictures. What is wrong comes first, and every press is answered inside its own card.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/cards-with-work.html)
 
-### 3. Grid and list toggle (`grid-or-list`)
+### 4. Grid and list toggle (`grid-or-list`)
 
 One button switches the same items between picture cards and rows. Best for: Files, products, homes and projects that some people browse and others look up. Avoid when: One view is clearly right for nearly everybody: build only that one, and build it well. In the test: The list answers questions about figures, the grid shows the pictures, and the search holds in both.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/grid-or-list.html)
 
-### 4. Selectable cards (`select-several`)
+### 5. Selectable cards (`select-several`)
 
 Tick several cards, then use one bar to change them all. Best for: Products, photos, files and templates that are sorted out in batches. Avoid when: People choose exactly one: use choice cards. For long names and figures use a table with ticks. In the test: Clearing out a batch is quick: after the first tick every card is a large target, and one Undo brings all back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/select-several.html)
 
-### 5. Bento grid (`planned-mosaic`)
+### 6. Bento grid (`planned-mosaic`)
 
 A few tiles of different sizes; the biggest one matters most. Best for: Overviews, feature sections and front pages with four to nine different things. Avoid when: The items are all of one kind, or the number of items changes. Take feature-sections/bento-feature-grid when the tiles sell a product on a public page; this one when the tiles show live content, such as figures and lists. In the test: Six different things are taken in at one look, the biggest first. It shows; it is not a place to search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/planned-mosaic.html)
 
-### 6. Masonry grid (`masonry-columns`)
+### 7. Masonry grid (`masonry-columns`)
 
 Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up. Take social-feeds/masonry-picture-feed when members post the pictures and people save them; this one when you only need the grid for your own pictures. In the test: Pleasant to look around in. Nothing is cropped, but the eye has no row to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/masonry-columns.html)
@@ -74,6 +81,8 @@ Uncropped pictures of any height fill columns without gaps. Best for: Photo libr
 - Coming back from an item at the top of the grid. Return to the same card.
 - A broken picture icon. Show a quiet plate that says No picture.
 - A photo opened in full that has no address. The Back button then leaves the whole page.
+- Category tabs without numbers, or one that leads to nothing. People press it, see an empty page and think it is broken.
+- A chosen category that is lost after opening a card and going back, or that cannot be sent as a link.
 
 ## Test results
 
@@ -104,6 +113,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Sorting a list](https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=card-grids. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.json

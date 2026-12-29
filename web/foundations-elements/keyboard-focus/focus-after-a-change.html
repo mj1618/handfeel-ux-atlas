@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus after a change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } .four > section { min-width: 0; } .ui-card { min-height: 232px; padding: var(--sp-4) var(--sp-5); } .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); } .top .cap { margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .ui-list__row { min-height: 48px; } .ui-list { padding: 0; } .note { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; color: var(--text-muted); font-size: var(--fs-13); } h3 { width: fit-content; margin: 0; font-size: var(--fs-16); line-height: 24px; border-radius: 4px; } .stack { display: grid; gap: var(--sp-3); }
+  .here { position: relative; outline: 2px solid var(--accent) !important; outline-offset: 2px; } .here.ui-alert, .here.ui-list__row { outline-offset: -2px; } .here::after { content: "Focus is here"; position: absolute; z-index: 2; top: calc(100% + 5px); right: -2px; padding: 2px 8px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: 18px; white-space: nowrap; pointer-events: none; } h3.here::after { top: 50%; right: auto; left: calc(100% + 12px); translate: 0 -50%; } button.here::after { top: 50%; right: calc(100% + 8px); translate: 0 -50%; } .here.ui-alert::after { top: -11px; right: 12px; } a.ui-list__row.here::after { top: -10px; right: 34px; }
+  .ui-alert { padding: var(--sp-3); } .ui-alert button { display: block; min-height: 28px; text-align: left; } .more .ui-list__row { width: calc(100% + 16px); margin-inline: -8px; padding-inline: 8px; } h3.here { outline-offset: 4px; }
+  @media (max-width: 760px) { .ui-alert button { min-height: 44px; } .demo { padding: var(--sp-4); } .four { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { min-height: 0; padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Focus after a change</h1>
+  <div class="four">
+    <section><div class="top"><h2 class="cap"><b>Row deleted:</b> to the next row</h2><button class="ui-btn ui-btn--sm" data-again="del" aria-label="Start again: row deleted">Start again</button></div><div class="ui-card" id="del"></div></section>
+    <section><div class="top"><h2 class="cap"><b>Form has errors:</b> to the list of errors</h2><button class="ui-btn ui-btn--sm" data-again="form" aria-label="Start again: form has errors">Start again</button></div><div class="ui-card" id="form"></div></section>
+    <section><div class="top"><h2 class="cap"><b>More rows loaded:</b> to the first new one</h2><button class="ui-btn ui-btn--sm" data-again="more" aria-label="Start again: more rows loaded">Start again</button></div><div class="ui-card more" id="more"></div></section>
+    <section><div class="top"><h2 class="cap"><b>Next step or page:</b> to its heading</h2><button class="ui-btn ui-btn--sm" data-again="step" aria-label="Start again: next step">Start again</button></div><div class="ui-card" id="step"></div></section>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), D = ['INV-2058, Pellrowe Joinery', 'INV-2057, Harbour Bakery', 'INV-2056, Bellbird Primary School', 'INV-2055, Okafor Dental'], O = Array.from({ length: 9 }, (_, i) => `Order #${1048 - i}`), S = ['Customer', 'Delivery', 'Payment']; let drafts, shown, step, v, silent;
+  // the one rule: after a change, the focus goes to a place that still exists and is the next thing to look at
+  function land(el) { document.querySelectorAll('.here').forEach(e => silent || e.classList.remove('here')); if (!el) return; if (!el.matches('a, button, input')) el.tabIndex = -1; el.classList.add('here'); if (!silent) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); } }
+  document.addEventListener('focusin', e => { if (!e.target.classList.contains('here')) document.querySelectorAll('.here').forEach(x => x.classList.remove('here')); });
+  function del(gone, i) {
+    $('del').innerHTML = `<h3>Drafts</h3><div class="note" role="status">${gone ? `<span>${gone.split(',')[0]} deleted</span><button class="ui-btn ui-btn--sm" id="undo">Undo</button>` : `<span>${drafts.length} drafts</span>`}</div>` + (drafts.length ? `<ul class="ui-list ui-list--flush">${drafts.map((d, k) => `<li class="ui-list__row"><span class="ui-list__main">${d}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${k}" aria-label="Delete ${d}"><i data-ui-icon="trash"></i></button></li>`).join('')}</ul>` : '<p class="ui-muted">No drafts left.</p>');
+    if (gone) { land($('del').querySelectorAll('[data-del]')[Math.min(i, drafts.length - 1)] || $('del').querySelector('h3')); $('undo').onclick = () => { drafts.splice(i, 0, gone); del(); land($('del').querySelectorAll('[data-del]')[i]); }; }
+  }
+  $('del').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { const i = +b.dataset.del; del(drafts.splice(i, 1)[0], i); ui.settle($('del').querySelector('ul') || $('del')); } });
+  function form(errs) {
+    const f = (id, label, k, type) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" type="${type}" autocomplete="off" value="${ui.escape(v[k])}"${errs?.[k] ? ` aria-invalid="true" aria-describedby="${id}-e"` : ''}>${errs?.[k] ? `<p class="ui-error" id="${id}-e">${errs[k]}</p>` : ''}</div>`;
+    const list = errs ? Object.entries(errs) : []; $('form').innerHTML = `<form class="stack" novalidate>${list.length ? `<div class="ui-alert ui-alert--bad" role="group" aria-labelledby="et"><div class="ui-alert__body"><p class="ui-alert__title" id="et">${list.length === 1 ? 'One thing' : list.length + ' things'} to fix</p>${list.map(([k, t]) => `<button type="button" class="ui-link" data-to="f-${k}">${t}</button>`).join('')}</div></div>` : ''}${f('f-name', 'Customer', 'name', 'text')}${f('f-mail', 'Email', 'mail', 'email')}<div><button class="ui-btn">Save customer</button></div></form>`;
+    if (list.length) land($('form').querySelector('.ui-alert'));
+  }
+  const check = () => ({ ...(v.name.trim() ? {} : { name: 'Enter the name of the customer' }), ...(/.@.+\../.test(v.mail) ? {} : { mail: 'Add the ending of the email, such as .com' }) });
+  $('form').addEventListener('submit', e => { e.preventDefault(); v = { name: $('f-name').value, mail: $('f-mail').value }; const x = check(); if (Object.keys(x).length) form(x); else { $('form').innerHTML = `<h3>${ui.escape(v.name)} was saved</h3><p class="ui-muted" style="margin-top:8px">${ui.escape(v.mail)}</p>`; land($('form').querySelector('h3')); } });
+  $('form').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) $(b.dataset.to).focus(); });
+  function more(from) { $('more').innerHTML = `<h3>Orders</h3><ul class="ui-list ui-list--flush">${O.slice(0, shown).map(o => `<li><a class="ui-list__row" href="#o"><span class="ui-list__main">${o}</span><i data-ui-icon="chevron-right sm"></i></a></li>`).join('')}</ul>${shown < 9 ? '<button class="ui-btn" id="mb" style="margin-top:8px">Show 3 more</button>' : '<p class="ui-small ui-muted" style="margin-top:8px">That is all 9 orders.</p>'}`; if (from != null) { const a = $('more').querySelectorAll('a')[from]; land(a); } }
+  $('more').addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); if (e.target.closest('#mb')) { const n = shown; shown += 3; more(n); } });
+  function steps(go) { $('step').innerHTML = `<p class="ui-small ui-muted">Step ${step + 1} of 3</p><h3 style="margin-top:6px">${S[step]}</h3><p style="margin:8px 0 16px">${['Pellrowe Joinery, 18 Wharf Road, Newcastle', 'Courier, arrives Wednesday 30 December', 'Invoice, due in 30 days'][step]}</p><div class="top" style="justify-content:flex-start">${step ? '<button class="ui-btn" data-s="-1">Back</button>' : ''}${step < 2 ? '<button class="ui-btn" data-s="1">Next</button>' : ''}</div>`; if (go) land($('step').querySelector('h3')); }
+  $('step').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { step += +b.dataset.s; steps(true); ui.settle($('step')); } });
+  const start = { del() { drafts = [...D]; del(); }, form() { v = { name: '', mail: 'office@bellbird' }; form(); }, more() { shown = 3; more(); }, step() { step = 0; steps(); } };
+  for (const b of document.querySelectorAll('[data-again]')) b.onclick = () => start[b.dataset.again]();
+  document.addEventListener('ui:state', () => { for (const k in start) start[k](); if (ui.state === 'before') return; silent = true; del(drafts.splice(1, 1)[0], 1); form(check()); shown = 6; more(3); step = 1; steps(true); silent = false; });
+</script>
+</body>
+</html>

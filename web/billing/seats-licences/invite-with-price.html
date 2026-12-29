@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite with seat price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 960px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8); align-items: start; }
+.bill { padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); } #fail:empty { display: none; } .bill h2 { font-size: var(--fs-16); }
+.bill .big { display: grid; gap: 2px; } .bill .big b { font-size: var(--fs-32); line-height: var(--lh-32); font-variant-numeric: tabular-nums; } .bill .mon { border-top: 1px solid var(--line); padding-top: var(--sp-3); display: grid; gap: 2px; }
+.bill .mon s { color: var(--text-muted); }
+.found { list-style: none; padding: 0; } .found li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); padding: 4px 0; } .found li > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .found .ui-num { min-width: 60px; text-align: right; }
+.found .bad { color: var(--bad); } #out { display: grid; gap: var(--sp-5); }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Invite people</h1></div><p class="ui-pagehead__lead" id="lead">Each new person adds $24.00 a month. You see the sum before you send.</p></header>
+<div id="fail"></div><div class="two" id="form"><div class="ui-stack">
+  <div class="ui-field"><label class="ui-label" for="who">Email addresses</label><textarea class="ui-textarea" id="who" rows="3" aria-describedby="who-h" spellcheck="false"></textarea><p class="ui-help" id="who-h">One per line, or with commas between them.</p></div>
+  <ul class="found" id="found" aria-label="Who you are inviting"></ul></div>
+  <section class="bill" aria-label="What this costs"><div class="big"><span>Today</span><b id="now" aria-live="polite"></b><span class="ui-small ui-muted" id="nowd"></span></div><div class="mon"><span>Your bill each month</span><span id="mon" class="ui-num"></span><span class="ui-small ui-muted">From Thursday 14 January, Visa ending 4471</span></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted">Not joined by Monday 4 January? The invitation ends and the price comes off your next bill.</p></section>
+</div><div id="out" hidden></div></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// a seat bought today is paid for 17 of the 31 days up to 14 January
+const SEAT = 24, part = x => Math.round(x * 17 / 31 * 100) / 100;
+const HAVE = { 'malik@harrow.example': 'Malik Osei', 'priya@harrow.example': 'Priya Raghunathan' }, NOW = 10;
+const who = $('#who'); let sent = [];
+who.value = S === 'empty' ? '' : S === 'mixed' ? 'sam@harrow.example, malik@harrow.example\nbettina@harrow' : 'sam@harrow.example\nbettina@harrow.example';
+const read = () => [...new Set(who.value.split(/[\s,;]+/).filter(Boolean).map(s => s.toLowerCase()))].map(e => ({ e, k: HAVE[e] ? 'have' : /^\S+@[^\s@]+\.[^\s@.]{2,}$/.test(e) ? 'new' : 'bad' }));
+function draw() { const l = read(), n = l.filter(x => x.k === 'new').length, bad = l.filter(x => x.k === 'bad').length;
+  $('#found').innerHTML = l.map(x => '<li><span>' + ui.escape(x.e) + '</span>' + (x.k === 'new' ? '<span class="ui-num">' + m(SEAT) + ' a month</span>' : x.k === 'have' ? '<span class="ui-small ui-muted">Has a seat already</span><span class="ui-num">$0.00</span>' : '<span class="ui-small bad">Not a whole address</span>') + '</li>').join('');
+  $('#now').textContent = m(part(n * SEAT)); $('#nowd').textContent = n ? n + (n === 1 ? ' person' : ' people') + ', for the 17 days until 14 January' : 'Nobody new yet';
+  $('#mon').innerHTML = n ? '<s><span class="ui-sr">was </span>' + m(NOW * SEAT) + '</s> <b>' + m((NOW + n) * SEAT) + '</b>' : '<b>' + m(NOW * SEAT) + '</b>, as now';
+  $('#go').textContent = n ? 'Invite ' + n + ' and pay ' + m(part(n * SEAT)) : 'Invite'; $('#go').setAttribute('aria-disabled', !n); return { l, n, bad }; }
+who.addEventListener('input', draw); draw();
+function decline() { $('#fail').innerHTML = '<div class="ui-alert ui-alert--bad" role="alert">' + ui.icon('x-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">Your card was declined. Nobody was invited</p><p>Visa ending 4471. The addresses are still here.</p></div><button class="ui-btn ui-btn--sm" id="card">Use another card</button></div>'; $('#card').onclick = () => { $('#fail').innerHTML = ''; ui.toast('Mastercard ending 8820 is used from now on', { kind: 'good' }); $('#go').focus(); }; }
+if (S === 'card-declined') decline();
+$('#go').onclick = () => { const r = draw(); if (!r.n) { who.focus(); return ui.toast('Add the address of somebody new'); } if (r.bad) { who.focus(); return ui.toast('Fix or remove the address in red first', { kind: 'bad' }); }
+  $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); $('#fail').innerHTML = ''; result(r.l.filter(x => x.k === 'new').map(x => ({ e: x.e, on: true }))); $('#h').focus(); }, 500); };
+function result(list) { sent = list; $('#form').hidden = true; $('#out').hidden = false; const all = list.length;
+  $('#h').textContent = all === 1 ? '1 invitation sent' : all + ' invitations sent'; const on = list.filter(x => x.on).length, back = part((all - on) * SEAT);
+  $('#lead').textContent = 'You paid ' + m(part(all * SEAT)) + ' today. ' + (back ? m(back) + ' comes off your next bill. ' : '') + 'From 14 January your bill is ' + m((NOW + on) * SEAT) + ' a month.';
+  $('#out').innerHTML = '<ul class="found">' + list.map((x, i) => '<li><span>' + ui.escape(x.e) + '</span>' + (x.on ? '<span class="ui-small ui-muted">Not joined yet</span><button class="ui-btn ui-btn--sm" data-c="' + i + '" aria-label="Cancel the invitation of ' + ui.escape(x.e) + '">Cancel</button>' : '<span class="ui-small ui-muted">Cancelled</span><button class="ui-btn ui-btn--sm" data-c="' + i + '" aria-label="Invite ' + ui.escape(x.e) + ' again">Invite again</button>') + '</li>').join('') + '</ul><div><button class="ui-btn" id="more">Invite more people</button></div>'; }
+$('#out').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'more') { $('#out').hidden = true; $('#form').hidden = false; $('#h').textContent = 'Invite people'; $('#lead').textContent = 'Each new person adds $24.00 a month. You see the sum before you send.'; who.value = ''; draw(); who.focus(); return; }
+  const x = sent[b.dataset.c]; x.on = !x.on; result(sent); $('[data-c="' + b.dataset.c + '"]').focus(); ui.say(x.on ? 'Invited again' : 'Invitation cancelled. ' + m(part(SEAT)) + ' comes off your next bill'); });
+if (S === 'sent') result([{ e: 'sam@harrow.example', on: true }, { e: 'bettina@harrow.example', on: true }]);
+</script>
+</body>
+</html>

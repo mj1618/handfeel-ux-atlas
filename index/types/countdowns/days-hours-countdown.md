@@ -78,3 +78,4 @@ The four boxes stay in one row and share the width, with 32 px digits.
 - [Deadline as text](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.

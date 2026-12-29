@@ -95,6 +95,7 @@ The bar becomes a strip at the bottom: "#12 of 38" and Reply, with a thin line f
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
 - Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
 - Alternative to [Report dialog](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
 
 ## Tested by agents, not by people

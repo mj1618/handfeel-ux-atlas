@@ -83,7 +83,7 @@ Each pair becomes a block: the name above the value, the cross at the right of t
 
 - [Bulk edit as text](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/bulk-edit-as-text.md): Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
 - [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - Alternative to [Choose from known names](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/known-names.md): Pick a name from a searchable list. The value gets the right control: menu, switch, number.
 - Alternative to [Hidden values](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/hidden-values.md): Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
 - Alternative to [A value for each environment](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/value-per-environment.md): One row per name, one column each for default, test and live. Empty means default.

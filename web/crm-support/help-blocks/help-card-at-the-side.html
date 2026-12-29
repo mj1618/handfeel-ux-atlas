@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help card at the side of a form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .demo > header { grid-column: 1 / -1; } h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } header p { color: var(--text-muted); margin-top: var(--sp-1); }
+  .card { position: sticky; top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .card .top { padding: var(--sp-5) var(--sp-5) var(--sp-3); } .card h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .card .top p { color: var(--text-muted); font-size: var(--fs-13); }
+  .way { display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: center; gap: var(--sp-3); width: 100%; min-height: 64px; padding: var(--sp-3) var(--sp-5); border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .way:hover { background: var(--wash-1); } .way:focus-visible { outline-offset: -2px; } .way .ui-icon { color: var(--text-muted); } .way b { display: block; font-weight: var(--fw-medium); } .way small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); display: block; }
+  .way.is-shut { cursor: default; } .way.is-shut:hover { background: none; } .way.is-shut b { color: var(--text-muted); }
+  .do { border-top: 1px solid var(--line); padding: var(--sp-4) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-4); } .do .ui-textarea { min-height: 96px; }
+  .talk { display: grid; gap: var(--sp-2); align-content: start; min-height: 120px; max-height: 240px; overflow: auto; }
+  #opener { display: none; }
+  .ui-dialog .card { position: static; border: 0; border-radius: 0; } .ui-dialog .card h2 { padding-right: 48px; } #sheet .ui-dialog__body { padding: 0; } #sheet .shut { position: absolute; right: var(--sp-3); top: var(--sp-3); z-index: 1; }
+  @media (max-width: 860px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); grid-template-columns: minmax(0, 1fr); } h1 { font-size: 22px; } #side { display: none; } #opener { display: inline-flex; margin-top: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header><h1>Add your bank account</h1><p>Card payments from your customers go here every weekday.</p><button class="ui-btn" type="button" id="opener" data-ui-dialog="sheet"><i data-ui-icon="help"></i><span id="op-t"></span></button></header>
+  <form class="ui-form" id="form" novalidate><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="an">Account name</label><input class="ui-input" id="an" value="Kestrel Joinery Pty Ltd" autocomplete="off"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" placeholder="082-140" autocomplete="off" aria-describedby="bsb-h bsb-e"><p class="ui-help" id="bsb-h">Six digits, on every statement</p><p class="ui-error" id="bsb-e" role="alert" hidden></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="num">Account number</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="off" aria-describedby="num-e"><p class="ui-error" id="num-e" role="alert" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Send payout notices to</label><input class="ui-input" id="mail" type="email" value="accounts@kestrel.example"></div></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save bank account</button><button class="ui-btn" type="button" id="later">Finish later</button></div></form>
+  <aside id="side" aria-label="Help with this form"><div class="card" id="card"></div></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Help with this form"><button class="ui-sheet__grip" type="button"></button><button class="ui-btn ui-btn--ghost ui-btn--icon shut" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button><div class="ui-dialog__body" id="in-sheet"></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  const card = $('card'), BY = closed ? 'by noon tomorrow' : 'by 2:30 pm today';
+  $('op-t').textContent = closed ? 'Need help? Answer by noon tomorrow' : 'Need help? Chat takes 3 minutes';
+  const row = (id, icon, name, line, shut) => shut ? `<div class="way is-shut">${ui.icon(icon)}<span><b>${name}</b><small>${line}</small></span></div>` : `<button class="way" type="button" data-way="${id}">${ui.icon(icon)}<span><b>${name}</b><small>${line}</small></span>${ui.icon('chevron-right', 'sm')}</button>`;
+  const WAYS = { chat: ['chat', 'Chat', closed ? 'Opens tomorrow at 8 am' : 'Answers in about 3 minutes', closed], call: ['phone', 'Ask for a call', closed ? 'Opens tomorrow at 8 am' : 'We ring you within 15 minutes', closed], mail: ['mail', 'Write to us', `Answer ${BY}`, false] };
+  let sent = ui.state === 'asked' ? ['We ring 0491 570 156', 'Before 10:35 am. You can go on with the form.'] : null;
+  const back = '<div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-back aria-label="All ways to get help"><i data-ui-icon="chevron-left"></i></button>';
+  function list() {
+    const order = closed ? ['mail', 'chat', 'call'] : ['chat', 'call', 'mail'];
+    card.innerHTML = `<div class="top"><h2 tabindex="-1" class="nf">Questions about this form?</h2><p>${closed ? 'We are closed now. Mail is read from 8 am tomorrow.' : 'We are here until 6 pm. What you typed stays.'}</p></div>${sent ? `<div class="do"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${e(sent[0])}</p><p>${sent[1]}</p></div></div><button class="ui-btn" type="button" data-undo style="justify-self:start">${sent[0].startsWith('We ring') ? 'Cancel the call' : 'Ask something else'}</button></div>` : order.map((id) => row(id, ...WAYS[id])).join('')}`;
+  }
+  const half = {};
+  function open(way) {
+    const end = '</div>', head = (t) => `<div class="top" style="padding-bottom:12px">${back}<h2 tabindex="-1" class="nf">${t}</h2></div></div>`;
+    if (way === 'call') card.innerHTML = `${head('We ring you')}<form class="do" id="ask" novalidate><div class="ui-field"><label class="ui-label" for="tel">Your phone number</label><input class="ui-input" id="tel" type="tel" value="0491 570 156" autocomplete="tel" aria-describedby="tel-e"><p class="ui-error" id="tel-e" role="alert" hidden></p></div><p class="ui-small ui-muted">Within 15 minutes, from ${TEL}. You see it on your screen.</p><button class="ui-btn ui-btn--primary">Ring me</button></form>`;
+    if (way === 'mail') card.innerHTML = `${head('Write to us')}<form class="do" id="ask" novalidate><div class="ui-field"><label class="ui-label" for="msg">Your question about the bank account</label><textarea class="ui-textarea" id="msg" aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" role="alert" hidden></p></div><p class="ui-small ui-muted">Answer ${BY} to accounts@kestrel.example</p><button class="ui-btn ui-btn--primary">Send question</button></form>`;
+    if (way === 'chat') card.innerHTML = `${head('Chat')}<div class="do"><div class="talk" id="talk" role="log" aria-label="Chat" tabindex="0"><div class="ui-bubble">Hello, this is Dana. What is unclear about the bank account?</div></div><form class="ui-row" id="ask"><input class="ui-input" id="line" aria-label="Your message" placeholder="Write a message" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form></div>`;
+    const f = card.querySelector('#ask'); const box = card.querySelector('#tel, #msg, #line'); if (way in half) box.value = half[way]; box.oninput = () => { half[way] = box.value; }; box.focus(); ui.settle(f);
+    f.onsubmit = (ev) => {
+      ev.preventDefault();
+      if (way === 'chat') { const i = $('line'), t = i.value.trim(); if (!t) return i.focus(); $('talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${e(t)}</div>`); i.value = ''; delete half.chat; $('talk').scrollTop = 1e4; setTimeout(() => { const k = $('talk'); if (k) { k.insertAdjacentHTML('beforeend', '<div class="ui-bubble">The BSB is the first number on your bank statement, six digits. Type it here and I check it with you.</div>'); k.scrollTop = 1e4; } }, 1200); return; }
+      const i = card.querySelector('#tel, #msg'), err = $(i.id + '-e'), bad = way === 'call' ? i.value.replace(/\D/g, '').length < 8 : !i.value.trim();
+      err.hidden = !bad; i.setAttribute('aria-invalid', bad); if (bad) { err.textContent = way === 'call' ? 'Write the whole number, with its area code' : 'Write what you want to know'; return i.focus(); }
+      sent = way === 'call' ? [`We ring ${i.value.trim()}`, 'Before 10:35 am. You can go on with the form.'] : ['Your question is sent', `Dana answers ${BY}. You can go on with the form.`];
+      delete half[way]; list(); card.querySelector('h2').focus(); ui.say(sent.join('. '));
+    };
+  }
+  card.addEventListener('click', (ev) => { const w = ev.target.closest('[data-way]'); if (w) open(w.dataset.way); else if (ev.target.closest('[data-back]')) { list(); card.querySelector('h2').focus(); } else if (ev.target.closest('[data-undo]')) { sent = null; list(); card.querySelector('h2').focus(); } });
+  /* one card: at the side on a desktop, in a sheet on a phone */
+  const small = matchMedia('(max-width: 860px)'), put = () => { (small.matches ? $('in-sheet') : $('side')).append(card); if (!small.matches && $('sheet').open) ui.close('sheet'); };
+  small.addEventListener('change', put); put(); list();
+  const check = (id, n, text) => { const v = $(id).value.replace(/\D/g, ''), bad = n(v.length); $(id + '-e').hidden = !bad; $(id + '-e').textContent = bad ? text : ''; $(id).setAttribute('aria-invalid', bad); return !bad; };
+  const bsb = () => check('bsb', (l) => l !== 6, 'A BSB has six digits, such as 082-140'), num = () => check('num', (l) => l < 6 || l > 10, 'An account number has 6 to 10 digits');
+  $('bsb').addEventListener('change', bsb); $('num').addEventListener('change', num);
+  $('form').onsubmit = (ev) => { ev.preventDefault(); const a = bsb(), b = num(); if (!a) return $('bsb').focus(); if (!b) return $('num').focus(); ui.toast('Bank account saved', { kind: 'good' }); };
+  $('later').onclick = () => ui.toast('Kept as a draft. You find it under Settings, Payouts');
+</script>
+</body>
+</html>

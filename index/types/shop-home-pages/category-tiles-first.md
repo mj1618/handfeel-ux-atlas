@@ -89,6 +89,7 @@ Tiles become compact, two across and 92 px high, with the picture at the right e
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md): A large search box and a size finder take the place of the banner.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Alternative to [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-tiles.md) in Shop categories: menu and pages: A picture tile for each subcategory, View all beside the title, and a few products below.
 - Alternative to [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
 

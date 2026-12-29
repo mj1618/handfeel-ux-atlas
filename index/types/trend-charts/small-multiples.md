@@ -3,7 +3,7 @@
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.
@@ -83,7 +83,9 @@ Two across, lines 80 px high. The week being read sticks to the top while scroll
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
-- Alternative to [Box plot by group](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots and histograms: One bar per group from low to high, the middle marked, so ranges can be compared.
+- Alternative to [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/one-box-all-series.md) in Chart legends, tooltips and goal lines: A vertical line follows the pointer and one box lists every value of that month.
+- Alternative to [Interactive legend](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
+- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/bars-and-line.md): Bars for one number, a line for another, on the same months, each with its own named scale.
 
 ## Tested by agents, not by people
 

@@ -89,6 +89,7 @@ Below 860 px the column goes away. The title becomes a button that opens the sam
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
 - Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
+- Alternative to [Customer segments list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/segments-with-size.md) in Customer, company and lead lists: Named groups with how many are in them, how that changed and what uses them.
 
 ## Tested by agents, not by people
 

@@ -91,8 +91,8 @@ Fills the screen with the field at the top and a close button. Rows are at least
 - [Multi-step command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md): Pick a command, and the same box asks for each detail in turn.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
+- Alternative to [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
 - Alternative to [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
-- Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
 
 ## Tested by agents, not by people
 

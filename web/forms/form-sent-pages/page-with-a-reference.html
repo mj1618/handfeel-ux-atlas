@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page with a reference</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1[tabindex], h2[tabindex], p[tabindex] { outline: none; }
+  .ui-form__actions { flex-wrap: wrap; } button.ui-link { padding-block: 2px; margin-block: -2px; }
+  .stage { max-width: 688px; margin: 0 auto; padding: 32px 24px 48px; }
+  .ui-form > .lead { margin: -16px 0 0; }
+  
+  .done__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+  .done__head > .ui-icon, .done__head > span > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+  .done__head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .done__head p { grid-column: 2; margin: 0; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .ui-form__actions .ui-btn { flex: 1 1 auto; } }
+  .ref { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin: 24px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .ref p { margin: 0; }
+  .ref b { display: block; font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .mailline { margin: 0 0 4px; overflow-wrap: anywhere; }
+  .fix { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 12px 0 0; }
+  .fix .ui-field { flex: 1 1 240px; min-width: 0; }
+  .fix .ui-error { flex: 1 1 100%; margin: 0; }
+  h2.next { margin: 28px 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .late { margin: 16px 0 24px; }
+  .more { margin: 0 0 20px; display: grid; gap: 12px; }
+  .more .ui-form__actions { margin: 0; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section id="ask" hidden><form class="ui-form" id="form" novalidate>
+  <h1 class="ui-title">Report a damaged item</h1><p class="ui-muted lead">Order 10482, Bellbird Trading Pty Ltd</p>
+  <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your report was not sent</p><p>We could not reach the server. Everything you typed is still here.</p></div></div>
+  <div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="item">Item</label><span class="ui-select"><select id="item"><option value="lamp">Desk lamp, black</option><option value="chair">Office chair with adjustable arms</option><option value="board">Whiteboard, 1200 x 900 mm</option></select></span><p class="ui-error" id="item-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the item that is damaged</span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="qty">How many</label><input class="ui-input" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-e"><p class="ui-error" id="qty-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">What is wrong</label><textarea class="ui-textarea" id="what" rows="3" aria-describedby="what-e"></textarea><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is wrong</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Email for the answer</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@bellbird.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as name@company.com</span></p></div>
+  </div>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="send">Send report</button></div>
+</form></section>
+  <section id="done">
+    <div class="ui-alert ui-alert--info" id="back" hidden style="margin-bottom:24px"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>You sent this report today at 2:41 pm. We have not answered yet.</p></div></div>
+    <div class="done__head"><i data-ui-icon="check-circle"></i><h1 class="ui-title" id="title" tabindex="-1">Report sent</h1><p id="about"></p></div>
+    <div class="ref"><div><p class="ui-small ui-muted">Your reference</p><b id="no">CL-2046</b><p class="ui-small ui-muted">Give this number if you call or write to us.</p></div><button class="ui-btn" type="button" data-ui-copy="CL-2046"><i data-ui-icon="copy"></i>Copy</button></div>
+    <div id="mailbox"><p class="mailline"><span id="mailtext"></span> <button class="ui-link" type="button" id="wrong" aria-expanded="false" aria-controls="fix">Wrong address?</button></p>
+      <form class="fix" id="fix" novalidate hidden><div class="ui-field"><label class="ui-label" for="newmail">Send it to</label><input class="ui-input" id="newmail" type="email" autocomplete="email" aria-describedby="newmail-e"></div><button class="ui-btn ui-btn--lg">Send copy</button><p class="ui-error" id="newmail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as name@company.com</span></p></form></div>
+    <h2 class="next">What happens next</h2>
+    <ol class="ui-timeline">
+      <li class="is-done"><span>We have your report</span><time>Today, 2:41 pm</time></li>
+      <li class="is-next"><span>The claims team looks at it and emails you</span><time>By Wed 30 Dec, 5 pm</time></li>
+      <li class="is-next"><span>New items arrive, or your money is back</span><time>By Wed 6 Jan</time></li>
+    </ol>
+    <p class="late">Heard nothing by Wednesday 5 pm? Call <a class="ui-link" href="tel:1800975711">1800 975 711</a> and give the reference.</p>
+    <form class="more" id="more" hidden><div class="ui-field"><label class="ui-label" for="extra">What do you want to add or correct?</label><textarea class="ui-textarea" id="extra" rows="2"></textarea></div><div class="ui-form__actions"><button class="ui-btn">Add to report</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div></form>
+    <div class="ui-alert ui-alert--good" id="added" hidden style="margin-bottom:20px"><i data-ui-icon="check"></i><div class="ui-alert__body"><p class="ui-alert__title">Added to CL-2046</p><p id="addedtext"></p></div></div>
+    <div class="ui-form__actions ui-noprint"><a class="ui-btn ui-btn--primary" href="#order" id="order">Back to order 10482</a><button class="ui-btn" type="button" id="print"><i data-ui-icon="printer"></i>Print or save as PDF</button><button class="ui-btn" type="button" id="add" aria-expanded="false" aria-controls="more">Add or correct something</button></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = id => document.getElementById(id);
+const ITEMS = {
+  lamp: { name: 'Desk lamp, black', one: 'desk lamp', many: 'desk lamps', price: 42, max: 4, days: 7, came: 'Mon 21 Dec' },
+  chair: { name: 'Office chair with adjustable arms', one: 'office chair', many: 'office chairs', price: 289, max: 2, days: 7, came: 'Mon 21 Dec' },
+  board: { name: 'Whiteboard, 1200 x 900 mm', one: 'whiteboard', many: 'whiteboards', price: 118, max: 1, days: 80, came: 'Fri 9 Oct' },
+};
+const SAMPLE = { item: 'lamp', qty: 2, what: 'The glass shade is cracked on both. The boxes looked fine from outside.', mail: 'priya@bellbird.example' };
+const things = r => r.qty + ' damaged ' + (r.qty === 1 ? ITEMS[r.item].one : ITEMS[r.item].many);
+function fill(r) { $('item').value = r.item; $('qty').value = r.qty; $('what').value = r.what; $('mail').value = r.mail; }
+function fault(id, text) {
+  $(id).setAttribute('aria-invalid', text ? 'true' : 'false'); const e = $(id + '-e'); e.hidden = !text;
+  if (text && text !== true) e.querySelector('span').textContent = text;
+  return !!text;
+}
+function read() {
+  const r = { item: $('item').value, qty: Number($('qty').value.trim()), what: $('what').value.trim(), mail: $('mail').value.trim() };
+  const max = r.item ? ITEMS[r.item].max : 99;
+  const bad = [fault('item', !r.item), fault('qty', !(Number.isInteger(r.qty) && r.qty >= 1 && r.qty <= max) && 'Enter a number from 1 to ' + max),
+    fault('what', !r.what), fault('mail', !/^\S+@\S+\.\S+$/.test(r.mail))];
+  const first = ['item', 'qty', 'what', 'mail'][bad.indexOf(true)];
+  if (first) { $(first).focus(); return null; }
+  return r;
+}
+/* failNext makes the next send fail once, so that the retry can be tried */
+let failNext = false, sending = 0;
+function onSend(done) {
+  for (const id of ['item', 'qty', 'what', 'mail']) $(id).addEventListener('input', () => fault(id, false));
+  $('form').onsubmit = e => {
+    e.preventDefault(); if ($('send').getAttribute('aria-busy') === 'true') return;
+    const r = read(); if (!r) return;
+    $('fail').hidden = true; $('send').setAttribute('aria-busy', 'true');
+    sending = setTimeout(() => {
+      $('send').removeAttribute('aria-busy');
+      if (failNext) { failNext = false; $('fail').hidden = false; $('send').textContent = 'Send again'; return; }
+      done(r);
+    }, 700);
+  };
+}
+function stopSending() { clearTimeout(sending); $('send').removeAttribute('aria-busy'); $('fail').hidden = true; for (const id of ['item', 'qty', 'what', 'mail']) fault(id, false); }
+let report = SAMPLE, bounced = false;
+function mailLine() { $('mailtext').textContent = bounced ? 'The copy to ' + report.mail + ' came back. Write down the number, or correct the address.' : 'A copy is on its way to ' + report.mail + '.'; $('wrong').textContent = bounced ? 'Correct the address' : 'Wrong address?'; }
+function openFix(on) { $('fix').hidden = !on; $('wrong').setAttribute('aria-expanded', on); if (on) { $('newmail').value = report.mail; fault('newmail', false); $('newmail').focus(); } }
+function openMore(on) { $('more').hidden = !on; $('add').setAttribute('aria-expanded', on); if (on) $('extra').focus(); }
+function sent(r, move) {
+  report = r; $('ask').hidden = true; $('done').hidden = false; $('added').hidden = true;
+  $('about').textContent = 'We have your report about ' + things(r) + ' from order 10482.';
+  mailLine(); openFix(false); openMore(false);
+  if (move) { scrollTo(0, 0); $('title').focus(); ui.settle($('done')); }
+}
+onSend(r => { bounced = false; sent(r, true); });
+$('wrong').onclick = () => openFix($('fix').hidden);
+$('fix').onsubmit = e => { e.preventDefault(); const v = $('newmail').value.trim(); if (fault('newmail', !/^\S+@\S+\.\S+$/.test(v))) return $('newmail').focus(); report = { ...report, mail: v }; bounced = false; mailLine(); openFix(false); $('wrong').focus(); ui.say('Copy sent to ' + v); };
+$('add').onclick = () => openMore($('more').hidden);
+$('cancel').onclick = () => { openMore(false); $('add').focus(); };
+$('more').onsubmit = e => { e.preventDefault(); const v = $('extra').value.trim(); if (!v) return $('extra').focus(); $('addedtext').textContent = v; $('added').hidden = false; $('extra').value = ''; openMore(false); $('add').focus(); ui.say('Added to your report'); };
+$('done').addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('fix').hidden) { openFix(false); $('wrong').focus(); } else if (!$('more').hidden) $('cancel').click(); });
+$('print').onclick = () => print();
+$('order').onclick = e => { e.preventDefault(); ui.toast('This would open order 10482'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; stopSending(); failNext = s === 'not-sent'; $('send').textContent = 'Send report'; bounced = s === 'copy-bounced'; fill(SAMPLE);
+  const asking = s === 'form' || s === 'not-sent';
+  if (asking) { $('ask').hidden = false; $('done').hidden = true; } else sent(SAMPLE);
+  $('back').hidden = s !== 'opened-again';
+  if (s === 'not-sent') $('form').requestSubmit();
+});
+</script>
+</body>
+</html>

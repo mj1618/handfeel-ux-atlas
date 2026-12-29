@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create workspace form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.one { max-width: 520px; margin-inline: auto; width: 100%; padding: var(--sp-10) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-6); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); }
+.brand b { color: var(--text); font-size: var(--fs-16); }
+h1 { outline: 0; margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.state { display: flex; align-items: center; gap: 6px; min-height: 20px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); flex-wrap: wrap; }
+.state .ui-icon { flex: none; } .state--ok { color: var(--good); } .state--ok span { color: var(--text); }
+.offers { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.addr .ui-control__addon { flex: none; }
+.set { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+.set p { margin: 0; }
+.done { display: grid; justify-items: start; gap: var(--sp-5); }
+.done .ui-control { width: 100%; }
+@media (max-width: 640px) { .one { padding-top: var(--sp-5); } .addr .ui-control { flex-wrap: nowrap; } .addr .ui-control__addon { font-size: var(--fs-13); padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="one">
+  <div class="brand"><b>Daybook</b><span class="ui-truncate">priya@marlowe.example</span></div>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <header><h1>Create your workspace</h1><p class="lead">One place for your team’s invoices, customers and reports.</p></header>
+    <div id="fail" hidden></div>
+    <div class="ui-field"><label class="ui-label" for="name">Company or team name</label><input class="ui-input" id="name" autocomplete="organization" maxlength="80" placeholder="Harbour Street Bakery" autofocus><p class="ui-error" id="name-e" hidden></p></div>
+    <div class="ui-field addr"><label class="ui-label" for="addr">Web address</label>
+      <div class="ui-control"><input class="ui-input" id="addr" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="addr-s"><span class="ui-control__addon ui-control__addon--end">.daybook.example</span></div>
+      <div class="state" id="addr-s" role="status"></div><div class="offers" id="offers" hidden></div></div>
+    <div class="ui-field"><label class="ui-label" for="country">Country</label><span class="ui-select"><select id="country"></select></span><p class="ui-help" id="sets"></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Create workspace</button>
+    <p class="ui-small ui-muted" style="margin:0">You can change the name and address later. Everything else is set up when you need it.</p>
+  </form>
+  <section class="done" id="done" hidden><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--1" id="tile"></span><header><h1 tabindex="-1" id="ready"></h1><p class="lead">You are the owner, and so far the only member.</p></header>
+    <div class="ui-field" style="width:100%"><label class="ui-label" for="link">Its address</label><div class="ui-control"><input class="ui-input" id="link" readonly><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="#link" aria-label="Copy the address"><i data-ui-icon="copy"></i></button></div></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="open">Open workspace</button><button class="ui-btn" id="people">Invite people</button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+const C = { Australia: ['Australian dollars', 'Melbourne time'], Canada: ['Canadian dollars', 'Toronto time'], Germany: ['euros', 'Berlin time'], India: ['Indian rupees', 'Kolkata time'], Ireland: ['euros', 'Dublin time'], 'New Zealand': ['New Zealand dollars', 'Auckland time'], Singapore: ['Singapore dollars', 'Singapore time'], 'United Kingdom': ['British pounds', 'London time'], 'United States': ['US dollars', 'New York time'] };
+let own = false, timer = 0, ask = 0, state = 'none', fails = 0;
+const name = el('name'), addr = el('addr');
+el('country').innerHTML = Object.keys(C).map((c) => `<option>${c}</option>`).join('');
+const sets = () => { const [m, z] = C[el('country').value]; el('sets').textContent = `Sets the currency to ${m} and the clock to ${z}.`; };
+function say(kind, html) { state = kind; const s = el('addr-s'); s.className = `state ${kind === 'ok' ? 'state--ok' : ''}`; s.innerHTML = html; if (kind === 'bad') addr.setAttribute('aria-invalid', 'true'); else addr.removeAttribute('aria-invalid'); el('offers').hidden = true; }
+const follow = () => own && slug(name.value) && slug(name.value) !== addr.value ? ` <button type="button" class="ui-link" id="follow">Use the name again</button>` : '';
+function check(wait = 450) {
+  clearTimeout(timer); const s = addr.value, n = ++ask;
+  if (!s && !own) { say('none', 'Made from the name. You can change it.'); return; }
+  const e = slugError(s); if (e) { say('bad', `<span class="ui-error">${errText(e)}</span>${follow()}`); return; }
+  const answer = () => { if (n !== ask) return; if (free(s)) say('ok', `${ui.icon('check', 'sm')}<span>${esc(s)}${HOST} is free.</span>${follow()}`); else { say('bad', `<span class="ui-error">${errText(`${esc(s)}${HOST} is taken.`)}</span>`); const o = el('offers'); o.hidden = false; o.innerHTML = `<span class="ui-small ui-muted" style="align-self:center">Free:</span>` + offers(s).map((x) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--wrap" data-offer="${x}">${x}</button>`).join(''); } };
+  if (!wait) return answer();
+  timer = setTimeout(() => { if (n === ask) say('busy', '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>Checking if it is free</span>'); timer = setTimeout(answer, 350); }, wait);
+}
+name.addEventListener('input', () => { if (name.value.trim()) nameError(''); if (!own) { addr.value = slug(name.value); check(); } });
+addr.addEventListener('input', () => { own = true; const p = addr.selectionStart, v = addr.value.replace(/\s/g, '-').toLowerCase(); if (v !== addr.value) { addr.value = v; addr.setSelectionRange(p, p); } check(); });
+addr.addEventListener('blur', () => { if (!addr.value) { own = false; addr.value = slug(name.value); check(0); } });
+function nameError(t) { el('name-e').hidden = !t; el('name-e').innerHTML = t ? errText(t) : ''; if (t) { name.setAttribute('aria-invalid', 'true'); name.setAttribute('aria-describedby', 'name-e'); } else name.removeAttribute('aria-invalid'); }
+el('country').addEventListener('change', sets);
+document.addEventListener('click', (e) => { const o = e.target.closest('[data-offer]'); if (o) { own = true; addr.value = o.dataset.offer; check(0); addr.focus(); } if (e.target.id === 'follow') { own = false; addr.value = slug(name.value); check(0); addr.focus(); } if (e.target.id === 'open') ui.toast('This would open your new, empty workspace'); if (e.target.id === 'people') ui.toast('This would open the invitation form'); });
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (el('go').getAttribute('aria-busy')) return; if (!name.value.trim()) { nameError('Give it a name your team will recognise.'); name.focus(); return; }
+  check(0); if (state !== 'ok') { addr.focus(); return; }
+  el('go').setAttribute('aria-busy', 'true'); el('fail').hidden = true;
+  setTimeout(() => { el('go').removeAttribute('aria-busy'); if (fails-- > 0) { broken(); return; } finish(); }, 900);
+});
+function broken() { el('fail').hidden = false; el('fail').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The workspace was not created</p><p>We could not reach the server. What you typed is still here. Press Create workspace to try again.</p></div></div>`; el('go').focus(); }
+function finish() { const n = name.value.trim(); el('form').hidden = true; el('done').hidden = false; el('tile').textContent = initials(n); el('ready').textContent = `${n} is ready`; el('link').value = `https://${addr.value}${HOST}`; el('ready').focus(); ui.settle(el('done')); }
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; own = false; fails = 0; name.value = ''; addr.value = ''; nameError(''); el('form').hidden = false; el('done').hidden = true; el('fail').hidden = true; el('country').value = 'Australia'; sets(); el('go').removeAttribute('aria-busy');
+  if (s !== 'default' || hf.preview) { name.value = 'Marlowe Office Supplies'; addr.value = slug(name.value); }
+  if (s === 'taken') { own = true; addr.value = 'marlowe-office'; } if (s === 'own-address') { own = true; addr.value = 'marlowe-hq'; } if (s === 'wrong-characters') { own = true; addr.value = 'marlowe_hq!'; }
+  check(0); if (s === 'server-error') { broken(); } if (s === 'created') finish();
+}));
+</script>
+</body>
+</html>

@@ -88,6 +88,7 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/reading-progress-line.md) in Scroll areas, sticky parts and back to top: A thin line on top fills up as you read, with the minutes that are left.
 - Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Tested by agents, not by people

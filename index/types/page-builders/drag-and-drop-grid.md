@@ -3,7 +3,7 @@
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages.
@@ -92,4 +92,5 @@ Only the phone layout can be arranged here. Computer shows a small picture of th
 - [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 - [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md): See how things are going and where to look next.
 - [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
 - Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.

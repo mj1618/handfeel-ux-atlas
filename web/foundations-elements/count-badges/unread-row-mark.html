@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unread rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .top .ui-btn { margin-left: auto; }
+  .box { padding: 0; overflow: hidden; } .cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 500px; } .cols > ul { margin: 0; padding: 0; list-style: none; border-right: 1px solid var(--line); min-width: 0; }
+  .row { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); border-bottom: 1px solid var(--line); } .row:hover { background: var(--wash-1); } .row.cur { background: var(--wash-accent); }
+  .mark { display: grid; place-items: center; width: 40px; border: 0; background: none; padding: 0; cursor: pointer; } .mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px transparent; } .un .mark::before { background: var(--primary); } .row:not(.un) .mark:is(:hover, :focus-visible)::before { box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+  .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 11px var(--sp-4) 11px 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-align: left; cursor: pointer; } .mark:focus-visible, .open:focus-visible { outline-offset: -2px; }
+  .open > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .open b { color: var(--text); font-weight: var(--fw-regular); } .open time { font-size: var(--fs-13); } .open span { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; } .un .open :is(b, time) { font-weight: var(--fw-strong); color: var(--text); } .un .open span { color: var(--text); font-weight: var(--fw-medium); }
+  .read { padding: var(--sp-5); min-width: 0; } .read h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .read .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); } .read .body { margin: var(--sp-4) 0 0; } .empty { display: grid; place-items: center; align-content: center; height: 100%; min-height: 200px; text-align: center; color: var(--text-muted); } .none { padding: var(--sp-12) var(--sp-4); text-align: center; color: var(--text-muted); }
+  .keys { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: var(--sp-3) 0 0; } #back { display: none; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); min-height: 0; } .cols > ul { border: 0; } .cols > .read { display: none; } .reading .cols > ul, .reading .top, .reading + .keys { display: none; } .reading .cols > .read { display: block; } #back { display: inline-flex; margin: 0 0 var(--sp-3) calc(-1 * var(--sp-2)); } .row, .mark { min-height: 64px; } .keys { display: none; } .empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Unread rows</h1>
+  <div class="ui-card box" id="box">
+    <div class="top"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button data-value="all">All</button><button data-value="unread">Unread <span class="ui-num" id="n"></span></button></span><button class="ui-btn" id="mark">Mark all as read</button></div>
+    <div class="cols"><ul id="list" aria-label="Messages"></ul><section class="read" id="read" aria-label="Message"></section></div>
+  </div>
+  <p class="cap keys"><span>Press the dot to mark a row as read or unread</span><span><kbd class="ui-kbd">U</kbd> does the same on the row you are on</span></p>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const M = [['Priya Raghunathan', '9:42 am', 'Can you send invoice INV-2046 again?', 'It went to our old address. Please send it to accounts@pellrowe.example.', 1], ['Bartholomew Fitzgerald-Nakamura', '9:15 am', 'New address for the Newcastle and Lake Macquarie office from 4 January', 'We move on Monday 4 January. The phone numbers stay the same.', 1], ['Ailsa McKinnon', '8:58 am', 'Parcel arrived with one box open', 'Nothing is missing, but you may want to tell the courier.', 0], ['Malik Osei', 'Yesterday', 'Notes from the meeting about the spring order', 'We agreed on 40 shelves and two deliveries. Notes are attached.', 1], ['Imogen Keane', 'Yesterday', 'Thanks, that worked', 'The new link opens now. Thank you for the quick answer.', 0], ['Tomas Lindqvist', 'Sunday', 'Question about the March price list', 'Do the new prices apply to orders placed in February?', 0], ['Joanna Whitlam', 'Saturday', 'Please change our order to 40 shelves', 'If it is too late, we take the 30 and order 10 more.', 0]];
+  let mails, cur, view, held;
+  const un = () => mails.filter(m => m.un);
+  const li = m => $('list').querySelector(`[data-i="${mails.indexOf(m)}"]`);
+  function sync(m) { // change the row in place: the focus stays on it
+    const r = li(m); if (r) { r.classList.toggle('un', m.un); r.classList.toggle('cur', m === cur); const [a, b] = r.children; a.setAttribute('aria-label', `Mark as ${m.un ? 'read' : 'unread'}: ${m.who}`); b.querySelector('.ui-sr').textContent = m.un ? 'Unread. ' : ''; m === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }
+    $('n').textContent = un().length || ''; $('mark').disabled = !un().length; if (m === cur) $('flip')?.replaceChildren(`Mark as ${m.un ? 'read' : 'unread'}`);
+  }
+  function list() {
+    const show = mails.filter(m => view === 'all' || m.un || held.has(m));
+    $('list').innerHTML = show.map(m => `<li class="row" data-i="${mails.indexOf(m)}"><button class="mark" type="button"></button><button class="open" type="button"><b><span class="ui-sr"></span>${ui.escape(m.who)}</b><time>${m.at}</time><span>${ui.escape(m.sub)}</span></button></li>`).join('') || '<li class="none">You have read everything.</li>';
+    show.forEach(sync); $('n').textContent = un().length || ''; $('mark').disabled = !un().length;
+    for (const b of $('seg').children) b.setAttribute('aria-pressed', b.dataset.value === view);
+  }
+  function read() { $('read').innerHTML = cur ? `<button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left"></i>Messages</button><h2 tabindex="-1">${ui.escape(cur.sub)}</h2><p class="ui-muted">${ui.escape(cur.who)}, ${cur.at}</p><p class="body">${ui.escape(cur.body)}</p><div class="acts"><button class="ui-btn" id="flip">Mark as ${cur.un ? 'read' : 'unread'}</button></div>` : '<div class="empty">Open a message to read it</div>'; $('box').classList.toggle('reading', !!cur); }
+  const set = (m, on) => { m.un = on; held.add(m); sync(m); ui.say(on ? 'Marked as unread' : 'Marked as read'); };
+  function open(m) { const old = cur; cur = m; m.un = false; held.add(m); if (old) sync(old); sync(m); read(); if (matchMedia('(max-width: 760px)').matches) $('read').querySelector('h2').focus(); }
+  $('list').addEventListener('click', e => { const r = e.target.closest('[data-i]'); if (!r) return; const m = mails[r.dataset.i]; e.target.closest('.mark') ? set(m, !m.un) : open(m); });
+  $('read').addEventListener('click', e => { if (e.target.closest('#flip')) set(cur, !cur.un); if (e.target.closest('#back')) { const m = cur; cur = null; read(); sync(m); li(m)?.querySelector('.open').focus(); } });
+  $('list').addEventListener('keydown', e => { const r = e.target.closest('[data-i]'); if (!r || e.metaKey || e.ctrlKey || e.altKey) return; const m = mails[r.dataset.i];
+    if (e.key.toLowerCase() === 'u') { e.preventDefault(); set(m, !m.un); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); (e.key === 'ArrowDown' ? r.nextElementSibling : r.previousElementSibling)?.querySelector(e.target.classList.contains('mark') ? '.mark' : '.open').focus(); } });
+  $('seg').addEventListener('ui:change', e => { view = e.detail.value; held = new Set(); list(); });
+  $('mark').onclick = () => { const was = un(); was.forEach(m => { m.un = false; held.add(m); sync(m); }); ui.toast(`${was.length} messages marked as read`, { action: 'Undo', onAction() { was.forEach(m => { m.un = true; sync(m); }); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; mails = M.map(([who, at, sub, body, u]) => ({ who, at, sub, body, un: !!u && s !== 'all-read' })); held = new Set(); cur = null; view = s === 'unread' || s === 'all-read' ? 'unread' : 'all'; list(); read(); if (s === 'opened') open(mails[0]); });
+</script>
+</body>
+</html>

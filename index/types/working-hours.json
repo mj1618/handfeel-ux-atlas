@@ -3,7 +3,7 @@
  "name": "Opening hours and booking rules",
  "section": "calendar-booking",
  "job": "Let a business say when it is open and when people can book.",
- "summary": "Weekly hours, special days, booking rules, team shifts, and why a time is not offered.",
+ "summary": "Weekly hours, special days, services, booking rules, team shifts, and why a time is not offered.",
  "usefulness": 58,
  "aka": [
   "availability settings",
@@ -19,7 +19,13 @@
   "minimum notice",
   "staff shifts",
   "rota",
-  "availability troubleshooter"
+  "availability troubleshooter",
+  "services list",
+  "service menu setup",
+  "event types",
+  "appointment types",
+  "booking types",
+  "service duration and price"
  ],
  "tags": [
   "booking",
@@ -28,13 +34,19 @@
   "hours",
   "holidays",
   "shifts",
-  "settings"
+  "settings",
+  "services"
  ],
  "decide": [
   {
    "if": "You need one place to set the normal week",
    "use": "rows-per-day",
    "because": "Everybody can fill it in. Build this one first."
+  },
+  {
+   "if": "People can book different things, with their own length, price or person",
+   "use": "bookable-services",
+   "because": "The hours say when, the services say what. Nearly every booking product needs both."
   },
   {
    "if": "Some days are different: holidays, training, closing early",
@@ -84,6 +96,14 @@
     "One schedule at a time",
     "Good, but long",
     "Low"
+   ],
+   "bookable-services": [
+    "A list of services, with preview",
+    "Not for this",
+    "Yes, for the length",
+    "Ticked for each service",
+    "Good, preview on a press",
+    "Medium: form and live preview"
    ],
    "days-that-differ": [
     "A list of dates",
@@ -155,7 +175,8 @@
   "Rules that hide every time. Say \"Nobody can book next week\" before the person saves, and which rule does it.",
   "Two owners for the same hours: the clinic and each person. Say that both must be open.",
   "A drag grid as the only way. Keys and typed times have to do the same.",
-  "Opening hours that do not reach the booking page, the website footer or the reminder emails."
+  "Opening hours that do not reach the booking page, the website footer or the reminder emails.",
+  "A longer service that also stretches the visits already booked, so that they run into each other. Keep them as they were booked, and say so."
  ],
  "usedIn": [
   "booking-screen",
@@ -167,7 +188,8 @@
   "date-time-fields",
   "calendars",
   "event-editors",
-  "notification-preferences"
+  "notification-preferences",
+  "services-pages"
  ],
  "sources": [
   {
@@ -313,6 +335,30 @@
    "howUsed": "Text such as \"Mon-Fri 9:00-18:00, Sat 10:00-14:00, Sun closed\" fills in the days. The page describes no review step, which our option adds.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Define your services in Shared Bookings",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/bookings/define-service-offerings?view=o365-worldwide",
+   "publisher": "Microsoft",
+   "howUsed": "Name, description, place, duration, buffer, price and assigned staff for each service, and hiding one without touching its bookings. Basis for bookable-services.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Service Catalogue",
+   "url": "https://docs.bellabooking.com/service-catalog",
+   "publisher": "Bella Booking",
+   "howUsed": "Duration, price with \"From\", a live look at the price, an online booking toggle, order, duplicate and archive.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Fresha catalog",
+   "url": "https://www.fresha.com/help-center/knowledge-base/catalog",
+   "publisher": "Fresha",
+   "howUsed": "Services with where they are offered and who performs them, variants, add-ons and extra time as separate steps.",
+   "accessed": "2026-12-29",
+   "verified": true
   }
  ],
  "variants": [
@@ -454,6 +500,136 @@
     766
    ],
    "previewPhone": "web/calendar-booking/working-hours/previews/rows-per-day-phone.jpg"
+  },
+  {
+   "id": "bookable-services",
+   "name": "Bookable services",
+   "usefulness": 61,
+   "origin": "sourced",
+   "idea": "A list of what people can book, each with length, price and a switch, beside what customers see.",
+   "bestFor": "Salons, clinics, consultants, trades and studios that offer more than one kind of appointment.",
+   "avoidWhen": "There is only one kind of appointment: put its length into the booking rules. Above about 40 services add groups and a search.",
+   "tradeoffs": {
+    "gains": [
+     "Length, price and people for every service in one look",
+     "One press takes a service offline and keeps the visits",
+     "Wrong names and missing prices show in the preview, before customers see them"
+    ],
+    "costs": [
+     "Needs people and places to be set up first",
+     "The preview takes a third of the width, and a second view on a phone",
+     "Services with many versions and extras outgrow the short form"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Bookings",
+    "Bella Booking",
+    "Fresha"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, one sentence that says the order is the order customers see, and \"Add a service\"",
+     "One row for each service: switch, name, who does it and where, length, price, menu",
+     "The form opens inside the list, under its row: name, what it is for, length, price, where, who does it, Save and Cancel",
+     "Beside it \"What patients see\": the services that are on, with description, length, place and price",
+     "Row menu: Edit, Duplicate, Copy booking link, Move up, Move down, Delete"
+    ],
+    "flow": [
+     "Turn a switch: the service goes on or off the booking page at once, with Undo",
+     "Press a name: the form opens under the row and its service is marked in the preview",
+     "Change something: the preview follows at every key and says \"not saved yet\"",
+     "Save: the form closes, the row shows the new values",
+     "Add a service: an empty form at the end. Saving turns it on"
+    ],
+    "behaviour": [
+     "The switch works at once, the form waits for Save. One form is open at a time; opening another drops the first",
+     "Visits that are booked keep the length and price they were booked with. The form says so when either changes: \"31 visits booked already keep their 30 min and $85\"",
+     "Turning a service off cancels nothing. The message says how many visits stay",
+     "A service that nobody does cannot be turned on. The switch opens the form at that question",
+     "Price: fixed, from, free, or on request. The amount is only asked for the first two",
+     "Lengths from 10 minutes to 2 hours. The gap between visits is a booking rule, not part of the length",
+     "Who does it: tick people. With one person the customer sees the name, with several they choose later",
+     "A service with booked visits cannot be deleted, only turned off",
+     "A copy starts turned off, next to its original"
+    ],
+    "states": [
+     "Some on, some off: the ones that are off are grey in the list and missing in the preview",
+     "Editing, with changes not saved",
+     "Nobody does it: \"Nobody does this yet\" in the row",
+     "Missing name, amount or person: the error stands at the field, the focus goes there",
+     "All off: the preview shows the phone number instead",
+     "No services yet: what belongs here and one button",
+     "No permission: the same list without switches and menus"
+    ],
+    "keyboard": [
+     "Tab: switch, name and menu of each row",
+     "Space: turn on or off",
+     "Enter on the name: open or close the form, focus on the first field",
+     "Enter in a field: save",
+     "Escape in the form: cancel, back to the name"
+    ],
+    "phone": "Two views with a switch on top: Services and What patients see. In the list, length and price stand under the name, and the form fills the width under its row.",
+    "a11y": [
+     "Every switch is named after its service: \"First visit can be booked online\"",
+     "The name is a button with aria-expanded",
+     "The note about booked visits is a status",
+     "After moving a row the focus stays on its menu button and the new place is read out"
+    ],
+    "copy": [
+     "Name services as customers ask for them: \"Follow-up visit\", not \"SUBS-30\"",
+     "\"Home visit is off. 1 booked visit stays\"",
+     "\"Price on request\" in the form, \"Ask us\" for the customer",
+     "\"What patients see\", with the word this business uses for its customers"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list; a tap opens a page for one service with a link to its preview"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List and form side by side at the counter, preview on a press"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same list in the settings of the calendar app"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Stop online bookings for home visits\", repeated back before it happens"
+    }
+   ],
+   "alternatives": [
+    "rules-with-preview",
+    "shifts-by-person",
+    "services-pages/service-cards",
+    "slot-pickers"
+   ],
+   "states": [
+    "default",
+    "editing",
+    "nobody",
+    "all-off",
+    "none"
+   ],
+   "height": 740,
+   "width": "full",
+   "apps": [
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/working-hours/bookable-services.html",
+   "preview": "web/calendar-booking/working-hours/previews/bookable-services.jpg",
+   "previewSize": [
+    1200,
+    740
+   ],
+   "previewPhone": "web/calendar-booking/working-hours/previews/bookable-services-phone.jpg"
   },
   {
    "id": "days-that-differ",
@@ -714,6 +890,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "working-hours/bookable-services",
+     "as": "alternative"
+    },
+    {
      "ref": "rosters/weekly-roster-grid",
      "as": "alternative"
     }
@@ -840,7 +1020,12 @@
     "education",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "working-hours/bookable-services",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/working-hours/rules-with-preview.html",
    "preview": "web/calendar-booking/working-hours/previews/rules-with-preview.jpg",
    "previewSize": [
@@ -1236,6 +1421,7 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "staff-booking-lists",
   "team-schedulers",
   "rosters"
  ],

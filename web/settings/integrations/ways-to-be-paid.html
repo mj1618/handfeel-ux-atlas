@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment methods for customers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1120px; margin-inline: auto; width: 100%; }
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 40px; align-items: start; }
+.grp + .grp { margin-top: 28px; } .grp h2 { margin: 0; padding-bottom: 8px; font-size: var(--fs-16); line-height: 24px; border-bottom: 1px solid var(--line-press); }
+.ways { list-style: none; margin: 0; padding: 0; } .ways > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 132px 144px 44px; gap: 2px 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.ways .ui-two > :first-child { font-weight: var(--fw-medium); } .ways .ui-two { white-space: normal; } .ways > li > .ui-icon { color: var(--text-muted); }
+.ways .fee, .ways .paid { font-size: var(--fs-13); line-height: 18px; } .ways .fee small, .ways .paid small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.ways .ui-switch { justify-self: end; } .need { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 6px; } .need p { margin: 0; flex: 1 1 260px; font-size: var(--fs-13); line-height: 18px; }
+.see { position: sticky; top: 24px; display: grid; gap: 12px; } .see h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.till { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .till__sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); } .till__sum label { font-weight: var(--fw-medium); } .till__sum .ui-control { width: 124px; }
+.till ul { list-style: none; margin: 0; padding: 0; } .till li + li { border-top: 1px solid var(--line); } .till .ui-choice { padding: 11px 14px; align-items: center; width: 100%; } .till .ui-choice > span { flex: 1; } .till .ui-icon { color: var(--text-muted); flex: none; }
+.get { margin: 0; padding: 12px 14px; background: var(--surface-2); border-top: 1px solid var(--line); display: grid; gap: 4px; } .get div { display: flex; justify-content: space-between; gap: 12px; } .get dt { color: var(--text-muted); } .get dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } .get div:nth-child(2) dd { font-weight: var(--fw-strong); }
+.nil { padding: 20px 14px; margin: 0; color: var(--text-muted); }
+.todo { list-style: none; margin: 10px 0 0; padding: 0; } .todo li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line-press); } .todo .ui-btn { background: var(--surface); }
+#all { border: 0; margin: 0; padding: 0; min-width: 0; }
+.path { margin: 0; } .res { display: grid; gap: 16px; }
+@media (max-width: 960px) { .both { grid-template-columns: minmax(0, 1fr); gap: 32px; } .see { position: static; max-width: 420px; } }
+@media (max-width: 640px) { .ways > li { grid-template-columns: 24px minmax(0, 1fr) 44px; } .ways > li > .ui-switch { grid-column: 3; grid-row: 1; } .ways > li > .fee { grid-column: 2 / -1; } .ways > li > .paid { grid-column: 2 / -1; } .ways :is(.fee, .paid) small { display: inline; } .see { max-width: none; } .ui-select > select { height: 44px; } .need .ui-btn { height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ways to pay</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="test">Make a test payment</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="top"></div>
+  <div class="both"><fieldset id="all"><legend class="ui-sr">Ways to pay</legend><div id="groups"></div></fieldset>
+    <aside class="see" aria-labelledby="see-h"><h2 id="see-h">What customers see</h2><div class="till"><div class="till__sum"><label for="sum">Order of</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" value="412.50" aria-describedby="sum-e"></div></div><p class="ui-error" id="sum-e" style="padding:8px 14px" hidden>Enter an amount from 1 to 50,000</p><ul id="till" role="radiogroup" aria-label="Pay with"></ul><dl class="get" id="get"></dl></div></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-add" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="f-add" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="add-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add-go">Send for checking</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-test"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="test-t">Make a test payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="test-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="test-back" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="test-go"><span>Pay with test money</span></button></div></dialog>
+
+<script>
+/* Larkfield Supplies, an invented office supplier. Payments run through its provider Cashwell. It is Monday 28 December. All names are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* part of the amount, fixed part, highest fee, business days until paid */
+const WAYS = [
+  { id: 'card', group: 'Cards and wallets', icon: 'card', name: 'Credit and debit cards', short: 'Card', sub: 'Shown to everybody', pct: 1.7, fix: .3, days: 2 },
+  { id: 'wallet', group: 'Cards and wallets', icon: 'mobile', name: 'Phone wallets', short: 'Phone wallet', sub: 'Shown on phones and watches that have one', pct: 1.7, fix: .3, days: 2 },
+  { id: 'transfer', group: 'Bank', icon: 'bank', name: 'Bank transfer', short: 'Bank transfer', sub: 'The customer sends it. You ship when it arrives', pct: 0, fix: 0, days: 1, when: '1 to 2 days after they send it' },
+  { id: 'debit', group: 'Bank', icon: 'refresh', name: 'Direct debit', short: 'Direct debit', sub: 'For customers with an account, on the due date', pct: 1, fix: 0, max: 3.5, days: 4 },
+  { id: 'later', group: 'Pay later', icon: 'calendar', name: 'Pay in 4 parts', short: '4 parts, no interest', sub: 'You get all of it at once. Orders from $35 to $2,000', pct: 5.2, fix: .3, days: 2, min: 35, cap: 2000 },
+];
+const by = (id) => WAYS.find((w) => w.id === id), fee = (w, x) => Math.min(w.max || 1e9, Math.round((x * w.pct + w.fix * 100)) / 100);
+const words = (w) => !w.pct ? 'No fee' : `${w.pct}%${w.fix ? ` + ${w.fix * 100}c` : ''}${w.max ? `, at most ${ui.money(w.max)}` : ''}`;
+const DATES = { 1: 'Tue 29 Dec', 2: 'Wed 30 Dec', 4: 'Mon 4 Jan' };
+let on, lack, bankOk, photo, sum, chosen, mayEdit, adding, kind, outcome, stage, run = 0;
+const usable = (w) => on[w.id] && !lack[w.id], shown = () => WAYS.filter((w) => usable(w) && sum >= (w.min || 0) && sum <= (w.cap || 1e9));
+
+function needs(w) {
+  const l = lack[w.id]; if (!l || l === 'account') return ''; /* the box on top says it once for all */
+  if (l === 'check') return `<div class="need" id="need-${w.id}"><p><span class="ui-status ui-status--part">Being checked</span> since today. Usually one business day. We email you.</p></div>`;
+  return `<div class="need" id="need-${w.id}"><p><b>Missing:</b> how long you have traded, and what most orders cost.</p>${!mayEdit ? '' : `<button class="ui-btn ui-btn--sm" data-add="${w.id}">Add what is missing</button>`}</div>`;
+}
+function draw() {
+  const keep = document.activeElement?.dataset?.way;
+  $('groups').innerHTML = [...new Set(WAYS.map((w) => w.group))].map((g) => `<section class="grp"><h2>${g}</h2><ul class="ways">${WAYS.filter((w) => w.group === g).map((w) => `<li>${ui.icon(w.icon)}<span class="ui-two ui-two--wrap"><span id="n-${w.id}">${w.name}</span><small>${w.sub}</small></span><span class="fee">${words(w)}<small>${sum ? (w.pct ? ` ${ui.money(fee(w, sum))} on this order` : '') : ''}</small></span><span class="paid"><small>Paid out </small>${w.when || `after ${w.days} business days`}</span><input class="ui-switch" type="checkbox" role="switch" data-way="${w.id}" aria-labelledby="n-${w.id}" ${usable(w) ? 'checked' : ''} ${lack[w.id] ? `disabled aria-describedby="${lack[w.id] === 'account' ? 'top' : `need-${w.id}`}"` : ''}>${needs(w)}</li>`).join('')}</ul></section>`).join('');
+  if (keep) document.querySelector(`[data-way="${keep}"]`)?.focus({ preventScroll: true });
+  $('lead').textContent = bankOk ? 'At checkout and on invoices. Paid out to the account ending 2210.' : 'How customers pay at checkout and on invoices.';
+  const none = !WAYS.some(usable), todo = [...(photo ? [] : [['photo', 'Photo ID of the owner, Isobel Tan']]), ...(bankOk ? [] : [['bank', 'Bank account that you are paid to']])];
+  $('top').innerHTML = !mayEdit ? `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Only owners can change how customers pay. Isobel Tan can help.</p></div></div>`
+    : todo.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You cannot take payments yet. ${todo.length === 1 ? '1 thing is' : `${todo.length} things are`} missing</p><ul class="todo">${todo.map(([id, t]) => `<li><span>${t}</span><button class="ui-btn ui-btn--sm" data-add="${id}">Add</button></li>`).join('')}</ul></div></div>`
+    : none ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Customers cannot pay online</p><p>Every way to pay is off. The checkout says “Please contact us to pay”.</p></div></div>` : '';
+  $('top').hidden = !$('top').innerHTML; $('test').disabled = none || !mayEdit; till();
+}
+function till() {
+  const list = shown(); if (!list.some((w) => w.id === chosen)) chosen = list[0]?.id;
+  $('till').innerHTML = list.length ? list.map((w) => `<li><label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${w.id}" ${w.id === chosen ? 'checked' : ''}><span>${w.short}</span>${ui.icon(w.icon)}</label></li>`).join('') : `<li><p class="nil">${sum ? 'Please contact us to pay' : 'Enter an amount'}</p></li>`;
+  got();
+}
+function got() { const w = by(chosen); $('get').hidden = !w; if (w) $('get').innerHTML = `<div><dt>Fee</dt><dd>${w.pct ? ui.money(-fee(w, sum)) : 'None'}</dd></div><div><dt>You get</dt><dd>${ui.money(sum - fee(w, sum))}</dd></div><div><dt>Arrives</dt><dd>${w.when || `${DATES[w.days]}, if paid today`}</dd></div>`; }
+
+/* What is missing: asked here, and nothing works before it was checked */
+const ASK = {
+  photo: ['Photo ID of Isobel Tan', `<p style="margin:0">The law asks us to check who owns the business. Only the checking team sees it.</p><label class="ui-drop"><i data-ui-icon="upload"></i><b>Driver licence or passport</b><span>A photo or a PDF, up to 10 MB</span><input type="file" id="a1" accept="image/*,.pdf" aria-label="Choose the photo ID"></label><p class="ui-small" id="a-file" role="status" style="margin:0"></p><p class="ui-error" id="a-e" hidden></p>`],
+  bank: ['Bank account you are paid to', `<div class="ui-field"><label class="ui-label" for="a1">BSB</label><input class="ui-input" id="a1" inputmode="numeric" placeholder="6 digits" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="a2">Account number</label><input class="ui-input" id="a2" inputmode="numeric" autocomplete="off" aria-describedby="a2-h"><p class="ui-help" id="a2-h">In the name of Larkfield Supplies.</p></div><p class="ui-error" id="a-e" hidden></p>`],
+  later: ['Two questions for Pay in 4 parts', `<div class="ui-field"><label class="ui-label" for="a1">Trading since</label><input class="ui-input" id="a1" inputmode="numeric" placeholder="Year, such as 2019"></div><div class="ui-field"><label class="ui-label" for="a2">Most orders cost</label><span class="ui-select"><select id="a2"><option>Less than $100</option><option selected>$100 to $500</option><option>More than $500</option></select></span></div><p class="ui-error" id="a-e" hidden></p>`],
+};
+function ask(id, btn) { adding = id; $('add-t').textContent = ASK[id][0]; $('add-b').innerHTML = ASK[id][1]; $('add-go').textContent = id === 'later' ? 'Send for checking' : 'Save'; ui.enhance($('add-b')); ui.open('d-add', btn); $('a1').focus(); }
+$('add-b').addEventListener('ui:files', (e) => { $('a-file').textContent = `${e.detail.files[0].name} is chosen`; $('a-file').dataset.ok = 1; $('a-e').hidden = true; });
+$('add-b').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); $('a-e').hidden = true; });
+$('f-add').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = $('a1').value.replace(/\D/g, '');
+  const bad = adding === 'photo' ? !$('a-file').dataset.ok && 'Choose a photo or a PDF' : adding === 'bank' ? v.length !== 6 ? 'A BSB has 6 digits' : $('a2').value.replace(/\D/g, '').length < 5 && 'An account number has 5 to 9 digits' : !(+v > 1900 && +v < 2027) && 'Write the year with 4 digits, such as 2019';
+  if (bad) { const f = adding === 'bank' && v.length === 6 ? $('a2') : $('a1'); $('a-e').textContent = bad; $('a-e').hidden = false; f.closest('.ui-field')?.append($('a-e')); f.setAttribute('aria-invalid', 'true'); ui.say(bad); f.focus(); return; }
+  if (adding === 'photo') photo = true; if (adding === 'bank') bankOk = true; if (adding === 'later') lack.later = 'check';
+  const ready = photo && bankOk; if (ready && lack.card === 'account') { for (const w of WAYS) delete lack[w.id]; lack.later = 'facts'; on = { card: true, wallet: true }; }
+  ui.close('d-add'); draw(); ui.toast(adding === 'later' ? 'Sent. We email you when it is checked' : ready ? 'Cards and phone wallets are on now' : 'Saved'); ($('top').querySelector('[data-add]') || $('test')).focus();
+});
+
+function flip(id, val) {
+  const was = { ...on }; on[id] = val; let also = '';
+  if (id === 'card' && !val && on.wallet) { on.wallet = false; also = ' Phone wallets need cards, so they are off as well.'; }
+  if (id === 'wallet' && val && !on.card) { on.card = true; also = ' It needs cards, so they are on as well.'; }
+  draw(); ui.toast(`${by(id).name} ${/s$/.test(by(id).name) ? 'are' : 'is'} ${val ? 'on' : 'off'}.${also}`, { action: 'Undo', ms: 8000, onAction() { on = was; draw(); } });
+}
+$('all').addEventListener('change', (e) => { if (e.target.dataset.way) flip(e.target.dataset.way, e.target.checked); });
+$('till').addEventListener('change', (e) => { chosen = e.target.value; got(); });
+$('sum').addEventListener('input', () => { const x = parseFloat($('sum').value.replace(/[$,\s]/g, '')), ok = x >= 1 && x <= 50000; sum = ok ? Math.round(x * 100) / 100 : 0; $('sum-e').hidden = ok; $('sum').toggleAttribute('aria-invalid', false); if (!ok) $('sum').setAttribute('aria-invalid', 'true'); draw(); });
+$('sum').addEventListener('change', () => { if (sum) ui.write($('sum'), ui.money(sum, '')); });
+
+/* Test payment: the same path as a real one, with money that does not exist */
+function test(st) {
+  stage = st; const go = $('test-go'), w = by(kind), list = WAYS.filter(usable); go.removeAttribute('aria-busy'); go.hidden = false;
+  if (st === 'ask') { $('test-t').textContent = 'Make a test payment'; go.firstElementChild.textContent = 'Pay with test money'; $('test-back').textContent = 'Cancel';
+    $('test-b').innerHTML = `<div class="res"><p style="margin:0">Goes the whole way of a real payment. No money moves, no goods leave, and customers can go on paying.</p><div class="ui-field"><label class="ui-label" for="t-w">Pay with</label><span class="ui-select"><select id="t-w">${list.map((x) => `<option value="${x.id}" ${x.id === kind ? 'selected' : ''}>${x.name}</option>`).join('')}</select></span></div><fieldset class="ui-choices"><legend>What should happen</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="out" value="ok" ${outcome === 'ok' ? 'checked' : ''}><span>The payment works</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="out" value="no" ${outcome === 'no' ? 'checked' : ''}><span>The bank says no</span></label></fieldset></div>`; return; }
+  const ok = st === 'ok'; $('test-t').textContent = ok ? 'The test payment works' : 'The test payment was refused, as planned'; $('test-back').textContent = 'Close'; go.firstElementChild.textContent = 'Test another'; 
+  $('test-b').innerHTML = `<div class="res"><ol class="ui-timeline path">${(ok ? [['done', `${ui.money(412.5)} paid with ${w.short.toLowerCase()}`, 'Test order T-104'], ['done', 'Order marked as paid', 'It is in your orders, tagged Test'], ['done', 'Receipt sent to you', 'isobel@larkfield.example'], ['next', `${ui.money(412.5 - fee(w, 412.5))} would arrive ${w.when || `on ${DATES[w.days]}`}`, 'Not sent, because this is a test']] : [['done', `${w.name}: the bank said no`, 'Test order T-104'], ['done', 'The customer was told', '“Your bank refused this. Try another way to pay”'], ['done', 'Order waits as not paid', 'Its goods stay in stock for others']]).map(([c, a, b]) => `<li class="is-${c}"><span>${a}</span><time>${b}</time></li>`).join('')}</ol></div>`;
+}
+$('test').onclick = () => { kind = chosen || WAYS.find(usable).id; outcome = 'ok'; test('ask'); ui.open('d-test', $('test')); };
+$('test-go').onclick = async () => { const b = $('test-go'), mine = run; if (b.getAttribute('aria-busy')) return; if (stage !== 'ask') { test('ask'); $('t-w').focus(); return; } kind = $('t-w').value; outcome = document.querySelector('[name=out]:checked').value; b.setAttribute('aria-busy', 'true'); await wait(1000); if (mine !== run || !$('d-test').open) return; test(outcome); ui.settle($('d-test').querySelector('.ui-dialog__foot')); $('test-back').focus(); ui.say($('test-t').textContent); };
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-add]'); if (t) ask(t.dataset.add, t); });
+document.addEventListener('ui:state', (e) => {
+  const s = e.detail.state; run++; for (const d of ['d-add', 'd-test']) if ($(d).open) ui.close(d);
+  on = { card: true, wallet: true, transfer: true }; lack = { later: 'facts' }; bankOk = photo = true; sum = 412.5; $('sum').value = '412.50'; $('sum-e').hidden = true; $('sum').removeAttribute('aria-invalid'); chosen = 'card'; mayEdit = s !== 'no-permission'; $('all').disabled = !mayEdit;
+  if (s === 'not-set-up') { on = {}; bankOk = photo = false; for (const w of WAYS) lack[w.id] = 'account'; } if (s === 'all-off') on = {}; if (s === 'being-checked') lack.later = 'check';
+  draw(); if (s === 'test-paid' || s === 'test-refused') { kind = 'card'; outcome = s === 'test-paid' ? 'ok' : 'no'; test(outcome); requestAnimationFrame(() => ui.open('d-test')); }
+});
+</script>
+</body>
+</html>

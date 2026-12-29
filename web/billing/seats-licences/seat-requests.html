@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat request and approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; }
+.two > section { display: grid; gap: var(--sp-3); } .cap { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+.scr { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; } .scr__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface-2); font-weight: var(--fw-strong); } .scr__in { padding: var(--sp-5); display: grid; gap: var(--sp-4); min-height: 340px; align-content: start; }
+.scr__in h3 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.said { margin: 0; padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); overflow-wrap: anywhere; }
+.auto { padding: var(--sp-3) var(--sp-1); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .scr__in { min-height: 0; padding: var(--sp-4); } .scr__top { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><h1 class="ui-sr">Seat request and approval</h1><div class="two">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">What Sam sees, who has no seat</h2><div class="scr"><div class="scr__top"><span>New invoice</span><span class="ui-avatar ui-avatar--5" aria-hidden="true">SD</span></div><div class="scr__in" id="sam"></div></div></section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">What Imogen sees, who pays</h2><div class="scr"><div class="scr__top"><span>Seat requests</span><span class="ui-avatar ui-avatar--1" aria-hidden="true">IK</span></div><div class="scr__in" id="imo"></div></div>
+  <label class="ui-choice auto"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Give free seats without asking me</span><span class="ui-small ui-muted">Seats that cost extra always wait for you</span></span></label></section>
+</div></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// a seat bought today is paid for 17 of the 31 days up to 14 January
+const SEAT = 24, part = x => Math.round(x * 17 / 31 * 100) / 100;
+const free = S === 'free-seat', PAY = part(SEAT); let st = { asked: 'asked', approved: 'yes', declined: 'no', 'free-seat': 'asked' }[S] || (hf.preview ? 'asked' : 'start'), note = st === 'start' ? '' : 'I send the invoices while Priya is away in January.', why = st === 'no' ? 'Priya is back on Monday. Please send them to Malik until then.' : '', saying = false;
+const sam = $('#sam'), imo = $('#imo');
+function draw() {
+  sam.innerHTML = { start: '<h3 tabindex="-1">You need a seat to make invoices</h3><p>You can read and download everything without one. Imogen Kaur decides about seats.</p><form id="f" class="ui-stack"><div class="ui-field"><label class="ui-label" for="n">What do you need it for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="n" rows="3"></textarea></div><div><button class="ui-btn ui-btn--primary">Ask Imogen for a seat</button></div></form>',
+    asked: '<h3 tabindex="-1">You asked Imogen for a seat</h3><p>Sent today. You get an email when she answers. If she has not answered by Wednesday, you can remind her.</p>' + (note ? '<p class="said">' + ui.escape(note) + '</p>' : '') + '<div><button class="ui-btn" data-a="back">Take back the request</button></div>',
+    yes: '<h3 tabindex="-1">You have a seat</h3><p>Imogen said yes today. You can make and send invoices now.</p><div><button class="ui-btn ui-btn--primary" data-a="go">Make the invoice</button></div>',
+    no: '<h3 tabindex="-1">Imogen said not now</h3>' + (why ? '<p class="said">' + ui.escape(why) + '</p>' : '') + '<p>You can still read and download everything.</p><div><button class="ui-btn" data-a="again">Ask again</button></div>' }[st];
+  imo.innerHTML = { start: '<p class="ui-muted">No requests. When somebody asks, it shows here and in your email.</p>',
+    asked: '<h3 tabindex="-1">Sam Delgado asks for a seat</h3>' + (note ? '<p class="said">' + ui.escape(note) + '</p>' : '<p class="ui-muted">Sam did not say what for.</p>') + (free ? '<dl class="ui-totals"><dt>Free seats</dt><dd>1 of 12</dd><dt>Extra each month</dt><dd>$0.00</dd><div class="ui-totals__sum"><dt>Today</dt><dd>$0.00</dd></div></dl>' : '<dl class="ui-totals"><dt>Free seats</dt><dd>0 of 12</dd><dt>Extra each month, from 14 January</dt><dd>' + m(SEAT) + '</dd><div class="ui-totals__sum"><dt>Today, for 17 days</dt><dd>' + m(PAY) + '</dd></div></dl>') + (saying ? '<form id="g" class="ui-stack"><div class="ui-field"><label class="ui-label" for="w">Tell Sam why <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="w" rows="2"></textarea></div><div class="ui-row"><button class="ui-btn">Send “Not now”</button><button type="button" class="ui-btn ui-btn--ghost" data-a="stop">Back</button></div></form>' : '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-a="yes">' + (free ? 'Give the free seat' : 'Give a seat, pay ' + m(PAY)) + '</button><button class="ui-btn" data-a="no">Not now</button></div>'),
+    yes: '<h3 tabindex="-1">Sam Delgado has a seat</h3><p>' + (free ? 'It was a free one, so your bill stays ' + m(288) + ' a month.' : 'You paid ' + m(PAY) + ' today. From 14 January your bill is ' + m(312) + ' a month for 13 seats.') + '</p><p class="ui-muted">No other requests.</p>',
+    no: '<h3 tabindex="-1">You said not now</h3><p>Sam was told by email.</p><div><button class="ui-btn" data-a="yes">' + (free ? 'Give the free seat after all' : 'Give a seat after all, pay ' + m(PAY)) + '</button></div>' }[st]; }
+draw(); const at = el => el.querySelector('h3, p').focus();
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'f') { note = $('#n').value.trim(); if (free && $('#auto').checked) { st = 'yes'; draw(); at(sam); return; } st = 'asked'; draw(); at(sam); ui.say('Sent to Imogen'); } if (e.target.id === 'g') { why = $('#w').value.trim(); st = 'no'; saying = false; draw(); at(imo); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'back') { st = 'start'; saying = false; draw(); at(sam); } if (a === 'again') { st = 'start'; why = ''; draw(); $('#n').focus(); }
+  if (a === 'no') { saying = true; draw(); $('#w').focus(); } if (a === 'stop') { saying = false; draw(); imo.querySelector('[data-a="no"]').focus(); }
+  if (a === 'yes' && !b.hasAttribute('aria-busy')) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { st = 'yes'; draw(); at(imo); }, 450); }
+  if (a === 'go') ui.toast('This opens a new invoice'); });
+$('#auto').onchange = e => { if (e.target.checked && free && st === 'asked') { st = 'yes'; draw(); ui.say('Sam has the free seat'); } else ui.toast(e.target.checked ? 'Free seats are given at once from now on' : 'Every request waits for you'); };
+</script>
+</body>
+</html>

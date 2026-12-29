@@ -3,7 +3,7 @@
 
 Beside your text: what does not match the order, and which questions are still open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Reply boxes look for a missing file or an empty placeholder, and only once you press Send. Here the draft is compared with the order while you write, and each question of the customer ticks itself off with the words that answer it. Closest: Outlook asks about missing attachments on sending; ResQ, a research tool, asks you the questions first and writes the reply. It fails if ordinary wording is marked as wrong, or a question is ticked that was not really answered.

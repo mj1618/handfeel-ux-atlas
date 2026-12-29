@@ -3,17 +3,21 @@
 
 Show many records of one kind so people can find, compare and act on them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: data-tables/plain-table, data-tables/totals-row, data-tables/wide-table, data-tables/matrix-table.
+11 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component, static table, striped table, bordered table, wide table, frozen columns, pinned column, column groups, matrix, cross table, crosstab, totals row, summary row, table footer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people look for one record and open it: **Simple table with clickable rows** (`read-and-open`). Few columns and a whole-row link need no learning. Start here and add only what people ask for.
+- If a few rows are only read: prices, sizes, delivery times, the facts of one thing: **Plain table** (`plain-table`). Nothing to press and nothing to learn. A caption, headings and lines are enough. Add links once each row is a record.
 - If people do the same thing to many records: **Table with row selection and bulk actions** (`tick-and-act`). Checkboxes and one action bar turn forty visits into one. Rows can still link to the record.
 - If people compare figures over many columns: **Sortable table with sticky header** (`sort-and-compare`). Any column sorts, and the header, the names and the totals stay in view.
+- If records have more than about twelve columns, and different people need different ones: **Wide table with many columns** (`wide-table`). One press shows only the sales or the stock columns, so most questions need no sideways scrolling.
 - If the first question is how much per category, status or month: **Table with grouped rows** (`grouped-rows`). Each group shows its own count and sums. Collapsed, the table is a summary; search and sorting work inside the groups.
+- If people ask what it all adds up to, for a filter or for the rows they ticked: **Table with a totals row** (`totals-row`). Sums and averages stand under their columns, stay in view and follow every filter and tick.
 - If some records need five to twenty more facts: **Table with expandable rows** (`opens-in-the-row`). The row expands in place, so nobody loses their position. With more facts, open a page or a side panel.
+- If every item of one list is checked against every item of another, such as products and shops: **Matrix table** (`matrix-table`). One cell answers one pair, and an empty cell shows a gap that no list of rows would show.
 - If trained staff work in one table all day: **Dense data grid with keyboard control** (`dense-for-experts`). Twice the rows and keys for everything.
 - If figures change every few seconds while people watch, such as sales today or a support queue: **Live-updating table** (`live-rows`). Changes are marked, and rows keep their place until you press Sort again. Four of the five test goals could not be done in it, so put it beside a full table.
 
@@ -22,10 +26,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Pressing a row | Rows on a laptop screen | Comparing figures | Needs learning | On a phone |
 |---|---|---|---|---|---|
 | Simple table with clickable rows | Opens the record | About 11 | Weak: one order at a time | No | Very good, becomes a list |
+| Plain table | Nothing | About 14 | Weak: fine for a few | No | Very good, becomes a list |
 | Table with row selection and bulk actions | Opens beside; box selects | About 13 | Weak: no sorting, no totals | A little: Shift range | Good, actions at the bottom |
 | Sortable table with sticky header | Opens beside the table | About 14 | Best: sorts, totals, averages | A little | Works, scrolls sideways |
+| Table with a totals row | Ticks the row | About 12 | Good for totals, not rows | A little: totals are buttons | Good, totals at the bottom |
+| Wide table with many columns | Opens all facts beside | About 14 | Good within one column set | A little: column sets | Works, scrolls sideways |
 | Table with grouped rows | Opens beside; headings collapse | About 13, or all groups | Best for totals per group | No | Good, headings stick |
 | Table with expandable rows | Expands details | About 13 | Good for two or three | No | Good, expands downward |
+| Matrix table | Keeps its line marked | About 15 | Best across two lists | No | Works, scrolls sideways |
 | Dense data grid with keyboard control | Moves the cell cursor | About 25 | Good, sums any block | Yes, many keys | Poor, look up only |
 | Live-updating table | Nothing | About 10 | Only what sold today | A little: Sort again | Good |
 
@@ -36,32 +44,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A plain table with few columns. Click anywhere in a row to open that record. Best for: Products, orders, customers, invoices: everyday lists where people look for one thing. Avoid when: People compare more than two or three figures, or act on many records at once. Take index-pages/simple-list-with-search-and-filters when each row reads like a line and looks the same on a phone; this one when people read figures down a column. In the test: The quickest way from a name to a record. I never had to think about the table itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html)
 
-### 2. Table with row selection and bulk actions (`tick-and-act`)
+### 2. Plain table (`plain-table`)
+
+A few rows of facts under headings, with lines, stripes or borders. Nothing to press. Best for: Up to about 20 rows that are only read: prices, sizes, opening hours, delivery times, a short list in a report, email or help page. Avoid when: Each row is a record people want to open (simple table with clickable rows), or there is one fact per line about one thing only (a description list).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/plain-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/plain-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/plain-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/plain-table.html)
+
+### 3. Table with row selection and bulk actions (`tick-and-act`)
 
 Tick rows, and the header turns into a bar of actions for everything you selected. Best for: Orders to ship, invoices to send, products to discount: the same step for many records. Avoid when: People only read, or each record needs its own decision. Take bulk-actions/bar-over-the-list when you have a list and only add the bar, its rules for large selections and its progress; this one when you still have to choose the whole table. In the test: Bulk work feels safe: the count is always there, nothing jumps, and Undo brought the selection back too.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html)
 
-### 3. Sortable table with sticky header (`sort-and-compare`)
+### 4. Sortable table with sticky header (`sort-and-compare`)
 
 Click a column header to sort. Header, first column and totals stay in view. Best for: Product performance, price lists, balances: choosing by several figures. Avoid when: There are three columns, or people only look for one record by name. In the test: The one that answers questions: sort, filter and read the foot, with the names always beside the figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html)
 
-### 4. Table with grouped rows (`grouped-rows`)
+### 5. Table with a totals row (`totals-row`)
+
+Sums and averages stand in a row that stays in view and follows filters and ticked rows. Best for: Sales, stock, invoices, hours, budgets: any list where people ask “how much is that together?”. Avoid when: The question is a total per category (grouped rows), or the figures must not be added up, such as ratings or prices of different things only.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/totals-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/totals-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/totals-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/totals-row.html)
+
+### 6. Wide table with many columns (`wide-table`)
+
+Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more. Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments. Avoid when: There are fewer than about ten columns, or people first want to rank by a figure (sortable table with sticky header).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/wide-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/wide-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/wide-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/wide-table.html)
+
+### 7. Table with grouped rows (`grouped-rows`)
 
 Rows sit under group headings that show a count and totals and can be collapsed. Best for: Work by status, category, month or person, where the total per group matters. Avoid when: There is no natural group, or nearly every row would be alone in its own. In the test: Totals first, records second. With search and sorting it now also works as an everyday list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html)
 
-### 5. Table with expandable rows (`opens-in-the-row`)
+### 8. Table with expandable rows (`opens-in-the-row`)
 
 Click a row to unfold its details underneath, without leaving the table. Best for: Records with five to twenty extra facts that matter for some of the rows. Avoid when: The details fill a screen or have their own actions; open a page or a side panel. In the test: More about a row without going anywhere. Two open rows line up well at a desk, less so on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html)
 
-### 6. Dense data grid with keyboard control (`dense-for-experts`)
+### 9. Matrix table (`matrix-table`)
+
+One list down, another across, and a number or tick where they cross. Both headings stay in view. Best for: Stock per shop, roles and rights, plans and features, people and skills, courses and dates: two lists of up to about 200 by 30. Avoid when: Most cells would be empty (list the pairs that exist), or the figures come from grouping many records (pivot table).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/matrix-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/matrix-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/matrix-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/matrix-table.html)
+
+### 10. Dense data grid with keyboard control (`dense-for-experts`)
 
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. Best for: Trained people who work in one table all day on a large screen. Avoid when: People come now and then, or work by touch. Take editable-grids/like-a-spreadsheet when people change many values; this one when they only look up, compare and copy. In the test: Very fast once the hands know it, and it answers nearly everything; the first look is still a wall.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/dense-for-experts.html)
 
-### 7. Live-updating table (`live-rows`)
+### 11. Live-updating table (`live-rows`)
 
 Figures change by themselves and are marked; rows only move when you press Sort again. Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds. Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving. In the test: Steady under changing figures. Pause and Resume now sit under the same finger.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/live-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/live-rows.html)
@@ -109,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=data-tables. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.json

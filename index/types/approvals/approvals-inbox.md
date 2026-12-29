@@ -105,8 +105,8 @@ First only the list. A press opens the request on the full screen, with All requ
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
 - Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
-- Alternative to [Return request review](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-request-review.md) in Returns and refunds: Requests that fit your rules are approved together; the rest you decide one by one.
 
 ## Tested by agents, not by people
 

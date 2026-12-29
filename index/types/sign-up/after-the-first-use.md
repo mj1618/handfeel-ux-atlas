@@ -3,7 +3,7 @@
 
 Use the product without an account. Enter an email to save your work.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute
@@ -88,8 +88,9 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
+- Alternative to [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
 - Alternative to [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
-- Alternative to [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
 
 ## Tested by agents, not by people
 

@@ -93,7 +93,8 @@ The photo fills the width. The count, download and close stay on top, the name a
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - Alternative to [Full-screen zoom](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
-- Alternative to [Theatre mode page](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md) in Video and audio pages: The video fills the whole width on a dark ground. Everything else is below it.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ui-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
 
 ## Tested by agents, not by people
 

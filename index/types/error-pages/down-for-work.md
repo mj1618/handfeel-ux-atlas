@@ -90,9 +90,9 @@ One column, the status box directly under the text with its button at full width
 - [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
 - Alternative to [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - Alternative to [Incident timeline page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
-- Alternative to [Planned maintenance calendar](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
 
 ## Tested by agents, not by people
 

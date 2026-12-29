@@ -3,7 +3,7 @@
 
 Press Speak, see your words appear, fix the doubtful one, then send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, field work, busy hands, and long requests that are tiring to type

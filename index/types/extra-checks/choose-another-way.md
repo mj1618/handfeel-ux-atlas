@@ -95,6 +95,7 @@ The same rows across the full width, at least 68 px high, with the field under t
 - [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - Alternative to [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Account locked (too many tries)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/account-locked.md) in Check your email, link expired and account locked: Says until when it is locked, and offers a link by email instead of waiting.
 - Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
 
 ## Tested by agents, not by people

@@ -86,6 +86,7 @@ One column with answers under each other. Range, number of answers and the next 
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
 
 ## Tested by agents, not by people
 

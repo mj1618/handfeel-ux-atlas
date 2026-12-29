@@ -3,8 +3,8 @@
 
 Let someone find a setting, change it, and see that it was saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: settings-pages/accessibility-settings.
+7 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings, accessibility settings, accessibility preferences, text size setting, high contrast mode, reduce motion setting, captions setting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have 15 or more settings, set up by an admin: **Settings with side menu** (`menu-and-page`). Related settings are on one page and one Save covers them.
 - If people change one thing now and then, or mostly on a phone: **Settings list with current values** (`rows-that-show-the-value`). They see the current value first and answer one question at a time.
 - If you have more than about 40 settings: **Searchable settings** (`find-the-setting`). Nobody has to guess the topic. Add it on top of the side menu or the list.
+- If people need larger text, more contrast, less motion or captions: **Accessibility settings** (`accessibility-settings`). It starts from what their device already asks for, and shows each change at once.
 - If the settings decide how one invoice, email or page looks and what it says: **Click-to-edit settings preview** (`click-the-preview`). People click the thing they saw, not a label they must guess. Keep a list for the rest.
 - If the settings are personal, such as theme and shortcuts: **Settings dialog** (`in-a-window`). The page stays behind the dialog and shows each change at once.
 - If branches or teams share most settings and differ in a few: **Inherited settings with overrides** (`set-for-everyone-or-here`). It shows where each value comes from and what a shared change affects.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Settings with side menu | In the fields | Good: one Save per topic | Pick the topic | On Save, whole page | Topic list, then a page |
 | Settings list with current values | On every row, before opening | Slow: one row at a time | Pick the topic, summaries help | On Save, one row | Best: rows and a sheet |
 | Searchable settings | In every search result | Fine within one topic | Best: type any word | Automatically, with Undo | Search on top, topics below |
+| Accessibility settings | On the choices and the page itself | Fine: each shows its effect | One page of six settings | Automatically, with Undo | Example stays on top |
 | Click-to-edit settings preview | In the invoice itself | Best: one Save for all | Click it, or use the list | On Save, all parts | Invoice on top, sheet below |
 | Settings dialog | In the controls | Fine: each shows its effect | Four topics, nothing to search | Automatically, with Reset | Full screen, effect is hidden |
 | Inherited settings with overrides | On every row, with its origin | Slow: one row at a time | One page per store | On Save, one row | Tabs, three lines per row |
@@ -44,17 +46,22 @@ Each row shows what a setting is set to now. Press it to change that one thing. 
 Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing. In the test: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html)
 
-### 4. Click-to-edit settings preview (`click-the-preview`)
+### 4. Accessibility settings (`accessibility-settings`)
+
+Text size, contrast, motion and captions, starting from your device, with a live example. Best for: Products that people use for hours or must use: work tools, public services, banking, learning. Avoid when: It would replace a product that is readable from the start. Respect the device first, then add this page.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/accessibility-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/accessibility-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/accessibility-settings.html)
+
+### 5. Click-to-edit settings preview (`click-the-preview`)
 
 See the real invoice or email, and click any part of it to change its settings. Best for: Settings with a visible result: invoices, receipts, emails, a checkout, a booking page. Avoid when: Most of the settings cannot be seen, such as permissions, integrations and billing. In the test: Like correcting the invoice itself. You press what is wrong, type, and see what else moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/click-the-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/click-the-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/click-the-preview.html)
 
-### 5. Settings dialog (`in-a-window`)
+### 6. Settings dialog (`in-a-window`)
 
 Settings open in a dialog, and the page behind shows each change at once. Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day. Avoid when: Company settings, long forms, or anything that needs checking before it counts. In the test: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html)
 
-### 6. Inherited settings with overrides (`set-for-everyone-or-here`)
+### 7. Inherited settings with overrides (`set-for-everyone-or-here`)
 
 Each store follows the shared settings, and every row says what was changed there. Best for: Several branches, teams or projects that share most settings and differ in a few. Avoid when: There is only one place, or the places have nothing in common. In the test: Clear about how far a change reaches. There is more to read in every row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html)
@@ -71,6 +78,9 @@ Each store follows the shared settings, and every row says what was changed ther
 - Personal preferences and company settings in one list. People cannot tell who else is affected.
 - A live preview with one tidy sample. The late fee, the long name and the free shipping never show, so people think those settings are missing.
 - A note at the bottom right that covers the Save button of the next page. Keep notes above the save bar.
+- A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.
+- A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.
+- A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.
 
 ## Test results
 
@@ -107,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Row density and display settings](https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=settings-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.json

@@ -3,7 +3,7 @@
 
 Write the hours in one text, as on a door sign, and check the week it makes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: First set-up, when the hours already stand on a website, a map or a sign.

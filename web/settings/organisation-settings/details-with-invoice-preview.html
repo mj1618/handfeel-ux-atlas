@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details with invoice preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.look { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); min-width: 0; }
+.sheet { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-6); min-height: 560px; }
+.sheet > div { max-width: 640px; margin-inline: auto; }
+.sheet .ui-paper { padding: var(--sp-8); width: auto; min-height: 0; display: grid; gap: var(--sp-6); max-width: none; margin: 0; }
+.top { display: flex; justify-content: space-between; gap: var(--sp-6); align-items: start; flex-wrap: wrap; }
+.top > * { min-width: 0; }
+.who { display: grid; gap: 6px; justify-items: start; }
+.part { font: inherit; color: inherit; text-align: start; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: var(--r-sm); cursor: pointer; overflow-wrap: anywhere; }
+.part:hover { background: color-mix(in oklab, currentColor 7%, transparent); }
+.part.is-new { background: color-mix(in oklab, var(--accent) 13%, transparent); }
+.part.is-now { outline: 2px solid var(--accent); outline-offset: 1px; }
+.part:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.big { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 600; }
+.mk svg { width: 36px; height: 36px; display: block; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+.sheet th { text-align: start; font-weight: 500; padding: 6px 0; border-bottom: 1px solid currentColor; }
+.sheet td { padding: 8px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 18%, transparent); }
+.sheet .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { display: flex; gap: var(--sp-2); min-height: 20px; margin: 0; }
+.where { min-height: 20px; }
+.field-top { display: flex; justify-content: space-between; gap: var(--sp-2); }
+.bar { display: none; }
+.jump { font-size: var(--fs-13); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .bar { display: block; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: var(--sp-2) 0; margin: calc(var(--sp-2) * -1) 0; }
+  .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; }
+  .look { position: static; } [data-side=fields] .look, [data-side=look] .edit { display: none; }
+  .sheet { padding: var(--sp-3); min-height: 0; } .top .n { text-align: start; } .sheet .ui-paper { padding: var(--sp-5) var(--sp-4); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page" data-side="fields">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Organisation details</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Organisation details</h1></div>
+    <p class="ui-pagehead__lead">Change a detail and see it on your next invoice or email.</p>
+  </header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="fields">Details</button><button aria-pressed="false" data-value="look">Preview</button></span></div>
+  <form class="wrap" id="form" novalidate>
+    <div class="edit ui-stack ui-stack--lg" id="fields"></div>
+    <section class="look" aria-label="Preview">
+      <div class="ui-tabs" role="tablist" aria-label="Shown on">
+        <button class="ui-tab" type="button" role="tab" data-value="invoice" aria-controls="doc">Invoice</button>
+        <button class="ui-tab" type="button" role="tab" data-value="email" aria-controls="doc">Email</button>
+        <button class="ui-tab" type="button" role="tab" data-value="slip" aria-controls="doc">Packing slip</button>
+      </div>
+      <div class="sheet" id="doc"><div id="docin"></div></div>
+      <p class="ui-small ui-muted note" id="note" aria-live="polite"></p>
+    </section>
+    <div class="ui-savebar" id="save" hidden style="grid-column:1/-1"><p id="count"></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary">Save details</button></div>
+  </form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const MARK = '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M7 37V8l15 14L37 8v29"/><path d="M7 37h30"/></svg>';
+const DOCS = { invoice: 'Invoice', email: 'Email', slip: 'Packing slip' };
+const F = [
+  { id: 'trading', name: 'Trading name', on: ['invoice', 'email', 'slip'], v: 'Marlowe Office Supplies', need: 'Enter a name. It is the largest line on the invoice.' },
+  { id: 'legal', name: 'Registered name', on: ['invoice'], v: 'Marlowe Office Supplies Pty Ltd', need: 'Enter the registered name. Invoices are not valid without it.' },
+  { id: 'abn', name: 'ABN', on: ['invoice'], v: '98 000 417 206', need: 'Enter the ABN. It has to be on every tax invoice.', mode: 'numeric' },
+  { id: 'address', name: 'Address', on: ['invoice', 'slip'], v: '120 Wharf Road, Port Melbourne VIC 3207', area: true, need: 'Enter the address. It has to be on every tax invoice.' },
+  { id: 'phone', name: 'Phone', on: ['invoice', 'email', 'slip'], v: '(03) 5550 0140', opt: true, mode: 'tel' },
+  { id: 'email', name: 'Email for accounts', on: ['invoice', 'email'], v: 'accounts@marlowe.example', mode: 'email', need: 'Enter an email. Customers reply to it.' },
+  { id: 'foot', name: 'Note at the bottom', on: ['invoice'], v: 'Please pay within 30 days and quote the invoice number.', area: true, opt: true, max: 160 },
+];
+let saved = Object.fromEntries(F.map((f) => [f.id, f.v])), logo = true, savedLogo = true, doc = 'invoice', now = null;
+const val = (id) => el(id).value.trim(), list = (a) => a.map((x) => DOCS[x].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+el('fields').innerHTML = `<div class="ui-field"><span class="ui-label" id="ll">Logo</span><div class="ui-row ui-row--wrap" role="group" aria-labelledby="ll"><button class="ui-btn" type="button" id="logo"></button><span class="ui-small ui-muted">On invoice, email and packing slip</span></div></div>`
+  + F.map((f) => `<div class="ui-field"><label class="ui-label" for="${f.id}">${f.name}${f.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${f.area ? `<textarea class="ui-textarea" id="${f.id}" rows="2" style="min-height:64px" aria-describedby="${f.id}-h"${f.max ? ` maxlength="${f.max}"` : ''}></textarea>` : `<input class="ui-input" id="${f.id}"${f.mode ? ` inputmode="${f.mode}"` : ''} aria-describedby="${f.id}-h">`}<p class="ui-help" id="${f.id}-h">On ${list(f.on)}</p><p class="ui-error" id="${f.id}-e" hidden></p></div>`).join('');
+
+const P = (id, cls = '') => `<button type="button" class="part ${cls}" data-part="${id}"></button>`;
+const HTML = {
+  invoice: () => `<article class="ui-paper" aria-label="Sample invoice"><div class="top"><div class="who">${P('logo', 'mk')}${P('trading', 'big')}${P('legal', 'ui-small')}${P('abn', 'ui-small')}</div><div class="who">${P('address', 'ui-small')}${P('phone', 'ui-small')}${P('email', 'ui-small')}</div></div>
+    <div class="top"><div><b>Tax invoice INV-2047</b><br><span class="ui-small">Bellbird Primary School</span></div><div class="ui-small n">28 December 2026<br>Due 27 January 2027</div></div>
+    <table><thead><tr><th>Item</th><th class="n">Quantity</th><th class="n">Amount</th></tr></thead><tbody><tr><td>Copy paper A4, box of 5</td><td class="n">12</td><td class="n">$334.80</td></tr><tr><td>Whiteboard markers, mixed</td><td class="n">20</td><td class="n">$158.00</td></tr></tbody></table>
+    <div class="n"><span class="ui-small">Includes GST $44.80</span><br><b>Total $492.80</b></div>${P('foot', 'ui-small')}</article>`,
+  email: () => `<article class="ui-paper" aria-label="Sample email"><div class="ui-small"><b>Invoice INV-2047 from <span data-mirror="trading"></span></b><br>From ${P('email')}<br>To office@bellbird.example</div><div class="who">${P('logo', 'mk')}${P('trading', 'big')}</div><div>Hello Ailsa,<br><br>Here is invoice INV-2047 for $492.80. It is due on 27 January 2027.</div><div><span class="ui-btn" style="pointer-events:none">See the invoice</span></div><div class="ui-small">Questions? Call ${P('phone')} or reply to this email.</div></article>`,
+  slip: () => `<article class="ui-paper" aria-label="Sample packing slip"><div class="top"><div class="who">${P('logo', 'mk')}${P('trading', 'big')}</div><div class="who">${P('address', 'ui-small')}${P('phone', 'ui-small')}</div></div><b>Packing slip for order 4182</b><table><thead><tr><th>Item</th><th class="n">Packed</th></tr></thead><tbody><tr><td>Copy paper A4, box of 5</td><td class="n">12</td></tr><tr><td>Whiteboard markers, mixed</td><td class="n">20</td></tr></tbody></table><div class="ui-small">Deliver to: Bellbird Primary School, 9 Orchard Street, Kew VIC 3101</div></article>`,
+};
+const isNew = (id) => id === 'logo' ? logo !== savedLogo : val(id) !== saved[id];
+const names = (id) => id === 'logo' ? 'Logo' : F.find((f) => f.id === id).name;
+function fill() {
+  $$('[data-part]').forEach((b) => {
+    const id = b.dataset.part, v = id === 'logo' ? '' : val(id);
+    if (id === 'logo') b.innerHTML = MARK; else b.textContent = id === 'abn' && v ? `ABN ${v}` : v || '';
+    b.hidden = id === 'logo' ? !logo : !v;
+    b.setAttribute('aria-label', `${names(id)}: ${id === 'logo' ? 'shown' : v}. Edit`);
+    b.classList.toggle('is-new', isNew(id)); b.classList.toggle('is-now', id === now);
+  });
+  $$('[data-mirror]').forEach((s) => { s.textContent = val(s.dataset.mirror); });
+  el('logo').textContent = logo ? 'Remove logo' : 'Put the logo back';
+  const n = [...F.map((f) => f.id), 'logo'].filter(isNew);
+  el('save').hidden = !n.length; el('count').textContent = n.length === 1 ? `${names(n[0])} changed, not saved` : `${n.length} details changed, not saved`;
+  if (n.length) el('note').textContent = 'Shaded parts are new. They are used from the next document on. Sent ones stay as they are.';
+  if (now) { const f = F.find((x) => x.id === now); if (f && !f.on.includes(doc)) el('note').textContent = `${f.name} is not on the ${DOCS[doc].toLowerCase()}. It is on the ${list(f.on)}.`; else if (!n.length) el('note').textContent = 'Press a part of the preview to change it.'; }
+  else if (!n.length) el('note').textContent = 'Press a part of the preview to change it.';
+}
+function open(d) { doc = d; el('docin').innerHTML = HTML[d](); fill(); }
+function pick(d) { $(`.look [data-value=${d}]`).click(); }
+function err(id, t) { const e = el(id + '-e'), i = el(id); e.hidden = !t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', t ? `${id}-h ${id}-e` : `${id}-h`); }
+function test(f) {
+  const v = val(f.id), n = v.replace(/\D/g, '').length;
+  const t = !v ? f.need || '' : f.id === 'abn' && n !== 11 ? `An ABN has 11 digits. This one has ${n}.` : f.id === 'email' && !/^\S+@\S+\.\S+$/.test(v) ? 'Write the whole address, such as accounts@company.com.au' : '';
+  err(f.id, t); return !t;
+}
+function side(s) { el('page').dataset.side = s; $$('.bar button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s)); }
+$('.bar').addEventListener('ui:change', (e) => { side(e.detail.value); scrollTo(0, 0); });
+$('.look').addEventListener('ui:change', (e) => { if (DOCS[e.detail.value]) open(e.detail.value); });
+el('fields').addEventListener('focusin', (e) => { const f = F.find((x) => x.id === e.target.id); if (!f) return; now = f.id; if (!f.on.includes(doc)) pick(f.on[0]); else fill(); });
+el('fields').addEventListener('focusout', (e) => { const f = F.find((x) => x.id === e.target.id); if (f) { now = null; test(f); fill(); } });
+el('fields').addEventListener('input', (e) => { const f = F.find((x) => x.id === e.target.id); if (f && e.target.getAttribute('aria-invalid')) test(f); fill(); });
+el('fields').addEventListener('keydown', (e) => { if (e.target.id === 'address' && e.key === 'Enter') e.preventDefault(); });
+el('fields').addEventListener('change', (e) => { const d = e.target.value.replace(/\D/g, ''); if (e.target.id === 'abn' && d.length === 11) { ui.write(e.target, d.replace(/(\d\d)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')); fill(); } });
+el('logo').onclick = () => { logo = !logo; fill(); };
+el('docin').addEventListener('click', (e) => { const b = e.target.closest('[data-part]'); if (!b) return; side('fields'); const t = el(b.dataset.part); t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); if (t.select) t.select(); });
+function reset() { for (const f of F) { el(f.id).value = saved[f.id]; err(f.id, ''); } logo = savedLogo; }
+el('discard').onclick = () => { reset(); fill(); ui.toast('Changes discarded'); };
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const bad = F.filter((f) => !test(f)); if (bad.length) { side('fields'); el(bad[0].id).focus(); return; }
+  if (el('save').hidden) return;
+  const old = { ...saved }, ol = savedLogo; saved = Object.fromEntries(F.map((f) => [f.id, val(f.id)])); savedLogo = logo; fill();
+  ui.toast('Saved. Used from the next document on.', { kind: 'good', action: 'Undo', ms: 10000, onAction() { saved = old; savedLogo = ol; reset(); fill(); } });
+});
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  side('fields'); saved = Object.fromEntries(F.map((f) => [f.id, f.v])); savedLogo = true; reset(); now = null; const s = ui.state;
+  if (s === 'changed' || (s === 'default' && hf.preview)) { el('address').value = '44 Dock Street, South Melbourne VIC 3205'; el('phone').value = '(03) 5550 0200'; }
+  if (s === 'default' && hf.preview) now = 'address';
+  if (s === 'email') pick('email');
+  if (s === 'long-name') { el('trading').value = 'Marlowe Office, School and Warehouse Supplies of Greater Melbourne'; el('legal').value = 'The Trustee for the Marlowe and Daughters Family Trust trading as Marlowe Office Supplies'; }
+  if (s === 'error') { el('abn').value = '98 000 417 20'; test(F[2]); }
+  if (s !== 'email') pick('invoice'); fill();
+}));
+document.addEventListener('click', (e) => { if (e.target.closest('[href="#settings"]')) e.preventDefault(); });
+addEventListener('beforeunload', (e) => { if (!el('save').hidden && !hf.preview) e.preventDefault(); });
+</script>
+</body>
+</html>

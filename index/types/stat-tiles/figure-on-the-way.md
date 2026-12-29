@@ -78,6 +78,7 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 - phone: For spending limits: going over opens a sheet to cover it from somewhere else. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/)
 - tv: One goal across the screen, with the mark for today and the daily amount in large type. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: You are sixteen hundred dollars behind. Two thousand three hundred a day would do it.
+- Equivalent to [Goal, limit or average line](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
 
 ## Also consider
 
@@ -85,8 +86,7 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md) in Bar and share charts: A circle cut into slices: each has its name and share beside it, the total is in the middle.
 
 ## Tested by agents, not by people
 

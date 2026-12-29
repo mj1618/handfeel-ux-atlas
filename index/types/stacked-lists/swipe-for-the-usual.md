@@ -3,7 +3,7 @@
 
 Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages
@@ -96,7 +96,7 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
 

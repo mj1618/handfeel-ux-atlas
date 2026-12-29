@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just-in-time consent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1[tabindex], h2[tabindex], p[tabindex] { outline: none; }
+  .ui-form__actions { flex-wrap: wrap; } button.ui-link { padding-block: 2px; margin-block: -2px; }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+  .legal h3 { margin: 20px 0 4px; font-size: var(--fs-14); line-height: var(--lh-14); } .legal p, .ui-dialog__body.legal p { margin: 0; color: var(--text); } .legal p.ui-muted { color: var(--text-muted); }
+  .ui-link { text-align: start; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } .ok > .ui-icon { color: var(--good); } .ok p { margin: 0; grid-column: 2; overflow-wrap: anywhere; } .ok h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .ok button { grid-column: 2; justify-self: start; margin-top: 8px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .stage { max-width: 640px; } .ui-form { max-width: none; } .head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; } .head h1 { margin: 0; }
+  .ask { margin-bottom: 24px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .ask dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 12px; margin: 0 0 16px; } .ask dt { color: var(--text-muted); } .ask dd { margin: 0; }
+  .ask .ui-form__actions { margin: 0; } .ask .ui-btn { flex: 1 1 200px; }
+  .state { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  @media (max-width: 480px) { .ask { padding: 16px; } .ask dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .ask dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <div class="head"><h1 class="ui-title">New bill</h1><button class="ui-btn" type="button" id="use" aria-expanded="false" aria-controls="ask"><i data-ui-icon="file"></i>Fill in from a file</button></div>
+  <section class="ask" id="ask" aria-labelledby="q" hidden><h2 id="q" tabindex="-1">Send bills to our reading service?</h2>
+    <dl><dt>What is sent</dt><dd>Only the bills you choose here</dd><dt>Who reads it</dt><dd>Our text service in Sydney, no person</dd><dt>How long</dt><dd>Deleted after 24 hours, never used for training</dd></dl>
+    <div class="ui-form__actions"><button class="ui-btn" type="button" id="yes">Yes, read my bills</button><button class="ui-btn" type="button" id="no">No, I type them in</button></div></section>
+  <p class="state ui-small" id="state" role="status"></p>
+  <form class="ui-form" id="form"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="who">Supplier</label><input class="ui-input" id="who" autocomplete="off"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="no2">Bill number</label><input class="ui-input" id="no2" autocomplete="off"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="sum">Total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off"></div></div></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save bill</button></div></form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = id => document.getElementById(id);
+const okMail = v => /^\S+@\S+\.\S+$/.test(v.trim());
+function fault(el, on) { el.setAttribute('aria-invalid', on ? 'true' : 'false'); $(el.id + '-e').hidden = !on; return on; }
+function busy(b, done) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); }
+let said = null, timer;
+const put = v => { $('who').value = v[0]; $('no2').value = v[1]; $('sum').value = v[2]; };
+function open(on, focus) { $('ask').hidden = !on; $('use').setAttribute('aria-expanded', on); if (on && focus) $('q').focus(); }
+function tell() {
+  if (said === null) { $('state').textContent = ''; $('state').hidden = true; return; } $('state').hidden = false;
+  if (said) { $('state').innerHTML = '<span>You said yes on 28 Dec 2026.</span><button class="ui-link" type="button" id="off">Take it back</button>'; $('off').onclick = () => { said = false; tell(); $('use').focus(); ui.toast('Taken back. Bills are no longer sent, and the last one is deleted.'); }; }
+  else $('state').innerHTML = '<span class="ui-muted">Bills are not sent anywhere. Press Fill in from a file if you change your mind.</span>';
+}
+function readBill() { $('use').setAttribute('aria-busy', 'true'); clearTimeout(timer); timer = setTimeout(() => { $('use').removeAttribute('aria-busy'); put(['Hartley Paper Supplies', 'HP-88213', '318.40']); $('who').focus(); ui.say('Three fields filled in from hartley-december.pdf. Please check them.'); }, 900); }
+$('use').onclick = () => { if (said) readBill(); else open($('ask').hidden, true); };
+$('yes').onclick = () => { said = true; open(false); tell(); readBill(); };
+$('no').onclick = () => { said = false; open(false); tell(); $('who').focus(); };
+$('ask').onkeydown = e => { if (e.key === 'Escape') { open(false); $('use').focus(); } };
+$('form').onsubmit = e => { e.preventDefault(); if (!$('who').value.trim()) return $('who').focus(); ui.toast('Bill saved'); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); $('use').removeAttribute('aria-busy'); put(['', '', '']); said = s === 'yes' ? true : s === 'no' ? false : null; open(s === 'default'); tell(); if (s === 'yes') put(['Hartley Paper Supplies', 'HP-88213', '318.40']); });
+</script>
+</body>
+</html>

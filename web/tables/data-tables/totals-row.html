@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with a totals row: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); overflow: hidden; }
+.fit { height: 100dvh; padding: var(--sp-6) var(--sp-8); gap: var(--sp-4); grid-template-rows: auto minmax(0, 1fr); }
+.frame { display: grid; grid-template-rows: minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; min-height: 0; max-height: 100%; align-self: start; overflow: clip; }
+.scroll { overflow: auto; overscroll-behavior: contain; }
+.sum { --_row: 40px; border-collapse: separate; border-spacing: 0; }
+.sum thead tr:first-child th { position: sticky; top: 0; z-index: 3; height: 40px; }
+.sum small { font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-regular); }
+.sum tbody th { font-weight: var(--fw-medium); } .sum tbody tr:last-child > * { border-bottom: 0; }
+/* The totals: the same row at the end or right under the headings, always in view */
+.totals > * { position: sticky; z-index: 2; height: 52px !important; background: var(--surface-2) !important; color: var(--text) !important; font-size: var(--fs-14) !important; font-weight: var(--fw-strong) !important; }
+tfoot .totals > * { bottom: 0; border-top: 1px solid var(--line-press); border-bottom: 0; }
+thead .totals > * { top: 40px; border-bottom: 1px solid var(--line-press) !important; }
+.totals .is-num { padding-inline: 4px; }
+.fn { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; align-items: center; cursor: pointer; }
+.fn:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); background: var(--surface); }
+.fn > span { display: grid; justify-items: end; line-height: 18px; } .fn .v i { margin-right: 4px; } .fn i { font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 14px; color: var(--text-muted); }
+.who { display: flex; align-items: center; gap: var(--sp-2); }
+.who > span { display: grid; line-height: 18px; } .who i { font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 14px; color: var(--text-muted); }
+.menu-note { margin: 4px 0 0; padding: 8px 10px 4px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; max-width: 240px; }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+.none { height: 160px !important; }
+@media (max-width: 640px) {
+  .fit { padding: var(--sp-4) var(--sp-4) 0; gap: var(--sp-3); } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-bottom: 0; border-radius: 0; }
+  .sum, .sum tbody, .sum tfoot { display: block; } .sum thead { display: none; }
+  .sum tbody tr { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); align-items: start; }
+  .sum tbody :is(td, th) { height: auto; padding: 0; border: 0; } .sum tbody .is-check { width: auto; grid-row: 1 / 3; padding-top: 2px; }
+  .sum tbody :is([data-k="price"], [data-k="margin"]) { display: none; }
+  .sum tbody [data-k="cat"] { grid-column: 2; grid-row: 2; color: var(--text-muted); font-size: var(--fs-13); } .sum tbody [data-k="sales"] { grid-column: 3; grid-row: 1; } .sum tbody [data-k="sold"] { grid-column: 3; grid-row: 2; color: var(--text-muted); font-size: var(--fs-13); } .sum tbody [data-k="stock"] { display: none; }
+  .sum tbody [data-k="sales"]:not(.is-none)::before { content: "$"; } .sum tbody [data-k="sold"]:not(.is-none)::after { content: " sold"; } .sum tbody .is-none { visibility: hidden; }
+  .sum tbody .none { display: block; grid-column: 1 / -1; height: auto !important; padding: var(--sp-6) 0; }
+  .sum tfoot { position: sticky; bottom: 0; z-index: 3; background: var(--surface-2); border-top: 1px solid var(--line-press); padding: 6px 8px 10px; }
+  .sum .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; } .sum .totals > * { position: static; display: block; height: auto !important; border: 0; padding: 0; text-align: left; }
+  .sum .totals .is-check, .sum .totals [data-k="cat"] { display: none; } .sum .totals th { grid-column: 1 / -1; padding: 6px 8px 2px; }
+  .fn { width: 100%; min-height: 52px; justify-content: space-between; } .fn > span { justify-items: start; } .fn > span::before { content: attr(data-l); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 14px; color: var(--text-muted); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page fit">
+  <header class="ui-toolbar">
+    <h1 class="ui-title" style="margin-right:auto">Products</h1>
+    <span class="ui-segment desk" id="place" role="group" aria-label="Where the totals stand"><button type="button" data-value="end" aria-pressed="true">Totals at the end</button><button type="button" data-value="top" aria-pressed="false">On top</button></span>
+    <span class="ui-select"><select id="cat" aria-label="Category"><option value="">Any category</option></select></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  </header>
+  <section class="frame" aria-label="Products">
+    <div class="scroll" id="scroll" tabindex="-1">
+      <table class="ui-table sum" id="table"><caption class="ui-sr">Products with a row of totals</caption><thead id="head"></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+    </div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="fns" popover aria-label="Total of this column"></div>
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+/* sum: false where adding up means nothing. by: the average counts products that sell more for more. */
+const COLS = [
+  { k: 'price', name: 'Price', unit: '$', dp: 2, sum: false }, { k: 'sold', name: 'Sold', unit: '30 days', dp: 0 }, { k: 'sales', name: 'Sales', unit: '$', dp: 0 },
+  { k: 'margin', name: 'Margin', unit: '%', dp: 1, sum: false, by: 'sales' }, { k: 'stock', name: 'In stock', unit: '', dp: 0 },
+];
+const FNS = { sum: 'Sum', avg: 'Average', low: 'Lowest', high: 'Highest', count: 'Count', none: 'Nothing' };
+const use = { price: 'avg', sold: 'sum', sales: 'sum', margin: 'avg', stock: 'sum' };
+const view = { q: '', cat: ui.state === 'filtered' ? 'Kitchen' : '', place: ui.state === 'on-top' ? 'top' : 'end' }, ticked = new Set();
+let list = [];
+$('cat').insertAdjacentHTML('beforeend', CATEGORIES.map((c) => `<option>${c}</option>`).join('')); $('cat').value = view.cat;
+function work(c, fn, rows) {
+  const have = rows.filter((p) => p[c.k] != null), v = have.map((p) => p[c.k]); if (fn === 'none') return ''; if (fn === 'count') return num(v.length); if (!v.length) return '–';
+  const add = (f) => have.reduce((a, p) => a + f(p), 0), w = c.by && add((p) => p[c.by] ?? 0);
+  return num(fn === 'sum' ? add((p) => p[c.k]) : fn === 'avg' ? (w ? add((p) => p[c.k] * (p[c.by] ?? 0)) / w : add((p) => p[c.k]) / v.length) : Math[fn === 'low' ? 'min' : 'max'](...v), fn === 'avg' && !c.dp ? 1 : c.dp);
+}
+const chosen = () => list.filter((p) => ticked.has(p.n));
+const label = () => (view.cat || view.q ? `${num(list.length)} of ${PRODUCTS.length} products` : products(list.length));
+function draw() {
+  list = PRODUCTS.filter((p) => (!view.cat || p.category === view.cat) && ui.matches(words(p), view.q)).sort((a, b) => b.n - a.n);
+  $('rows').innerHTML = list.length ? list.map((p) => `<tr data-n="${p.n}"${ticked.has(p.n) ? ' class="is-selected"' : ''}><td class="is-check"><input class="ui-check" type="checkbox" aria-label="Tick ${esc(p.name)}"${ticked.has(p.n) ? ' checked' : ''}></td><th scope="row">${ui.mark(p.name, view.q)}</th><td data-k="cat">${p.category}</td>${COLS.map((c) => `<td class="is-num${p[c.k] == null ? ' is-none' : ''}" data-k="${c.k}">${p[c.k] == null ? none('No sales yet') : num(p[c.k], c.dp)}</td>`).join('')}</tr>`).join('')
+    : `<tr><td class="none" colspan="8">No product matches. <button class="ui-btn ui-btn--sm" id="clear">Show every product</button></td></tr>`;
+  total(true);
+}
+/* The row of totals counts the ticked rows while there are any, else every row that the search and filter leave */
+function total(build) {
+  const some = chosen(), rows = some.length ? some : list;
+  if (build) {
+    const row = `<tr class="totals"><td class="is-check"></td><th scope="row"><div class="who" id="who"></div></th><td data-k="cat"></td>${COLS.map((c) => `<td class="is-num" data-k="${c.k}"><button class="fn" type="button" data-fn="${c.k}" aria-haspopup="menu"></button></td>`).join('')}</tr>`;
+    $('head').innerHTML = `<tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Tick all"></th><th scope="col">Product</th><th scope="col">Category</th>${COLS.map((c) => `<th scope="col" class="is-num">${c.name}${c.unit ? ` <small>${c.unit}</small>` : ''}</th>`).join('')}</tr>${view.place === 'top' && innerWidth > 640 ? row : ''}`;
+    $('foot').innerHTML = view.place === 'top' && innerWidth > 640 ? '' : row;
+  }
+  $('who').innerHTML = some.length ? `<span>${num(some.length)} ticked<i>of ${num(list.length)}</i></span><button class="ui-btn ui-btn--sm" id="untick">Clear ticks</button>` : `<span>${label()}</span>`;
+  for (const c of COLS) {
+    const b = $('table').querySelector(`[data-fn="${c.k}"]`), fn = use[c.k], v = work(c, fn, rows);
+    b.innerHTML = `<span data-l="${c.name}${fn === 'none' ? '' : `, ${FNS[fn].toLowerCase()}`}">${fn === 'none' ? '<i>No total</i>' : `<span class="v"><i class="desk">${FNS[fn]}</i> ${v}</span>`}${some.length && fn !== 'none' ? `<i>all ${work(c, fn, list)}</i>` : ''}</span>`;
+    b.setAttribute('aria-label', `${c.name}, ${fn === 'none' ? 'no total' : `${FNS[fn].toLowerCase()} ${v}`}. Change`);
+  }
+  const all = $('all'); all.checked = !!list.length && some.length === list.length; all.indeterminate = !!some.length && !all.checked;
+}
+const tell = () => ui.say(`${$('who').querySelector('span').textContent}. ${COLS.filter((c) => use[c.k] !== 'none').map((c) => `${c.name}, ${FNS[use[c.k]].toLowerCase()} ${work(c, use[c.k], chosen().length ? chosen() : list)}`).join('. ')}`);
+let from = null;
+$('table').addEventListener('click', (e) => {
+  if (e.target.id === 'clear') { view.q = $('q').value = ''; view.cat = $('cat').value = ''; draw(); return $('q').focus(); }
+  if (e.target.id === 'untick') { ticked.clear(); $('rows').querySelectorAll('.ui-check').forEach((b) => { b.checked = false; b.closest('tr').classList.remove('is-selected'); }); total(); tell(); return $('all').offsetParent ? $('all').focus() : $('rows').querySelector('.ui-check')?.focus(); }
+  const b = e.target.closest('[data-fn]'); if (b) return menu(b);
+  const tr = e.target.closest('tr[data-n]'); if (!tr) return; let box = tr.querySelector('.ui-check');
+  if (e.target !== box) { if (String(getSelection())) return; box.checked = !box.checked; }
+  const trs = [...$('rows').children], i = trs.indexOf(tr), a = e.shiftKey && from != null ? trs.findIndex((t) => +t.dataset.n === from) : i;
+  for (const t of trs.slice(Math.min(a < 0 ? i : a, i), Math.max(a < 0 ? i : a, i) + 1)) { t.querySelector('.ui-check').checked = box.checked; t.classList.toggle('is-selected', box.checked); ticked[box.checked ? 'add' : 'delete'](+t.dataset.n); }
+  from = +tr.dataset.n; total(); tell();
+});
+$('table').addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
+$('table').addEventListener('change', (e) => { if (e.target.id !== 'all') return; list.forEach((p) => ticked[e.target.checked ? 'add' : 'delete'](p.n)); $('rows').querySelectorAll('tr[data-n]').forEach((t) => { t.querySelector('.ui-check').checked = e.target.checked; t.classList.toggle('is-selected', e.target.checked); }); total(); tell(); });
+/* The menu shows every result next to its name, so often reading it is enough */
+function menu(b) {
+  const c = COLS.find((x) => x.k === b.dataset.fn), rows = chosen().length ? chosen() : list, m = $('fns'), gone = rows.length - rows.filter((p) => p[c.k] != null).length;
+  m.innerHTML = Object.entries(FNS).filter(([f]) => f !== 'sum' || c.sum !== false).map(([f, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${use[c.k] === f}" data-f="${f}">${ui.icon('check')}<span>${n}</span><kbd>${work(c, f, rows)}</kbd></button>`).join('')
+    + (c.by || gone ? `<p class="menu-note">${c.by ? 'In the average, products with more sales count for more. ' : ''}${gone ? `${gone} without a value ${gone === 1 ? 'is' : 'are'} left out.` : ''}</p>` : '');
+  m.dataset.k = c.k; ui.open(m, b); m.querySelector('[aria-checked="true"]').focus({ focusVisible: false });
+}
+$('fns').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; const k = $('fns').dataset.k; use[k] = f; ui.hide($('fns')); total(); const b = $('table').querySelector(`[data-fn="${k}"]`); b.focus(); ui.say(b.getAttribute('aria-label')); });
+$('place').addEventListener('ui:change', (e) => { view.place = e.detail.value; total(true); });
+$('cat').addEventListener('change', () => { view.cat = $('cat').value; ticked.clear(); draw(); $('scroll').scrollTop = 0; tell(); });
+$('q').addEventListener('input', () => { view.q = $('q').value.trim(); draw(); $('scroll').scrollTop = 0; });
+matchMedia('(max-width: 640px)').addEventListener('change', () => total(true));
+if (view.place === 'top') for (const b of $('place').children) b.setAttribute('aria-pressed', b.dataset.value === 'top');
+if (ui.state === 'ticked') [339, 337, 336].forEach((n) => ticked.add(n));
+draw();
+</script>
+</body>
+</html>

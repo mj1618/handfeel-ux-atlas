@@ -3,7 +3,7 @@
 
 Three or four numbered steps from start to result, each with its time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too

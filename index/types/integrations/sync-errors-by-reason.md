@@ -3,7 +3,7 @@
 
 Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff.
@@ -90,8 +90,8 @@ Boxes stand below each other. The field and the button are full width. Each orde
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md): Every message sent to another system: open it, read the answer, send it again.
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
-- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- Alternative to [Alerts grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
+- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
 
 ## Tested by agents, not by people
 

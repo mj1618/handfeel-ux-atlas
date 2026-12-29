@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truncated text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; }
+  .pane { padding: var(--sp-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .pane p { margin: 0; } .pane h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .cut { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .cut:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .more { justify-self: start; min-height: 24px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); } .rows li:last-child { border: 0; } .rows .ui-icon { color: var(--text-muted); }
+  .one { display: block; width: 100%; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .one:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .mid { display: flex; min-width: 0; white-space: nowrap; } .mid > :nth-child(2) { overflow: hidden; text-overflow: ellipsis; } .mid > :last-child { flex: none; }
+  .full { position: fixed; inset: auto; margin: 0; max-width: min(360px, 100vw - 32px); padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } .more { min-height: 44px; } .rows li { min-height: 52px; } button.one { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Truncated text</h1>
+  <div class="forms">
+    <section><h2 class="cap">One line, dots at the end. Point, focus or press for all of it</h2><div class="ui-card pane"><ul class="rows" role="list"><li><i data-ui-icon="mail"></i><button class="one">Reminder for INV-2046: shelving for the second stage of the Newcastle warehouse, due 16 December</button><span class="ui-muted ui-num">9:12 am</span></li><li><i data-ui-icon="mail"></i><button class="one">Thank you for your payment</button><span class="ui-muted ui-num">8:40 am</span></li></ul></div></section>
+    <section><h2 class="cap">Dots in the middle: the end tells them apart</h2><div class="ui-card pane"><ul class="rows" role="list"><li><i data-ui-icon="file"></i><span class="mid" data-name="Harbour Supplies delivery agreement for Newcastle and Lake Macquarie 2025-signed.pdf"></span><span class="ui-muted ui-num">62 KB</span></li><li><i data-ui-icon="file"></i><span class="mid" data-name="Harbour Supplies delivery agreement for Newcastle and Lake Macquarie 2026-draft.pdf"></span><span class="ui-muted ui-num">58 KB</span></li></ul></div></section>
+    <section><h2 class="cap">Three lines, then Show more</h2><div class="ui-card pane"><h3>Note from Priya Raghunathan</h3><p class="cut" id="a">Our accounts team only pays on Thursdays, and every invoice needs the purchase order number in the subject. If it is missing, their system sends the invoice back without telling anybody, and it is counted as never received. For orders above $5,000 please copy Bartholomew, who has to approve them, and allow one more week. From January the address for invoices is accounts@harbour.example.</p></div></section>
+    <section><h2 class="cap">Short text: no button</h2><div class="ui-card pane"><h3>Note from Imogen Kerr</h3><p class="cut" id="b">Paid on time since 2022. A reminder is not needed.</p></div></section>
+  </div>
+  <div class="full" id="full" popover="manual" role="tooltip"></div>
+</main>
+<script>
+/* Show more only stands there when something is really cut. Measured again when the width changes. */
+document.querySelectorAll('.cut').forEach((p) => {
+  const b = document.createElement('button'); b.className = 'ui-link more'; b.type = 'button'; b.textContent = 'Show more'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', p.id); b.hidden = true; p.after(b);
+  const test = () => { if (!p.classList.contains('is-open')) b.hidden = p.scrollHeight <= p.clientHeight + 1; };
+  b.onclick = () => { const open = p.classList.toggle('is-open'); b.textContent = open ? 'Show less' : 'Show more'; b.setAttribute('aria-expanded', open); if (!open && p.getBoundingClientRect().top < 0) p.scrollIntoView({ block: 'start' }); };
+  new ResizeObserver(test).observe(p);
+  document.addEventListener('ui:state', () => { if (ui.state === 'opened') queueMicrotask(() => { test(); if (!b.hidden) b.click(); }); });
+});
+/* Dots in the middle: the last 15 characters never shrink. Screen readers get the whole name. */
+document.querySelectorAll('.mid').forEach((m) => { const n = m.dataset.name, cut = n.length - 15; m.innerHTML = `<span aria-hidden="true">${ui.escape(n.slice(0, cut))}</span><span aria-hidden="true">${ui.escape(n.slice(cut))}</span>`; const s = document.createElement('span'); s.className = 'ui-sr'; s.textContent = n; m.prepend(s); });
+const full = document.getElementById('full');
+const show = (b) => { if (b.scrollWidth <= b.clientWidth) return; full.textContent = b.textContent; ui.show(full, b, { align: 'start', manual: true }); b.setAttribute('aria-describedby', 'full'); };
+const hide = () => { ui.hide(full); document.querySelectorAll('.one').forEach((b) => b.removeAttribute('aria-describedby')); };
+document.querySelectorAll('.one').forEach((b) => { b.onpointerenter = (ev) => { if (ev.pointerType === 'mouse') show(b); }; b.onpointerleave = (ev) => { if (ev.pointerType === 'mouse') hide(); }; b.onfocus = () => { if (b.matches(':focus-visible')) show(b); }; b.onblur = hide; b.onclick = () => show(b); });
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'full-text-shown') setTimeout(() => show(document.querySelector('.one')), 60); });
+</script>
+</body>
+</html>

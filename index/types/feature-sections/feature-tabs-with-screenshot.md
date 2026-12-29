@@ -3,7 +3,7 @@
 
 Press a feature on the left and the large picture on the right changes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long

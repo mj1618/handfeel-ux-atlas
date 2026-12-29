@@ -85,6 +85,7 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md): After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help menu behind a question mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); } .bar b { font-size: var(--fs-16); } .bar .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+  h1 { margin: 0 0 var(--sp-4); font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  #help { width: 360px; max-height: min(640px, 88vh); } #help .ui-menu__item small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } #help .ui-menu__item span { white-space: normal; } #help .ui-menu__item { height: auto; min-height: 36px; }
+  .trouble { margin: var(--sp-2); }
+  .keys { margin: 0; } .keys > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .keys dd { margin: 0; }
+  .news { display: grid; gap: var(--sp-6); } .news h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .news small { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+  .steps { margin: var(--sp-3) 0 var(--sp-6); padding-left: 20px; display: grid; gap: var(--sp-2); }
+  .form { display: grid; gap: var(--sp-4); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } h1 { font-size: 22px; } #help { width: auto; } }
+</style>
+</head>
+<body>
+<header class="bar"><b>Northgate</b><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="q" data-ui-menu="help" data-ui-align="end" aria-label="Help"><i data-ui-icon="help"></i></button><span class="ui-avatar ui-avatar--2">MO</span></div></header>
+<main class="wrap"><h1>Invoices</h1><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<div class="ui-menu ui-menu--sheet" id="help" popover aria-label="Help"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Search help" aria-label="Search help"></label><div id="trouble" hidden></div>
+  <div role="menu" aria-label="Help"><div class="ui-menu__label">About invoices</div><div id="arts" style="display:contents"></div><div class="ui-menu__sep"></div>
+    <button class="ui-menu__item" id="m-guides" data-words="guides articles help centre manual"><i data-ui-icon="folder"></i><span>All guides</span></button>
+    <button class="ui-menu__item" id="m-keys" data-words="hotkeys keys"><i data-ui-icon="command"></i><span>Keyboard shortcuts</span><kbd>?</kbd></button>
+    <button class="ui-menu__item" id="m-news" data-words="changes updates release"><i data-ui-icon="gift"></i><span>What is new</span><span class="ui-menu__end" id="n"><span class="ui-count ui-count--accent">2</span></span></button><div class="ui-menu__sep"></div>
+    <button class="ui-menu__item" id="m-ask" data-words="contact support chat phone person email call"><i data-ui-icon="chat"></i><span>Contact us<small id="ask-when"></small></span></button></div>
+  <p class="ui-menu__none" hidden>No guide with these words. Clear the search and choose Contact us.</p></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="d" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  $('rows').innerHTML = [['Harbour Supplies Pty Ltd', 'INV-2051', '16 December', '$2,090.00', 1], ['Bellbird Primary School', 'INV-2046', '11 December', '$3,180.00', 1], ['Whitlam Dental Group', 'INV-2058', '14 January', '$5,720.00'], ['Marlow Interiors', 'INV-2060', '27 January', '$980.00']].map((r) => `<tr><td data-m="title"><span class="ui-two"><span>${r[0]}</span><small>${r[1]}</small></span></td><td data-m="meta">${r[2]}${r[4] ? ' <span class="ui-badge ui-badge--bad">Late</span>' : ''}</td><td class="is-num" data-m="end">${r[3]}</td></tr>`).join('');
+  const ARTS = [['Send a reminder for a late invoice', 'late overdue chase unpaid', ['Open the invoice that is late.', 'Press Send reminder. The text is ready and you can change it.', 'Northgate notes the day, so nobody reminds twice.']], ['Record a part payment', 'partial deposit half paid', ['Open the invoice and press Record a payment.', 'Write what came in. The rest stays open.', 'The customer sees what is still owed.']], ['Change how invoices look', 'logo design colours', ['Open Settings, then Invoice layout.', 'Add your logo and choose the order of the columns.', 'The next invoice uses the new layout. Sent ones stay as they are.']]];
+  $('arts').innerHTML = ARTS.map((a, i) => `<button class="ui-menu__item" data-art="${i}" data-words="${a[1]}"><span>${a[0]}</span></button>`).join('');
+  $('ask-when').textContent = closed ? 'Closed now. Write, and you have an answer by noon tomorrow' : 'A person answers in about 3 minutes, until 6 pm';
+  if (ui.state === 'trouble') { $('trouble').hidden = false; $('trouble').innerHTML = `<div class="ui-alert ui-alert--warn trouble"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Bank feeds are slow since 9:10 am</p><p>We are working on it. Next news at 11 am.</p></div></div>`; }
+  function drawer(title, html) { ui.hide($('help')); $('dt').textContent = title; $('db').innerHTML = html; ui.open('d', $('q')); }
+  const contact = (about) => { drawer('Contact us', `<form class="form" id="f" novalidate><p>${closed ? `The phone is closed. It opens tomorrow at 8 am: <a class="ui-link" href="tel:1800975710">${TEL}</a>.` : `Call <a class="ui-link" href="tel:1800975710">${TEL}</a> until 6 pm, or write here.`}</p><div class="ui-field"><label class="ui-label" for="msg">Your question</label><textarea class="ui-textarea" id="msg" aria-describedby="me" autofocus>${about ? `About “${about}”: ` : ''}</textarea><p class="ui-error" id="me" role="alert" hidden>Write what you want to know</p></div><p class="ui-small ui-muted">We see that you are on Invoices. Answer ${closed ? 'by noon tomorrow' : 'in about 3 minutes'}, here and by email.</p><div><button class="ui-btn ui-btn--primary">Send question</button></div></form>`);
+    $('f').onsubmit = (ev) => { ev.preventDefault(); const bad = !$('msg').value.trim(); $('me').hidden = !bad; $('msg').setAttribute('aria-invalid', bad); if (bad) return $('msg').focus(); ui.close('d'); ui.toast(`Question sent. Answer ${closed ? 'by noon tomorrow' : 'in about 3 minutes'}`, { kind: 'good' }); }; };
+  const shortcuts = () => drawer('Keyboard shortcuts', `<dl class="keys">${[['New invoice', 'N'], ['Search', '/'], ['Send', '<span data-ui-kbd="mod+enter"></span>'], ['Next invoice', 'J'], ['Invoice before', 'K'], ['This list', '?']].map(([a, k]) => `<div><dt>${a}</dt><dd>${k.startsWith('<') ? k.replace('span', 'kbd class="ui-kbd"').replace('/span', '/kbd') : `<kbd class="ui-kbd">${k}</kbd>`}</dd></div>`).join('')}</dl>`);
+  $('m-keys').onclick = shortcuts; $('m-ask').onclick = () => contact();
+  $('m-guides').onclick = () => drawer('All guides', `<ul class="ui-list ui-list--flush">${['Getting started', 'Invoices and quotes', 'Bills and suppliers', 'Bank accounts', 'Tax and reports', 'Your team and its rights'].map((g, i) => `<li><button class="ui-list__row" type="button" data-g="${g}" style="width:100%"><span class="ui-two"><span>${g}</span><small>${[6, 14, 9, 7, 11, 5][i]} guides</small></span><span class="ui-list__end">${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul>`);
+  $('m-news').onclick = () => { $('n').innerHTML = ''; drawer('What is new', `<div class="news">${[['Reminders go out by themselves', '21 December', 'Choose after how many days. Switch it on in Settings, Invoices.'], ['Customers can pay in parts', '14 December', 'Two to six parts, each with its own date.'], ['Faster search', '30 November', 'Amounts work too: type 2090.']].map((x) => `<article><h3>${x[0]}</h3><small>${x[1]}</small><p>${x[2]}</p></article>`).join('')}</div>`); };
+  $('db').addEventListener('click', (ev) => { const b = ev.target.closest('[data-more]'); if (b) contact(b.dataset.more); const g = ev.target.closest('[data-g]'); if (g) { $('dt').textContent = g.dataset.g; $('db').innerHTML = `<p>The guides for ${e(g.dataset.g.toLowerCase())} open in the help centre.</p><p style="margin-top:16px"><button class="ui-btn" type="button" id="bk">Back to all guides</button></p>`; $('bk').onclick = $('m-guides').onclick; $('bk').focus(); } });
+  $('arts').addEventListener('click', (ev) => { const b = ev.target.closest('[data-art]'); if (!b) return; const a = ARTS[b.dataset.art]; drawer(a[0], `<ol class="steps">${a[2].map((s) => `<li>${s}</li>`).join('')}</ol><button class="ui-btn" type="button" data-more="${a[0]}">Not what you need? Ask us</button>`); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === '?' && !ev.target.closest('input, textarea') && !$('d').open) { ev.preventDefault(); shortcuts(); } });
+  /* the demo starts with the menu open, so that you see it */
+  if (ui.state !== 'menu-closed') addEventListener('load', () => setTimeout(() => $('q').click(), 60));
+</script>
+</body>
+</html>

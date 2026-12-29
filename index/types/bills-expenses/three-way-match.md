@@ -3,7 +3,7 @@
 
 Order, delivery and bill are compared; only the line that differs is open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses.

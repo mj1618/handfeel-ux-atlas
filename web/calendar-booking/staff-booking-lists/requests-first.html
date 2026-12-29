@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking requests first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .times { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .bk-t { min-width: 0; margin: 0; padding: 0; border: 0; } .bk-t legend { margin-bottom: 6px; padding: 0; } .times label { position: relative; } .times input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .times span { display: grid; place-items: center; min-width: 84px; height: 36px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .times label:hover span { background: var(--wash-1); } .times input:checked + span { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-medium); } .times input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; } .times p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 640px) { .times span { height: 44px; } }
+  body { background: var(--surface); }
+  .ui-page { max-width: 1000px; margin-inline: auto; padding-top: var(--sp-6); gap: var(--sp-5); } .ui-page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .ui-page h1 + p { margin: 2px 0 0; color: var(--text-muted); }
+  .rq { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; } .q { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 168px; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .q h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .q p { margin: 2px 0 0; } .q .when { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .why { display: grid; align-content: start; gap: 6px; margin: 0; padding: 0; list-style: none; } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); line-height: 20px; overflow-wrap: anywhere; } .why .ui-icon { color: var(--text-muted); } .why .bad .ui-icon { color: var(--warn); }
+  .do { display: grid; align-content: start; gap: var(--sp-2); } .left { margin: 0 0 2px !important; color: var(--text-muted); font-size: var(--fs-13); text-align: center; font-variant-numeric: tabular-nums; } .left.is-soon { color: var(--warn); font-weight: var(--fw-medium); }
+  .inst { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-13); } .q.is-late { background: var(--bg); }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); } .rows time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) { .ui-page { padding: var(--sp-4) var(--sp-3) 90px; } .q { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4); } .do { grid-template-columns: 1fr 1fr; } .left { order: -1; grid-column: 1 / -1; text-align: left; } .rows li { grid-template-columns: minmax(0, 1fr) auto; } .rows time { grid-column: 1 / -1; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 id="h" tabindex="-1" style="outline:0"></h1><p id="sub"></p></header>
+  <ul class="rq" id="rq"></ul>
+  <section id="ans" hidden><div class="ui-heading"><h2>Answered just now</h2></div><ul class="rows" id="done"></ul></section>
+  <section><div class="ui-heading"><h2>Next bookings today</h2></div><ul class="rows" id="next"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="book" data-ui-strict aria-labelledby="bk-h"><form>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field" data-new><label class="ui-label" for="bk-n">Customer</label><input class="ui-input" id="bk-n" autocomplete="off" aria-describedby="bk-e"><p class="ui-error" id="bk-e" hidden><i data-ui-icon="alert sm"></i><span>Type the name of the customer</span></p></div>
+    <div class="ui-field is-half" data-new><label class="ui-label" for="bk-s">Service</label><span class="ui-select"><select id="bk-s"></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="bk-w">With</label><span class="ui-select"><select id="bk-w"></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="bk-d">Day</label><div class="ui-control" id="bk-db" data-ui-date><input class="ui-input" id="bk-d" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <fieldset class="ui-field bk-t"><legend class="ui-label">Free times</legend><div class="times" id="bk-t"></div><p class="ui-error" id="bk-te" hidden><i data-ui-icon="alert sm"></i><span>Choose a time</span></p></fieldset>
+  </div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-ok"></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="end" aria-labelledby="en-h">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="en-h"></h2></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><p id="en-p" style="margin:0"></p><div class="ui-field"><label class="ui-label" for="en-r">Reason</label><span class="ui-select"><select id="en-r"></select></span></div><div class="ui-field"><label class="ui-label" for="en-m">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="en-m" rows="3"></textarea></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="yes" id="en-ok"></button></div></dialog>
+<script>
+{
+  /* ---- the same bookings in every option of this type: Northside Physio, Monday 28 December, 10:40 am ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape;
+  const NOW = 10 * 60 + 40, TODAY = '2026-12-28';
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`, half = (m) => (m < 720 ? 'am' : 'pm'), at = (m) => `${hm(m)} ${half(m)}`;
+  const span = (a, b) => (half(a) === half(b) ? `${hm(a)} – ${at(b)}` : `${at(a)} – ${at(b)}`), len = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ');
+  const day = (d, long) => { const x = D.fromIso(d), n = D.DAYS[x.getDay()], m = D.MONTHS[x.getMonth()]; return long ? `${n} ${x.getDate()} ${m}` : `${n.slice(0, 3)} ${x.getDate()} ${m.slice(0, 3)}`; };
+  const near = (d, long) => (d === TODAY ? 'Today' : d === '2026-12-29' ? 'Tomorrow' : day(d, long));
+  const STAFF = { im: 'Imogen Kerr', ma: 'Malik Osei', pr: 'Priya Raghunathan' };
+  const SERVICE = { first: ['First consultation', 60, 140], follow: ['Follow-up', 30, 85], massage: ['Sports massage', 60, 120], rehab: ['Rehab session', 45, 105] };
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join(''), phoneOf = (n) => `0491 570 ${String(100 + [...n].reduce((s, c) => (s * 7 + c.charCodeAt(0)) % 899, 5))}`;
+  let no = 4180;
+  // day, start, customer, service, who, state, times here before, note, sent (minutes ago), minutes left to answer
+  let BOOK = [
+    ['2026-12-28', 480, 'Harriet Lowe', 'follow', 'im', 'done', 8], ['2026-12-28', 510, 'Tomas Vidal', 'rehab', 'im', 'done', 3], ['2026-12-28', 570, 'Anneliese van der Meulen-Hartog', 'first', 'im', 'done', 0], ['2026-12-28', 660, 'Rosa Marchetti', 'follow', 'im', 'here', 5, 'Bringing the MRI report'], ['2026-12-28', 690, 'Gavin Pryce', 'rehab', 'im', 'ok', 2], ['2026-12-28', 810, 'Joanna Whitcombe', 'massage', 'im', 'ok', 11, 'Uses a wheelchair, room 2'], ['2026-12-28', 930, 'Noah Adeyemi', 'follow', 'im', 'ok', 1],
+    ['2026-12-28', 480, 'Ella Brandt', 'massage', 'ma', 'done', 4], ['2026-12-28', 570, 'Kofi Mensah', 'follow', 'ma', 'gone', 2], ['2026-12-28', 615, 'Ines Duarte', 'rehab', 'ma', 'with', 6], ['2026-12-28', 720, 'Peter Halloran', 'first', 'ma', 'ok', 0], ['2026-12-28', 840, 'Maya Lindqvist', 'follow', 'ma', 'ok', 9], ['2026-12-28', 870, 'Owen Castellano', 'follow', 'ma', 'ok', 3],
+    ['2026-12-28', 540, 'Lena Fischer', 'follow', 'pr', 'done', 7], ['2026-12-28', 600, 'Samir Haddad', 'massage', 'pr', 'with', 1], ['2026-12-28', 705, 'Chloe Barnett', 'rehab', 'pr', 'ok', 4],
+    ['2026-12-29', 600, 'Daniel Okafor', 'first', 'im', 'ask', 0, 'Sore knee since a run on Saturday. Mornings are best.', 1260, 180], ['2026-12-29', 510, 'Harriet Lowe', 'follow', 'im', 'ok', 9], ['2026-12-29', 570, 'Tomas Vidal', 'follow', 'im', 'ok', 4], ['2026-12-29', 690, 'Beatrix Novak', 'rehab', 'im', 'ok', 2], ['2026-12-29', 780, 'Isaac Bell', 'massage', 'im', 'ok', 0], ['2026-12-29', 900, 'Yara Sorensen', 'follow', 'im', 'ok', 6],
+    ['2026-12-29', 840, 'Rosa Marchetti', 'massage', 'ma', 'ask', 6, '', 95, 1345], ['2026-12-29', 540, 'Leo Tanaka', 'rehab', 'ma', 'ok', 3], ['2026-12-29', 660, 'Agnes Whitlock', 'first', 'ma', 'ok', 0], ['2026-12-29', 930, 'Ella Brandt', 'follow', 'ma', 'ok', 5],
+    ['2026-12-30', 630, 'Freya Lindholm', 'massage', 'pr', 'ask', 2, 'Can I bring my daughter?', 40, 1400], ['2026-12-30', 540, 'Lena Fischer', 'follow', 'pr', 'ok', 8], ['2026-12-30', 660, 'Chloe Barnett', 'rehab', 'pr', 'ok', 5], ['2026-12-30', 780, 'Samir Haddad', 'follow', 'pr', 'off', 2], ['2026-12-30', 570, 'Gavin Pryce', 'follow', 'im', 'ok', 3], ['2026-12-30', 720, 'Noah Adeyemi', 'rehab', 'im', 'ok', 2],
+    ['2026-12-29', 540, 'Maya Lindqvist', 'follow', 'pr', 'ok', 9], ['2026-12-29', 645, 'Leo Tanaka', 'massage', 'pr', 'ok', 3], ['2026-12-30', 600, 'Owen Castellano', 'rehab', 'ma', 'ok', 3], ['2026-12-30', 810, 'Anneliese van der Meulen-Hartog', 'follow', 'ma', 'ok', 1], ['2026-12-31', 600, 'Lena Fischer', 'rehab', 'pr', 'ok', 8],
+    ['2026-12-31', 555, 'Kofi Mensah', 'follow', 'im', 'ask', 3, 'Sorry about today, the train did not run.', 12, 1428], ['2026-12-31', 600, 'Peter Halloran', 'rehab', 'im', 'ok', 1], ['2026-12-31', 660, 'Maya Lindqvist', 'massage', 'ma', 'ok', 10],
+    ['2027-01-05', 540, 'Owen Castellano', 'follow', 'ma', 'ok', 4], ['2027-01-05', 600, 'Isaac Bell', 'rehab', 'im', 'ok', 1], ['2027-01-06', 690, 'Beatrix Novak', 'massage', 'pr', 'ok', 3], ['2027-01-07', 840, 'Agnes Whitlock', 'follow', 'ma', 'ok', 1],
+    ['2026-12-23', 600, 'Yara Sorensen', 'follow', 'im', 'done', 5], ['2026-12-23', 660, 'Leo Tanaka', 'massage', 'ma', 'done', 2], ['2026-12-22', 540, 'Joanna Whitcombe', 'rehab', 'im', 'done', 10], ['2026-12-22', 870, 'Kofi Mensah', 'follow', 'ma', 'gone', 1], ['2026-12-21', 630, 'Freya Lindholm', 'first', 'pr', 'done', 1],
+  ].map(([d, a, who, sv, by, st, been, note = '', ago, left]) => ({ id: `b${++no}`, no, d, a, b: a + SERVICE[sv][1], who, sv, by, st, been, note, ago, left }));
+  const bk = (id) => BOOK.find((b) => b.id === id), what = (b) => SERVICE[b.sv][0];
+  const clash = (b, by = b.by, d = b.d, a = b.a, z = b.b) => BOOK.find((o) => o.id !== b.id && o.by === by && o.d === d && o.a < z && a < o.b && !['ask', 'off', 'gone'].includes(o.st));
+  /** The free stretches of one person's day, 8 am to 5 pm with lunch from 12:30 to 1. */
+  const OPEN = [480, 1020];
+  function gaps(by, d, skip) { const list = BOOK.filter((b) => b.by === by && b.d === d && b.id !== skip && !['ask', 'off', 'gone'].includes(b.st)).sort((x, y) => x.a - y.a), out = []; let t = OPEN[0]; for (const b of list) { if (b.a > t) out.push([t, b.a]); t = Math.max(t, b.b); } if (t < OPEN[1]) out.push([t, OPEN[1]]); return out; }
+  const wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h`), been = (b) => (b.been ? `${b.been} visit${b.been > 1 ? 's' : ''} before` : 'New customer');
+  const STATE = { ask: ['Needs an answer', '--warn'], ok: ['Confirmed', ''], here: ['Arrived', '--part'], with: ['In session', '--part'], done: ['Done', '--done'], gone: ['Did not come', '--stopped'], off: ['Cancelled', '--stopped'] };
+  const status = (b) => `<span class="ui-status${STATE[b.st][1] ? ` ui-status${STATE[b.st][1]}` : ''}">${STATE[b.st][0]}</span>`;
+  /** Start times that fit, on the half hour, for a person, a day and a length. */
+  const starts = (by, d, m, skip) => gaps(by, d, skip).flatMap(([a, b]) => { const o = []; for (let t = Math.ceil(a / 15) * 15; t + m <= b; t += 30) if (d !== TODAY || t > NOW) o.push(t); return o; });
+  const pick = (id, list, sel) => { $(id).innerHTML = Object.entries(list).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(Array.isArray(v) ? `${v[0]}, ${v[1]} min` : v)}</option>`).join(''); };
+  /** New booking, or a new time for an old one. */
+  function booking({ b, d = TODAY, by = 'im', a, max, done }) {
+    const dlg = $('#book'); $('#bk-h').textContent = b ? `Move ${b.who}` : 'New booking'; $('#bk-ok').textContent = b ? 'Move booking' : 'Book it'; $$('[data-new]', dlg).forEach((x) => { x.hidden = !!b; }); $('#bk-n').value = ''; $('#bk-e').hidden = $('#bk-te').hidden = true; $('#bk-n').removeAttribute('aria-invalid');
+    pick('#bk-s', Object.fromEntries(Object.entries(SERVICE).filter(([, v]) => !max || v[1] <= max)), b?.sv ?? 'follow'); pick('#bk-w', STAFF, b?.by ?? by); let t = a ?? b?.a;
+    const m = () => (b ? b.b - b.a : SERVICE[$('#bk-s').value][1]), date = () => $('#bk-db').uiValue;
+    const times = () => { const l = date() ? starts($('#bk-w').value, date(), m(), b?.id) : []; if (a !== undefined && date() === d && !l.includes(a) && !clash({ id: '' }, $('#bk-w').value, d, a, a + m())) l.push(a); l.sort((x, y) => x - y); $('#bk-t').innerHTML = l.length ? l.map((x) => `<label><input type="radio" name="bk-t" value="${x}"${x === t ? ' checked' : ''}><span>${at(x)}</span></label>`).join('') : `<p>Nothing free for ${len(m())}. Try another day or person.</p>`; };
+    dlg.oninput = dlg.onchange = null; for (const x of ['#bk-s', '#bk-w']) $(x).onchange = times; dlg.addEventListener('ui:change', times); $('#bk-t').onchange = (x) => { t = +x.target.value; $('#bk-te').hidden = true; }; $('#bk-n').oninput = () => { $('#bk-e').hidden = true; $('#bk-n').removeAttribute('aria-invalid'); };
+    $('form', dlg).onsubmit = (x) => { x.preventDefault(); const c = $('#bk-t input:checked'), n = $('#bk-n').value.trim(); if (!b && !n) { $('#bk-e').hidden = false; $('#bk-n').setAttribute('aria-invalid', 'true'); $('#bk-n').focus(); return; } if (!c) { $('#bk-te').hidden = false; $('#bk-t input')?.focus(); return; }
+      const v = { by: $('#bk-w').value, d: date(), a: +c.value, b: +c.value + m() }; ui.close('book'); done(b ? v : { ...v, id: `b${++no}`, no, who: n, sv: $('#bk-s').value, st: 'ok', been: BOOK.filter((y) => y.who === n).length, note: '' }); };
+    $('#bk-db').uiSet(b?.d ?? d); ui.open('book'); times(); (b ? $('#bk-t input:checked') ?? $('#bk-w') : $('#bk-n')).focus();
+  }
+  function ending({ b, title, text, reasons, button, done }) { $('#en-h').textContent = title; $('#en-p').textContent = text; pick('#en-r', Object.fromEntries(reasons.map((r) => [r, r]))); $('#en-m').value = ''; $('#en-ok').textContent = button; const dlg = $('#end'); dlg.onclose = () => { if (dlg.returnValue === 'yes') done($('#en-r').value); }; dlg.returnValue = ''; ui.open('end'); }
+  const s = ui.state, answered = []; let ready = s !== 'loading';
+  if (s === 'empty') BOOK = BOOK.filter((b) => b.st !== 'ask'); if (s === 'expired') bk(BOOK.find((b) => b.who === 'Daniel Okafor').id).left = -25;
+  const list = () => BOOK.filter((b) => b.st === 'ask').sort((x, y) => x.left - y.left), missed = (b) => BOOK.filter((o) => o.who === b.who && o.st === 'gone').length;
+  const instead = (b) => starts(b.by, b.d, b.b - b.a, b.id).sort((x, y) => Math.abs(x - b.a) - Math.abs(y - b.a)).slice(0, 3).sort((x, y) => x - y);
+  function card(b, i) {
+    const c = clash(b), m = missed(b), late = b.left <= 0, li = (icon, t, bad) => `<li class="${bad ? 'bad' : ''}">${ui.icon(icon)}<span>${t}</span></li>`, first = b.who.split(' ')[0];
+    return `<li class="q ${late ? 'is-late' : ''}" data-id="${b.id}"><div><h2>${esc(b.who)}</h2><p class="when">${near(b.d, true)}, ${span(b.a, b.b)}</p><p class="ui-muted">${what(b)}, ${ui.money(SERVICE[b.sv][2]).replace('.00', '')}<br>with ${STAFF[b.by]}</p></div>
+      <ul class="why">${c ? li('alert', `${STAFF[b.by].split(' ')[0]} has ${esc(c.who)} from ${span(c.a, c.b)}`, 1) : li('check', `${STAFF[b.by].split(' ')[0]} is free`)}${m ? li('alert', `Did not come ${m === 1 ? 'once' : m === 2 ? 'twice' : `${m} times`}`, 1) : ''}${li('user', been(b))}${b.note ? li('chat', `“${esc(b.note)}”`) : ''}</ul>
+      <div class="do"><p class="left ${b.left < 300 ? 'is-soon' : ''}">${late ? `Time ran out ${-b.left} min ago` : `${wait(b.left)} left to answer`}</p>${late ? `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-offer>Offer a time</button><button class="ui-btn ui-btn--ghost" data-hide>Dismiss</button>` : `<button class="ui-btn ${i || c ? '' : 'ui-btn--primary'}" data-yes>${c ? 'Accept anyway' : 'Accept'}</button><button class="ui-btn ui-btn--ghost" data-no>Decline</button>`}</div>
+      ${c && instead(b).length && !late ? `<div class="inst"><span>${STAFF[b.by].split(' ')[0]} is free at</span>${instead(b).map((t) => `<button class="ui-btn ui-btn--sm" data-at="${t}" aria-label="Offer ${first} ${at(t)}">${at(t)}</button>`).join('')}<span class="ui-muted">Press one to offer it to ${first}</span></div>` : ''}</li>`;
+  }
+  function draw(focus) {
+    const l = list(); $('#h').textContent = !ready ? 'Booking requests' : l.length ? `${l.length} booking request${l.length > 1 ? 's' : ''}` : 'No requests waiting'; $('#sub').textContent = !ready ? '' : l.length ? 'The one that runs out first is on top. Customers wait until you answer.' : 'New ones appear here. You also get an email.';
+    $('#rq').innerHTML = ready ? l.map(card).join('') : '<li class="q" aria-busy="true"><span class="ui-skel" style="width:70%"></span><span class="ui-skel"></span><span class="ui-skel"></span></li>'.repeat(3);
+    $('#ans').hidden = !answered.length; $('#done').innerHTML = answered.map(([b, t]) => `<li><time>${near(b.d)}, ${at(b.a)}</time><span>${esc(b.who)}</span><span>${t}</span></li>`).join('');
+    $('#next').innerHTML = BOOK.filter((b) => b.d === TODAY && b.a > NOW && ['ok', 'here'].includes(b.st)).sort((x, y) => x.a - y.a).slice(0, 4).map((b) => `<li><time>${span(b.a, b.b)}</time><span>${esc(b.who)} <span class="ui-muted">${what(b)}, ${STAFF[b.by].split(' ')[0]}</span></span>${status(b)}</li>`).join('');
+    if (focus) { ($('#rq [data-yes], #rq [data-offer]') ?? $('#h')).focus({ focusVisible: false }); ui.settle($('#rq')); }
+  }
+  function answer(b, v, word, text) { const was = { ...b }; Object.assign(b, v); const row = [b, word]; answered.unshift(row); draw(true); ui.toast(text, { ms: 10000, action: 'Undo', onAction() { Object.assign(b, was); answered.splice(answered.indexOf(row), 1); draw(); $(`[data-id="${b.id}"] .do .ui-btn`)?.focus(); } }); }
+  $('#rq').addEventListener('click', (e) => {
+    const x = e.target.closest('button'); if (!x) return; const b = bk(x.closest('[data-id]').dataset.id), first = b.who.split(' ')[0];
+    if (x.hasAttribute('data-yes')) answer(b, { st: 'ok' }, 'Accepted', `${b.who} accepted. ${first} is told in 10 seconds.`);
+    if (x.hasAttribute('data-hide')) answer(b, { st: 'off' }, 'Ran out', `${b.who} dismissed`);
+    if (x.dataset.at) { const a = +x.dataset.at; answer(b, { st: 'offer', a, b: a + b.b - b.a }, 'Offered', `${at(a)} offered to ${b.who}. It is held until tomorrow, 5 pm.`); }
+    if (x.hasAttribute('data-offer')) booking({ b, done: (v) => answer(b, { ...v, st: 'offer' }, 'Offered', `${near(v.d)}, ${at(v.a)} offered to ${b.who}`) }), $('#bk-h').textContent = `Offer ${b.who} a time`, $('#bk-ok').textContent = 'Send offer';
+    if (x.hasAttribute('data-no')) ending({ b, title: `Decline ${b.who}?`, text: `${what(b)}, ${near(b.d, true)}, ${at(b.a)}. ${first} gets the reason and a link to other times.`, reasons: ['That time is not possible', 'We are fully booked', 'This service is not right for you', 'Other'], button: 'Decline request', done: () => answer(b, { st: 'off' }, 'Declined', `${b.who} declined. ${first} is told in 10 seconds.`) });
+  });
+  draw(); if (!ready) setTimeout(() => { ready = true; draw(); }, 5000);
+}
+</script>
+</body>
+</html>

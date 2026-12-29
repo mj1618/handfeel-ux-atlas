@@ -3,7 +3,7 @@
 
 Click answers in the order you like them, or drag them. A number shows the place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding out what matters most: wishes, priorities, preferred days or places, three to seven answers

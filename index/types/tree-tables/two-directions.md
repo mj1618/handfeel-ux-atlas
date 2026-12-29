@@ -90,4 +90,5 @@ The dropdowns stand two by two. The table scrolls sideways beside a name column 
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 - [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 - [Decomposition tree](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.
+- Alternative to [Matrix table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
 - Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md): Press a name to split it further, or any figure to see the records behind it. The trail leads back.

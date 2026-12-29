@@ -86,6 +86,7 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 
 ## Tested by agents, not by people

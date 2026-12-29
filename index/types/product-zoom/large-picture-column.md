@@ -70,4 +70,5 @@ Name and price first, then the pictures from edge to edge. Price and Add to bask
 
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Grid of pictures](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md) in Product picture galleries: Large pictures in two columns; scroll to see them while price and button stay beside.
 - Alternative to [360-degree spin](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned on top of the list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .tools { display: flex; gap: 8px; align-items: center; } .tools .ui-control { flex: 1; max-width: 300px; min-width: 0; } .tools > .ui-btn { margin-left: auto; }
+  .sec { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .sec span { font-weight: 400; }
+  .rows li { padding-left: 4px; } .rows a { padding-left: 4px; }
+  #ptop:not(:empty) { margin-bottom: 24px; } .none { margin: 0; color: var(--text-muted); } .rows .dots { flex: none; }
+  @media (min-width: 768px) { .frame { height: 640px; } }
+  @media (max-width: 767px) { .rows a { gap: 8px; } .tools > .ui-btn { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#reports" data-go="reports">Reports</a></nav>
+      <div class="bar__end"><span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span></div></header>
+  <div class="body"><main class="pg" id="pg"></main></div>
+</div></div>
+<div class="ui-menu" id="sorts" popover aria-label="Sort"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" type="button" data-sort="name"><i data-ui-icon="check"></i><span>Name</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" type="button" data-sort="due"><i data-ui-icon="check"></i><span>Due date</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" type="button" data-sort="customer"><i data-ui-icon="check"></i><span>Customer</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="pm" popover aria-label="Pinned project"><button class="ui-menu__item" type="button" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" type="button" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item" type="button" data-do="off"><i data-ui-icon="pin"></i><span>Unpin</span></button></div>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+/* The mark changes one thing: where the row stands in its own list. Sorting and new rows go on below it. */
+let pins = ['rebrand', 'labels'], sort = 'name', q = '', target = ''; const MAX = 5, SORTS = { name: 'Name', due: 'Due date', customer: 'Customer' };
+const dueNo = (t) => { const [d, m] = t.end.split(' '); return ['Jan', 'Feb', 'Mar', 'Apr'].indexOf(m) * 40 + +d; };
+mark = (id, r) => { const on = pins.includes(id); return T[id].kind !== 'projects' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-pin="${id}" aria-pressed="${on}" aria-label="Pin ${esc(T[id].name)} on top" data-ui-tip="${on ? 'Unpin' : 'Pin on top'}"${r ? ' data-ui-tip-side="right"' : ''}>${icon('pin')}</button>`; };
+const row = (id) => { const t = T[id], on = pins.includes(id); return `<li data-id="${id}">${mark(id, true)}${link(id, `<span class="ui-two"><span>${q ? ui.mark(t.name, q) : esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${on ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm dots" type="button" data-ui-menu="pm" data-ui-align="end" data-of="${id}" aria-label="Order of ${esc(t.name)}">${icon('more', 'sm')}</button>` : ''}</li>`; };
+view = ((old) => (page) => (page !== 'projects' ? old(page) : `<div class="pg__h"><h1 tabindex="-1">Projects</h1></div><div class="tools"><div class="ui-control ui-control--sm">${icon('search')}<input class="ui-input" id="find" type="search" aria-label="Find a project" placeholder="Find a project" value="${esc(q)}"></div><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="sorts" data-ui-align="end"><span id="sort-t"></span>${icon('chevron-down', 'sm')}</button></div><div><div id="ptop"></div><div id="rest"></div></div>`))(view);
+function draw() {
+  if (app.page !== 'projects') return; const ok = (id) => ui.matches(`${T[id].name} ${T[id].fact}`, q), by = { name: (t) => t.name, due: dueNo, customer: (t) => t.fact }[sort];
+  const up = pins.filter(ok), rest = Object.keys(T).filter((id) => T[id].kind === 'projects' && !pins.includes(id) && ok(id)).sort((a, b) => (by(T[a]) < by(T[b]) ? -1 : 1));
+  $('#sort-t').textContent = `Sort: ${SORTS[sort]}`;
+  $('#ptop').innerHTML = up.length ? `<h2 class="sec">Pinned <span>Only you see these on top</span></h2><ul class="rows" id="pl">${up.map(row).join('')}</ul>` : '';
+  $('#rest').innerHTML = rest.length ? `${up.length ? `<h2 class="sec">Everything else</h2>` : ''}<ul class="rows">${rest.map(row).join('')}</ul>` : up.length ? '' : `<p class="none">No project with “${esc(q)}”.</p>`;
+  if ($('#pl') && !q) sortable($('#pl'), 'li', (ids) => { pins = ids; draw(); });
+}
+function pin(id) {
+  const i = pins.indexOf(id), row = !!$(`.rows [data-pin="${id}"]`);
+  if (i < 0 && pins.length >= MAX) { ui.toast(`${MAX} are pinned, and that is the limit. Unpin one first.`, { kind: 'warn' }); return; }
+  if (i < 0) pins.push(id); else pins.splice(i, 1);
+  if (app.page !== 'projects') { $('#pg .mk').setAttribute('aria-pressed', i < 0); } else { draw(); const b = $(`.rows [data-pin="${id}"]`); if (row) b?.focus({ preventScroll: true }); if (i < 0) b?.closest('li').classList.add('is-fresh'); }
+  ui.toast(i < 0 ? `${T[id].name} is pinned on top` : `${T[id].name} is back in the list`, { action: 'Undo', onAction: () => { if (i < 0) pins = pins.filter((x) => x !== id); else pins.splice(i, 0, id); if (app.page === 'projects') draw(); else $('#pg .mk')?.setAttribute('aria-pressed', i >= 0); } });
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'find') { q = e.target.value.trim(); draw(); } });
+document.addEventListener('click', (e) => {
+  const p = e.target.closest('[data-pin]'), s = e.target.closest('[data-sort]'), o = e.target.closest('[data-of]'), d = e.target.closest('[data-do]'); if (p) pin(p.dataset.pin);
+  if (s) { sort = s.dataset.sort; $$('[data-sort]').forEach((x) => x.setAttribute('aria-checked', x === s)); draw(); ui.say(`Sorted by ${SORTS[sort]}. Pinned projects stay on top.`); }
+  if (o) { target = o.dataset.of; $('[data-do=up]').setAttribute('aria-disabled', pins[0] === target); $('[data-do=down]').setAttribute('aria-disabled', pins.at(-1) === target); }
+  if (d && d.getAttribute('aria-disabled') !== 'true') { ui.hide($('#pm')); if (d.dataset.do === 'off') pin(target); else { shift(pins, target, d.dataset.do === 'up' ? -1 : 1); draw(); ui.say(`${T[target].name}, ${pins.indexOf(target) + 1} of ${pins.length}`); setTimeout(() => $(`[data-of="${target}"]`)?.focus(), 30); } }
+});
+document.addEventListener('went', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'none-pinned') pins = []; if (s === 'full') pins = ['rebrand', 'labels', 'welcome', 'signs', 'menus']; if (s === 'search') q = 'bakery'; go('projects', false); });
+</script>
+</body>
+</html>

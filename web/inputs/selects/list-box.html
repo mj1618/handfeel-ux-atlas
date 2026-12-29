@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .two { max-width: 840px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: start; } .two.is-one { max-width: 408px; grid-template-columns: minmax(0, 1fr); }
+  .two > section { min-width: 0; } .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .head > span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+  /* The box is a field that is always open: the same line as a text field, and the same ring when it has the focus. */
+  .box { position: relative; max-height: 316px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow-y: auto; outline: 0; }
+  .box:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .box[aria-invalid="true"] { border-color: var(--bad); }
+  .box .ui-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 7px 10px; border-radius: calc(var(--r-md) - 2px); }
+  .box .ui-option b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .box .ui-option small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .box .ui-option .why { color: var(--text); }
+  .box:not(.is-many) .ui-option[aria-selected="true"] { background: var(--primary); color: var(--on-primary); } .box:not(.is-many) .ui-option[aria-selected="true"] :is(small, .ui-option__end) { color: inherit; }
+  .box.is-many .ui-option { grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 0 10px; } .box.is-many .ui-option[aria-selected="true"] { background: var(--wash-accent); }
+  .tick { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-field); border-radius: var(--r-sm); background: var(--surface); } .tick .ui-icon { display: none; width: 14px; height: 14px; stroke-width: 2.4; }
+  .ui-option[aria-selected="true"] > .tick { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .ui-option[aria-selected="true"] > .tick .ui-icon { display: block; }
+  .box .ui-option.is-active { background-color: var(--wash-1); } .box:focus-visible .ui-option.is-active { box-shadow: inset 0 0 0 2px var(--accent); } .box:not(.is-many):focus-visible .ui-option.is-active[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3px var(--on-primary); }
+  .box .ui-listbox__label { background: var(--surface); } .box[aria-disabled="true"] { background: var(--surface-2); border-color: var(--line); } .box[aria-disabled="true"] .ui-option { cursor: default; color: var(--text-muted); } .box[aria-disabled="true"] .ui-option[aria-selected="true"] { background: var(--wash-3); color: var(--text); }
+  .under { display: flex; align-items: baseline; gap: 12px; min-height: 28px; } .under > p { flex: 1; min-width: 0; margin: 0; }
+  .trouble { padding: 16px; border: 1px solid var(--line-field); border-radius: var(--r-md); display: grid; gap: 12px; justify-items: start; } .trouble p { margin: 0; } .wait { padding: 14px 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); display: grid; gap: 22px; }
+  @media (pointer: coarse), (max-width: 640px) { .box .ui-option { min-height: 44px; padding-block: 11px; } }
+  @media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 28px; } .box { max-height: 344px; } }
+</style>
+</head>
+<body>
+<main class="two" id="main"></main>
+
+<script>
+/* The same shipping methods and countries as in the other options of this type. */
+const price = (n) => (n ? ui.money(n) : 'Free');
+const METHODS = [
+  { id: 'economy', name: 'Economy', note: 'Arrives 6 to 11 January', end: price(5.5) }, { id: 'standard', name: 'Standard', note: 'Arrives 2 to 5 January', end: price(9.95) }, { id: 'express', name: 'Express', note: 'Arrives Wednesday 30 December', end: price(14.95) },
+  { id: 'sameday', name: 'Same-day courier', off: 'Closed for today. Next one is tomorrow at 9 am.' }, { id: 'pickup', name: 'Pick up in store', note: 'Ready today from 3 pm', end: price(0) },
+];
+const flat = (names) => names.map((name) => ({ id: name.toLowerCase().replace(/\W+/g, '-'), name }));
+const COUNTRIES = [['Asia Pacific', flat(['Australia', 'Fiji', 'Japan', 'New Zealand', 'Singapore'])], ['Europe', flat(['France', 'Germany', 'Ireland', 'Spain', 'United Kingdom'])], ['North America', flat(['Canada', 'Mexico', 'United States'])]];
+const $ = (id) => document.getElementById(id), state = ui.state;
+
+function listBox({ id, label, cap, groups, many = false, chosen = [], hint = '', error = '', off = '', load = 'ready' }) {
+  const host = document.createElement('section'); $('main').append(host);
+  host.innerHTML = `${cap ? `<p class="cap">${cap}</p>` : ''}<div class="ui-field"><div class="head"><span class="ui-label" id="${id}-l">${label}</span><span class="ui-num" id="${id}-n"></span></div>
+    <div class="ui-listbox box${many ? ' is-many' : ''}" id="${id}" role="listbox" tabindex="0" aria-labelledby="${id}-l" aria-describedby="${id}-h"${many ? ' aria-multiselectable="true"' : ''}${off ? ' aria-disabled="true"' : ''}></div><div id="${id}-o" hidden></div>
+    <div class="under"><p id="${id}-h"></p>${many ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="${id}-c">Clear</button>` : ''}</div></div>`;
+  const box = $(id), set = new Set(chosen), all = groups.flatMap(([, l]) => l), opt = (o) => `<div class="ui-option" role="option" id="${id}-${o.id}" data-id="${o.id}"${o.off ? ' aria-disabled="true"' : ''}>${many ? `<span class="tick">${ui.icon('check')}</span>` : ''}<b>${ui.escape(o.name)}</b>${o.end ? `<span class="ui-option__end ui-num">${o.end}</span>` : ''}${o.off || o.note ? `<small${o.off ? ' class="why"' : ''}>${o.off ?? o.note}</small>` : ''}</div>`;
+  box.innerHTML = groups.map(([g, l], i) => (g ? `<div role="group" aria-labelledby="${id}-g${i}"><div class="ui-listbox__label" id="${id}-g${i}">${g}</div>${l.map(opt).join('')}</div>` : l.map(opt).join(''))).join('');
+  const opts = [...box.querySelectorAll('[role="option"]')], names = all.map((o) => o.name.toLowerCase());
+  let at = Math.max(0, all.findIndex((o) => set.has(o.id))), from = at, typed = '', timer;
+
+  // Only the marks change on a press. The rows stay, so the list never jumps and keeps its place.
+  function draw() {
+    opts.forEach((o, i) => { o.setAttribute('aria-selected', set.has(all[i].id)); });
+    const one = all.find((o) => set.has(o.id));
+    $(`${id}-n`).textContent = many ? `${set.size} of ${all.length} selected` : '';
+    const h = $(`${id}-h`); h.className = error ? 'ui-error' : 'ui-help'; h.innerHTML = error ? `${ui.icon('alert', 'sm')}<span>${error}</span>` : off || (many ? hint : one ? `${one.name}, ${one.end.toLowerCase()}` : hint); box.setAttribute('aria-invalid', !!error);
+    if (many) $(`${id}-c`).hidden = !set.size || !!off;
+    box.hidden = load !== 'ready'; const o = $(`${id}-o`); o.hidden = load === 'ready'; o.className = load === 'failed' ? 'trouble' : 'wait';
+    o.innerHTML = load === 'failed' ? '<p>We could not load the methods.</p><button class="ui-btn" type="button">Try again</button>' : load === 'busy' ? '<i class="ui-skel"></i>'.repeat(5) : ''; if (load !== 'ready') h.textContent = load === 'busy' ? 'Loading' : 'The order stays on Standard until you choose.';
+    o.querySelector('button')?.addEventListener('click', () => { load = 'busy'; draw(); ui.say('Loading'); setTimeout(() => { load = 'ready'; draw(); box.focus(); }, 900); });
+  }
+  function move(i, reveal = true) {
+    opts[at].classList.remove('is-active'); at = Math.max(0, Math.min(opts.length - 1, i)); const o = opts[at]; o.classList.add('is-active'); box.setAttribute('aria-activedescendant', o.id);
+    if (!reveal) return; const head = 34; if (o.offsetTop - head < box.scrollTop) box.scrollTop = at ? o.offsetTop - head : 0; else if (o.offsetTop + o.offsetHeight + 6 > box.scrollTop + box.clientHeight) box.scrollTop = o.offsetTop + o.offsetHeight + 6 - box.clientHeight;
+  }
+  const can = (i) => !off && !all[i].off;
+  const pick = (i) => { if (!can(i)) { if (all[i].off) ui.say(`${all[i].name} cannot be chosen. ${all[i].off}`); return; } error = ''; if (many) set.has(all[i].id) ? set.delete(all[i].id) : set.add(all[i].id); else { set.clear(); set.add(all[i].id); } draw(); };
+  const span = (a, b, on) => { for (let i = Math.min(a, b); i <= Math.max(a, b); i++) if (can(i)) on ? set.add(all[i].id) : set.delete(all[i].id); error = ''; draw(); };
+
+  box.addEventListener('focus', () => { if (box.matches(':focus-visible')) move(at); });
+  box.addEventListener('blur', () => opts[at].classList.remove('is-active'));
+  let anchorOn = true;
+  box.addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
+  box.addEventListener('click', (e) => {
+    const i = opts.indexOf(e.target.closest('[role="option"]')); if (i < 0 || off) return; box.focus({ preventScroll: true });
+    if (many && e.shiftKey) { move(i, false); span(from, i, anchorOn); } else { move(i, false); pick(i); from = i; anchorOn = set.has(all[i].id); }
+  });
+  box.addEventListener('keydown', (e) => {
+    const mod = e.metaKey || e.ctrlKey, to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + 6, PageUp: at - 6, Home: 0, End: opts.length - 1 }[e.key];
+    if (to !== undefined && !mod) {
+      e.preventDefault(); const was = at; move(to); if (at === was) return;
+      if (many && e.shiftKey) { if (!set.has(all[was].id) && can(was)) set.add(all[was].id); span(was, at, true); from = at; anchorOn = true; } else if (!many) pick(at);
+    } else if (e.key === ' ' && !typed) { e.preventDefault(); if (many && e.shiftKey) span(from, at, true); else { pick(at); from = at; anchorOn = set.has(all[at].id); } }
+    else if (many && mod && e.key.toLowerCase() === 'a') { e.preventDefault(); span(0, all.length - 1, all.some((o, i) => can(i) && !set.has(o.id))); }
+    else if (e.key.length === 1 && !mod && !e.altKey) { // letters jump to a name; the same letter again goes to the next one
+      e.preventDefault(); clearTimeout(timer); timer = setTimeout(() => { typed = ''; }, 700); typed += e.key.toLowerCase();
+      const same = [...typed].every((c) => c === typed[0]), find = same ? typed[0] : typed, start = same ? at + 1 : at, n = names.findIndex((_, k) => names[(start + k) % names.length].startsWith(find));
+      if (n >= 0) { move((start + n) % names.length); if (!many) pick(at); }
+    }
+  });
+  if (many) $(`${id}-c`).onclick = () => { const was = [...set]; set.clear(); draw(); box.focus({ focusVisible: false }); ui.toast(`${was.length} cleared`, { action: 'Undo', onAction() { was.forEach((x) => set.add(x)); draw(); } }); };
+  draw(); if (set.size) { const o = opts[at]; if (o.offsetTop + o.offsetHeight > box.clientHeight) box.scrollTop = o.offsetTop - 80; }
+  return box;
+}
+
+const single = { id: 'method', label: 'Shipping method', groups: [['', METHODS]] }, several = { id: 'countries', label: 'Ships to', groups: COUNTRIES, many: true };
+if (!state || state === 'default') {
+  listBox({ ...single, cap: 'Pick one', chosen: ['standard'] });
+  listBox({ ...several, cap: 'Pick several, in groups', chosen: ['australia', 'new-zealand', 'singapore'], hint: matchMedia('(pointer: coarse), (max-width: 640px)').matches ? 'Used in the shop and at checkout.' : 'Shift and click selects everything in between.' });
+} else {
+  $('main').classList.add('is-one');
+  if (state === 'nothing-chosen') listBox({ ...single, hint: 'Nothing is chosen in advance.' });
+  if (state === 'error') listBox({ ...single, error: 'Choose a shipping method' });
+  if (state === 'disabled') listBox({ ...single, chosen: ['standard'], off: 'This order has been sent' });
+  if (state === 'failed-to-load') listBox({ ...single, chosen: ['standard'], load: 'failed' });
+  if (state === 'all-chosen') listBox({ ...several, chosen: COUNTRIES.flatMap(([, l]) => l.map((o) => o.id)), hint: 'New countries are not added by themselves.' });
+}
+</script>
+</body>
+</html>

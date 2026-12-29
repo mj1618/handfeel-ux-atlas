@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; }
+  .tell { margin: 0 0 12px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tell b { color: var(--text); font-weight: var(--fw-medium); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .row .apart { margin-right: auto; }
+  .fit { width: 100%; } .less { width: 430px; max-width: 100%; }
+  .fit > .ui-btn-group { max-width: 100%; }
+  .stack { display: inline-flex; flex-direction: column; }
+  .stack > .ui-btn { border-radius: 0; } .stack > .ui-btn + .ui-btn { margin-top: -1px; } .stack > :is(:hover, :focus-visible) { z-index: 1; }
+  .stack > :first-child { border-radius: var(--r-md) var(--r-md) 0 0; } .stack > :last-child { border-radius: 0 0 var(--r-md) var(--r-md); }
+  .zoom { min-width: 68px; font-variant-numeric: tabular-nums; }
+  .step { display: flex; align-items: center; gap: 12px; } .step output { font-variant-numeric: tabular-nums; }
+  .ui-btn-group > .ui-btn[aria-disabled="true"] { color: var(--text-muted); }
+  @media (max-width: 860px) { .c4, .c5, .c7 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 760px) { .roomy { display: none; } }
+  @media (max-width: 640px) {
+    main { padding: 16px 16px 32px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } .c2, .c3 { grid-column: 1 / -1; }
+    .even { display: flex; } .even > .ui-btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .row > .ui-btn--primary { grid-column: 1 / -1; order: -1; } .row > .apart { grid-column: 1 / -1; order: 9; margin: 10px 0 0; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Button group</h1>
+<section class="cell c5"><h2>Joined strip: equal actions on one thing</h2>
+  <span class="ui-btn-group even" role="group" aria-label="Actions for INV-2046"><button class="ui-btn ui-btn--lg" data-say="Editing INV-2046">Edit</button><button class="ui-btn ui-btn--lg" data-say="INV-2046 duplicated as INV-2047">Duplicate</button><button class="ui-btn ui-btn--lg" data-say="Downloading INV-2046.pdf">Download</button></span></section>
+<section class="cell c7"><h2>Spaced row: one main action</h2>
+  <div class="row" role="group" aria-label="Finish INV-2046"><button class="ui-btn ui-btn--lg ui-btn--danger-quiet apart" data-say="Draft deleted" data-undo>Delete</button><button class="ui-btn ui-btn--lg ui-btn--ghost" data-say="Preview opened">Preview</button><button class="ui-btn ui-btn--lg" data-say="Draft saved">Save draft</button><button class="ui-btn ui-btn--lg ui-btn--primary" data-say="Invoice sent">Send invoice</button></div></section>
+
+<section class="cell c12 roomy"><h2>Room for all six</h2><div class="fit" data-fit></div></section>
+<section class="cell c12"><h2>Less room: the last ones go behind More</h2><div class="fit less" data-fit></div></section>
+
+<section class="cell c4"><h2>Two directions</h2><div class="step"><span class="ui-btn-group" role="group" aria-label="Move between invoices"><button class="ui-btn ui-btn--lg ui-btn--icon" id="prev" aria-label="Previous invoice"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" id="next" aria-label="Next invoice"><i data-ui-icon="chevron-right"></i></button></span><output id="where"></output></div></section>
+<section class="cell c3"><h2>Less, now, more</h2><span class="ui-btn-group" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--lg ui-btn--icon" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--lg zoom" id="zoom">100%</button><button class="ui-btn ui-btn--lg ui-btn--icon" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></span></section>
+<section class="cell c3"><h2>Icons, each with a tooltip</h2><span class="ui-btn-group" role="group" aria-label="INV-2046"><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-tip="Print" data-say="Printing INV-2046"><i data-ui-icon="printer"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-tip="Download" data-say="Downloading INV-2046.pdf"><i data-ui-icon="download"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-tip="Copy link" data-say="Link copied"><i data-ui-icon="link"></i></button></span></section>
+<section class="cell c2"><h2>Upright</h2><span class="stack" role="group" aria-label="Order of this line"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Move line up" data-say="Line moved up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Move line down" data-say="Line moved down"><i data-ui-icon="arrow-down"></i></button></span></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) ui.toast(b.dataset.say, 'undo' in b.dataset ? { action: 'Undo', onAction: () => ui.toast('Draft is back') } : {}); });
+
+/* What does not fit goes behind More, from the end. The order never changes, and delete is always in the menu. */
+const ACTIONS = [['Edit', 'edit', 'Editing INV-2046'], ['Duplicate', 'copy', 'INV-2046 duplicated as INV-2047'], ['Download', 'download', 'Downloading INV-2046.pdf'], ['Print', 'printer', 'Printing INV-2046'], ['Copy link', 'link', 'Link copied'], ['Archive', 'archive', 'INV-2046 archived']];
+document.querySelectorAll('[data-fit]').forEach((box, n) => {
+  const id = `more${n}`;
+  box.innerHTML = `<span class="ui-btn-group" role="toolbar" aria-label="All actions for INV-2046">${ACTIONS.map(([w, i, s]) => `<button class="ui-btn ui-btn--lg" data-act data-say="${s}"><i data-ui-icon="${i}"></i>${w}</button>`).join('')}<button class="ui-btn ui-btn--lg" data-ui-menu="${id}" data-ui-align="end">More<i data-ui-icon="chevron-down sm"></i></button></span>
+    <div class="ui-menu ui-menu--sheet" id="${id}" popover>${ACTIONS.map(([w, i, s]) => `<button class="ui-menu__item" data-say="${s}"><i data-ui-icon="${i}"></i><span>${w}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-say="Draft deleted" data-undo><i data-ui-icon="trash"></i><span>Delete draft</span></button></div>`;
+  const bar = box.firstElementChild, menu = box.lastElementChild, acts = [...bar.querySelectorAll('[data-act]')], more = bar.lastElementChild, items = [...menu.querySelectorAll('.ui-menu__item')], sep = menu.querySelector('.ui-menu__sep');
+  let sizes;
+  const fit = () => {
+    const had = document.activeElement; acts.forEach((b) => { b.hidden = false; });
+    sizes = acts.map((b) => b.getBoundingClientRect().width - 1); let room = box.clientWidth - more.getBoundingClientRect().width, shown = 0;
+    while (shown < acts.length && room - sizes[shown] >= 0) room -= sizes[shown++];
+    acts.forEach((b, i) => { b.hidden = i >= shown; items[i].hidden = i < shown; }); sep.hidden = shown === acts.length;
+    if (acts.includes(had) && had.hidden) more.focus(); rove();
+  };
+  /* One stop for Tab, arrows inside */
+  const live = () => [...acts, more].filter((b) => !b.hidden);
+  const rove = (to) => { const l = live(), at = to || l.find((b) => b.tabIndex === 0 && b.dataset.at) || l[0]; for (const b of [...acts, more]) { b.tabIndex = b === at ? 0 : -1; if (b === at) b.dataset.at = '1'; else delete b.dataset.at; } };
+  bar.addEventListener('focusin', (e) => rove(e.target.closest('button')));
+  bar.addEventListener('keydown', (e) => {
+    const l = live(), i = l.indexOf(e.target.closest('button')), to = { ArrowRight: l[(i + 1) % l.length], ArrowLeft: l[(i - 1 + l.length) % l.length], Home: l[0], End: l.at(-1) }[e.key];
+    if (to && i >= 0) { e.preventDefault(); to.focus(); }
+  });
+  let w = 0; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; fit(); } }).observe(box);
+  addEventListener('load', fit); document.fonts?.ready.then(fit); // icons and letters have their width only now
+});
+
+/* An end is reached: the button stays where it is, keeps the focus and does nothing */
+const off = (b, is) => { if (is) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); };
+let at = 1; const go = (d) => { const to = Math.min(28, Math.max(1, at + d)); if (d && to === at) return; at = to; $('where').textContent = `${at} of 28`; off($('prev'), at === 1); off($('next'), at === 28); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1); go(0);
+const Z = [50, 75, 100, 125, 150, 200]; let z = 2; const zoom = (to) => { if (to < 0 || to >= Z.length) return; z = to; $('zoom').textContent = `${Z[z]}%`; $('zoom').setAttribute('aria-label', `${Z[z]}%, back to 100%`); off($('out'), !z); off($('in'), z === Z.length - 1); };
+$('out').onclick = () => { zoom(z - 1); ui.say(`${Z[z]}%`); }; $('in').onclick = () => { zoom(z + 1); ui.say(`${Z[z]}%`); }; $('zoom').onclick = () => { zoom(2); ui.say('100%'); }; zoom(2);
+document.addEventListener('ui:state', () => { if (ui.state === 'more-open') setTimeout(() => document.querySelector('.less [data-ui-menu]').click(), 120); });
+</script>
+</body>
+</html>

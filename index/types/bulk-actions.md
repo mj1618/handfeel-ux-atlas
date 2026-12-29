@@ -4,12 +4,13 @@
 Change many records at once, without changing the wrong ones.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve, paste to select, select by list of IDs.
+6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve, paste to select, select by list of IDs, select all that match, select all results, select all pages, select across pages, select all rows in all pages.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people tick rows in a table and do one simple thing to them: **Bulk action bar** (`bar-over-the-list`). It costs no room until it is needed, and one press does it. Build this first.
+- If people tick rows in a table and do one simple thing to them: **Bulk action bar with select all** (`bar-over-the-list`). It costs no room until it is needed, and one press does it. Build this first.
+- If they tick the page but mean all that match the search, on every page: **Bulk action bar with select all** (`bar-over-the-list`). With the page ticked, the bar offers "Select all 41 that match". The question before a large change then repeats the number.
 - If they change two or more facts, or move dates and prices by an amount: **Bulk edit form** (`change-many-at-once`). A bar can hold one change per press. A form can hold several, and shows old and new before saving.
 - If rows in one selection are often in different states: draft, sent, paid: **Bulk action with exceptions** (`some-cannot`). The bar says "Ship 6 of 10" before the press, and the dialog names the four and why.
 - If somebody sends the numbers of the records to change, in an email or a spreadsheet: **Paste a list to select rows** (`paste-a-list`). Forty pasted numbers become ticked rows in one press, and those that do not exist are named. By search it is one round per number.
@@ -20,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Starts with | Best for | Before it runs you see | When some cannot | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Bulk action bar | Ticking rows | One simple change | The count | Told afterwards | Good: bar at the bottom | Medium: select across pages |
+| Bulk action bar with select all | Ticking rows | One simple change | The count | Told afterwards | Good: bar at the bottom | Medium: select across pages |
 | Bulk edit form | Ticking rows, then Edit | Several changes together | Old and new values | That field stays, with a reason | Works, but long | High: mixed values, preview |
 | Bulk action with exceptions | Ticking rows | Rules that depend on status | What goes, what stays, why | Named before, some fixed there | Good: exceptions first | Medium: rules per action |
 | Paste a list to select rows | Pasting numbers | Lists sent by somebody else | Found, not found, near matches | Missing named, statuses told afterwards | Works: pasting is fiddly | Medium: reading messy text |
@@ -29,9 +30,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Bulk action bar (`bar-over-the-list`)
+### 1. Bulk action bar with select all (`bar-over-the-list`)
 
-Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. Take data-tables/tick-and-act when you still have to choose the whole table; this one when you have a list and only add the bar, its rules for large selections and its progress. In the test: Tick, press, done. The count and the actions sit where the eye already is, and no row ever moves.
+Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. Take data-tables/tick-and-act when you still have to choose the whole table; this one when you have a list and only add the bar, its rules for large selections and its progress. In the test: Tick, press, done. The count and the actions sit where the eye already is, and no row ever moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html)
 
 ### 2. Bulk edit form (`change-many-at-once`)
@@ -76,8 +77,8 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Ticking some rows and doing one simple thing: **Bulk action bar**. One press for the ticked orders and one to put them back. The bulk edit form needed three for one change. Build this first.
-- Best for Everything in a long list, across pages: **Bulk action bar**. All 230 orders took four presses, with a count, Stop, and an Undo that stays until Done. The bulk edit form could not reach them at all.
+- Best for Ticking some rows and doing one simple thing: **Bulk action bar with select all**. One press for the ticked orders and one to put them back. The bulk edit form needed three for one change. Build this first.
+- Best for Everything in a long list, across pages: **Bulk action bar with select all**. All 230 orders took four presses, with a count, Stop, and an Undo that stays until Done. The bulk edit form could not reach them at all.
 - Best for Changing several fields, or moving dates by some days: **Bulk edit form**. The only one that shows old and new values for each record before saving. Undo brings the typed changes back, so one wrong number is quickly corrected.
 - Best for Selections where some records are not allowed: **Bulk action with exceptions**. One press, with the reasons on the screen before it, and a missing postcode filled in on the spot. In the plain bar the same took five presses, and the reason came afterwards.
 - Best for Numbers that somebody sent in an email or a spreadsheet: **Paste a list to select rows**. 40 pasted numbers became 37 ticked orders with one press, the other three named. In an extra try with five numbers it took three presses and a paste, the bulk action bar 11 presses. Use it next to the bar, not in its place.
@@ -93,7 +94,7 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Bulk action bar | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| Bulk action bar with select all | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
 | Bulk edit form | 4/5 | 2.6 | 4/5 | 5.4 | 4/5 | 2.6 | 4/5 | 4.8 | 0 |
 | Bulk action with exceptions | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.4 | 0 |
 | Paste a list to select rows | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |

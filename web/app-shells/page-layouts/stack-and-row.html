@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack and row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); }
+  .set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-6); } .set > span:first-child { display: flex; align-items: center; gap: var(--sp-3); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); } .two { grid-column: span 2; }
+  figure { margin: 0; min-width: 0; display: grid; grid-template-rows: auto 1fr; gap: var(--sp-2); } figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } figcaption b { color: var(--text); font-weight: var(--fw-strong); }
+  .box { min-width: 0; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); align-content: start; }
+  /* the two layouts: one gap, set on the parent */
+  .stack { display: flex; flex-direction: column; gap: var(--g); min-width: 0; } .row { display: flex; align-items: center; gap: var(--g); min-width: 0; } .wrap { flex-wrap: wrap; } .ends { justify-content: space-between; } .grow { flex: 1; min-width: 0; }
+  .lines > * + * { border-top: 1px solid var(--line); padding-top: var(--g); }
+  .parts { gap: calc(var(--g) * 3); } .switch { flex-wrap: wrap; } .switch > * { flex: 1 1 200px; }
+  .box p, .box h3 { margin: 0; overflow-wrap: anywhere; } .box h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .gap { position: absolute; z-index: 5; pointer-events: none; display: grid; place-items: center; background: color-mix(in oklab, var(--accent) 24%, transparent); color: var(--text); font-size: 12px; line-height: 12px; font-variant-numeric: tabular-nums; }
+  .gap b { padding: 1px 3px; border-radius: 3px; background: var(--surface); font-weight: var(--fw-medium); }
+  @media (max-width: 859px) { .tiles { grid-template-columns: minmax(0, 1fr); } .two { grid-column: auto; } .demo { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="set"><span><span id="gl">Space between</span><span class="ui-segment" role="group" aria-labelledby="gl" id="gap"><button aria-pressed="false" data-value="4">4</button><button aria-pressed="false" data-value="8">8</button><button aria-pressed="true" data-value="12">12</button><button aria-pressed="false" data-value="16">16</button><button aria-pressed="false" data-value="24">24</button></span></span>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="space"><span>Show the space</span></label></div>
+  <div class="tiles" id="tiles">
+    <figure><figcaption><b>Stack.</b> Down, one gap</figcaption><div class="box stack" data-gaps><div class="ui-field"><label class="ui-label" for="a">Customer</label><input class="ui-input" id="a" value="Harbour Bakery"></div><div class="ui-field"><label class="ui-label" for="b">Reference</label><input class="ui-input" id="b" value="PO-7731"></div><button class="ui-btn">Save</button></div></figure>
+    <figure><figcaption><b>Stack with lines.</b> Same gap on both sides</figcaption><div class="box stack lines"><p>Copy paper, A4, carton of 5 reams</p><p>Ballpoint pens, blue, box of 50</p><p>Shelf labels, 40 x 60 mm</p><p>Packing tape, clear, 36 rolls</p></div></figure>
+    <figure><figcaption><b>Stack in a stack.</b> Three times the gap between groups</figcaption><div class="box stack parts" data-gaps><div class="stack" data-gaps><h3>Delivery</h3><p>18 Wharf Road, Newcastle</p></div><div class="stack" data-gaps><h3>Payment</h3><p>On account, due 27 January</p></div></div></figure>
+    <figure><figcaption><b>Row.</b> Across, centred on one line</figcaption><div class="box"><div class="row" data-gaps><span class="ui-avatar ui-avatar--2">PR</span><span>Priya Raghunathan</span><span class="ui-badge">Buyer</span></div></div></figure>
+    <figure class="two"><figcaption><b>Row, pushed to both ends.</b> The first part takes what is left</figcaption><div class="box"><div class="row ends" data-gaps><div class="grow"><h3>Order #4182</h3><p class="ui-muted ui-truncate" id="long">Harbour Bakery, five products</p></div><button class="ui-btn">Print</button><button class="ui-btn">Pack</button></div></div></figure>
+    <figure><figcaption><b>Row that wraps.</b> Same gap down and across</figcaption><div class="box"><div class="row wrap" data-gaps><span class="ui-token">Bakery</span><span class="ui-token">Trade price</span><span class="ui-token">Side door</span><span class="ui-token">Newcastle</span><span class="ui-token">Monthly invoice</span></div></div></figure>
+    <figure class="two"><figcaption><b>Row that becomes a stack.</b> When a part would get under 200 px</figcaption><div class="box"><div class="row switch" data-gaps><div class="ui-field"><label class="ui-label" for="c">First name</label><input class="ui-input" id="c" value="Priya"></div><div class="ui-field"><label class="ui-label" for="d">Last name</label><input class="ui-input" id="d" value="Raghunathan"></div></div></div></figure>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // Show the space: colour the gap between neighbours and write its size on it
+  const paint = () => {
+    document.querySelectorAll('.gap').forEach((g) => g.remove()); if (!$('space').checked) return;
+    const add = (x, y, w, h, n) => { if (w < 1 || h < 1) return; const g = document.createElement('div'); g.className = 'gap'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = `left:${x + scrollX}px;top:${y + scrollY}px;width:${w}px;height:${h}px`; if (n >= 12 && w >= 20) g.innerHTML = `<b>${Math.round(n)}</b>`; document.body.append(g); };
+    document.querySelectorAll('[data-gaps]').forEach((p) => { const box = p.getBoundingClientRect(), cs = getComputedStyle(p), l = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), w = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let bottom = 0;
+      const r = [...p.children].map((c) => c.getBoundingClientRect());
+      r.forEach((b, i) => { const a = r[i - 1]; if (!a) return; bottom = Math.max(bottom, a.bottom); if (b.left >= a.right - 1) { const t = Math.min(a.top, b.top), e = Math.max(a.bottom, b.bottom); add(a.right, t, b.left - a.right, e - t, b.left - a.right); } else add(l, bottom, w, b.top - bottom, b.top - bottom); }); });
+    document.querySelectorAll('.lines > * + *').forEach((c) => { const b = c.getBoundingClientRect(), g = parseFloat(getComputedStyle(c).paddingTop); add(b.left, b.top - g, b.width, g, g); add(b.left, b.top + 1, b.width, g, g); });
+  };
+  const setGap = (g) => { $('tiles').style.setProperty('--g', `${g}px`); paint(); };
+  $('gap').addEventListener('ui:change', (ev) => setGap(ev.detail.value));
+  $('space').addEventListener('change', paint); addEventListener('resize', paint);
+  if (ui.state === 'space-shown') $('space').checked = true;
+  if (ui.state === 'long-names') { $('long').textContent = 'The Royal Australasian Society of Occupational Hygienists, thirty-one products for four different offices'; document.querySelector('.row > span:nth-child(2)').textContent = 'Anneliese Featherstonehaugh-Raghunathan'; }
+  setGap(12); addEventListener('load', paint);
+</script>
+</body>
+</html>

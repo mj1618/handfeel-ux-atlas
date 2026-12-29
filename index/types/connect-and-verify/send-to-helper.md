@@ -3,7 +3,7 @@
 
 Send a link that shows only these steps. You both see which ones are done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and office staff whose domain, website or system is looked after by somebody else.
@@ -85,3 +85,4 @@ The preview is behind a switch: “What you see” and “What they will see”.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - Alternative to [Automatic DNS setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
+- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.

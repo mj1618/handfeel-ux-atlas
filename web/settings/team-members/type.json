@@ -3,7 +3,7 @@
   "name": "Team members and invitations",
   "section": "settings",
   "job": "See who has access, let people in, and take access away cleanly.",
-  "summary": "A members table, a page per member, bulk invites, invite links, offboarding and directory groups.",
+  "summary": "A members table, bulk invites, pending invitations, requests to join, user groups, offboarding and more.",
   "usefulness": 78,
   "aka": [
     "user management",
@@ -21,7 +21,19 @@
     "add user",
     "remove user",
     "invite people",
-    "team management"
+    "team management",
+    "pending invites",
+    "resend invitation",
+    "revoke invitation",
+    "invitation status",
+    "approve members",
+    "join requests",
+    "access requests",
+    "member approval",
+    "user groups",
+    "teams",
+    "group permissions",
+    "dynamic groups"
   ],
   "tags": [
     "roles",
@@ -30,7 +42,9 @@
     "pending",
     "last owner",
     "guests",
-    "domains"
+    "domains",
+    "requests",
+    "groups"
   ],
   "decide": [
     {
@@ -44,14 +58,29 @@
       "because": "One role in a table row cannot say that. A page per person can, and it answers \"what may she do here?\" at a glance."
     },
     {
+      "if": "Whole teams need the same access, and people change teams",
+      "use": "user-groups",
+      "because": "You set the access once per team, and a rule keeps the list of people right."
+    },
+    {
       "if": "Ten or more people start together",
       "use": "invite-many",
       "because": "One paste replaces ten forms. Mistakes, repeats and the cost show before anything is sent."
     },
     {
+      "if": "You invite in waves, and many invitations are never answered",
+      "use": "pending-invites",
+      "because": "It shows who has not come, whether the email arrived and when the link ends, with the remedy in the row."
+    },
+    {
       "if": "You do not have the addresses, or the group is large and open",
       "use": "link-or-domain",
       "because": "People let themselves in, so a wrongly typed address does not matter. Give the lowest role and set an end."
+    },
+    {
+      "if": "People can ask to come in, and somebody has to check them first",
+      "use": "approve-new-members",
+      "because": "Who they are, how they came and what seat they cost stand beside Accept and Decline."
     },
     {
       "if": "Members own customers, orders or connections, and one of them leaves",
@@ -82,14 +111,6 @@
         "Too few roles for the need",
         "Good: rows become cards"
       ],
-      "member-page": [
-        "One person in full",
-        "Access that differs by place",
-        "One, or copied from another",
-        "On Save",
-        "Slow for a whole team",
-        "Good: list, then page"
-      ],
       "invite-many": [
         "A pasted list",
         "Starting a team",
@@ -98,13 +119,29 @@
         "Wrong role for many",
         "Works, pasting is harder"
       ],
-      "link-or-domain": [
-        "A rule, not persons",
-        "Open or unknown groups",
-        "Any number",
-        "When they join",
-        "Link reaches the wrong people",
-        "Good: copy and share"
+      "pending-invites": [
+        "Invitations nobody accepted yet",
+        "Getting the last people in",
+        "One, or several ticked",
+        "At once; cancelling has undo",
+        "Pestering people with repeats",
+        "Good: three buttons per card"
+      ],
+      "member-page": [
+        "One person in full",
+        "Access that differs by place",
+        "One, or copied from another",
+        "On Save",
+        "Slow for a whole team",
+        "Good: list, then page"
+      ],
+      "user-groups": [
+        "A team and its access",
+        "Same access for a team",
+        "A whole team",
+        "People at once, access on Save",
+        "Overlapping groups are hard to trace",
+        "Good: list, then group"
       ],
       "someone-is-leaving": [
         "One person who leaves",
@@ -113,6 +150,22 @@
         "Now or on a date",
         "Too long for a guest",
         "Good: one long page"
+      ],
+      "approve-new-members": [
+        "People who asked to join",
+        "Checking who comes in",
+        "One by one, colleagues together",
+        "On Accept, with undo",
+        "Requests wait, nobody looks",
+        "Good: made for a phone"
+      ],
+      "link-or-domain": [
+        "A rule, not persons",
+        "Open or unknown groups",
+        "Any number",
+        "When they join",
+        "Link reaches the wrong people",
+        "Good: copy and share"
       ],
       "directory-groups": [
         "Groups, not single persons",
@@ -128,12 +181,10 @@
     "Names of the roles, and how many there are",
     "Avatars or none, and which columns: team, joined on, sign-in method",
     "A filter for role, or tabs for members, invited and suspended",
-    "Invited people in the same table, or in a tab of their own when there are many",
     "Tick boxes to change or remove several people (see bulk-actions)",
     "CSV upload next to the paste box, with a sample file",
     "A short personal message in the invitation",
-    "A QR code for the invite link, for a poster or a meeting room",
-    "Groups, so that a role is given to a team rather than to each person"
+    "A QR code for the invite link, for a poster or a meeting room"
   ],
   "pitfalls": [
     "Letting the last owner leave or lose the role. Block it, and say to make somebody else an owner first.",
@@ -148,7 +199,10 @@
     "Allowing a public mail domain such as gmail.com to join by itself.",
     "Reading a pasted \"Name <address>\" list wrongly, so that names count as people and the price is wrong.",
     "Searching a field that is not shown. \"tom\" then finds everybody in \"customer service\".",
-    "Letting an admin make owners, or remove one. Only an owner may do that."
+    "Letting an admin make owners, or remove one. Only an owner may do that.",
+    "Moving a row away the moment somebody presses Send again. It should stay where it is and say that it was sent.",
+    "Accepting somebody by name alone. Show the address, how they came and whether the name is already in the team.",
+    "A remove button on a person who is in a group by rule: the rule puts them back."
   ],
   "usedIn": [
     "settings-pages",
@@ -166,7 +220,8 @@
     "sign-up",
     "avatars",
     "billing-pages",
-    "extra-checks"
+    "extra-checks",
+    "approvals"
   ],
   "sources": [
     {
@@ -265,6 +320,46 @@
       "publisher": "Microsoft Entra",
       "product": "Microsoft Entra",
       "howUsed": "Above a set number of removals the sync pauses until an admin allows them. Basis for the held state in directory-groups.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Canceling or editing an invitation to join your organization",
+      "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/canceling-or-editing-an-invitation-to-join-your-organization",
+      "publisher": "GitHub",
+      "howUsed": "A list of open invitations of its own with filters, and a menu on each to edit or cancel it before it is accepted. Basis for pending-invites.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Moderate users",
+      "url": "https://docs.gitlab.com/administration/moderate_users/",
+      "publisher": "GitLab",
+      "howUsed": "People who sign up wait in a pending state, cannot sign in and use no seat until an administrator approves them, and see a message that says so. Basis for approve-new-members.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Create groups",
+      "url": "https://support.atlassian.com/user-management/docs/create-groups/",
+      "publisher": "Atlassian",
+      "howUsed": "Access to an app is given to a group instead of to each person. Basis for user-groups.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Create or edit a dynamic membership group",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-create-rule",
+      "publisher": "Microsoft",
+      "howUsed": "Membership by a rule on a property of the person: people come and go when the property changes. Basis for the rule in user-groups.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Create a user group",
+      "url": "https://slack.com/help/articles/212906697-Create-a-user-group",
+      "publisher": "Slack",
+      "howUsed": "A group is made by hand from members, and joins all its channels at once. Informed the groups picked by hand.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -520,6 +615,120 @@
       ]
     },
     {
+      "id": "pending-invites",
+      "name": "Pending invitations list",
+      "usefulness": 66,
+      "idea": "Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.",
+      "bestFor": "Teams that invite in waves, pay per seat, or see invitations get lost in spam filters.",
+      "avoidWhen": "There are never more than three open invitations. Then a group on top of the members table is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Undelivered and expired invitations come first, with the button that solves them",
+          "A link to paste in a chat helps when email does not arrive",
+          "Several people get a reminder in one go",
+          "Shows which open invitations hold a paid seat"
+        ],
+        "costs": [
+          "One more page beside the members",
+          "\"Link opened\" needs its own tracking, and the mail server must report bounces",
+          "It is easy to send too many reminders"
+        ]
+      },
+      "seenIn": [
+        "GitHub",
+        "Slack",
+        "Vercel"
+      ],
+      "spec": {
+        "anatomy": [
+          "Breadcrumb back to Members, title \"Pending invitations\", \"Invite people\" as the one filled button",
+          "One line: how long a link works, and how many seats are in use, open invitations included",
+          "Filter with counts: All, Need a hand (not delivered or expired), Waiting. Search by email or by who invited",
+          "Row: tick box; email with \"Invited by ...\" below; role; sent when, with \"Link opened\" or \"Not opened yet\" below; link works until",
+          "Three actions as words in the row: Send again, Copy link, Cancel",
+          "Black bar above the table while rows are ticked: Send again, Cancel invitations"
+        ],
+        "flow": [
+          "Open the page. What needs a hand is on top",
+          "Not delivered: \"Fix address\" opens a small form with the likely correct address already in it. Send",
+          "Expired: \"Send again\" gives the link 7 new days, or \"New link\" copies a fresh one without an email",
+          "Waiting: \"Send again\" sends the same link and starts the 7 days again. The button turns into \"Sent\"",
+          "\"Copy link\" copies the personal link, to paste in a chat",
+          "\"Cancel\" takes the row away at once and offers Undo",
+          "When somebody accepts, the row leaves this page and stands in the members table"
+        ],
+        "behaviour": [
+          "Sorted when the page opens: not delivered, expired, then the link that ends first. A row that was just answered stays in its place",
+          "\"Send again\" works once per visit for each person, so that nobody is written to twice by accident",
+          "A link is personal: it works only for that address",
+          "A cancelled link stops at once. Undo within 10 seconds brings the same link back",
+          "An open invitation for a paid role holds a seat. An expired one does not, and sending it again takes the seat back. Above the plan, the line on top gives the price",
+          "Sending to several leaves out addresses that do not exist, and says how many",
+          "A new invitation is refused for a member, and for an address that is already in the list",
+          "The last day is written as \"Tomorrow, 29 Dec\" in the warning colour. Other dates are plain"
+        ],
+        "states": [
+          "Default: eight invitations, one not delivered, two expired",
+          "Selected: three rows ticked, bar above the table",
+          "Fix address: the form with the suggested address",
+          "Many: 120 invitations after a bulk invite",
+          "Empty: \"Nobody is waiting\", with \"Invite people\"",
+          "No match for a search or filter: \"Show all\"",
+          "No permission: everything can be read, no tick boxes or buttons, and who can help"
+        ],
+        "keyboard": [
+          "/: search",
+          "Tab: tick box, then the three actions of each row",
+          "Space on a tick box; Shift and a press on a second one takes all between",
+          "Escape: close the form",
+          "After Cancel the focus is on Cancel of the next row"
+        ],
+        "phone": "Each row becomes a card: email, inviter, role, sent, end, and the three actions side by side below, 44 px high. The filter takes the full width. \"Copy link\" may open the share sheet.",
+        "a11y": [
+          "A real table with a caption and headings",
+          "Every button carries the address in its name: \"Send again to emma.larkin@...\"",
+          "State is a word with a mark, never only a colour",
+          "What was sent, copied or cancelled is announced"
+        ],
+        "copy": [
+          "\"Send again\", not \"Resend invite\"",
+          "\"Not delivered\" with the reason: \"No such address\"",
+          "\"Link works until 2 Jan\", a date and not \"expires in 5d\"",
+          "\"Invitation cancelled. The link no longer works.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same cards. Copy link opens the share sheet, so the link goes straight into a chat."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A weekly note to the one who invited: \"3 people have not joined yet\", with one button to send again."
+        }
+      ],
+      "alternatives": [
+        "list-with-roles",
+        "invite-many",
+        "sign-up/by-invitation"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "fix-address",
+        "many",
+        "empty",
+        "no-permission"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
       "id": "member-page",
       "name": "Member page with access by location",
       "usefulness": 61,
@@ -638,6 +847,119 @@
       ]
     },
     {
+      "id": "user-groups",
+      "name": "User groups",
+      "usefulness": 58,
+      "idea": "Choose a group, set what its members may do, and see who is in by hand or by a rule.",
+      "bestFor": "Teams of about 20 people and more, where whole departments share the same access.",
+      "avoidWhen": "Three or four roles cover everybody. Groups then only add a second place to look.",
+      "tradeoffs": {
+        "gains": [
+          "Access is set once per team, not once per person",
+          "A rule lets new colleagues in and takes people out who change team",
+          "The effect is counted before you save: \"6 may do less\""
+        ],
+        "costs": [
+          "To know what one person may do you have to look at all their groups",
+          "A wrong rule changes access for many",
+          "Groups pile up: somebody has to delete old ones"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Entra ID",
+        "Atlassian",
+        "Slack"
+      ],
+      "spec": {
+        "anatomy": [
+          "Left: all groups with how people get in (\"Team is Warehouse, and 1 by hand\") and the number of people. \"New group\" on top",
+          "Right: name, number of people split into by rule and by hand, a menu with Delete group",
+          "\"What this group may do\": one row per area with No access, View or Edit",
+          "\"Who is in it\": the rule as a sentence with a list, \"In by rule: team is Warehouse\"",
+          "A field to add somebody by hand",
+          "The people: name, job, which other groups they are in. At the right \"By rule\", or a Remove button for those added by hand",
+          "A bar at the bottom while something is not saved: number of changes, who is affected, Discard, Save"
+        ],
+        "flow": [
+          "Choose a group at the left",
+          "Change an access level or the rule. The bar counts who joins, leaves, may do more or less",
+          "Save. It counts at once, with Undo",
+          "Add a person by name, or remove one: that works at once, with Undo",
+          "New group: name, and whether you pick the people or a team decides. It opens with no access, and the focus is where the next step is"
+        ],
+        "behaviour": [
+          "Somebody in several groups gets the most that any of them gives. The count takes that into account: who keeps a right through another group is not counted",
+          "People and access are saved differently on purpose: one person at once, access for all only on Save",
+          "Who is in by the rule cannot be removed here. Change their team, or the rule",
+          "People added by hand stay when the rule changes",
+          "While a rule is not saved, the list already shows the new people with \"Joins on Save\"",
+          "A new group gives no access until you set it",
+          "Leaving a group with changes drops them, and a message offers to go back",
+          "Deleting asks first and says how many people lose what the group gives. Nobody is removed from the team",
+          "Two groups cannot have the same name",
+          "Groups in the order they were made, people by name"
+        ],
+        "states": [
+          "Default: Warehouse, five people by rule and one by hand",
+          "Changed: two levels changed, bar at the bottom",
+          "Picked by hand: a group across teams, without a rule",
+          "New group: no access and nobody in it",
+          "No groups: one sentence on what they are for, and \"New group\"",
+          "No permission: levels as words, no buttons"
+        ],
+        "keyboard": [
+          "Tab: groups, then levels, rule, add field, Remove buttons",
+          "Up and Down in a list of levels",
+          "Type in the add field, Down, Enter: add the person. The field is empty again for the next one",
+          "Escape: close menus and the form"
+        ],
+        "phone": "First the list of groups, then the group as its own page with \"Groups\" on top to go back. Levels stay at the right of their area. The bar puts its two buttons below the text.",
+        "a11y": [
+          "The groups are a navigation list, the open one is marked as current",
+          "Each level list is named after its area and described by what it was before",
+          "The effect in the bar is a status message",
+          "\"Remove Luca Moretti\", not only \"Remove\""
+        ],
+        "copy": [
+          "The rule as a sentence: \"In by rule: team is Warehouse\"",
+          "\"By rule\" and \"by hand\", not \"dynamic\" and \"assigned\"",
+          "\"4 people join, 5 people leave\"",
+          "\"Was: View\" under a changed level"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List, then group. Good for adding one person, less for setting up access."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same two columns."
+        }
+      ],
+      "alternatives": [
+        "directory-groups",
+        "member-page",
+        "permissions/access-levels-by-area",
+        "permissions/ready-roles"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "picked-by-hand",
+        "new-group",
+        "no-groups",
+        "no-permission"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
       "id": "someone-is-leaving",
       "name": "Offboard a member",
       "usefulness": 56,
@@ -748,6 +1070,121 @@
         "accounting",
         "support",
         "commerce"
+      ]
+    },
+    {
+      "id": "approve-new-members",
+      "name": "Approve new members",
+      "usefulness": 54,
+      "idea": "People who asked to join, each with who they are, a role to give, and Accept or Decline.",
+      "bestFor": "Teams that let people ask to come in: by company email, by an invite link, or because a colleague asked for them.",
+      "avoidWhen": "Only admins invite people. Nobody asks then, and the page stays empty.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody gets in, and no seat is paid for, before an admin has looked",
+          "What helps to decide stands in one place: message, address, how they came",
+          "The admin gives the role at the moment of accepting",
+          "Strangers and second accounts are marked"
+        ],
+        "costs": [
+          "People wait until an admin has time",
+          "An admin must know the person, or ask around",
+          "Needs a page for the one who waits, and emails to both sides"
+        ]
+      },
+      "seenIn": [
+        "GitLab",
+        "Slack"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title \"Requests to join\", one line that nobody gets in before you accept, and the seats in use",
+          "\"5 people are waiting\" with one button for all who have a company address: \"Accept the 3 from larkfield.example\"",
+          "Per person: avatar, name, when; email; their message in quotes; one line on how they came",
+          "That line is in the warning colour for an address outside the company, or a name that is already a member",
+          "At the right: the role as a list, below it what it costs, then Accept and Decline",
+          "\"Answered\" below: the last 30 days with who decided"
+        ],
+        "flow": [
+          "A request comes by email and as a number on Members. Open the page",
+          "Read who it is and how they came",
+          "Leave the suggested role or choose another. The line below says whether it uses a free seat or costs extra",
+          "Accept: the person moves to Answered, gets an email with a link to sign in, and the focus goes to the next request",
+          "Decline: the person moves to Answered and has no access",
+          "Both offer Undo for 10 seconds"
+        ],
+        "behaviour": [
+          "Newest request first",
+          "Suggested role: Member for a company address, Viewer for anybody else. An admin never comes as a suggestion",
+          "The button for several takes only people with a company address, each with the role shown. It is there from two people on",
+          "While somebody waits they cannot see anything and use no seat",
+          "When all seats are taken the line says \"One more seat: $14 a month from today.\" Accepting still works",
+          "A name that is already in the team is marked with the address of the member, because it is often the same person with a private address",
+          "A declined person may ask again. The email of the answer goes out after the time for Undo",
+          "After an answer the next request does not take a press for half a second, so a double press cannot accept two people"
+        ],
+        "states": [
+          "Default: five requests, one from outside, one with a name that exists",
+          "Seats full: the price stands under every paid role",
+          "Empty: when requests come, and \"Change who can ask\"",
+          "Their side: what the person who asked sees: who can answer, what happens next, \"Take the request back\"",
+          "No permission: everything can be read, without role and buttons"
+        ],
+        "keyboard": [
+          "Tab: the button for several, then role, Accept, Decline of each person",
+          "Up and Down in the role list",
+          "After an answer the focus is on the name of the next person"
+        ],
+        "phone": "One column. Role, Accept and Decline stand below the message at full width, 44 px high. A push message opens the request.",
+        "a11y": [
+          "A list; each person is a heading",
+          "Buttons carry the name: \"Accept Emma Larkin\"",
+          "The role list is described by its cost line",
+          "The answer is announced, with Undo"
+        ],
+        "copy": [
+          "\"Accept\" and \"Decline\"",
+          "How they came as a fact: \"Signed up with your company email\"",
+          "A warning says what is odd, not what to do: \"Not a Larkfield address\"",
+          "To the one who waits: name the people who can answer"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A push message with the name and the address. Opening it shows the request with the role and both buttons."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One request per email, with Accept as the suggested role and a link to the page for anything else."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Name, address and two buttons, only for people with a company address."
+        }
+      ],
+      "alternatives": [
+        "link-or-domain",
+        "approvals/approvals-inbox",
+        "share-dialogs/ask-to-get-in",
+        "sign-up/steps-with-approval"
+      ],
+      "states": [
+        "default",
+        "seats-full",
+        "empty",
+        "their-side",
+        "no-permission"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any",
+        "education",
+        "content"
       ]
     },
     {

@@ -82,7 +82,7 @@ The table becomes a list without heads. A button "Sort and filter: 3 on" opens a
 ## Also consider
 
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - Alternative to [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 

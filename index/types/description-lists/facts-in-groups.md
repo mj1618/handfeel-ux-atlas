@@ -92,9 +92,9 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 - [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
 - Alternative to [Heading and space, no card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
-- Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md): Edit turns one section into a form, with Save and Cancel for that section.
-- Alternative to [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
 
 ## Tested by agents, not by people
 

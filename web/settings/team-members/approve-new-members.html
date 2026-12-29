@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve new members</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul { margin: 0; }
+.page { max-width: 920px; width: 100%; margin-inline: auto; }
+.reqs { list-style: none; padding: 0; border-top: 1px solid var(--line-press); }
+.req { display: grid; grid-template-columns: 40px minmax(0, 1fr) 264px; gap: 4px 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.req h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .req h3:focus { outline: 0; } .req h3 small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; margin-left: 6px; }
+.req .mail { color: var(--text-muted); overflow-wrap: anywhere; }
+.req .said { margin-top: 8px; text-wrap: pretty; max-width: 56ch; }
+.fact { display: flex; gap: 8px; margin-top: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .fact .ui-icon { margin-top: 2px; flex: none; } .fact.warn { color: var(--warn); }
+.do { display: grid; gap: 10px; align-content: start; } .do .ui-row > .ui-btn { flex: 1; } .do .ui-help { margin-top: 4px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; } .top h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top h2:focus { outline: 0; }
+.old .ui-list { border-top: 1px solid var(--line); margin-top: 8px; } .old .ui-list__row { min-height: 56px; } .old b { font-weight: var(--fw-medium); }
+.their { max-width: 480px; margin: 8vh auto 0; display: grid; gap: 20px; } .their h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); } .their .ui-btn { justify-self: start; }
+@media (max-width: 720px) { .req { grid-template-columns: 40px minmax(0, 1fr); } .do { grid-column: 1 / -1; margin-top: 10px; } .top .ui-btn { width: 100%; } .req h3 small { display: block; margin: 0; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .old .ui-two > small { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="admin">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#members">Members</a></li><li aria-current="page">Requests to join</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Requests to join</h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can answer. Ask Isobel Tan or Marcus Webb.</p></div></div>
+  <section id="open"><div class="top"><h2 id="n" tabindex="-1"></h2><button class="ui-btn" id="all"></button></div><ul class="reqs" id="list"></ul></section>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>Nobody is waiting</h3><p>When somebody with a larkfield.example address signs up, or opens the invite link, the request comes here and to your email.</p><div class="ui-empty__actions"><a class="ui-btn" href="#link" data-to="Invite link and company email">Change who can ask</a></div></div>
+  <section class="old" id="old"><div class="ui-heading"><h2>Answered</h2><span class="ui-small ui-muted">Last 30 days</span></div><ul class="ui-list ui-list--flush" id="done"></ul></section>
+</main>
+<main class="ui-page page" id="asker" hidden><div class="their"><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span><div class="ui-stack ui-stack--sm"><h1 id="as-t">Your request is with the admins</h1><p class="ui-muted" id="as-p">Isobel Tan, Marcus Webb and 2 others can let you in to Larkfield Supplies. We write to emma.larkin@larkfield.example when one of them has answered.</p></div>
+  <ol class="ui-timeline"><li class="is-done"><span>You asked to join</span><time>20 minutes ago</time></li><li class="is-now"><b>An admin answers</b><time>Usually within a day</time></li><li class="is-next"><span>You sign in and start</span></li></ol>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" id="take">Take the request back</button></div></div></main>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+const REQ = [
+  { name: 'Emma Larkin', mail: `emma.larkin@${DOMAIN}`, when: '20 minutes ago', role: 'member', said: 'I start in the Geelong warehouse on Monday. Dylan is my manager.', how: 'Signed up with your company email' },
+  { name: 'Theo Vandermeer', mail: `theo.vandermeer@${DOMAIN}`, when: '1 hour ago', role: 'member', said: 'Covering for Hannah in customer service until March.', how: 'Signed up with your company email' },
+  { name: 'Nina Kowalski', mail: `nina.kowalski@${DOMAIN}`, when: 'yesterday', role: 'member', said: 'Nina takes over the wholesale customers from me in January.', how: 'Grace Whitlock asked for her', by: true },
+  { name: 'Priyanka Venkataraman-Oakes', mail: 'priyanka@oakes-bookkeeping.example', when: '3 days ago', role: 'viewer', said: 'I prepare the quarterly tax return with Amira and need the reports.', how: 'Opened the invite link. Not a Larkfield address', out: true },
+  { name: 'Tom Abara', mail: 'tom.abara@mailbox.example', when: '5 days ago', role: 'viewer', said: '', how: 'Somebody with this name is already a member, as tom.abara@larkfield.example', out: true },
+];
+const DONE = [{ name: 'Holly Marsh', yes: true, role: 'viewer', by: 'you', when: 'yesterday' }, { name: 'Rafael Ortega', yes: true, role: 'member', by: 'Marcus Webb', when: '22 Dec' }, { name: 'Lena Ferrow', yes: false, by: 'Priya Raghunathan', when: '19 Dec' }];
+let open, done, used, canEdit;
+function start() {
+  const st = ui.state; canEdit = st !== 'no-permission'; used = st === 'seats-full' ? SEATS : 22;
+  open = st === 'empty' ? [] : REQ.map((r, i) => ({ ...r, id: i })); done = DONE.map((d) => ({ ...d }));
+  $('admin').hidden = st === 'their-side'; $('asker').hidden = st !== 'their-side'; draw();
+}
+const ours = () => open.filter((r) => !r.out);
+function seatLine(r) { return r.role === 'viewer' ? 'Free. Looks, but changes nothing.' : used < SEATS ? `Uses 1 of ${many(SEATS - used, 'free seat')}.` : `One more seat: $${SEAT_PRICE} a month from today.`; }
+function draw() {
+  const o = ours(); $('lead').textContent = `Nobody gets in before you accept. ${used} of ${SEATS} seats are in use, viewers are free.`; $('locked').hidden = canEdit;
+  $('open').hidden = !open.length; $('empty').hidden = open.length > 0; $('n').textContent = many(open.length, 'person is waiting', 'people are waiting');
+  $('all').hidden = !canEdit || o.length < 2; $('all').textContent = `Accept the ${o.length} from ${DOMAIN}`;
+  $('list').innerHTML = open.map((r) => `<li class="req" data-id="${r.id}">${avatar(r.name, 'lg')}<div><h3 tabindex="-1">${esc(r.name)}<small>${r.when}</small></h3><p class="mail">${esc(r.mail)}</p>${r.said ? `<p class="said">“${esc(r.said)}”</p>` : '<p class="said ui-muted">No message</p>'}<p class="fact${r.out ? ' warn' : ''}">${ui.icon(r.out ? 'alert' : r.by ? 'user' : 'mail', 'sm')}<span>${esc(r.how)}</span></p></div>
+    ${canEdit ? `<div class="do"><div class="ui-field"><label class="ui-label" for="r${r.id}">Role</label><span class="ui-select"><select id="r${r.id}" aria-describedby="h${r.id}">${['viewer', 'member', 'admin'].map((k) => `<option value="${k}"${k === r.role ? ' selected' : ''}>${ROLES[k].name}</option>`).join('')}</select></span><p class="ui-help" id="h${r.id}">${seatLine(r)}</p></div><div class="ui-row"><button class="ui-btn" data-yes aria-label="Accept ${esc(r.name)}"><i data-ui-icon="check"></i>Accept</button><button class="ui-btn ui-btn--ghost" data-no aria-label="Decline ${esc(r.name)}">Decline</button></div></div>` : ''}</li>`).join('');
+  $('done').innerHTML = done.map((d) => `<li><div class="ui-list__row">${avatar(d.name)}<span class="ui-two"><b>${esc(d.name)}</b><small>${d.yes ? 'Accepted' : 'Declined'} by ${d.by}, ${d.when}</small></span><span class="ui-list__end"><span class="ui-muted">${d.yes ? ROLES[d.role].name : 'Not in'}</span></span></div></li>`).join('');
+}
+function answer(rs, yes) {
+  const was = [open, done, used], at = open.indexOf(rs[0]);
+  open = open.filter((r) => !rs.includes(r)); done = [...rs.map((r) => ({ name: r.name, yes, role: r.role, by: 'you', when: 'just now' })), ...done]; if (yes) used += rs.filter((r) => r.role !== 'viewer').length; draw();
+  const next = document.querySelectorAll('.req h3')[Math.min(at, open.length - 1)]; (next ?? $('empty').querySelector('a')).focus({ preventScroll: true }); ui.settle($('list'));
+  const r = rs[0], role = r.role === 'admin' ? 'an admin' : `a ${r.role}`;
+  ui.toast(rs.length > 1 ? `${rs.length} people are in. They get an email with a link to sign in.` : yes ? `${r.name} is in, as ${role}. They get an email with a link to sign in.` : `${r.name} was declined and has no access.`, { action: 'Undo', ms: 10000, onAction() { [open, done, used] = was; draw(); (document.querySelector(`.req[data-id="${r.id}"] h3`))?.focus({ preventScroll: true }); } });
+}
+$('list').addEventListener('click', (e) => { const y = e.target.closest('[data-yes]'), n = e.target.closest('[data-no]'); if (y || n) answer([open.find((r) => r.id === +e.target.closest('.req').dataset.id)], !!y); });
+$('list').addEventListener('change', (e) => { const r = open.find((x) => x.id === +e.target.closest('.req').dataset.id); r.role = e.target.value; $(`h${r.id}`).textContent = seatLine(r); });
+$('all').onclick = () => answer(ours(), true);
+$('take').onclick = () => { $('as-t').textContent = 'You took your request back'; $('as-p').textContent = 'The admins no longer see it. You can ask again at any time.'; document.querySelector('#asker ol').hidden = true; $('take').hidden = true; $('as-t').tabIndex = -1; $('as-t').focus(); };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast(`This opens ${a.dataset.to ?? 'the members page'}`, { kind: 'info' }); } });
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

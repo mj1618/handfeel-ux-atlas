@@ -3,7 +3,7 @@
 
 Type while it works to change what comes next, or stop it and keep what is done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Work of one minute or more, in steps whose results are useful one by one
@@ -90,7 +90,9 @@ The box stays at the bottom while the list scrolls. Stop keeps its place at the 
 - [Agent step log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 - Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [Model picker](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 
 ## Tested by agents, not by people
 

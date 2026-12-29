@@ -92,8 +92,8 @@ Each row stacks: day, hour, name, fact, with the price at the right. Slots stay 
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
 - Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- Alternative to [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md) in Booking pages and time slots: Pick a two-hour window for a visit or delivery, with the price of each one.
-- Alternative to [Cart with a need-by date](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/by-arrival-day.md) in Shopping carts: Say when you need it. The cart shows what comes too late and what fixes it.
+- Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
+- Alternative to [Delivery date by postcode](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/arrival-for-my-postcode.md) in Stock and delivery date messages: Type a postcode once and see the day and price of each way of delivery.
 
 ## Tested by agents, not by people
 

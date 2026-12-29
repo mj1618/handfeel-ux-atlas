@@ -3,7 +3,7 @@
 
 Text and picture side by side, one feature per row, changing sides.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Two or three features that decide the purchase and are easier to show than to describe
@@ -78,7 +78,8 @@ One column under 860 px: text first, then its picture, in every row. 20 px betwe
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
-- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Long text sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- Alternative to [Featured item](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
 
 ## Tested by agents, not by people
 

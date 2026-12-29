@@ -3,7 +3,7 @@
 
 Type your work email and sign in on your company’s own page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products sold to companies that manage access themselves.
@@ -81,6 +81,7 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - phone: The company's app does the check and hands back.
 - kiosk: A staff card on the reader instead of an address.
 - desktop: On a work computer the system account answers, so the page can be skipped.
+- Equivalent to [Single sign-on setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/single-sign-on-setup.md) in Connecting and verifying domains, banks and email: Swap values with your sign-in provider, test with your own account, then switch it on.
 
 ## Also consider
 

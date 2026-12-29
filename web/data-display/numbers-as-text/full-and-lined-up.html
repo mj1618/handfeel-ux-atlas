@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full numbers, lined up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .set { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin-bottom: 12px; }
+  .set > div { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .set .ui-select { width: 190px; }
+  .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .forms b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .forms small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .ui-table .is-num { font-variant-numeric: tabular-nums; }
+  .ui-table td.is-num.is-none { color: var(--text-muted); }
+  .pad { visibility: hidden; }
+  @media (max-width: 640px) { .ui-table :is(th, td) { padding-inline: 4px; } .margin { display: none; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="December by sales channel">
+    <div class="head" style="margin:0"><h2>Sales in December</h2></div>
+    <div class="set">
+      <div><span id="lm">Minus</span><span class="ui-segment" role="group" aria-labelledby="lm" id="minus"><button data-value="sign" aria-pressed="true">−1,250.00</button><button data-value="brackets" aria-pressed="false">(1,250.00)</button></span></div>
+      <div><span id="lz">Zero</span><span class="ui-segment" role="group" aria-labelledby="lz" id="zero"><button data-value="zero" aria-pressed="true">0.00</button><button data-value="dash" aria-pressed="false">Dash</button></span></div>
+      <div><label for="lang">Written as in</label><span class="ui-select"><select id="lang"></select></span></div>
+    </div>
+    <div class="ui-tablewrap"><table class="ui-table" id="t"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num">Orders</th><th scope="col" class="is-num" id="ch">Sales, AUD</th><th scope="col" class="is-num margin">Margin</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    <p class="note" id="note"></p>
+  </section>
+  <section aria-label="Kinds of number"><h3 class="cap">Kinds of number</h3><div class="forms" id="forms"></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+const LANGS = [['en-AU', 'Australia, UK, US'], ['de-DE', 'Germany'], ['fr-FR', 'France'], ['de-CH', 'Switzerland'], ['en-IN', 'India']];
+const TELL = { 'en-AU': 'Comma between thousands, point before the cents.', 'de-DE': 'Point between thousands, comma before the cents.', 'fr-FR': 'Narrow space between thousands, comma before the cents.', 'de-CH': 'Apostrophe between thousands, point before the cents.', 'en-IN': 'Groups of two above the thousands: lakh and crore.' };
+let minus = ui.state === 'brackets-and-dash' ? 'brackets' : 'sign', zero = ui.state === 'brackets-and-dash' ? 'dash' : 'zero', lang = ui.state === 'german' ? 'de-DE' : 'en-AU';
+$('lang').innerHTML = LANGS.map(([v, n]) => '<option value="' + v + '">' + n + '</option>').join('');
+const plain = (n, places) => new Intl.NumberFormat(lang, { minimumFractionDigits: places, maximumFractionDigits: places }).format(Math.abs(n));
+// One place writes every number: sign, digits, and the room that keeps the last digits in line
+function write(n, places, end = '') {
+  if (n == null) return zero === 'dash' ? 'n/a' : '<span aria-hidden="true">–</span><span class="ui-sr">no figure</span>';
+  if (n === 0 && zero === 'dash') return '<span aria-hidden="true">-</span><span class="ui-sr">zero</span>' + (minus === 'brackets' ? '<span class="pad" aria-hidden="true">)</span>' : '');
+  const t = plain(n, places) + end;
+  if (minus === 'brackets') return n < 0 ? '<span aria-hidden="true">(' + t + ')</span><span class="ui-sr">minus ' + t + '</span>' : t + '<span class="pad" aria-hidden="true">)</span>';
+  return (n < 0 ? '−' : '') + t;
+}
+const td = (n, places, end, more = '') => '<td class="is-num' + (n == null ? ' is-none' : '') + more + '" data-raw="' + (n ?? '') + '">' + write(n, places, end) + '</td>';
+function draw() {
+  $('tb').innerHTML = ROWS.map((r) => '<tr><td>' + r.name + '</td>' + td(r.orders, 0) + td(r.sales, 2) + td(r.margin, 1, ' %', ' margin').replace(/ %/g, lang === 'en-AU' || lang === 'en-IN' || lang === 'de-CH' ? '%' : '\u00a0%') + '</tr>').join('');
+  $('tf').innerHTML = '<tr><td>Total</td>' + td(sum('orders'), 0) + td(sum('sales'), 2) + '<td class="margin"></td></tr>';
+  document.querySelectorAll('#minus button').forEach((b) => { b.textContent = b.dataset.value === 'sign' ? '−' + plain(1250, 2) : '(' + plain(1250, 2) + ')'; b.setAttribute('aria-pressed', b.dataset.value === minus); });
+  document.querySelectorAll('#zero button').forEach((b) => { if (b.dataset.value === 'zero') b.textContent = plain(0, 2); b.setAttribute('aria-pressed', b.dataset.value === zero); });
+  $('lang').value = lang;
+  $('note').textContent = TELL[lang] + (zero === 'dash' ? ' A dash is zero, so a missing figure is written n/a.' : ' A dash means there is no figure, which is not the same as zero.');
+  const cash = (n, c, l = lang) => new Intl.NumberFormat(l, { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(n).replace('-', '−'), pct = (n) => new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(n);
+  $('forms').innerHTML = [[plain(8412, 0), 'Whole number'], [cash(4218.6, 'AUD'), 'Money, always with cents'], [minus === 'sign' ? cash(-1250, 'AUD') : '(' + cash(1250, 'AUD') + ')', minus === 'sign' ? 'Minus, sign before the $' : 'Minus, in brackets'], [zero === 'dash' ? '-' : cash(0, 'AUD'), 'Zero'], [zero === 'dash' ? 'n/a' : '–', 'No figure'], [pct(0.412), 'Percent, one decimal'], [plain(2.5, 1) + '\u00a0kg', 'With a unit'], ['INV-2046', 'A reference, never grouped']].map(([n, t]) => '<div><b>' + n + '</b><small>' + t + '</small></div>').join('');
+}
+$('minus').addEventListener('ui:change', (e) => { minus = e.detail.value; draw(); });
+$('zero').addEventListener('ui:change', (e) => { zero = e.detail.value; draw(); });
+$('lang').addEventListener('change', () => { lang = $('lang').value; draw(); });
+// A copied figure is a plain number, so that a spreadsheet can count with it
+$('t').addEventListener('copy', (e) => { const s = getSelection(), n = (x) => (x.nodeType === 1 ? x : x.parentElement).closest('td'), a = n(s.anchorNode), b = n(s.focusNode); if (a && a === b && a.dataset.raw) { e.preventDefault(); e.clipboardData.setData('text/plain', a.dataset.raw); ui.toast('Copied ' + a.dataset.raw); } });
+draw();
+</script>
+</body>
+</html>

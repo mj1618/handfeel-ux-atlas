@@ -91,6 +91,7 @@ One to three pictures in a row, 4 px apart, and no slider. A Select button turns
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
 
 ## Tested by agents, not by people
 

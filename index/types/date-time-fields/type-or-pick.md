@@ -3,7 +3,7 @@
 
 A text field you can type a date into, with a button that opens a calendar.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every date in a business form: due, invoice, start and delivery dates.
@@ -94,7 +94,7 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
 - Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- Alternative to [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
 ## Tested by agents, not by people
 

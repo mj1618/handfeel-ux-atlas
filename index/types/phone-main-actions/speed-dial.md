@@ -74,6 +74,7 @@ This is the phone form. On its side, with little height, the actions open to the
 - desktop: A New button in the header that opens a short menu. See [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - phone: A sheet with the same list, for more than six. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: The same, or a menu under a New button.
+- Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
 
 ## Also consider
 

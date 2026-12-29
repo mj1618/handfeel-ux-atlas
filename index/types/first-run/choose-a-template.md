@@ -91,6 +91,7 @@ One card per row, “Start empty” as a flat row on top. The inside fills the s
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
 - [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
+- Alternative to [Duplicate a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/duplicate-workspace.md) in Create a workspace or company account: Tick what to take from an existing workspace; its records stay behind.
 - Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
 
 ## Tested by agents, not by people

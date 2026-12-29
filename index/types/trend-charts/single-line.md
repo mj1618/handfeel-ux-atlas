@@ -3,7 +3,7 @@
 
 One line over time. Point at it, or use the arrow keys, to read a value.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance.
@@ -85,8 +85,8 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 - Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 - Alternative to [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
-- Alternative to [Calendar heat map](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots and histograms: Every day of the year is a small square, in columns of weeks, darker for more.
 
 ## Tested by agents, not by people
 

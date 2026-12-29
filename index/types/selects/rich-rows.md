@@ -3,7 +3,7 @@
 
 Each option shows a second line, a price, or why it is unavailable.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: 5 to 15 options that differ in price, time, size or availability
@@ -100,8 +100,9 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
-- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges: The badge is a menu button: press it and pick the next status.
+- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
 - Alternative to [Inline select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
+- Alternative to [List box](https://mj1618.github.io/handfeel-ui-library/index/types/selects/list-box.md): The list is always open in a box of fixed height; pick one row, or tick several.
 
 ## Tested by agents, not by people
 

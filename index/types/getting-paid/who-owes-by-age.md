@@ -3,7 +3,7 @@
 
 One row per customer, one column per age of the debt. Press a figure to see its invoices.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: The weekly look at money, and the report a bookkeeper or a bank asks for.
@@ -87,9 +87,9 @@ The five ages stand two by two. Each customer is a card: name, oldest debt, tota
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
 - [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/owed-by-age.md) in Bills, receipts and expense claims: The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
 - Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
 - Alternative to [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
-- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
 ## Tested by agents, not by people
 

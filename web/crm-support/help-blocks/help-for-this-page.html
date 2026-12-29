@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help for this page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 100vh; }
+  .left { padding: var(--sp-8) var(--sp-8) var(--sp-12); } .left > div { max-width: 600px; margin: 0 auto; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); } h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .ui-tabs { margin-bottom: var(--sp-6); }
+  #side { width: 380px; border-left: 1px solid var(--line); background: var(--surface); } #side[hidden] { display: none; }
+  .panel { padding: var(--sp-6); position: sticky; top: 0; max-height: 100vh; overflow: auto; } .ptop { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 40px; } .ptop h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: none; }
+  .panel > p { color: var(--text-muted); }
+  .qs { margin-top: var(--sp-4); border-top: 1px solid var(--line); } .qs details { border-bottom: 1px solid var(--line); } .qs summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px; padding: var(--sp-3) 0; font-weight: var(--fw-medium); cursor: pointer; list-style: none; } .qs summary::-webkit-details-marker { display: none; } .qs summary .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .qs details[open] summary .ui-icon { rotate: 180deg; } .qs summary:hover { color: var(--accent); }
+  .a { padding-bottom: var(--sp-4); display: grid; gap: var(--sp-3); }
+  .slip { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-13); line-height: 22px; } .slip mark { padding: 1px 4px; border-radius: var(--r-sm); }
+  .ok { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .ask { margin-top: var(--sp-5); display: grid; gap: var(--sp-3); } .ask small { color: var(--text-muted); font-size: var(--fs-13); }
+  .lab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .lab button { font-size: var(--fs-13); min-height: 24px; }
+  #sheet .ui-dialog__body { padding: 0; } #sheet .panel { position: static; max-height: none; overflow: visible; padding: 4px var(--sp-4) var(--sp-6); }
+  @media (max-width: 900px) { .shell { display: block; } .left { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } #side { display: none; } }
+</style>
+</head>
+<body>
+<div class="shell"><main class="left"><div>
+  <div class="head"><h1>Getting paid</h1><button class="ui-btn ui-btn--toggle" type="button" id="toggle" aria-pressed="false"><i data-ui-icon="help"></i>Help for this page</button></div>
+  <div class="ui-tabs" role="tablist" aria-label="Getting paid"><button class="ui-tab" role="tab" aria-controls="p-bank" data-value="bank">Bank account</button><button class="ui-tab" role="tab" aria-controls="p-days" data-value="days">Payout days</button></div>
+  <form class="ui-form" id="p-bank" novalidate><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">Account name</label><input class="ui-input" id="an" value="Kestrel Joinery Pty Ltd"></div>
+    <div class="ui-field"><div class="lab"><label class="ui-label" for="bsb">BSB</label><button class="ui-link" type="button" data-q="0">Where do I find this?</button></div><input class="ui-input" id="bsb" inputmode="numeric" placeholder="082-140"></div>
+    <div class="ui-field"><label class="ui-label" for="num">Account number</label><input class="ui-input" id="num" inputmode="numeric"></div></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save bank account</button></div></form>
+  <form class="ui-form" id="p-days" novalidate><fieldset class="ui-choices"><legend>Pay out</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="d" checked><span>Every weekday</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d"><span>Every Friday</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d"><span>On the 1st of the month</span></label></fieldset><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save payout days</button></div></form>
+</div></main><aside id="side" aria-label="Help for this page" hidden><div class="panel" id="panel"></div></aside></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Help for this page"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="in-sheet"></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  const WHEN = closed ? 'We are closed. Answer by noon tomorrow' : 'A person answers in about 3 minutes, until 6 pm';
+  const HELP = {
+    bank: ['Bank account', [['Where do I find my BSB?', '<p>It is the six-digit number before the account number, at the top of every bank statement and in your bank\'s app under Account details.</p><div class="slip">Kestrel Joinery Pty Ltd<br>BSB <mark>082-140</mark><br>Account 4471 0028</div>'], ['When does the first money arrive?', '<p>Two working days after you save. After that, card payments from one day are in your bank the next working day.</p>'], ['Can the account be in another name?', '<p>It has to be in the name of the business or its owner. For another name, ask us first: we need one more document.</p>']]],
+    days: ['Payout days', [['Which day is best?', '<p>Every weekday, for most. Choose Friday or the 1st if your bookkeeper wants fewer lines to match.</p>'], ['What happens on a holiday?', '<p>The money comes on the next working day, together with that day\'s payout.</p>'], ['Can I get today\'s money today?', '<p>Yes, for 1% of the amount. Press Pay out now on the Payouts page before 3 pm.</p>']]],
+  };
+  let page = 'bank', shown = ui.state !== 'panel-closed', asked = false;
+  const small = matchMedia('(max-width: 900px)');
+  function draw(open = -1) {
+    const [name, qs] = HELP[page];
+    $('panel').innerHTML = `<div class="ptop"><h2 tabindex="-1">Help for “${name}”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close help"><i data-ui-icon="x"></i></button></div><p>What people ask here most</p>
+      <div class="qs">${qs.map(([q, a], i) => `<details name="q" ${i === open ? 'open' : ''}><summary><span>${q}</span>${ui.icon('chevron-down', 'sm')}</summary><div class="a">${a}<div class="ok" data-i="${i}"><span>Did this answer it?</span><button class="ui-btn ui-btn--sm" type="button" data-yes>Yes</button><button class="ui-btn ui-btn--sm" type="button" data-no>No, ask a person</button></div></div></details>`).join('')}</div>
+      <div class="ask" id="ask">${asked ? sentHTML() : `<button class="ui-btn ui-btn--lg" type="button" id="person"><i data-ui-icon="chat"></i>Ask a person</button><small>${WHEN}</small>`}</div>`;
+  }
+  const sentHTML = () => `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your question is with us</p><p>${closed ? 'Answer by noon tomorrow, by email.' : 'The answer comes here in about 3 minutes, and by email.'}</p></div></div>`;
+  function form(q) {
+    asked = false;
+    $('ask').innerHTML = `<form class="ask" id="f" style="margin:0" novalidate><div class="ui-field"><label class="ui-label" for="msg">What do you want to know?</label><textarea class="ui-textarea" id="msg" aria-describedby="mh me">${q ? `${q} ` : ''}</textarea><p class="ui-help" id="mh">We see that you are on “${HELP[page][0]}”, not what you typed there.</p><p class="ui-error" id="me" role="alert" hidden>Write your question first</p></div><button class="ui-btn ui-btn--primary">Send question</button><small>${WHEN}</small></form>`;
+    $('msg').focus(); $('msg').setSelectionRange(999, 999); $('f').scrollIntoView({ block: 'nearest' });
+    $('f').onsubmit = (ev) => { ev.preventDefault(); const bad = !$('msg').value.trim(); $('me').hidden = !bad; $('msg').setAttribute('aria-invalid', bad); if (bad) return $('msg').focus(); asked = true; $('ask').innerHTML = sentHTML(); $('panel').querySelector('h2').focus({ preventScroll: true }); ui.say('Your question is with us'); };
+  }
+  function set(on, focus) {
+    shown = on; $('toggle').setAttribute('aria-pressed', on);
+    if (small.matches) { $('in-sheet').append($('panel')); $('side').hidden = true; if (on && !$('sheet').open) ui.open('sheet', $('toggle')); if (!on && $('sheet').open) ui.close('sheet'); }
+    else { if ($('sheet').open) ui.close('sheet'); $('side').append($('panel')); $('side').hidden = !on; }
+    if (focus) on ? $('panel').querySelector('h2').focus({ preventScroll: true }) : $('toggle').focus();
+  }
+  $('toggle').onclick = () => set(!shown, true);
+  $('sheet').addEventListener('close', () => { if (small.matches) { shown = false; $('toggle').setAttribute('aria-pressed', 'false'); } });
+  small.addEventListener('change', () => set(shown && !small.matches));
+  $('panel').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const row = b.closest('.ok');
+    if (b.id === 'shut') set(false, true); else if (b.id === 'person') form(''); else if ('no' in b.dataset) form(HELP[page][1][row.dataset.i][0]); else if ('yes' in b.dataset) { row.tabIndex = -1; row.innerHTML = '<span>Good. Thank you.</span>'; row.focus(); } });
+  $('panel').addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !small.matches) set(false, true); });
+  document.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => { draw(+b.dataset.q); set(true); $('panel').querySelectorAll('summary')[+b.dataset.q].focus(); }; });
+  document.addEventListener('ui:change', (ev) => { if (HELP[ev.detail.value] && ev.detail.value !== page) { const half = document.getElementById('msg') ? $('msg').value : null; page = ev.detail.value; asked = false; draw(); if (half) { form(''); $('msg').value = half; ev.target.focus(); } } });
+  document.querySelectorAll('form.ui-form').forEach((f) => { f.onsubmit = (ev) => { ev.preventDefault(); ui.toast(f.id === 'p-bank' ? 'Bank account saved' : 'Payout days saved', { kind: 'good' }); }; });
+  draw(0); addEventListener('load', () => set(shown));
+</script>
+</body>
+</html>

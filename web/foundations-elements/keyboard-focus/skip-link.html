@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skip link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .page { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-5); min-height: 60px; padding: var(--sp-2) var(--sp-6); border-bottom: 1px solid var(--line); } .top a { color: var(--text); text-decoration: none; padding: 6px 2px; border-radius: 4px; } .top a:hover { text-decoration: underline; } .top .brand { font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); } .side { padding: var(--sp-4) var(--sp-3); border-right: 1px solid var(--line); background: var(--bg); } .main { padding: var(--sp-6); min-height: 360px; } .main:focus { outline: 0; } .main h2 { width: fit-content; margin: 0 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; border-radius: 4px; } .main:focus h2 { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .foot { padding: var(--sp-3) var(--sp-6); border-top: 1px solid var(--line); font-size: var(--fs-13); } .foot:focus { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .skip { position: absolute; z-index: 3; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 6px; } .skip a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--sp-5); border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; } .skip a:not(:focus, .shown) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .skip a:is(:focus, .shown) { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 2px var(--surface), var(--shadow); } .skip a:nth-child(n+2):not(:focus) { outline: 0; }
+  .several .skip:focus-within a { position: static !important; width: auto; height: auto; min-height: 48px; padding: 0 var(--sp-5); clip-path: none; overflow: visible; }
+  .count { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-4); } .count p { flex: 1 1 300px; margin: 0; } .count b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .top { padding: var(--sp-3) var(--sp-4); gap: 0 var(--sp-4); } .top a { padding: 10px 2px; } .cols { grid-template-columns: minmax(0, 1fr); } .side { border-right: 0; border-bottom: 1px solid var(--line); } .side .ui-nav { grid-template-columns: 1fr 1fr; } .main { padding: var(--sp-5) var(--sp-4); min-height: 0; } .main:focus h2 { outline-offset: 2px; } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo" aria-label="Skip link">
+  <div class="page" id="page">
+    <div class="skip" id="skip"><a href="#content" data-to="content" class="shown">Skip to orders</a></div>
+    <div class="top"><a class="brand" href="#a">Harrow Street</a><a href="#a">Shop</a><a href="#a">Services</a><a href="#a">Prices</a><a href="#a">About us</a><a href="#a" data-find id="find">Search</a><a href="#a">Basket</a><a href="#a">Account</a></div>
+    <div class="cols"><nav class="side" aria-label="Account"><ul class="ui-nav" id="side"></ul></nav>
+      <section class="main" id="content" tabindex="-1" aria-label="Your orders"><h2>Your orders</h2><p class="ui-muted">3 orders in December</p><ul class="ui-list ui-list--flush" id="orders"></ul></section></div>
+    <div class="foot" id="foot" tabindex="-1"><a class="ui-link" href="#a">Contact</a> <span class="ui-muted">02 5550 0100, weekdays 9 am to 5 pm</span></div>
+  </div>
+  <div class="count"><p class="ui-small" id="say" role="status"></p><button class="ui-btn" id="again">Start again</button></div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), page = $('page'), skip = $('skip'); let n = 0, many;
+  $('side').innerHTML = ['Overview', 'Orders', 'Invoices', 'Returns', 'Addresses', 'Payment cards', 'Team', 'Settings'].map((t, i) => `<li><a class="ui-nav__item" href="#a"${i === 1 ? ' aria-current="page"' : ''}><span>${t}</span></a></li>`).join('');
+  $('orders').innerHTML = [['Order #1048', 'Arrives Wednesday 30 December'], ['Order #1031', 'Delivered 14 December'], ['Order #1017', 'Delivered 2 December']].map(([a, b]) => `<li class="ui-list__row"><span class="ui-two"><span>${a}</span><small>${b}</small></span><button class="ui-btn" aria-label="Open ${a}">Open</button></li>`).join('');
+  const inContent = e => $('content').contains(e);
+  const say = t => $('say').innerHTML = t;
+  function start(first) { n = 0; skip.innerHTML = `<a href="#content" data-to="content" class="shown">Skip to orders</a>${many ? '<a href="#find" data-to="find" class="shown">Skip to search</a><a href="#foot" data-to="foot" class="shown">Skip to contact</a>' : ''}`; page.classList.toggle('several', many); say(first || 'This link is what the first Tab shows. Press Tab, then Enter. Or keep pressing Tab to see how long the way is without it.'); }
+  addEventListener('keydown', e => { if (e.key !== 'Tab') return; for (const a of skip.querySelectorAll('.shown')) a.classList.remove('shown'); });
+  page.addEventListener('focusin', e => {
+    const t = e.target; if (jumped) { jumped = false; return; } n++;
+    if (t.closest('.skip')) say(`Tab <b>${n}</b>: the skip link shows itself. Enter jumps to ${t.textContent.replace('Skip to ', '')}.`);
+    else if (inContent(t)) say(`Tab <b>${n}</b>: you are in the orders.`); else say(`Tab <b>${n}</b>: ${t.textContent.trim()}. Still in the menus.`);
+  }); let jumped = false;
+  page.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const to = a.dataset.to; if (!to) return; for (const x of skip.querySelectorAll('.shown')) x.classList.remove('shown'); jumped = true; $(to).focus(); $(to).scrollIntoView({ block: 'nearest' }); say(`${n < 2 ? 'Two presses' : 'Done'}: the focus is now on ${to === 'content' ? 'the orders, past 16 links. The next Tab goes to the first Open button' : a.textContent.replace('Skip to ', '') + '. The next Tab goes on from there'}.`); });
+  $('again').onclick = () => { start(); document.activeElement.blur(); page.tabIndex = -1; page.focus({ preventScroll: true }); page.removeAttribute('tabindex'); n = 0; start(); };
+  document.addEventListener('ui:state', () => { many = ui.state === 'several'; start(many && 'Up to three links, shown together. Tab goes from one to the next.'); if (ui.state === 'used') setTimeout(() => skip.querySelector('a').click(), 40); });
+</script>
+</body>
+</html>

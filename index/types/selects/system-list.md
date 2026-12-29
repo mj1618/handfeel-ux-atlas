@@ -3,7 +3,7 @@
 
 A styled field that opens the device's own list.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself

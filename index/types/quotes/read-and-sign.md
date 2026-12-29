@@ -89,7 +89,7 @@ One column, with the place to sign after the terms. Total and "Accept and sign" 
 - email: Total, end date and one button that opens the page. Never accept from the email itself, because mail scanners press links.
 - watch: For the seller: "Sarah signed, $17,094", with Call.
 - voice: Reads the total and the end date and sends the link. Signing stays on a screen.
-- Equivalent to [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Equivalent to [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 
 ## Also consider
 

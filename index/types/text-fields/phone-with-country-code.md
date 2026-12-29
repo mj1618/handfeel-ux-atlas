@@ -3,7 +3,7 @@
 
 A country menu with its dial code sits in front of the number. Typing + changes it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Contacts, sign-ups, deliveries and text messages in products with customers in several countries.
@@ -103,6 +103,7 @@ The box takes the full width and brings the telephone keyboard, which has a +. T
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Input with a button or menu](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
 
 ## Tested by agents, not by people
 

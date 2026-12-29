@@ -3,7 +3,7 @@
 
 Name a person and a day in a comment; it stays on their list until it is done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Reviews with a deadline, handovers, month end: comments that ask for something.

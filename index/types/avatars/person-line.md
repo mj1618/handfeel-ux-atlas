@@ -3,7 +3,7 @@
 
 A picture or initials, the name beside it, and one detail under it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, authors, senders and contacts in tables, lists, details and page headers
@@ -87,8 +87,9 @@ The line keeps both rows and goes under the title of the item at full width. The
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
 - Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- Alternative to [Staff photo grid by team](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
+- Alternative to [Contact card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
 
 ## Tested by agents, not by people
 

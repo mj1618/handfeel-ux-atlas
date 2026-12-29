@@ -1,9 +1,9 @@
 {
   "id": "shared-lists",
-  "name": "Categories and tags",
+  "name": "Categories, tags and statuses",
   "section": "settings",
-  "job": "Keep the words that everybody sorts by few, clear and right.",
-  "summary": "Add, rename, merge, group and delete the categories and tags a whole team shares.",
+  "job": "Keep the words that everybody sorts and works by few, clear and in order.",
+  "summary": "Add, rename, order, merge, group and delete the categories, tags and statuses a whole team shares.",
   "usefulness": 55,
   "aka": [
     "taxonomy",
@@ -22,7 +22,14 @@
     "category tree",
     "tag cleanup",
     "deduplicate tags",
-    "product categories"
+    "product categories",
+    "pipeline stages editor",
+    "custom statuses",
+    "status editor",
+    "workflow statuses",
+    "manage statuses",
+    "deal stages settings",
+    "edit stages"
   ],
   "tags": [
     "categories",
@@ -33,13 +40,22 @@
     "duplicates",
     "tree",
     "settings",
-    "clean-up"
+    "clean-up",
+    "statuses",
+    "stages",
+    "pipeline",
+    "reorder"
   ],
   "decide": [
     {
       "if": "You have up to about 50 categories, and someone adds one now and then",
       "use": "category-list-side-form",
       "because": "Adding took two presses and leaves the cursor ready for the next one. The form warns when nearly the same name exists."
+    },
+    {
+      "if": "The words are steps that a deal, order or task goes through",
+      "use": "stages-in-order",
+      "because": "The order matters, and reports need to know which steps are open, active or done."
     },
     {
       "if": "People type tags freely and the list has grown past a hundred",
@@ -111,6 +127,14 @@
         "Finds look-alikes, not synonyms",
         "Pairs to decide",
         "Good, one by one"
+      ],
+      "stages-in-order": [
+        "Up to about 15",
+        "At the end of a group",
+        "No, one at a time",
+        "Same name only",
+        "Steps in order, three groups",
+        "Good: drag or menu"
       ]
     }
   },
@@ -121,7 +145,13 @@
     "Order by name, by use or by hand",
     "Form on the left or on the right of the list",
     "A description under the name, or only in the form",
-    "Archive instead of delete: it stays on old things but cannot be chosen"
+    "Archive instead of delete: it stays on old things but cannot be chosen",
+    "A chance of winning in percent for each sales stage",
+    "Two results at the end, won and lost, instead of one group for done",
+    "A chance of winning in percent for each sales stage",
+    "Two results at the end, won and lost, instead of one group for done",
+    "A chance of winning in percent for each sales stage",
+    "Two results at the end, won and lost, instead of one group for done"
   ],
   "pitfalls": [
     "Deleting without saying how many things use it and where they go. Ask for the new place in the same dialog.",
@@ -134,7 +164,10 @@
     "A tree with no limit on depth. Two or three levels are enough, and say the limit while dragging.",
     "Letting a second press land on the row that moved up. After a delete, ignore presses on the list for half a second, or two things are gone.",
     "Hiding the search field while something is ticked. The two tags that must become one are often far apart: keep the ticks while the search changes.",
-    "Filling in a place for the contents of a deleted category at random. Suggest the parent or a default one, otherwise make the person choose."
+    "Filling in a place for the contents of a deleted category at random. Suggest the parent or a default one, otherwise make the person choose.",
+    "A status without a meaning behind it. Reports and reminders need to know whether it is open, active or done.",
+    "A status without a meaning behind it. Reports and reminders need to know whether it is open, active or done.",
+    "A status without a meaning behind it. Reports and reminders need to know whether it is open, active or done."
   ],
   "usedIn": [
     "settings-pages",
@@ -142,14 +175,17 @@
     "faq-pages",
     "docs-pages",
     "support-inboxes",
-    "transaction-history-pages"
+    "transaction-history-pages",
+    "kanban",
+    "pipelines"
   ],
   "goesWith": [
     "multi-selects",
     "bulk-actions",
     "trees-reordering",
     "confirmations",
-    "table-filters"
+    "table-filters",
+    "status-labels"
   ],
   "sources": [
     {
@@ -230,6 +266,22 @@
       "publisher": "Discourse",
       "howUsed": "Synonyms of a tag, tag groups, and deleting unused tags in one step",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Set up and customize pipelines and stages",
+      "url": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+      "publisher": "HubSpot",
+      "howUsed": "Stages dragged into order, each with a colour and a chance of winning or open and closed. A stage in use cannot be deleted before its records are moved. Basis for stages-in-order.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Create, edit and delete statuses in next-gen projects",
+      "url": "https://confluence.atlassian.com/jirasoftware/create-edit-and-delete-statuses-in-next-gen-projects-1528533441.html",
+      "publisher": "Atlassian",
+      "howUsed": "Each status belongs to a category, and deleting one asks where its issues go.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -353,6 +405,130 @@
         "projects",
         "support"
       ]
+    },
+    {
+      "id": "stages-in-order",
+      "name": "Pipeline stages and statuses editor",
+      "usefulness": 54,
+      "idea": "Drag the steps into order under Open, Active and Done, and give each a colour.",
+      "bestFor": "Sales stages, order and ticket statuses, project workflows: up to about 15 steps that a team shares.",
+      "avoidWhen": "The words have no order, or rules decide who may move something from which step to which.",
+      "tradeoffs": {
+        "gains": [
+          "The page looks like the way the work goes",
+          "The three groups tell reports and boards what a status means",
+          "Removing a step says where its records go"
+        ],
+        "costs": [
+          "One list for everybody: teams with other steps need their own",
+          "A move to another group changes figures at once",
+          "No conditions between steps"
+        ]
+      },
+      "seenIn": [
+        "HubSpot",
+        "Jira"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and one line: drag into order, counts at once for everybody",
+          "Three fixed groups with their meaning: Open (nobody has started), Active (somebody is working on it), Done (finished, leaves the work list)",
+          "Row: handle, colour, name, number of records, more menu. One row carries \"New orders start here\"",
+          "At the end of each group \"Add to Active\"",
+          "At the right how it looks on an order: the current status and the menu with all statuses in order and colour"
+        ],
+        "flow": [
+          "Take a row by its handle. It follows the pointer, a line shows where it will land",
+          "Drop it. If the group changed, a note says what that means: \"31 orders now count as finished\", with Undo",
+          "Press a name, type, Enter: \"Packed is now Ready to send on 31 orders\"",
+          "Press the coloured dot and choose one of seven colours",
+          "Press \"Add to Active\", type a name, Enter. The field stays for the next one",
+          "Remove in the menu: a dialog asks where the 31 orders go and lists the automations and emails that change",
+          "Press \"Remove and move 31 orders\". The rows close up, with Undo"
+        ],
+        "behaviour": [
+          "Every change counts at once and has Undo for 10 seconds",
+          "Nothing but the picked-up row moves while dragging. Escape puts it back",
+          "Near the top or bottom edge the page scrolls",
+          "Every group keeps at least one status. The last one cannot be moved out or removed, and the menu says why",
+          "New records start at one status of Open. It cannot leave Open before another start is chosen",
+          "The dialog suggests the step before, in the same group. Another group is allowed, and the dialog says what it means",
+          "A status with no records and no other use goes without a question",
+          "What used the removed status uses the one that took its records",
+          "A name has at most 30 characters and exists once, whatever the capitals",
+          "New statuses are grey until somebody gives them a colour"
+        ],
+        "states": [
+          "default: nine statuses in three groups",
+          "adding: the field at the end of Active",
+          "renaming: the name is a field, the whole name selected",
+          "removing: where the orders go and what else changes",
+          "moved: a status went from Active to Open, with Undo",
+          "no-permission: to read only"
+        ],
+        "keyboard": [
+          "Tab: handle, colour, name, menu of each row",
+          "Up and Down on the handle: move the row, also into the next group",
+          "Enter on a name: rename. Enter saves, Escape keeps the old name",
+          "Arrow keys in the colours: choose, Escape or Enter closes",
+          "Escape while dragging: put it back"
+        ],
+        "phone": "The same list with larger rows. The handle works with a finger and does not scroll the page. The menu has Move up, Move down and Move to for everybody who does not drag. Menu, colours and dialog come up from the bottom. The example is below the list.",
+        "a11y": [
+          "Each group is a section with an ordered list",
+          "The handle says \"Move Packed. Arrow keys move it\", and each new place is read out: \"number 2 of 4 in Active\"",
+          "The colour is always named and never the only sign",
+          "After removing, the focus is on the status that got the orders"
+        ],
+        "copy": [
+          "Groups in plain words with their effect: \"Finished. Leaves the work list\"",
+          "Dialog: \"Remove Packed?\", then \"Move its 31 orders to\"",
+          "\"Email “Your order is late” is sent at Picking instead\"",
+          "\"Done needs at least one status\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The list with a handle and a menu to move without dragging"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and example side by side, dragged with a finger or a pen"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "As here. Alt with the arrow keys may move a chosen row"
+        }
+      ],
+      "alternatives": [
+        "category-list-side-form",
+        "tag-groups",
+        "kanban/columns-and-cards",
+        "pipelines/board-by-stage",
+        "status-labels/change-from-the-label"
+      ],
+      "states": [
+        "default",
+        "adding",
+        "renaming",
+        "removing",
+        "moved",
+        "no-permission"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "crm",
+        "commerce",
+        "projects",
+        "support",
+        "hr"
+      ],
+      "origin": "sourced"
     },
     {
       "id": "tag-table-bulk-actions",

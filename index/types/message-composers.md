@@ -3,14 +3,17 @@
 
 Let someone write a message to the right person and send it without regret.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-composers/with-attachments, message-composers/start-a-conversation, message-composers/to-cc-and-bcc.
+10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply, recipient field, To Cc Bcc, email address chips, attach files to a message, chat attachments, send photos, new message, new chat, start a chat, group chat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people chat: short messages, quick answers: **Auto-growing chat input** (`line-that-grows`). One line and Enter. Build this first; mentions, files and drafts are part of it.
+- If people send photos, plans or PDFs with their messages: **Chat message with files and photos** (`with-attachments`). They see what goes along, and whether it has arrived, before they press Send. Add it to the chat line or to an email.
+- If a message does not start from a record or an open conversation: **New message: choose people, then write** (`start-a-conversation`). Who first, then what. It finds the talk you already had, so no second one starts by mistake.
 - If people write new emails while looking at an order, deal or customer: **Email compose window** (`email-compose-window`). The page behind stays readable, and an email needs To, Subject and room.
+- If one email goes to several people, or some may not see the others: **To, Cc and Bcc fields** (`to-cc-and-bcc`). Names, groups, pasted lists and hidden copies need a field of their own. It is the top of every email form.
 - If a team answers customers together: **Reply and internal note composer** (`reply-or-note`). Colleagues talk inside the case, and four signs say who will read it.
 - If the same questions come in every day: **Saved replies** (`ready-texts`). Three keys give a checked answer. Add it to any other option here.
 - If answers follow from your records, and there are too many to write: **AI-drafted reply** (`draft-to-check`). Reading takes less than writing. Only with sources shown and a person who sends.
@@ -22,6 +25,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Made for | Where the words come from | Mistake it prevents | After you press Send | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Auto-growing chat input | Short messages, many a day | You type | Losing text when offline | Gone at once; can be edited | At home here | Medium: files, mentions, drafts |
+| Chat message with files and photos | Photos and documents in chat | You type, below the files | Sending before the file is there | Shows files left to send | Tray scrolls sideways, sheet to add | High: uploads, previews, viewer |
+| New message: choose people, then write | The first message to somebody | You type, after choosing people | Two talks with one person | Lands in the right talk | People list fills the screen | Medium: search, matching groups |
+| To, Cc and Bcc fields | Emails to several people | You type; people come first | Wrong or visible addresses | Undo, back as a draft | Works well, lines wrap | Medium: paste, chips, checking |
 | Email compose window | New emails from a record | You type, with formatting | Missing file, visible addresses | Undo for 10 seconds | Covers the whole screen | High: addresses, windows, formatting |
 | Reply and internal note composer | Teams answering customers | You type | Customer reads an internal note | Undo for 10 seconds | Works well | Medium: two drafts, who is writing |
 | Saved replies | The same questions every day | A library, values filled in | Placeholders left in the text | Undo for 10 seconds | Fine; button instead of slash | Medium: library and values |
@@ -36,32 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One line that grows as you type. Enter sends, Shift+Enter starts a new line. Best for: Team chat, order chat and customer chat: short messages, many a day. Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them. Take prompt-boxes/standard-prompt-box when the message goes to an AI and Send must turn into Stop; this one when it goes to people. In the test: Quick and quiet. Type, press, gone; the box never asks anything and nothing in it moves while you write.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/line-that-grows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/line-that-grows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/line-that-grows.html)
 
-### 2. Email compose window (`email-compose-window`)
+### 2. Chat message with files and photos (`with-attachments`)
+
+Photos and files stand above the text while they upload, and show in the conversation once sent. Best for: Chats with customers and colleagues where people show things: damage, rooms, plans, invoices, receipts. Avoid when: Files are the point and the text is not: collecting documents needs a list with names and rules. Take uploads for that; this one when the file explains a message.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/with-attachments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/with-attachments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/with-attachments.html)
+
+### 3. New message: choose people, then write (`start-a-conversation`)
+
+Pick one or more people by name at the top. If you talked before, that conversation comes up. Best for: Chat inside a product: team chat, messages with customers, a school or clinic where people write to each other. Avoid when: People always write from an order, a customer or a task. Put “Message Dana” on that page and skip the choosing.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/start-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/start-a-conversation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/start-a-conversation.html)
+
+### 4. To, Cc and Bcc fields (`to-cc-and-bcc`)
+
+Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for. Best for: Any form that sends an email to people who are typed in: compose windows, “Send invoice”, invitations, reports by email. Avoid when: The receiver is always the customer of the record: show the name as text, with “Change”. For a chat with colleagues take start-a-conversation.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/to-cc-and-bcc.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/to-cc-and-bcc.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/to-cc-and-bcc-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/to-cc-and-bcc.html)
+
+### 5. Email compose window (`email-compose-window`)
 
 A window in the corner with To, Subject and text, while the page behind stays usable. Best for: Writing a new email from a record: order, deal, customer. You look things up while you write. Avoid when: You answer inside a conversation that is already open: a box under it is one step shorter. In the test: Roomy and calm: the order stays in view, and it speaks up only when a file or a subject is missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/email-compose-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/email-compose-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/email-compose-window.html)
 
-### 3. Reply and internal note composer (`reply-or-note`)
+### 6. Reply and internal note composer (`reply-or-note`)
 
 One box, two sides: a reply the customer gets, or a tinted note only the team sees. Best for: Help desks and shared inboxes, where the team and the customer meet in one conversation. Avoid when: Nobody else works on the conversation, or the team talks elsewhere: the switch is only a way to go wrong. In the test: You always know who will read it. Switching sides changes the whole box, and nothing you wrote gets lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/reply-or-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/reply-or-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/reply-or-note.html)
 
-### 4. Saved replies (`ready-texts`)
+### 7. Saved replies (`ready-texts`)
 
 Type / to put in a ready answer, with the name, order and date already filled in. Best for: Teams that get the same ten questions every day. Avoid when: Every message is different, or there are only two or three texts: people type faster than they search. In the test: Fast once you know the names. The missing value stops you at the right moment and tells you what to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/ready-texts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/ready-texts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/ready-texts.html)
 
-### 5. AI-drafted reply (`draft-to-check`)
+### 8. AI-drafted reply (`draft-to-check`)
 
 The reply is already written. You read it, say what to change, and send it. Best for: Many written answers that follow from your own records: orders, bookings, invoices. Avoid when: Injury, legal trouble or anger, or when there is nothing to look things up in: the draft would guess. In the test: The work turns into reading. Marked facts and the line about what was not found keep it honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/draft-to-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/draft-to-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/draft-to-check.html)
 
-### 6. Send later and undo send (`when-and-how`)
+### 9. Send later and undo send (`when-and-how`)
 
 An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds. Best for: Email-like messages to customers in other time zones or outside working hours. Avoid when: Live chat: the other person is waiting, and a delay of 10 seconds is felt. In the test: Reassuring. You see when it goes and in whose time, and for ten seconds you can still stop it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/when-and-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/when-and-how-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/when-and-how.html)
 
-### 7. Reply with pre-send checks (`checks-before-you-send`)
+### 10. Reply with pre-send checks (`checks-before-you-send`)
 
 New idea, not seen in a product yet. Beside your text: what does not match the order, and which questions are still open. Best for: Answers with dates, amounts and order numbers in them, to messages that ask several things. Avoid when: Chat of one sentence, or no records to compare with: the list would be empty or wrong. In the test: Like a colleague reading along: points at the wrong day, says what is right, and lets you decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/checks-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/checks-before-you-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/checks-before-you-send.html)
@@ -81,6 +102,9 @@ New idea, not seen in a product yet. Beside your text: what does not match the o
 - Scheduling without saying in whose time zone
 - An AI draft without a label, or one that is sent without a person
 - On a phone, a box so tall that the message you answer is out of sight
+- Throwing away a wrong address from a pasted list without a word: show it in red and let people correct it
+- Starting to upload only after Send is pressed: people wait, and learn too late that a file is too big
+- A second group with the same people, because nobody was told that one exists
 
 ## Test results
 
@@ -113,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md)
+[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=message-composers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.json

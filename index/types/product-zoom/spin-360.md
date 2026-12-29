@@ -76,3 +76,4 @@ The same, from edge to edge. Slider and sides stand below, near the thumb.
 
 - [Large pictures in a column](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/large-picture-column.md): All pictures stand large below each other, while price and button stay beside them.
 - [Size comparison](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/size-comparison.md): Shows the product to scale on a person of your height or beside things you know.
+- Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.

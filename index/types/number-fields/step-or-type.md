@@ -3,7 +3,7 @@
 
 Minus and plus buttons around a number you can also type.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Quantities, copies and seats: one small whole number with a sensible start.
@@ -86,9 +86,9 @@ The same control with larger buttons. The number keypad opens only when the numb
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md) in Stock and receiving: Remove, add or set the count, say why, and see the new number before you save.
-- Alternative to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
 ## Tested by agents, not by people
 

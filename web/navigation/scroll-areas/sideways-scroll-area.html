@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways scroll area</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-10); display: grid; gap: var(--sp-8); } section { min-width: 0; display: grid; gap: var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tools { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .frame:has(.pan:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pan { overflow-x: auto; overscroll-behavior-x: contain; outline: 0; } .pan table { min-width: 100%; width: max-content; } .pan .is-pin { min-width: 220px; max-width: 260px; } .pan td.is-num { min-width: 84px; } .now { background: var(--wash-accent); }
+  .frame::before, .frame::after { content: ""; position: absolute; z-index: 3; top: 0; bottom: 0; width: 16px; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+  .frame::before { left: var(--pin, 0px); background: linear-gradient(to right, color-mix(in oklab, var(--text) 20%, transparent), transparent); } .frame::after { right: 0; background: linear-gradient(to left, color-mix(in oklab, var(--text) 20%, transparent), transparent); }
+  .frame[data-left]::before, .frame[data-right]::after { opacity: 1; }
+  .strip { display: flex; gap: var(--sp-4); overflow-x: auto; scroll-snap-type: x proximity; padding: 3px; margin: -3px; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; } .strip::-webkit-scrollbar { display: none; } .strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-lg); }
+  .strip a { flex: 0 0 236px; scroll-snap-align: start; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--text); text-decoration: none; display: grid; gap: 2px; align-content: start; } .strip a:hover { border-color: var(--line-press); } .strip small { color: var(--text-muted); font-size: var(--fs-13); } .strip b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .pan .is-pin { min-width: 128px; max-width: 128px; white-space: normal; } .strip a { flex-basis: 72%; } .strip { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); scroll-padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section><div class="head"><div><h2>Units sold, by week</h2><p class="cap"><b>Wide table.</b> The names stay, the weeks move</p></div><div class="tools" id="t-tools"><span id="range" class="ui-num" role="status"></span><button class="ui-btn ui-btn--icon ui-btn--sm" aria-label="Earlier weeks" id="t-prev"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--sm" aria-label="Later weeks" id="t-next"><i data-ui-icon="chevron-right"></i></button></div></div>
+    <div class="frame" id="tf"><div class="pan" id="pan" tabindex="0" role="region" aria-label="Units sold by week, scrolls sideways"></div></div></section>
+  <section><div class="head"><div><h2>Often ordered together</h2><p class="cap"><b>Row of cards.</b> One card is cut off, so people see there are more</p></div><div class="tools" id="s-tools"><button class="ui-btn ui-btn--icon ui-btn--sm" aria-label="Cards before" id="s-prev"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--sm" aria-label="More cards" id="s-next"><i data-ui-icon="chevron-right"></i></button></div></div>
+    <div class="strip" id="strip" role="region" aria-label="Often ordered together, scrolls sideways"></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const GOODS = [['Copy paper, A4, carton of 5 reams', 34.9, 46], ['Ballpoint pens, blue, box of 50', 18.5, 21], ['Shelf labels, 40 x 60 mm, roll of 500', 22, 17], ['Packing tape, clear, 48 mm, 36 rolls', 64.8, 12], ['Thermal receipt rolls, 80 mm, 24 rolls', 41.25, 14], ['Archive boxes with lids, 25 pack', 58.5, 8], ['Sticky notes, 76 mm, 12 pads', 16.2, 33], ['Lever arch files, pack of 10', 39, 11]];
+  const few = ui.state === 'fits', N = few ? 5 : 26, first = ui.date.addDays(ui.date.today(), -7 * (N - 1));
+  const weeks = Array.from({ length: N }, (_, i) => ui.date.text(ui.date.addDays(first, i * 7)).replace(/ \d{4}$/, ''));
+  $('pan').innerHTML = `<table class="ui-table ui-table--compact"><thead><tr><th class="is-pin">Product</th>${weeks.map((w, i) => `<th class="is-num ${i === N - 1 ? 'now' : ''}">${i === N - 1 ? 'This week' : w}</th>`).join('')}</tr></thead><tbody>${GOODS.slice(0, 7).map(([g, , n], r) => `<tr><th class="is-pin" scope="row">${g.split(',').slice(0, 2).join(',')}</th>${weeks.map((_, i) => `<td class="is-num ${i === N - 1 ? 'now' : ''}">${Math.max(0, Math.round(n + n * .4 * Math.sin(i * .7 + r) + (i * 7 + r * 5) % 6 - 2))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('strip').innerHTML = (few ? GOODS.slice(0, 3) : GOODS).map(([g, p]) => `<a href="#x"><b>${g}</b><small class="ui-num">${ui.money(p)}</small></a>`).join('');
+  const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  // One set of rules for both: a mark and a live button only on the side where something is hidden
+  const wire = (el, prev, next, tools, onScroll) => {
+    const pin = () => el.querySelector('th.is-pin')?.offsetWidth || 0;
+    const look = () => { const left = el.scrollLeft > 1, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1, over = el.scrollWidth > el.clientWidth + 1; el.parentElement.toggleAttribute('data-left', left); el.parentElement.toggleAttribute('data-right', right); prev.setAttribute('aria-disabled', !left); next.setAttribute('aria-disabled', !right); tools.hidden = !over; over ? el.setAttribute('tabindex', '0') : el.removeAttribute('tabindex'); el.parentElement.style.setProperty('--pin', `${pin()}px`); onScroll?.(pin()); };
+    const go = (d, b) => { if (b.getAttribute('aria-disabled') === 'true') return; const room = el.clientWidth - pin(), col = el.querySelector('td, a').offsetWidth + (el === $('strip') ? 16 : 0), n = Math.max(1, Math.floor(room / col) - (room > col * 4 ? 1 : 0)); el.scrollBy({ left: d * n * col, behavior: glide }); };
+    prev.addEventListener('click', () => go(-1, prev)); next.addEventListener('click', () => go(1, next)); el.addEventListener('scroll', look, { passive: true }); new ResizeObserver(look).observe(el); look(); return look;
+  };
+  const range = (pin) => { const box = $('pan').getBoundingClientRect(), seen = [...$('pan').querySelectorAll('thead th')].slice(1).map((th, i) => [i, th.getBoundingClientRect()]).filter(([, r]) => r.left >= box.left + pin - 8 && r.right <= box.right + 8); if (seen.length) { const [i, k] = [seen[0][0] + 1, seen.at(-1)[0] + 1], text = i === k ? `Week ${i} of ${N}` : `Weeks ${i} to ${k} of ${N}`; clearTimeout(range.t); range.t = setTimeout(() => { if ($('range').textContent !== text) $('range').textContent = text; }, $('range').textContent ? 150 : 0); } };
+  const look = wire($('pan'), $('t-prev'), $('t-next'), $('t-tools'), range); wire($('strip'), $('s-prev'), $('s-next'), $('s-tools'));
+  // A date table opens at the newest end, a row of cards at its start
+  if (ui.state !== 'start') $('pan').scrollLeft = ui.state === 'middle' ? 700 : 1e5; if (ui.state === 'middle') $('strip').scrollLeft = 500; look();
+</script>
+</body>
+</html>

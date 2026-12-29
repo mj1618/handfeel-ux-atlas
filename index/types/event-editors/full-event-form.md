@@ -97,6 +97,7 @@ One column: title, day, start and end side by side, the rest, and people last. C
 - [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md): Add people and a length. It offers the best times and shows everybody’s day side by side.
 - [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md) in Event pages: One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
 
 ## Tested by agents, not by people

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price with or without tax</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: stretch; } .top > section { display: grid; grid-template-rows: auto 1fr; }
+  .buybox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding: 20px; align-items: start; } .buybox .pic { height: 100%; min-height: 220px; } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .right .tell { min-height: 18px; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; } .price b, .price strong { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .price s, .price .was { color: var(--text-muted); font-size: var(--fs-16); } .price .ui-badge { align-self: center; } .price small { font-size: var(--fs-14); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .card { padding: 14px; display: grid; gap: 10px; align-content: start; } .card .pic { aspect-ratio: 4 / 3; } .card h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card p { margin: 0; } .card .price b, .cell .price b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .card .price s, .cell .price s, .cell .price .was { font-size: var(--fs-14); } .card .price, .cell .price { gap: 2px 8px; }
+  .cell .tell { margin-top: 6px; } .buybox .ui-field { gap: 6px; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .top > section + section { max-width: 260px; } }
+  @media (max-width: 640px) { .buybox { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .buybox .pic { min-height: 0; height: auto; aspect-ratio: 16 / 9; } }
+  .sw { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px 10px 20px; } .strip > b { margin-right: auto; } .two { display: grid; gap: 0; } .two .price b { white-space: nowrap; } .two .other { margin: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; } .sum { display: grid; gap: 6px; margin: 0; } .sum div { display: flex; justify-content: space-between; gap: 12px; } .sum dd { margin: 0; } .sum dt { color: var(--text-muted); } .sum .is-all * { color: var(--text); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-stand" viewBox="0 0 64 64"><rect class="k" x="14" y="9" width="36" height="25" rx="2"/><rect class="a" x="16.5" y="11.5" width="31" height="20" rx="1"/><path class="k" d="M10 35h44l-1.5 3h-41z"/><path class="v" d="M12 38.500h40V41H12zM18 41h5l-3.5 11h-5zM41 41h5l3.5 11h-5z"/><path class="v" d="M12 51.500h40V55H12z"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Price with or without tax</h1>
+<div class="ui-card strip"><b>Pennant Office</b><span class="sw"><span class="ui-small ui-muted" id="swL">Show prices</span><span class="ui-segment" role="group" aria-labelledby="swL" id="sw"><button type="button" aria-pressed="true" data-value="inc">Incl. GST</button><button type="button" aria-pressed="false" data-value="ex">Excl. GST</button></span></span></div><div class="top"><section aria-label="Beside the buy button"><h2 class="cap">Beside the buy button</h2><div class="ui-card buybox"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-stand"/></svg><div class="right"><h3>Laptop stand</h3><div class="two" data-p="59"></div><div class="ui-field"><label class="ui-label" for="qty">Quantity</label><div class="ui-stepper" style="justify-self:start"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="99" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><dl class="sum" id="sum"></dl><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add">Add to cart</button></div></div></section><section aria-label="On a product card"><h2 class="cap">On a product card</h2><article class="ui-card card"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-stand"/></svg><h3>Laptop stand</h3><div class="two" data-p="59"></div></article></section></div>
+<div class="row">
+<section class="cell"><h2 class="cap">Shop for people</h2><p class="price"><b>$59.00</b><small>incl. GST</small></p></section>
+<section class="cell"><h2 class="cap">Shop for businesses</h2><p class="price"><b>$53.64</b><small>excl. GST</small></p><p class="tell">$59.00 incl. GST</p></section>
+<section class="cell"><h2 class="cap">No tax on this one</h2><p class="price"><b>$24.00</b></p><p class="tell">No GST on this item</p></section>
+<section class="cell"><h2 class="cap">Tax depends on the address</h2><p class="price"><b>$53.64</b><small>plus tax</small></p><p class="tell">Shown once we know where it goes.</p></section>
+</div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $('#add').addEventListener('click', () => { if ($('#add').getAttribute('aria-disabled') !== 'true') ui.toast('Added to your cart', { kind: 'good' }); });
+  let how = ui.state === 'without-tax' ? 'ex' : 'inc'; const ex = (p) => Math.round(p / 1.1 * 100) / 100;
+  const show = () => {
+    $$('[data-p]').forEach((el) => { const p = +el.dataset.p, a = how === 'inc' ? p : ex(p), b = how === 'inc' ? ex(p) : p; el.innerHTML = '<p class="price"><b>' + ui.money(a) + '</b><small>' + (how === 'inc' ? 'incl.' : 'excl.') + ' GST</small></p><p class="other ui-small">' + ui.money(b) + ' ' + (how === 'inc' ? 'excl.' : 'incl.') + ' GST</p>'; });
+    const q = Math.max(1, +$('#qty').value || 1), t = 59 * q, e = ex(t);
+    $('#sum').innerHTML = (how === 'ex' ? '<div><dt>' + q + ' without GST</dt><dd class="ui-num">' + ui.money(e) + '</dd></div><div><dt>GST, 10%</dt><dd class="ui-num">' + ui.money(t - e) + '</dd></div>' : '') + '<div class="is-all"><dt>You pay</dt><dd class="ui-num">' + ui.money(t) + '</dd></div>' + (how === 'inc' ? '<div><dt>GST in it</dt><dd class="ui-num">' + ui.money(t - e) + '</dd></div>' : '');
+  };
+  $('#sw').addEventListener('ui:change', (e) => { how = e.detail.value; show(); ui.say('Prices ' + (how === 'inc' ? 'with' : 'without') + ' GST'); });
+  $('#qty').addEventListener('input', show); $$('#sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); show();
+})();
+</script>
+</body>
+</html>

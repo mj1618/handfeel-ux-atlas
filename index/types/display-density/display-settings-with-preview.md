@@ -78,3 +78,4 @@ The preview stays at the top, about 230 px high, while the settings scroll under
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - [Density for the whole product](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
+- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.

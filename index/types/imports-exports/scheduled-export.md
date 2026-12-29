@@ -3,7 +3,7 @@
 
 Set the days, time and people once; the file is sent by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: The same file for a bookkeeper, supplier or other system, every week or month.
@@ -87,7 +87,9 @@ One column with the days as seven equal buttons. Save stays at the bottom with o
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
+- Alternative to [Download link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
 - Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- Alternative to [Export with preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/export-with-preview.md): The finished picture or page on the left; file type, size and quality beside it.
 
 ## Tested by agents, not by people
 

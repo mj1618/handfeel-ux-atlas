@@ -3,7 +3,7 @@
  "name": "Dialogs",
  "section": "overlays",
  "job": "Let someone finish one short job without leaving the page.",
- "summary": "Windows over the page: small form, alert, picker, long text, wizard, and one that floats.",
+ "summary": "Windows over the page: small form, dialog that becomes a sheet, alert, picker, long text, wizard, floating.",
  "usefulness": 93,
  "aka": [
   "modal",
@@ -17,7 +17,12 @@
   "wizard",
   "picker",
   "floating window",
-  "non-modal dialog"
+  "non-modal dialog",
+  "responsive dialog",
+  "responsive modal",
+  "drawer dialog",
+  "dialog or drawer",
+  "bottom sheet on mobile"
  ],
  "tags": [
   "modal",
@@ -26,13 +31,20 @@
   "picker",
   "terms",
   "wizard",
-  "floating"
+  "floating",
+  "sheet",
+  "responsive"
  ],
  "decide": [
   {
    "if": "People add or edit something with one to six fields",
    "use": "one-short-job",
    "because": "Few fields, one button, and the new row shows up in the list."
+  },
+  {
+   "if": "The same choice or edit is made on computers and on phones",
+   "use": "dialog-or-sheet",
+   "because": "In the middle suits a mouse, at the bottom suits a thumb. It is the same content, so nothing is built twice."
   },
   {
    "if": "Something changed and people must answer before going on",
@@ -75,6 +87,13 @@
     "Locked, partly covered",
     "Asks once, then text is gone",
     "Sheet from the bottom"
+   ],
+   "dialog-or-sheet": [
+    "Choose or change one thing",
+    "Under a minute",
+    "Locked, part stays in sight",
+    "Asks if something changed",
+    "Sheet you can pull down"
    ],
    "one-thing-to-know": [
     "Read and answer",
@@ -139,7 +158,8 @@
   "drawers",
   "form-validation",
   "toasts",
-  "buttons"
+  "buttons",
+  "menus"
  ],
  "sources": [
   {
@@ -212,6 +232,22 @@
    "publisher": "W3C WAI",
    "howUsed": "A floating window must not hide the control that has the keyboard focus",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Drawer",
+   "url": "https://ui.shadcn.com/docs/components/drawer",
+   "publisher": "shadcn/ui",
+   "howUsed": "An example puts the same form in a dialog on a desktop and in a drawer from below on a phone. Basis for dialog-or-sheet.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Bottom sheets: definition and UX guidelines",
+   "url": "https://www.nngroup.com/articles/bottom-sheet/",
+   "publisher": "Nielsen Norman Group",
+   "howUsed": "A sheet keeps the page in sight and is near the thumb, but needs a clear way to close it besides the handle. Reason for the cross in the sheet.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -337,15 +373,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "dialogs/dialog-or-sheet",
+     "as": "alternative"
+    },
+    {
      "ref": "dialogs/choose-from-a-list",
      "as": "alternative"
     },
     {
      "ref": "description-lists/change-each-row",
-     "as": "alternative"
-    },
-    {
-     "ref": "popovers-tooltips/tiny-form",
      "as": "alternative"
     }
    ],
@@ -357,6 +393,131 @@
     775
    ],
    "previewPhone": "web/overlays/dialogs/previews/one-short-job-phone.jpg"
+  },
+  {
+   "id": "dialog-or-sheet",
+   "name": "Dialog that becomes a sheet",
+   "usefulness": 82,
+   "idea": "The same content opens in the middle on a wide screen and slides up from below on a phone.",
+   "bestFor": "Short choices and edits in a product that is used on both computers and phones: change a status, assign, filter, share.",
+   "avoidWhen": "The content fills a phone screen anyway (use a full page there), or it is a warning that needs an answer (keep it in the middle).",
+   "tradeoffs": {
+    "gains": [
+     "One content and one set of rules for every screen",
+     "On a phone the choices and buttons are near the thumb",
+     "Part of the page stays in sight above the sheet"
+    ],
+    "costs": [
+     "Two ways to look and to close, so both must be tested",
+     "Pulling down can lose changes unless it asks",
+     "Too low for long forms once the phone keyboard is open"
+    ]
+   },
+   "seenIn": [
+    "shadcn/ui (Dialog on a desktop, Drawer on a phone)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One content for both: title and close cross, body, footer with Cancel and Save",
+     "Wide: a window of 480 px in the middle over a dimmed page. No handle",
+     "Narrow: a sheet over the full width at the bottom edge, with rounded top corners and a handle above the title",
+     "Body in the example: status as four radio buttons, assigned to, note"
+    ],
+    "flow": [
+     "Press a task in the list. The window fades in at the middle, or the sheet slides up from below",
+     "Change the status. Save puts it in the list, closes, tints the row for a few seconds and offers Undo",
+     "Wide: leave with the cross, Cancel, Escape or a click beside it",
+     "Narrow: the same, and pulling the handle down. Past a third of its height, or with a quick flick, it closes; less than that and it springs back",
+     "With changes not saved, every way out first asks Discard your changes? in the footer. After a pull the sheet springs back up with the question in it"
+    ],
+    "behaviour": [
+     "The width of the window decides, at 640 px, not the kind of device. Made narrower while it is open it becomes a sheet, and nothing typed or chosen is lost",
+     "It is one element that is placed in two ways, not two copies of the form",
+     "The sheet is as high as its content, and leaves at least 40 px of the page in sight. More content scrolls inside; the handle and the footer stay",
+     "Nothing changed: it closes at once, also with Save",
+     "Keep editing stands where Cancel was, and Discard takes no press for 0.4 seconds, so a double press loses nothing",
+     "One height only. If people need the page while it is open, use a sheet with several heights",
+     "Alerts and yes or no questions stay in the middle on a phone too"
+    ],
+    "states": [
+     "Default: both forms side by side, both can be used. In a narrow window only the one that fits",
+     "Open: the one for this width",
+     "Unsaved: the question in the footer",
+     "Saved: the changed row in the list and Undo",
+     "Closed: only the page"
+    ],
+    "keyboard": [
+     "Tab: through the content, Cancel, Save, cross, and round again",
+     "Escape: closes, or asks when something has changed; while it asks, it means Keep editing",
+     "Enter or Space on the handle: the same as pulling it down"
+    ],
+    "phone": "The sheet: full width, radio buttons in one column with 44 px each, two equal buttons at the bottom. It moves up above the keyboard when the note is written.",
+    "a11y": [
+     "One modal dialog with its title as the name, in both forms. The page behind cannot be reached",
+     "The handle is a button named Close, because not everybody can drag. The cross stays in the sheet as well",
+     "Focus starts at the chosen status, not at the handle, and returns to the row that was pressed",
+     "With reduced motion it appears without sliding"
+    ],
+    "copy": [
+     "The title is the thing itself: Design the home page",
+     "Discard your changes? Keep editing, Discard",
+     "Task saved. Undo"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "drawers/half-open-sheet",
+     "how": "The sheet. Give it several heights when the page behind must stay in use."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The dialog in the middle when held wide; in a narrow split view the sheet."
+    },
+    {
+     "formFactor": "foldable",
+     "ref": "",
+     "how": "The sheet on the outer screen, the dialog when it is opened. The content is kept."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A full screen with one question at a time."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The dialog in the middle, with the first choice in focus."
+    }
+   ],
+   "alternatives": [
+    "dialogs/one-short-job",
+    "drawers/half-open-sheet",
+    "drawers/over-the-page",
+    "menus"
+   ],
+   "states": [
+    "default",
+    "open",
+    "unsaved",
+    "saved",
+    "closed"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/overlays/dialogs/dialog-or-sheet.html",
+   "preview": "web/overlays/dialogs/previews/dialog-or-sheet.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/overlays/dialogs/previews/dialog-or-sheet-phone.jpg"
   },
   {
    "id": "one-thing-to-know",
@@ -728,7 +889,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "scroll-areas/scroll-box",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/overlays/dialogs/long-with-fixed-ends.html",
    "preview": "web/overlays/dialogs/previews/long-with-fixed-ends.jpg",
@@ -1034,9 +1200,9 @@
   "comboboxes",
   "popovers-tooltips",
   "account-recovery",
+  "sign-in-walls",
   "trees-reordering",
-  "share-dialogs",
-  "language-region-pickers"
+  "quick-create"
  ],
  "path": "web/overlays/dialogs",
  "doc": "index/types/dialogs.md",

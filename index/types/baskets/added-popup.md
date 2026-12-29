@@ -3,7 +3,7 @@
 
 A small note under the cart button shows what was added, then goes away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people add one thing after another, and pages that must not be covered.
@@ -79,6 +79,8 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
+- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
 - Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 
 ## Tested by agents, not by people

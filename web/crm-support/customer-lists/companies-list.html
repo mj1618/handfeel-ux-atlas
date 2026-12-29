@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies grouped by who looks after them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .top { position: relative; } .top > .ui-bulk { position: absolute; inset: 0 0 auto; z-index: 2; height: 36px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } .top > .ui-bulk { position: sticky; top: 0; height: 48px; margin-bottom: 8px; } }
+  /* this option */
+  .grp__in { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .grp__in .ui-muted { font-weight: var(--fw-regular); }
+  tr[data-row] { cursor: pointer; }
+  .ui-toolbar .ui-control { flex: 0 1 280px; }
+  .old { color: var(--warn); }
+  .co { display: grid; grid-auto-rows: max-content; gap: var(--sp-6); } .co h3 { padding-bottom: 6px; }
+  @media (max-width: 640px) { .ui-toolbar .ui-control { flex: 1 1 100%; } td[data-m="meta-end"]::before { content: "Contact: "; } td[data-m="meta"]::after { content: " people"; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#" aria-current="page">Companies</a><a class="ui-tab" href="#">Leads</a><a class="ui-tab" href="#">Segments</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search everything" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Companies</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Main menu"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="building"></i><span>Companies</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="phone"></i><span>Leads</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="pie"></i><span>Segments</span></a></li></ul></nav></div></dialog>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Companies</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-demo><i data-ui-icon="plus"></i>Add company</button></div></header>
+  <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" data-ui-key="/" placeholder="Company, city or person" aria-label="Find a company"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-segment" role="group" aria-label="Whose companies" id="mine"><button type="button" aria-pressed="true" data-value="all">Everybody’s</button><button type="button" aria-pressed="false" data-value="me">Mine</button></span>
+    <div class="ui-toolbar__end"><span class="ui-select"><select id="by" aria-label="Group by"><option value="rep">Grouped by owner</option><option value="city">Grouped by city</option><option value="">No groups</option></select></span></div></div>
+  <div class="top"><div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-ui-menu="give">Change owner<i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+  <div id="none"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="give" popover><div class="ui-menu__label">Looked after by</div><button class="ui-menu__item" data-give="0"><span>Priya Raghunathan (you)</span></button><button class="ui-menu__item" data-give="1"><span>Malik Osei</span></button><button class="ui-menu__item" data-give="2"><span>Tess Holloway</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="co" aria-labelledby="co-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="co-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body co" id="co-x"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n, square) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}${square ? ' ui-avatar--square' : ''}" aria-hidden="true">${h(ini(n))}</span>`;
+  const unpick = () => { const a = $('#th [data-ui-all]'); a.checked = false; a.dispatchEvent(new Event('change', { bubbles: true })); };
+  const REPS = ['Priya Raghunathan', 'Malik Osei', 'Tess Holloway'];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  /* name, kind, city, owner, people, deals [name, amount, step], bought this year, last contact (days ago), main contact and job */
+  const FIRMS = [
+    ['Lindqvist Dental Group', 'Clinic', 'Melbourne', 0, 42, [['Fit-out for Geelong', 38400, 'Quote sent'], ['Reception chairs', 4120, 'Talking']], 38240, 0, 'Marta Achterberg', 'Practice manager'],
+    ['City of Merri Libraries, Building and Property Services', 'Council', 'Melbourne', 0, 18, [['Reading room tables', 61200, 'Tender in']], 31400, 6, 'Colm Haddow', 'Buildings manager'],
+    ['Okafor and Partners', 'Legal', 'Sydney', 0, 9, [['Meeting rooms', 12900, 'Quote sent']], 8210, 94, 'Chidi Okafor', 'Partner'],
+    ['Bellbird Primary School', 'School', 'Geelong', 0, 6, [], 19870, 21, 'Margaux Oyelaran', 'Business manager'],
+    ['Fenwick & Tran Accountants', 'Office', 'Sydney', 1, 14, [['Standing desks, floor 3', 27600, 'Talking'], ['Desk lamps', 1840, 'Quote sent']], 22460, 3, 'Anh Tran', 'Office manager'],
+    ['Northgate Medical Centre', 'Clinic', 'Ballarat', 1, 11, [['Waiting room', 9450, 'Quote sent']], 5320, 12, 'Leila Haddad', 'Practice manager'],
+    ['Harlow Freight', 'Transport', 'Geelong', 1, 4, [], 2980, 133, 'Declan Byrne', 'Operations'],
+    ['Juniper Street Childcare', 'School', 'Melbourne', 1, 5, [['Two new rooms', 16300, 'Talking']], 11050, 9, 'Freya Lindgren', 'Director'],
+    ['Rosella College', 'School', 'Bendigo', 2, 23, [['Science wing', 88000, 'Tender in']], 45700, 2, 'Owen Pryce', 'Bursar'],
+    ['Calder & Voss Architects', 'Office', 'Melbourne', 2, 8, [['Studio move', 21750, 'Talking']], 6840, 17, 'Renske Calder', 'Principal'],
+    ['Tidewater Interiors', 'Trade', 'Hobart', 2, 3, [], 14220, 71, 'Rafe Tolland', 'Owner'],
+    ['Summit Physio', 'Clinic', 'Hobart', 2, 7, [['Treatment stools', 3260, 'Quote sent']], 4410, 30, 'Hana Sato', 'Owner'],
+    ['Wattle Grove Kindergarten', 'School', 'Ballarat', null, 2, [['Low tables', 5480, 'Asked on Friday']], 0, null, 'Yusra Karim', 'Director'],
+    ['Millbrook Legal', 'Legal', 'Bendigo', null, 5, [], 7300, 58, 'Theo Vance', 'Office manager']
+  ].map(([name, kind, city, rep, people, deals, year, last, who, job], id) => ({ id, name, kind, city, rep, people, deals, year, last, who, job, worth: deals.reduce((s, d) => s + d[1], 0) }));
+  let L, sort, only;
+  const COLS = [['name', 'Company'], ['people', 'People', 1], ['worth', 'Open deals', 1], ['year', 'Bought this year', 1], ['last', 'Last contact', 1]];
+  const own = (c) => (c.rep === null ? 'Nobody' : REPS[c.rep]);
+  const rows = () => { const [k, d] = sort; return L.filter((c) => (only !== 'me' || c.rep === 0) && ui.matches([c.name, c.city, c.kind, c.who].join(' '), $('#q').value.trim())).sort((a, b) => (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : (a[k] ?? 9999) - (b[k] ?? 9999)) * d || a.name.localeCompare(b.name)); };
+  const line = (c, q) => `<tr data-row="${c.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${h(c.name)}"></td><td data-m="title"><span class="ui-person">${face(c.name, 1)}<span class="ui-two"><button class="rowlink" data-open="${c.id}">${ui.mark(c.name, q)}</button><small>${ui.mark(c.kind, q)}, ${ui.mark(c.city, q)}${q && ui.matches(c.who, q) ? ', ' + ui.mark(c.who, q) : $('#by').value === 'rep' ? '' : ', ' + own(c)}</small></span></span></td><td class="is-num" data-m="meta">${c.people}</td><td class="is-num" data-m="end">${c.deals.length ? `<span class="ui-two"><span>${money(c.worth)}</span><small>${c.deals.length} ${c.deals.length === 1 ? 'deal' : 'deals'}</small></span>` : '<span class="ui-muted">None</span>'}</td><td class="is-num">${money(c.year)}</td><td class="is-num" data-m="meta-end"><span class="${c.last === null || c.last > 60 ? 'old' : ''}">${when(c.last)}</span></td></tr>`;
+  function draw() {
+    const q = $('#q').value.trim(), l = rows(), by = $('#by').value;
+    $('#th').innerHTML = '<tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th>' + COLS.map(([k, n, num]) => `<th class="${num ? 'is-num' : ''}" aria-sort="${sort[0] === k ? ((k === 'last' ? -sort[1] : sort[1]) > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${n}${icon('arrow-down')}</button></th>`).join('') + '</tr>';
+    const names = by === 'rep' ? ['Nobody', ...REPS] : by ? [...new Set(l.map((c) => c.city))].sort() : [null];
+    $('#tb').innerHTML = names.map((n) => { const m = n === null ? l : l.filter((c) => (by === 'rep' ? own(c) : c.city) === n); if (!m.length) return ''; const sum = m.reduce((s, c) => s + c.worth, 0);
+      return (n === null ? '' : `<tr class="ui-table__group"><td colspan="6"><span class="grp__in"><b>${n === 'Nobody' ? 'No owner yet' : n === REPS[0] ? n + ' (you)' : n}</b><span class="ui-muted ui-num">${m.length} ${m.length === 1 ? 'company' : 'companies'}${sum ? ', ' + money(sum) + ' in open deals' : ''}</span></span></td></tr>`) + m.map((c) => line(c, q)).join(''); }).join('');
+    $('#wrap').hidden = !l.length; if (!$('#bulk').hidden) unpick();
+    $('#none').innerHTML = l.length ? '' : L.length ? `<div class="ui-empty"><h3>No company fits${q ? ' “' + h(q) + '”' : ''}</h3><p>${only === 'me' ? 'You are only looking at your own.' : 'Search looks at the company, its city and its main contact.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Look in all companies</button></div></div>` : `<div class="ui-empty"><i data-ui-art="people"></i><h3>No companies yet</h3><p>Add the first, or let us make them from the email addresses of your customers.</p><div class="ui-empty__actions"><button class="ui-btn" data-demo>Make them from 240 customers</button></div></div>`;
+  }
+  function open(id, by) { const c = L.find((x) => x.id === id); $('#co-t').textContent = c.name;
+    $('#co-x').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Looked after by</dt><dd>${own(c)}</dd></div><div><dt>Last contact</dt><dd>${when(c.last)}</dd></div><div><dt>Bought this year</dt><dd class="ui-num">${money(c.year)}</dd></div></dl>
+      <section><h3>Open deals</h3>${c.deals.length ? `<ul class="ui-list ui-list--flush">${c.deals.map(([n, a, s]) => `<li><div class="ui-list__row"><span class="ui-two ui-list__main"><span>${n}</span><small>${s}</small></span><span class="ui-list__end ui-num">${money(a)}</span></div></li>`).join('')}</ul>` : '<p class="ui-muted">None open.</p>'}</section>
+      <section><h3>Main contact</h3><div class="ui-person">${face(c.who)}<span class="ui-two"><span>${h(c.who)}</span><small>${c.job}</small></span><button class="ui-btn ui-btn--sm" data-demo>Call</button></div>${c.people > 1 ? `<p class="ui-small ui-muted" style="margin-top:8px">and ${c.people - 1} other ${c.people === 2 ? 'person' : 'people'}</p>` : ''}</section>
+      <div><button class="ui-btn ui-btn--primary" data-demo>Open company page</button></div>`; ui.open('co', by); }
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-sort]'))) { const k = x.dataset.sort; sort = [k, sort[0] === k ? -sort[1] : k === 'name' || k === 'last' ? 1 : -1]; draw(); $(`[data-sort=${k}]`).focus(); }
+    if (on('#clear')) { reset(); draw(); $('#q').focus(); }
+    if ((x = on('[data-give]'))) { const to = +x.dataset.give, l = $$('#tb .ui-check:checked').map((b) => L.find((c) => c.id === +b.closest('tr').dataset.row)), was = l.map((c) => c.rep); ui.hide($('#give')); l.forEach((c) => (c.rep = to)); draw(); toast(`${l.length === 1 ? l[0].name : l.length + ' companies'} went to ${REPS[to]}`, { action: 'Undo', onAction() { l.forEach((c, i) => (c.rep = was[i])); draw(); } }); $('#q').focus({ preventScroll: true }); }
+    if ((x = on('[data-row]')) && !on('.is-check')) open(+x.dataset.row, x.querySelector('[data-open]')); });
+  $('#mine').addEventListener('ui:change', (e) => { only = e.detail.value; draw(); }); $('#q').addEventListener('input', draw); $('#by').addEventListener('change', draw);
+  const press = (v) => { only = v; $$('#mine button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); };
+  const reset = () => { sort = ['worth', -1]; press('all'); $('#q').value = ''; $('#by').value = 'rep'; };
+  document.addEventListener('ui:state', () => { if ($('#co').open) ui.close('co'); L = ui.state === 'empty' ? [] : structuredClone(FIRMS); reset(); if (ui.state === 'only-mine') press('me'); if (ui.state === 'by-city') $('#by').value = 'city'; if (ui.state === 'no-results') { $('#q').value = 'lindquist'; } if (ui.state === 'long-ago') { $('#by').value = ''; sort = ['last', -1]; } draw(); if (ui.state === 'company-open') open(0, $('#q')); if (ui.state === 'selected') setTimeout(() => $$('#tb .ui-check').slice(0, 2).forEach((b) => b.click()), 60); });
+  L = structuredClone(FIRMS); sort = ['worth', -1]; only = 'all'; draw();
+}
+</script>
+</body>
+</html>

@@ -93,7 +93,7 @@ Each text moves above its fields, under the heading. Pairs become single fields.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
 - Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
 - Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- Alternative to [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
+- Alternative to [Labels beside the fields](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/labels-beside-fields.md) in Field labels, help text and required marks: Labels stand in a column on the left, the fields in a column on the right.
 
 ## Tested by agents, not by people
 

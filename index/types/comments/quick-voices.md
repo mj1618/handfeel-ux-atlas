@@ -3,7 +3,7 @@
 
 One press answers: a thumb under a comment, or a vote in a small poll.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Thanks, "seen", "I agree", and small choices in a team.
@@ -88,6 +88,7 @@ Pills are 40 px high. The palette comes up from the bottom, three signs in a row
 - [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - Alternative to [Quick reaction bar](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/quick-reactions.md) in Emoji and icon pickers: Five common emoji appear on the message. One press reacts, the plus opens all.
+- Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
 
 ## Tested by agents, not by people
 

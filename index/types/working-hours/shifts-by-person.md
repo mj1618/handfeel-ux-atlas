@@ -3,7 +3,7 @@
 
 People down, days across: press a cell to change a shift, for one day or every week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons and support teams where 3 to 30 people work different days.
@@ -89,6 +89,7 @@ One person at a time: a menu with the names, then seven rows with date and hours
 - [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 
 ## Tested by agents, not by people

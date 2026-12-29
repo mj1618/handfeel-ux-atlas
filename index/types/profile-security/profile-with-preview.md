@@ -92,6 +92,7 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
 
 ## Tested by agents, not by people
 

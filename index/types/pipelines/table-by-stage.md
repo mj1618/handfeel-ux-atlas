@@ -89,7 +89,8 @@ Each deal is a short row: tick box, company and what they want, value at the rig
 - [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Companies list by owner](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
 - Alternative to [Candidate pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/candidate-pipeline-board.md) in Hiring and performance reviews: A column for each stage; moving a card also decides what the candidate is told.
 
 ## Tested by agents, not by people

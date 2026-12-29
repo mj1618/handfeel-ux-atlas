@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurement with its unit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 860px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: start; }
+  .cell { min-width: 0; display: grid; gap: 20px; }
+  .cap { display: block; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .ui-control { padding-right: 0; }
+  .ui-control .ui-input { flex: 1 1 0; min-width: 0; }
+  .ui-control .ui-input + .ui-control__affix { margin-left: 0; }
+  /* The unit is part of the box: one line between them, one focus ring each */
+  .unit { position: relative; flex: none; align-self: stretch; display: flex; align-items: center; border-left: 1px solid var(--line-press); border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .unit > select { appearance: none; height: 100%; margin: 0; padding: 0 34px 0 14px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .unit > select option { background: var(--surface-float); color: var(--text); }
+  @media (hover: hover) { .unit > select:hover { background: var(--wash-1); } } .unit > select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .unit > .ui-icon { position: absolute; right: 10px; pointer-events: none; color: var(--text-muted); }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 46px; align-content: flex-start; }
+  .msg > p { flex: 1 0 100%; }
+  .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
+  .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); } .note .ui-icon { margin-top: 1px; }
+  .try { grid-column: 1 / -1; } .try > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .try button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: inherit; font-family: var(--font-mono); font-size: var(--fs-13); cursor: pointer; } .try button:hover { background: var(--wash-1); }
+  @media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 32px; gap: 28px; } }
+  @media (max-width: 640px) { .msg .ui-btn--link { height: 44px; } .msg { min-height: 66px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="cell"><h2 class="cap">Choose the unit</h2><div class="ui-field" id="w"></div></section>
+  <section class="cell"><h2 class="cap">Or type it with its unit</h2><div class="ui-field" id="l"></div></section>
+  <section class="try"><h2 class="cap">Each of these gives 160 cm in Parcel length. Press one to try it.</h2><div id="try"></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  const round = (n, p = 2) => Math.round((n + Number.EPSILON) * 10 ** p) / 10 ** p;
+
+  /** Runs a field's check when it is left. With a mouse it waits until the press is over, so nothing moves between down and up. */
+  const leaving = (() => {
+    let down = false; const wait = new Map();
+    const flush = () => { for (const [el, go] of [...wait]) { wait.delete(el); go(); } };
+    addEventListener('mousedown', () => { down = true; }, true);
+    addEventListener('mouseup', () => { down = false; setTimeout(flush); }, true);
+    const on = (el, check) => el.addEventListener('blur', (e) => {
+      const to = e.relatedTarget, box = to?.closest('.msg');
+      wait.set(el, () => {
+        check(); if (!box || to.isConnected) return;
+        const next = box.querySelector('button') ?? [...document.querySelectorAll('input, select, button')].find((x) => box.compareDocumentPosition(x) & 4);
+        setTimeout(() => { if (document.activeElement === document.body) next?.focus(); });
+      });
+      if (!down) flush();
+    });
+    return { on, flush };
+  })();
+
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
+  const pickAll = (el) => {
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => document.activeElement === el && fresh === null && el.select()); fresh = null; } else fresh = false;
+    });
+  };
+
+  /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
+  function put(id, kind, text, acts = []) {
+    const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
+    p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind];
+    p.innerHTML = kind === 'help' ? '' : ui.icon('alert', 'sm'); const span = document.createElement('span'); span.textContent = text; p.append(span);
+    // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
+    const buttons = acts.map(([label, fn]) => {
+      const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
+    });
+    box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
+    had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
+    if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    if (kind !== 'help') hf.announce(text);
+  }
+
+  /** Every unit in one base: grams and millimetres. `places` is how it is written, not how it is kept. */
+  const WEIGHT = { kg: { n: 1000, places: 2, step: 1 }, g: { n: 1, places: 0, step: 100 }, lb: { n: 453.59237, places: 2, step: 1 }, oz: { n: 28.349523125, places: 1, step: 1 } };
+  const LENGTH = { cm: { n: 10, places: 1, step: 1 }, m: { n: 1000, places: 2, step: .1 }, in: { n: 25.4, places: 1, step: 1 }, 'ft, in': { n: 304.8, places: 1, step: 1, two: true } };
+  const WORDS = [['kg', 1000, /^(kg|kgs|kilos?|kilograms?)$/], ['g', 1, /^(g|gr|grams?)$/], ['lb', 453.59237, /^(lbs?|pounds?)$/], ['oz', 28.349523125, /^(oz|ounces?)$/],
+    ['mm', 1, /^(mm|millimet(re|er)s?)$/], ['cm', 10, /^(cm|cms|centimet(re|er)s?)$/], ['m', 1000, /^(m|met(re|er)s?)$/], ['in', 25.4, /^(in|ins|inch|inches|")$/], ['ft', 304.8, /^(ft|foot|feet|')$/]];
+  const num = (t) => Number(t.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+  const txt = (n, p) => n.toLocaleString('en-AU', { maximumFractionDigits: p });
+  const imperial = (g) => { let oz = Math.round(g / 28.349523125); const lb = Math.floor(oz / 16); oz %= 16; return [lb && `${lb} lb`, (oz || !lb) && `${oz} oz`].filter(Boolean).join(' '); };
+  /** Feet and inches carry over: 11.96 inches is a foot, never 12 inches. */
+  const feet = (mm) => { let i = round(mm / 25.4, 1); const f = Math.floor(i / 12); return [f, round(i - f * 12, 1)]; };
+
+  /** "5 ft 3", "5'3\"", "1.6m", "1 m 60", "63 1/2 in". Gives the base value, null for a bare number, or the word it does not know. */
+  function readUnits(raw, set) {
+    let t = raw.toLowerCase().replace(/[’‘′]/g, "'").replace(/[”“″]|''/g, '"').replace(/½/g, ' 1/2').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').trim();
+    if (/^-|^−/.test(t)) return { bad: 'minus' };
+    t = t.replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, a, b, c) => +a + b / c).replace(/(^|\s)(\d+)\/(\d+)/g, (_, s, b, c) => s + b / c);
+    const parts = [...t.matchAll(/(\d[\d,]*\.?\d*|\.\d+)\s*([a-z]+|'|")?\.?/g)];
+    if (!parts.length || t.replace(/(\d[\d,]*\.?\d*|\.\d+)\s*([a-z]+|'|")?\.?/g, '').replace(/[\s,]|and/g, '')) return { bad: 'number' };
+    if (!parts.some((p) => p[2])) return parts.length === 1 ? { bare: num(parts[0][1]) } : parts.length === 2 && set === LENGTH ? { pair: parts.map((p) => num(p[1])) } : { bad: 'number' };
+    const ok = Object.keys(set).includes('kg') ? ['kg', 'g', 'lb', 'oz'] : ['mm', 'cm', 'm', 'in', 'ft']; let sum = 0, last = null; const said = [];
+    for (const [, n, word] of parts) {
+      const next = { ft: 'in', lb: 'oz', m: 'cm' }[last], u = word ? WORDS.find((w) => w[2].test(word)) : WORDS.find((w) => w[0] === next);
+      if (!u || !ok.includes(u[0])) return { bad: 'unit', word: word ?? '' };
+      sum += num(n) * u[1]; last = u[0]; said.push(`${txt(num(n), 3)} ${u[0]}`);
+    }
+    return { base: sum, said: said.join(' ') };
+  }
+
+  function Measure(id, o) {
+    const root = $(id), names = Object.keys(o.set), key = `measure-unit-${id}`;
+    root.innerHTML = `<label class="ui-label" for="${id}-a">${o.label}</label><div class="ui-control"><input class="ui-input ui-num" id="${id}-a" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="${id}-a-m"><span class="ui-control__affix" id="${id}-ft" hidden>ft</span><input class="ui-input ui-num" id="${id}-b" autocomplete="off" inputmode="decimal" aria-label="${o.label}, inches" hidden><span class="ui-control__affix" id="${id}-in" hidden>in</span>
+      <span class="unit"><select id="${id}-u" aria-label="Unit for ${o.label.toLowerCase()}">${names.map((n) => `<option>${n}</option>`).join('')}</select>${ui.icon('chevron-down', 'sm')}</span></div><div class="msg" id="${id}-a-m"></div>`;
+    const a = $(`${id}-a`), b = $(`${id}-b`), menu = $(`${id}-u`), line = (kind, text, acts) => put(`${id}-a`, kind, text, acts);
+    // What is kept: the exact size, and what was typed. The box only shows it, rounded.
+    let base = null, unit = names[0], error = '', shown = ['', ''], start = null, from = '', home = unit, inches = '';
+    const U = () => o.set[unit], write = (mm, u = unit) => { if (o.set[u].two) { const [f, i] = feet(mm); return [(f || !i) && `${f} ft`, i && `${txt(i, 1)} in`].filter(Boolean).join(' '); } return `${txt(mm / o.set[u].n, o.set[u].places)} ${u}`; };
+    const other = () => (o.set === WEIGHT ? (['kg', 'g'].includes(unit) ? imperial(base) : write(base, 'kg')) : ['cm', 'm'].includes(unit) ? write(base, 'ft, in') : write(base, 'cm'));
+    const help = () => (base === null ? line('help', o.help(write(o.max))) : line('help', from ? `From ${from}.` : `That is ${other()}.`));
+    const boxes = () => { const t = !!U().two; [`${id}-ft`, `${id}-b`, `${id}-in`].forEach((x) => { $(x).hidden = !t; }); menu.value = unit; a.setAttribute('aria-label', t ? `${o.label}, feet` : o.label); };
+    function show(quiet) {
+      const v = base === null ? ['', ''] : U().two ? feet(base).map((n) => txt(n, 1)) : [txt(base / U().n, U().places), ''];
+      [a, b].forEach((el, i) => { if (el.value !== v[i]) quiet ? (el.value = v[i]) : ui.write(el, v[i]); }); shown = [a.value, b.value]; inches = b.value;
+    }
+    const take = (mm, said = '') => { base = mm; home = unit; from = said; error = ''; show(); help(); };
+    const act = (label, mm, u = unit) => [label, () => { unit = u; boxes(); take(mm); }];
+
+    /** Reads what stands in the box. Without a unit it is in the unit of the menu. */
+    function read() {
+      const raw = a.value.trim(), two = U().two; let second = two ? b.value.trim() : '';
+      if (raw === shown[0] && second === shown[1] && !error) return;
+      if (/^\d+[.,]\d+$/.test(raw) && second === inches) second = ''; // 5.3 feet holds its own inches: those of the number before do not count
+      error = ''; from = '';
+      if (!raw && !second) { base = null; shown = ['', '']; return help(); }
+      const r = readUnits(raw || '0', o.set), i = second ? readUnits(second, o.set) : { bare: 0 };
+      if (r.bad || i.bad || (second && i.bare === undefined)) {
+        error = 'x'; const w = r.word || i.word;
+        return line('bad', r.bad === 'minus' ? 'Enter a size without a minus.' : w ? `“${w}” is not a unit for this. Use ${o.units}.` : `Enter a number, such as ${o.eg}.`);
+      }
+      let mm, note = null;
+      if (r.pair) { if (!two) { error = 'x'; return line('bad', 'Add the units, such as 5 ft 3 in or 1 m 60 cm.'); } mm = r.pair[0] * 304.8 + r.pair[1] * 25.4; }
+      else if (r.base !== undefined) mm = r.base;
+      else {
+        mm = r.bare * U().n + (i.bare ?? 0) * 25.4;
+        // 5.3 feet is not 5 ft 3. Say what it became, and offer the other reading.
+        const m = /^(\d+)[.,](\d{1,2})$/.exec(raw); if (two && m && !second && +m[2] < 12) note = [`${raw} feet is ${write(mm)}.`, [act(`I meant ${m[1]} ft ${+m[2]} in`, m[1] * 304.8 + m[2] * 25.4)]];
+      }
+      if (mm <= 0) { error = 'x'; return line('bad', 'Enter more than zero.'); }
+      if (mm > o.max) {
+        error = 'x'; const small = r.bare !== undefined && names.find((n) => o.set[n].n < U().n && !o.set[n].two && r.bare * o.set[n].n <= o.max && r.bare * o.set[n].n >= o.max / 1000);
+        return line('bad', `Enter ${write(o.max)} or less.`, [...(small ? [act(`I meant ${txt(r.bare, 2)} ${small}`, r.bare * o.set[small].n, small)] : []), act(`Use ${write(o.max)}`, o.max)]);
+      }
+      take(mm, r.base !== undefined && r.said !== write(mm) ? r.said : ''); if (note) line('note', ...note);
+    }
+    /** Another unit writes the same size in another way. Whoever only wanted to correct the unit gets a button for that. */
+    function change(to) {
+      read(); const was = unit, n = [a.value, b.value];
+      if (error || base === null) { unit = to; boxes(); if (error) { shown = ['?', '?']; read(); } else help(); return; }
+      const typed = U().two ? null : base / U().n, before = write(base); unit = to; from = ''; boxes(); show(); start = null;
+      const same = typed === null ? null : round(typed, 2) * o.set[to].n;
+      if (to === home) { help(); return; } // back to the unit it was entered in
+      line('help', `Same ${o.noun} as ${before}.`, same && same <= o.max ? [act(`I meant ${U().two ? `${txt(typed, 2)} ft` : `${txt(typed, 2)} ${to}`}`, same)] : []);
+      hf.announce(`${write(base)}, the same ${o.noun} as ${before}`);
+    }
+    for (const el of [a, b]) {
+      el.addEventListener('focus', () => { if (!error) start = { base, from }; });
+      // One size in two boxes: read when both are left, or at once when the first holds more than whole feet. Wait until the next box has the focus, or writing would pull it back.
+      leaving.on(el, () => setTimeout(() => { if (![a, b].includes(document.activeElement) || !/^\d*$/.test(a.value.trim())) { const at = document.activeElement; read(); if (at.isConnected && at !== document.body && at !== document.activeElement) at.focus(); if (at === b) b.select(); } })); pickAll(el);
+      el.addEventListener('input', () => {
+        if (error) { error = ''; }
+        const r = readUnits(a.value, o.set);
+        if (r.base > 0 && r.base <= o.max) line('help', `= ${write(r.base)}`); else if (a.value === shown[0] && b.value === shown[1]) help(); else line('help', o.help(write(o.max)));
+        shown = ['?', '?'];
+      });
+      el.addEventListener('keydown', (e) => {
+        const by = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+        if (by) { e.preventDefault(); read(); if (error) return; const s = el === b ? 25.4 : U().step * U().n; take(Math.min(o.max, Math.max(s, (base ?? 0) + by * s))); el.select(); }
+        else if (e.key === 'Enter') { read(); el.select(); }
+        else if (e.key === 'Escape' && start) { e.preventDefault(); take(start.base, start.from); el.select(); }
+      });
+    }
+    menu.addEventListener('change', () => { leaving.flush(); change(menu.value); });
+    boxes(); take(o.start, o.said);
+    return { type(t) { a.value = t; b.value = ''; shown = ['?', '?']; read(); }, unit: change, clear() { take(null); } };
+  }
+
+  /* A number keypad has no letters, so on a phone the hint does not promise them. The menu does the same job. */
+  const KEYS = matchMedia('(pointer: fine)').matches;
+  addEventListener('DOMContentLoaded', () => {
+    const w = Measure('w', { set: WEIGHT, label: 'Parcel weight', noun: 'weight', units: 'kg, g, lb or oz', eg: '2.5', max: 30000, start: 2500, help: (m) => `Up to ${m}.${KEYS ? ' You can also type 5 lb 8 oz.' : ''}` });
+    const l = Measure('l', { set: LENGTH, label: 'Parcel length', noun: 'length', units: 'cm, m, in or ft', eg: '160', max: 2000, start: 1600.2, said: '5 ft 3 in', help: (m) => `Up to ${m}.${KEYS ? ' You can also type 5 ft 3.' : ''}` });
+    $('try').innerHTML = ['5 ft 3', '5\'3"', '63 in', '1.6 m', '1 m 60'].map((t) => `<button type="button" data-t='${t.replace(/'/g, '&#39;')}'>${ui.escape(t)}</button>`).join('');
+    $('try').querySelectorAll('button').forEach((b) => { b.onclick = () => { l.type(b.dataset.t); $('l-a').focus(); }; });
+    ({ 'unit-changed': () => w.unit('lb'), 'feet-and-inches': () => l.unit('ft, in'), 'point-in-feet': () => { l.unit('ft, in'); l.type('5.3'); }, 'too-much': () => w.type('2500'), 'not-a-unit': () => l.type('5 yards'), empty: () => { w.clear(); l.clear(); } })[ui.state]?.();
+  });
+</script>
+</body>
+</html>

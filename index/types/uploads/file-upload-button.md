@@ -3,7 +3,7 @@
 
 Press "Choose file"; the file and its actions take the button's place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.
@@ -89,7 +89,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
-- Alternative to [Custom emoji upload](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji and icon pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
+- Alternative to [Job application form](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-application-form.md) in Job board and careers pages: Add your CV, check the details read from it, and answer a few questions for this job.
 
 ## Tested by agents, not by people
 

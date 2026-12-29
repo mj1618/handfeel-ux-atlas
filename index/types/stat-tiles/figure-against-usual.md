@@ -91,8 +91,8 @@ Two tiles in a row, number 24 px, the comparing line wraps to two or three lines
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - Alternative to [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
-- Alternative to [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
-- Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
+- Alternative to [Status card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/status-card.md) in Cards and containers: The state is the largest text, then what it means, then the one thing to do.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment builder with a live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .top { position: relative; } .top > .ui-bulk { position: absolute; inset: 0 0 auto; z-index: 2; height: 36px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } .top > .ui-bulk { position: sticky; top: 0; height: 48px; margin-bottom: 8px; } }
+  /* this option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-10); align-items: start; }
+  .build { display: grid; gap: var(--sp-5); min-width: 0; } .build > * { min-width: 0; }
+  .how { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rules { display: grid; gap: var(--sp-2); }
+  .rule { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) 40px; gap: 8px; align-items: center; padding: 10px 8px 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .rule__n { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .rule__n.is-bad { color: var(--bad); }
+  .rule .ui-control { min-width: 0; }
+  .see { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); min-width: 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+  .see__n { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .see__n b { font: var(--fw-strong) 40px/44px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .see .ui-list__row { padding-inline: 0; background: none; } .see section { display: grid; gap: var(--sp-2); }
+  .see__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .stick { display: none; }
+  @media (max-width: 1023px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .see { position: static; } .stick { display: flex; position: sticky; bottom: 0; z-index: 3; align-items: center; justify-content: space-between; gap: 12px; margin: 0 calc(var(--sp-4) * -1) calc(var(--sp-6) * -1); padding: 10px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .stick b { font-size: var(--fs-20); } #save { display: none; } }
+  @media (max-width: 640px) { .rule { grid-template-columns: minmax(0, 1fr) 44px; } .rule > .r-op, .rule > .r-val { grid-column: 1 / -1; } .rule > .r-x { grid-column: 2; grid-row: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#">Companies</a><a class="ui-tab" href="#">Leads</a><a class="ui-tab" href="#" aria-current="page">Segments</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search everything" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Segments</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Main menu"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Companies</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="phone"></i><span>Leads</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="pie"></i><span>Segments</span></a></li></ul></nav></div></dialog>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Segments</a></li><li aria-current="page">New segment</li></ol></nav><div class="ui-pagehead__title"><h1>New segment</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save" data-save>Save segment</button></div></header>
+  <div class="cols">
+    <section class="build" aria-label="Rules">
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" maxlength="60"></div>
+      <div class="how"><span>Customers who fit</span><span class="ui-segment" role="group" aria-label="How the rules add up" id="how"><button type="button" aria-pressed="true" data-value="all">all rules</button><button type="button" aria-pressed="false" data-value="any">any rule</button></span></div>
+      <div class="rules" id="rules"></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add rule</button><button class="ui-btn ui-btn--ghost" data-ui-menu="tpl">Start from an example<i data-ui-icon="chevron-down sm"></i></button></div>
+    </section>
+    <aside class="see" aria-label="Who fits" id="see">
+      <div class="ui-stack ui-stack--sm"><div class="see__n"><b id="n"></b><span class="ui-muted" id="n-t"></span></div><progress class="ui-progress" id="bar" max="240" aria-label="Share of all customers"></progress><p class="ui-small ui-muted" id="mail"></p></div>
+      <section><div class="ui-field"><label class="ui-label" for="chk">Is somebody in it?</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="chk" placeholder="Type a customer’s name" autocomplete="off"></div></div><div id="chk-a" aria-live="polite"></div></section>
+      <section><div class="see__h"><h2 id="ten-t">Ten of them</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="other">Show others</button></div><ul class="ui-list ui-list--flush" id="ten"></ul></section>
+    </aside>
+  </div>
+  <div class="stick" data-ui-foot><button class="ui-btn ui-btn--ghost" id="jump"><b id="n2"></b>fit</button><button class="ui-btn ui-btn--primary" data-save>Save segment</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="tpl" popover><button class="ui-menu__item" data-tpl="lapsed"><span>Good customers who stopped ordering</span></button><button class="ui-menu__item" data-tpl="once"><span>Ordered once</span></button><button class="ui-menu__item" data-tpl="new"><span>New in the last 90 days</span></button><button class="ui-menu__item" data-tpl="school"><span>Schools outside Melbourne</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n, square) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}${square ? ' ui-avatar--square' : ''}" aria-hidden="true">${h(ini(n))}</span>`;
+  const unpick = () => { const a = $('#th [data-ui-all]'); a.checked = false; a.dispatchEvent(new Event('change', { bubbles: true })); };
+  const REPS = ['Priya Raghunathan', 'Malik Osei', 'Tess Holloway'];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* Harbour Office sells desks and chairs to firms, schools and clinics. 240 customers, the same in every option. */
+  const FIRST = 'Elspeth Nadia Callum Priyanka Ruth Bao Imani Declan Yusra Tess Marcus Anh Freya Owen Salma Pietro Greta Kofi Lucia Rafe Hana Bridget Emil Noor Theo Asha Colm Vera Idris Maeve'.split(' '), LAST = 'Moray Ferrante Doyle Nair Ashdown Tran Osman Byrne Karim Reeve Lindgren Pryce Aziz Conti Weiss Mensah Marin Tolland Sato Quill Brandt Haddow Vance'.split(' ');
+  const PLACE = ['Melbourne', 'Geelong', 'Ballarat', 'Sydney', 'Hobart', 'Melbourne', 'Bendigo'], TAGS = ['Office', 'School', 'Office', 'Clinic', 'Trade', 'Office'];
+  const FIRM = { Office: ['Architects', 'Accountants', 'Studio', 'Legal'], School: ['Primary School', 'College', 'Kindergarten'], Clinic: ['Dental', 'Physio', 'Medical Centre'], Trade: ['Fitouts', 'Joinery', 'Interiors'] };
+  const CUST = Array.from({ length: 240 }, (_, i) => { const r = (k) => { let x = Math.imul(i * 31 + k * 7919 + 5, 2654435761); x = Math.imul(x ^ (x >>> 15), 2246822507); x ^= x >>> 13; return (x >>> 0) / 2 ** 32; }, first = FIRST[i % 30], last = LAST[(i * 7 + Math.floor(i / 23)) % 23], tag = TAGS[Math.floor(r(1) * 6)], firm = ['Calder', 'Bellbird', 'Northgate', 'Harlow', 'Juniper', 'Wattle Grove', 'Fenwick', 'Tidewater', 'Millbrook', 'Rosella', 'Summit'][Math.floor(r(2) * 11)] + ' ' + FIRM[tag][Math.floor(r(3) * FIRM[tag].length)];
+    const since = Math.floor(12 + r(4) * r(4) * 1900), orders = i % 29 === 7 ? 0 : 1 + Math.floor(r(5) ** 3 * 26), last_ = orders ? Math.min(since, Math.floor(r(6) ** 1.5 * 520)) : null;
+    return { id: i, name: first + ' ' + last, firm: i % 6 === 5 ? '' : firm, city: PLACE[Math.floor(r(7) * 7)], mail: (first + '.' + last).toLowerCase() + '@' + (i % 6 === 5 ? 'post' : firm.toLowerCase().replace(/[^a-z]/g, '')) + '.example', phone: '0491 570 ' + (110 + (i * 13) % 50), orders, spent: Math.round(orders * (180 + r(8) ** 2 * 2600) * 20) / 20, last: last_, since, tag, ok: r(9) > .24 }; });
+  Object.assign(CUST[0], { name: 'Marta Achterberg', firm: 'Lindqvist Dental Group', mail: 'marta@lindqvistdental.example', city: 'Melbourne', orders: 23, spent: 12640, last: 0, since: 2110, tag: 'Clinic', ok: true });
+  Object.assign(CUST[1], { name: 'Maximiliana Featherstonehaugh-Papadopoulos', firm: 'City of Merri Libraries, Building and Property Services', mail: 'maximiliana@merri.example', city: 'Melbourne', orders: 9, spent: 31400, last: 1, since: 960, tag: 'Office', ok: true });
+
+  /* ---- this option ---- */
+  const num = (v) => { const n = parseFloat(String(v).replace(/[$, ]/g, '')); return Number.isFinite(n) && n >= 0 ? n : null; };
+  const OPS = { pick: [['is', 'is'], ['not', 'is not']], sum: [['more', 'more than'], ['less', 'less than']], count: [['more', 'more than'], ['less', 'less than'], ['same', 'exactly']], ago: [['more', 'more than'], ['less', 'less than']] };
+  const F = {
+    spent: ['Spent in total', 'sum', '$', '', (c) => money(c.spent) + ' spent'], orders: ['Number of orders', 'count', '', 'orders', (c) => c.orders + (c.orders === 1 ? ' order' : ' orders')], last: ['Last order', 'ago', '', 'days ago', (c) => (c.last === null ? 'never ordered' : 'last order ' + when(c.last).toLowerCase().replace(/ (\w)/, (m) => m.toUpperCase()))], since: ['Customer for', 'ago', '', 'days', (c) => 'customer since ' + ui.date.text(back(c.since))],
+    tag: ['Tag', 'pick', ['Clinic', 'Office', 'School', 'Trade'], '', (c) => c.tag], city: ['City', 'pick', ['Ballarat', 'Bendigo', 'Geelong', 'Hobart', 'Melbourne', 'Sydney'], '', (c) => c.city], ok: ['May be emailed', 'pick', ['Yes', 'No'], '', (c) => (c.ok ? 'may be emailed' : 'said no to email')]
+  };
+  const TPL = { lapsed: ['Good customers who stopped ordering', [['spent', 'more', '2000'], ['last', 'more', '120'], ['ok', 'is', 'Yes']]], once: ['Ordered once', [['orders', 'same', '1'], ['last', 'more', '30']]], new: ['New in the last 90 days', [['since', 'less', '90']]], school: ['Schools outside Melbourne', [['tag', 'is', 'School'], ['city', 'not', 'Melbourne']]] };
+  let R, how, skip, dirty = false, key = 0;
+  const ready = (r) => (F[r.f][1] === 'pick' ? !!r.v : num(r.v) !== null);
+  const fits = (c, r) => { const k = F[r.f][1], v = r.f === 'ok' ? (c.ok ? 'Yes' : 'No') : c[r.f]; if (k === 'pick') return (v === r.v) === (r.o === 'is'); if (v === null) return false; const n = num(r.v); return r.o === 'more' ? v > n : r.o === 'less' ? v < n : v === n; };
+  const inIt = (c, l = R.filter(ready)) => !l.length || (how === 'all' ? l.every((r) => fits(c, r)) : l.some((r) => fits(c, r)));
+  const words = (r) => F[r.f][0].toLowerCase() + ' ' + OPS[F[r.f][1]].find(([v]) => v === r.o)[1] + ' ' + (F[r.f][2] === '$' ? money(num(r.v)) : r.v) + (F[r.f][3] ? ' ' + F[r.f][3] : '');
+  const opt = (l, now) => l.map(([v, t]) => `<option value="${v}" ${v === now ? 'selected' : ''}>${t}</option>`).join('');
+  function valueBox(r, el) { const [n, k, a, unit] = F[r.f]; el.innerHTML = k === 'pick' ? `<span class="ui-select"><select aria-label="Value for ${n}">${(r.v ? '' : '<option value="">Choose</option>') + opt(a.map((x) => [x, x]), r.v)}</select></span>` : `<div class="ui-control">${a ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" inputmode="decimal" aria-label="Value for ${n}" value="${h(r.v)}">${unit ? `<span class="ui-control__affix">${unit}</span>` : ''}</div>`; }
+  function addRow(r) { r.k = ++key; const d = document.createElement('div'); d.className = 'rule'; d.dataset.k = r.k; d.setAttribute('role', 'group');
+    d.innerHTML = `<span class="ui-select r-f"><select aria-label="What to look at">${opt(Object.entries(F).map(([v, [t]]) => [v, t]), r.f)}</select></span><span class="ui-select r-op"><select aria-label="Compare"></select></span><div class="r-val"></div><button class="ui-btn ui-btn--ghost ui-btn--icon r-x" type="button" aria-label="Remove this rule">${icon('x')}</button><p class="rule__n"></p>`;
+    $('.r-op select', d).innerHTML = opt(OPS[F[r.f][1]], r.o); valueBox(r, $('.r-val', d)); $('#rules').append(d); return d; }
+  const ruleOf = (el) => R.find((r) => r.k === +el.closest('.rule').dataset.k);
+  function count() {
+    const l = R.filter(ready), who = CUST.filter((c) => inIt(c)), n = who.length; let left = CUST;
+    for (const r of R) { const d = $(`.rule[data-k="${r.k}"]`), p = $('.rule__n', d), one = R.length === 1; d.setAttribute('aria-label', 'Rule ' + (R.indexOf(r) + 1)); p.classList.remove('is-bad');
+      if (!ready(r)) { p.textContent = F[r.f][1] === 'pick' ? 'Not counted yet: choose a value.' : 'Not counted yet: type a number.'; continue; }
+      if (how === 'all') { const was = left.length; left = left.filter((c) => fits(c, r)); p.textContent = left.length ? (left.length === was ? `Changes nothing: all ${was} fit already` : `Leaves ${left.length} of ${was}`) : was ? 'Leaves nobody. Change this one.' : 'Nobody was left before this rule'; if (was && !left.length) p.classList.add('is-bad'); }
+      else { const m = CUST.filter((c) => fits(c, r)), alone = m.filter((c) => !l.some((x) => x !== r && fits(c, x))).length; p.textContent = `${m.length} fit${one ? '' : `, ${alone} of them only by this rule`}`; } }
+    $('#n').textContent = $('#n2').textContent = n; $('#n-t').textContent = !l.length ? 'customers, which is everybody' : `of 240 customers`; $('#bar').value = n;
+    const yes = who.filter((c) => c.ok).length; $('#mail').textContent = n ? (yes === n ? 'All of them may be emailed.' : `${yes} may be emailed, ${n - yes} said no.`) : 'Nobody fits these rules together.';
+    $('#ten-t').textContent = !n ? 'Nobody to show' : n > 10 ? 'Ten of them' : n === 1 ? 'The only one' : `All ${n}`; $('#other').hidden = n <= 10;
+    const step = Math.max(1, Math.floor(n / 10)), ten = n <= 10 ? who : Array.from({ length: 10 }, (_, i) => who[(i * step + skip) % n]), show = l.length ? [...new Set(l.map((r) => r.f))].slice(0, 2) : ['orders', 'last'];
+    $('#ten').innerHTML = ten.map((c) => `<li><div class="ui-list__row">${face(c.name)}<span class="ui-two ui-list__main"><span>${h(c.name)}</span><small>${show.map((f, i) => { const t = F[f][4](c); return i ? t : t[0].toUpperCase() + t.slice(1); }).join(', ')}</small></span></div></li>`).join('');
+    check();
+  }
+  function check() { const q = $('#chk').value.trim(), a = $('#chk-a'); if (q.length < 2) return void (a.innerHTML = ''); const c = CUST.find((x) => ui.matches(x.name + ' ' + x.firm, q)); if (!c) return void (a.innerHTML = '<p class="ui-muted">No customer by that name.</p>');
+    const l = R.filter(ready), y = inIt(c), miss = l.find((r) => !fits(c, r)), hit = l.find((r) => fits(c, r)), t = (r) => F[r.f][4](c); a.innerHTML = `<div class="ui-row">${icon(y ? 'check' : 'x')}<span><b>${h(c.name)}</b> is ${y ? 'in it' : 'not in it'}${!l.length ? '' : y ? (how === 'any' ? ': ' + t(hit) : '') : ': ' + (how === 'all' ? `${t(miss)}, and the rule says ${words(miss)}` : 'no rule fits')}.</span></div>`; }
+  let wait; const soon = () => { clearTimeout(wait); wait = setTimeout(() => { count(); ui.say($('#n').textContent + ' customers fit'); }, 250); };
+  function load(name, rules, mode = 'all') { $('#nm').value = name; $('#rules').innerHTML = ''; how = mode; skip = 0; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === mode))); R = rules.map(([f, o, v]) => ({ f, o, v })); R.forEach(addRow); $('#chk').value = ''; $('.how').hidden = false; count(); }
+  $('#rules').addEventListener('input', (e) => { const r = ruleOf(e.target), d = e.target.closest('.rule'); if (e.target.closest('.r-f')) { const was = F[r.f][1]; r.f = e.target.value; const k = F[r.f][1]; if (k !== was || k !== 'sum') { r.o = OPS[k][0][0]; r.v = k === 'pick' ? F[r.f][2][0] : { sum: '1000', count: '1', ago: '90' }[k]; } $('.r-op select', d).innerHTML = opt(OPS[k], r.o); valueBox(r, $('.r-val', d)); } else if (e.target.closest('.r-op')) r.o = e.target.value; else { r.v = e.target.value; const bad = F[r.f][1] !== 'pick' && !ready(r); bad && r.v.trim() ? e.target.setAttribute('aria-invalid', 'true') : e.target.removeAttribute('aria-invalid'); } skip = 0; soon(); });
+  $('#rules').addEventListener('click', (e) => { if (!e.target.closest('.r-x')) return; const r = ruleOf(e.target), i = R.indexOf(r), d = e.target.closest('.rule'), next = d.nextElementSibling; d.remove(); R.splice(i, 1); skip = 0; count(); ($('.rule:nth-child(' + Math.min(i + 1, R.length) + ') .r-x') ?? $('#add')).focus();
+    toast('Rule removed', { action: 'Undo', onAction() { R.splice(i, 0, r); const n = addRow(r); if (next?.isConnected) next.before(n); count(); $('.r-f select', n).focus(); } }); });
+  $('#add').addEventListener('click', () => { const used = R.map((r) => r.f), f = ['tag', 'last', 'spent', 'city', 'orders', 'since', 'ok'].find((x) => !used.includes(x)) ?? 'tag', k = F[f][1], r = { f, o: OPS[k][0][0], v: k === 'pick' ? F[f][2][0] : '' }; R.push(r); const d = addRow(r); count(); $('.r-f select', d).focus(); });
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; skip = 0; count(); });
+  $('#other').addEventListener('click', () => { skip += 3; count(); }); $('#chk').addEventListener('input', check); $('#jump').addEventListener('click', () => $('#see').scrollIntoView({ block: 'start' }));
+  $('#nm').addEventListener('input', () => { $('#nm').removeAttribute('aria-invalid'); $('#nm').parentElement.querySelector('.ui-error')?.remove(); });
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-tpl]'), s = e.target.closest('[data-save]'); if (t) { const was = [$('#nm').value, R.map((r) => [r.f, r.o, r.v]), how]; load(...TPL[t.dataset.tpl]); if (was[1].length) toast('Your rules were replaced', { action: 'Undo', onAction() { load(...was); } }); }
+    if (s) { const n = $('#nm'), bad = R.find((r) => !ready(r)); if (!n.value.trim()) { n.setAttribute('aria-invalid', 'true'); if (!n.parentElement.querySelector('.ui-error')) n.insertAdjacentHTML('afterend', '<p class="ui-error">Give it a name, so others can find it</p>'); return n.focus(); } if (bad) { const i = $(`.rule[data-k="${bad.k}"] .r-val :is(input, select)`); i.setAttribute('aria-invalid', 'true'); return i.focus(); } if (!R.length) return void toast('Add a rule first. Without one, everybody is in it.', { kind: 'warn' }); toast(`“${n.value.trim()}” was saved with ${$('#n').textContent} customers. It keeps itself up to date.`, { kind: 'good' }); } });
+  const init = () => { const s = ui.state; if (s === 'no-rules') load('', []); else if (s === 'nobody-fits') load('Large schools in Hobart', [['tag', 'is', 'School'], ['city', 'is', 'Hobart'], ['spent', 'more', '90000']]); else if (s === 'any-rule') load('Schools and clinics', [['tag', 'is', 'School'], ['tag', 'is', 'Clinic']], 'any'); else if (s === 'unfinished-rule') load('Good customers', [['spent', 'more', '2000'], ['last', 'more', '']]); else load(...TPL.lapsed); if (s === 'check-one') { $('#chk').value = 'marta acht'; check(); } };
+  document.addEventListener('ui:state', init); init();
+}
+</script>
+</body>
+</html>

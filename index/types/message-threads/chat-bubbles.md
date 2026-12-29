@@ -88,9 +88,9 @@ The same screen. Bubbles up to 88% wide. Three dots beside every bubble open its
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
 - [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
 - Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md): Older emails fold to one line each; the newest is open to read.
-- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
-- Alternative to [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md): Check sound and picture, join, then keep the call in a small window.
 
 ## Tested by agents, not by people
 

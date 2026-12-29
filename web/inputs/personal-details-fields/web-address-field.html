@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web address field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+  .fix { display: grid; gap: 8px; } .fix[hidden] { display: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .say span { min-width: 0; } .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts[hidden] { display: none; }
+  .out { margin: 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .out h3 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .out dl { margin: 0; display: grid; gap: 6px; } .out dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; } .out dt { color: var(--text-muted); } .out dd { margin: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .found { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .fav { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); font-weight: var(--fw-strong); } .found b { display: block; font-weight: var(--fw-strong); line-height: 20px; overflow-wrap: anywhere; } .found p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .found .u { margin-top: 2px; }
+  .found .ui-skel { display: block; height: 10px; margin-top: 6px; } .look { display: grid; gap: 8px; } .form .look { min-height: 84px; align-content: start; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Empty: no https:// needed</h2>
+    <div class="ui-field"><label class="ui-label" for="a1"><span>Website</span></label><p class="ui-help" id="a1-h">Such as bellbird.example</p><input class="ui-input" id="a1" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="a1-h a1-e"><p class="ui-error" id="a1-e" hidden></p></div></section>
+  <section><h2 class="cap">Found: the page shows it is the right one</h2>
+    <div class="ui-field"><label class="ui-label" for="a2"><span>Website</span></label><input class="ui-input" id="a2" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="a2-e" value="https://bellbird.example"><p class="ui-error" id="a2-e" hidden></p><div class="found"><span class="fav" aria-hidden="true">B</span><div><b>Bellbird Trading</b><p>Kitchen and café supplies, delivered weekly.</p><p class="u">bellbird.example</p></div></div></div></section>
+  <section><h2 class="cap">Looking</h2>
+    <div class="ui-field"><label class="ui-label" for="a3"><span>Website</span></label><input class="ui-input" id="a3" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="a3-e" value="https://harbour-bakery.example"><p class="ui-error" id="a3-e" hidden></p><div class="found" role="status" aria-label="Looking for the page"><span class="ui-skel" style="width:40px;height:40px;margin:0"></span><div><span class="ui-skel" style="width:55%"></span><span class="ui-skel" style="width:85%"></span></div></div></div></section>
+  <section><h2 class="cap">No answer: a caution, not an error</h2>
+    <div class="ui-field"><label class="ui-label" for="a4"><span>Website</span></label><input class="ui-input" id="a4" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="a4-e" value="https://belbird.example"><p class="ui-error" id="a4-e" hidden></p><div class="look"><p class="say is-warn"><i data-ui-icon="info sm"></i><span>No page answered here. Check the spelling, or keep it if the site is not up yet.</span></p></div></div></section>
+  <section><h2 class="cap">Error: not a web address</h2>
+    <div class="ui-field"><label class="ui-label" for="a5"><span>Website</span></label><input class="ui-input" id="a5" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="a5-e" aria-invalid="true" value="bellbird"><p class="ui-error" id="a5-e"><i data-ui-icon="alert sm"></i><span>Add the ending, such as .com</span></p></div></section>
+  <section><h2 class="cap">Social profile: name or link</h2>
+    <div class="ui-field"><label class="ui-label" for="a6"><span>Photo profile</span></label><p class="ui-help" id="a6-h">A name or a link, both work.</p><input class="ui-input" id="a6" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="a6-h" value="@bellbird"><p class="ui-help">Opens photos.example/bellbird</p></div></section>
+</div>
+<form class="form one" data-ui-when="try-it no-answer not-an-address" hidden novalidate aria-label="Company website">
+  <div class="ui-field"><label class="ui-label" for="w"><span>Website <span class="opt">(optional)</span></span></label><p class="ui-help" id="w-h">Such as bellbird.example. No need for https://</p><input class="ui-input" id="w" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="w-h w-e"><p class="ui-error" id="w-e" hidden></p><div class="look" id="look" aria-live="polite"></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Save website</button><p class="done"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+const flat = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[øØ]/g, 'o').replace(/[łŁ]/g, 'l').replace(/[æÆ]/g, 'ae').toLowerCase();
+
+/* The pretend web: what the server finds when it opens the page */
+const WEB = { 'bellbird.example': ['Bellbird Trading', 'Kitchen and café supplies, delivered weekly.'], 'harbour-bakery.example': ['Harbour Bakery', 'Bread, cakes and coffee by the harbour. Open daily from 6 am.'], 'bellbird.example/contact': ['Contact us | Bellbird Trading', 'Call, write or visit the warehouse in Marrickville.'] };
+const form = $('form'), w = $('#w'), look = $('#look'); let turn = 0, shown = '';
+/* What is typed is kept as far as possible: spaces and quotes go, https:// comes, capitals in the site name go, tracking endings go */
+function tidy(v) { v = v.trim().replace(/^[<"'(]+|[>"'),]+$/g, ''); if (!v) return ''; v = v.replace(/^(https?):?\/*(?=[^/])/i, (m, p) => p.toLowerCase() + '://').replace(/^\/\//, ''); if (!/^https?:/i.test(v)) v = 'https://' + v; const m = v.match(/^(https?:\/\/)([^/?#]*)(.*)$/); let rest = m[3].replace(/([?&])(utm_[a-z]+|gclid|fbclid)=[^&#]*/gi, '$1').replace(/&{2,}/g, '&').replace(/([?])&+/, '$1').replace(/[?&]+(?=#|$)/, ''); return m[1] + m[2].toLowerCase() + (rest === '/' ? '' : rest); }
+const rule = (raw) => { const v = raw.trim(); if (!v) return ''; if (/^[^/\s]+@[^/\s]+$/.test(v)) return 'This is an email address. Enter the address of the website.'; const host = tidy(v).replace(/^https?:\/\//, '').split(/[/?#]/)[0]; return /\s/.test(v) ? 'Take out the space.' : !/^[^.]+(\.[^.]+)+(:\d+)?$/.test(host) || /\.[a-z0-9]$/i.test(host) ? 'Add the ending, such as .com' : ''; };
+async function find(v) {
+  const mine = ++turn; if (v === shown && look.innerHTML) return; shown = v; look.innerHTML = '<div class="found"><span class="ui-skel" style="width:40px;height:40px;margin:0"></span><div><span class="ui-skel" style="width:55%"></span><span class="ui-skel" style="width:85%"></span></div></div>';
+  await new Promise((r) => setTimeout(r, 700)); if (mine !== turn) return; const key = v.replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, ''), hit = WEB[key];
+  look.innerHTML = hit ? '<div class="found"><span class="fav" aria-hidden="true">' + hit[0][0] + '</span><div><b>' + hit[0] + '</b><p>' + hit[1] + '</p><p class="u">' + ui.escape(key) + '</p></div></div>' : '<p class="say is-warn">' + ui.icon('info', 'sm') + '<span>No page answered here. Check the spelling, or keep it if the site is not up yet.</span></p>';
+}
+const clear = () => { turn++; shown = ''; look.innerHTML = ''; };
+const take = () => { const e = wrong(w, rule(w.value)); if (e) { clear(); return e; } const v = tidy(w.value); if (v !== w.value) ui.write(w, v); v ? find(v) : clear(); return ''; };
+w.addEventListener('blur', () => landed(() => { if (document.activeElement === w) return; const e = take(); if (e) ui.say(e); }));
+w.addEventListener('input', (e) => { if (w.hasAttribute('aria-invalid')) wrong(w, rule(w.value)); clear(); if (e.inputType === 'insertFromPaste' && !rule(w.value)) setTimeout(take); });
+form.addEventListener('input', () => finish(form, ''));
+form.addEventListener('submit', (e) => { e.preventDefault(); if (take()) return w.focus(); finish(form, w.value ? 'Saved ' + ui.escape(w.value) + '.' : 'Saved without a website.'); });
+$('#a5').addEventListener('input', (e) => wrong(e.target, rule(e.target.value)));
+$('#a1').addEventListener('blur', (e) => { const x = e.target; if (!wrong(x, rule(x.value)) && x.value.trim()) ui.write(x, tidy(x.value)); });
+$('#a6').addEventListener('input', (e) => { const n = e.target.value.trim().replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop().replace(/^@/, ''); $('p:last-child', e.target.closest('.ui-field')).textContent = n ? 'Opens photos.example/' + n : 'A name such as @bellbird, or the whole link.'; });
+
+const setUp = () => { const s = ui.state; clear(); wrong(w, ''); finish(form, ''); w.value = { 'no-answer': 'https://belbird.example', 'not-an-address': 'help@bellbird.example' }[s] || ''; if (w.value) take(); };
+document.addEventListener('ui:state', setUp);
+</script>
+</body>
+</html>

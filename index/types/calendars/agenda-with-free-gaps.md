@@ -103,6 +103,7 @@ The same list. In each row the time stands above the name, and Add is 44 px high
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
+- Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
 
 ## Tested by agents, not by people
 

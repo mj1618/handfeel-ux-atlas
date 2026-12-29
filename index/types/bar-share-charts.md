@@ -3,19 +3,21 @@
 
 Let someone compare a handful of things, or see what makes up a whole.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bar-share-charts/pie-and-donut, bar-share-charts/press-a-bar-to-go-deeper.
+9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers, pie and donut chart, doughnut chart, ring chart, drill-down chart, drilldown, drill through, interactive bar chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you compare up to about 15 things by one number: **Ranked bar chart** (`ranked-bars`). Name, bar and figure in one row: nothing to decode.
 - If you show two to five parts of one total: **Stacked share bar** (`one-bar-in-parts`). The full length is the whole, so shares show at once.
+- If the parts are few and clearly different, and people expect a pie: **Pie and donut chart** (`pie-and-donut`). A half or a quarter of a circle is seen at once. For close or many parts take bars.
 - If several totals each have the same parts: **Grouped and stacked columns** (`parts-of-several-totals`). It is the only one that compares totals and parts together.
 - If every thing has its own plan, budget or goal: **Bar chart with targets** (`against-the-plan`). The gap to the plan is drawn, written and sorted on.
 - If people ask why a total changed: **Waterfall chart** (`how-it-got-here`). It lines up the causes, and one press names the item behind a fall.
+- If people see a figure and ask what is behind it: **Drill-down chart** (`press-a-bar-to-go-deeper`). Each press opens one bar, and the last one shows the orders themselves.
 - If a few very large orders can decide the ranking: **Bars with one-off orders marked** (`one-off-orders-apart`). People see the lucky order before they act on the order of the bars.
-- If there are two or three levels to look into: **Treemap with drill-down** (`blocks-you-enter`). One press goes from category to kind to product, and the trail leads back.
+- If there are hundreds of parts in levels, and you want to see all of them at once: **Treemap with drill-down** (`blocks-you-enter`). Blocks fit far more parts than bars, and one press goes a level in.
 
 ## Compare
 
@@ -23,8 +25,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Ranked bar chart | Which is largest? | Up to 15, then show more | Very good | None | Name above bar | Low |
 | Grouped and stacked columns | Who sells what, where? | 7 totals, 4 parts | Good for one part | A little: colours | Becomes rows | Medium |
+| Pie and donut chart | What makes up the total? | 2 to 5, rest together | Poor when parts are close | None | Names become a list | Low |
 | Stacked share bar | How is it split? | 2 to 5, rest together | Through the figures | None | Bar and list, no change column | Low |
 | Bar chart with targets | Are we on plan? | Up to about 15 | Very good | A little: the mark | Three lines per row | Medium: needs plans |
+| Drill-down chart | What is inside this bar? | Up to 15 per level | Very good inside a level | None, once a bar is pressed | Name above bar, same path | Medium: needs every level |
 | Waterfall chart | Why did it change? | Up to about 10 steps | Good between steps | Some: floating bars | Rows, details open below | High |
 | Treemap with drill-down | What is inside what? | Hundreds, in levels | Poor by area alone | Some: area, levels | List does most of the work | High |
 | Bars with one-off orders marked | Is the ranking real? | Up to about 10 | Very good | A little: striped part | Name above bar | Medium: needs single orders |
@@ -41,27 +45,37 @@ One bar per thing, longest first, with its name and figure on the same row. Best
 One column per total, split into the same few parts, stacked or side by side. Best for: Two questions at once: sales by category and channel, tickets by team and kind, hours by project and person. Avoid when: There are more than four parts or about eight totals: use rows, small charts or a table. In the test: Dense but calm. Moving one channel to the bottom makes an untidy stack easy to compare.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/parts-of-several-totals.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/parts-of-several-totals-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/parts-of-several-totals.html)
 
-### 3. Stacked share bar (`one-bar-in-parts`)
+### 3. Pie and donut chart (`pie-and-donut`)
+
+A circle cut into slices: each has its name and share beside it, the total is in the middle. Best for: Two to five clearly different parts of one whole: channels, plans, new and returning customers. Avoid when: There are more than five parts, the parts are nearly the same size, or two periods are compared. Use bars.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/pie-and-donut.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/pie-and-donut-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/pie-and-donut.html)
+
+### 4. Stacked share bar (`one-bar-in-parts`)
 
 One long bar is the whole; its coloured parts show the shares, listed below. Best for: Two to five parts of one total: channels, payment methods, plans, kinds of ticket, where the money went. Avoid when: You compare several totals, or parts can be negative. In the test: The quickest picture of a split. One look at the bar, then the list for the figure.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/one-bar-in-parts.html)
 
-### 4. Bar chart with targets (`against-the-plan`)
+### 5. Bar chart with targets (`against-the-plan`)
 
 Every bar has a mark for its own plan; what is missing or over is written out. Best for: Budgets, sales goals, quotas and hours, where each row has its own target. Avoid when: There is no plan, or one target for all rows: draw a single line across a plain bar chart. In the test: Goes straight to what is wrong. The words behind and ahead leave nothing to work out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/against-the-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/against-the-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/against-the-plan.html)
 
-### 5. Waterfall chart (`how-it-got-here`)
+### 6. Drill-down chart (`press-a-bar-to-go-deeper`)
+
+Press a bar to see what is inside it, level by level, down to the single orders. Best for: Reports where the next question is "what is in there?": sales, costs, tickets or hours by team, kind and record. Avoid when: There is only one level, or people must compare parts that sit in different branches. Use a table with groups.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/press-a-bar-to-go-deeper.html)
+
+### 7. Waterfall chart (`how-it-got-here`)
 
 Steps up and down lead from the old total to the new one. Best for: Explaining why a total changed: profit, sales, cash, headcount, a price. Avoid when: There are more than about ten causes, or the causes do not add up to the change. In the test: Takes a second look the first time, then tells the whole story from left to right.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/how-it-got-here.html)
 
-### 6. Treemap with drill-down (`blocks-you-enter`)
+### 8. Treemap with drill-down (`blocks-you-enter`)
 
 Larger share, larger block. Press a block to see what is inside it. Best for: Two or three levels with many parts: costs, storage, products in categories, pages in sections. Avoid when: People need to compare exactly, there is one level only, or amounts can be negative. In the test: Pleasant to walk through. Map and list light up together, and the way back is always clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/blocks-you-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/blocks-you-enter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/blocks-you-enter.html)
 
-### 7. Bars with one-off orders marked (`one-off-orders-apart`)
+### 9. Bars with one-off orders marked (`one-off-orders-apart`)
 
 New idea, not seen in a product yet. Striped parts are single large orders. Switch them off and the ranking changes. Best for: Sales, donations or usage where one customer can lift a whole row: shops with trade orders, agencies, charities. Avoid when: Most of the income is large single orders anyway, or you only have totals. In the test: A ranked chart that admits what it rests on. The rows changing places makes the point at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-off-orders-apart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-off-orders-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-off-orders-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/one-off-orders-apart.html)
@@ -79,6 +93,8 @@ New idea, not seen in a product yet. Striped parts are single large orders. Swit
 - Values that only show on hover. A finger has no hover, and most people never try.
 - Red and green for up and down. Sold less is not always bad, and many people cannot tell the two apart.
 - Opening details under a tall chart without bringing them into view. On a phone the press then seems to do nothing.
+- Two pies side by side to compare two periods. Nobody can compare angles across two circles: use two bars of the same length.
+- A drill-down with no sign that the bars can be pressed, or no way back except starting again.
 
 ## Test results
 
@@ -112,6 +128,6 @@ Goals:
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Dashboard designs](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Form and survey responses](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md), [Heat maps, scatter plots and histograms](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md), [Dashboard designs](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Form and survey responses](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=bar-share-charts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.json

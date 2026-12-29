@@ -82,7 +82,7 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 - voice: "3 orders to pack, 2 returns to approve. Which one first?".
 - Equivalent to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- Equivalent to [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Equivalent to [Links with one line each](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
 
 ## Also consider
 

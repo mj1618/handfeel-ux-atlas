@@ -90,7 +90,7 @@ The table becomes a list with three lines a row: name and time, cottage and date
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - Alternative to [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- Alternative to [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
+- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
 
 ## Tested by agents, not by people
 

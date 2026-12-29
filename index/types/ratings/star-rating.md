@@ -91,6 +91,7 @@ The same row: five targets of 44 px fit in 220 px. There is no hover, so the wor
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md): The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
 - Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
 
 ## Tested by agents, not by people

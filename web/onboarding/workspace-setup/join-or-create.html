@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your team or create a workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.one { max-width: 600px; margin-inline: auto; width: 100%; padding: var(--sp-10) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .brand b { color: var(--text); font-size: var(--fs-16); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: 0; } .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.teams { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.teams li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-4); border-bottom: 1px solid var(--line); } .teams li:last-child { border: 0; }
+.teams p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .teams .nm { font-size: var(--fs-14); font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.teams .ui-btn { min-width: 104px; } .teams .st { text-align: end; font-size: var(--fs-13); }
+.new { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; } .new p { margin: 0; } .new form { grid-column: 1 / -1; }
+.state { min-height: 20px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .one { padding-top: var(--sp-5); } .teams li { grid-template-columns: auto minmax(0, 1fr); } .teams .act { grid-column: 2; justify-self: start; } .teams .st { text-align: start; } .new { grid-template-columns: minmax(0, 1fr); justify-items: start; } .new form { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="one"><div class="brand"><b>Daybook</b><span class="ui-truncate" id="me"></span></div><div id="view" style="display:contents"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+const TEAMS = [
+  { id: 'mos', name: 'Marlowe Office Supplies', n: 14, who: 'Tom Okafor, Mei Lindqvist and 12 others', how: 'invited', by: 'Tom Okafor invited you on 22 December', c: 1 },
+  { id: 'wh', name: 'Marlowe Warehouse and Deliveries', n: 6, who: 'Daniel Haddad, Ruth Callaghan and 4 others', how: 'open', c: 2 },
+  { id: 'mft', name: 'Marlowe Family Trust', n: 2, who: '2 members', how: 'ask', owner: 'Tom Okafor', c: 3 },
+];
+const MANY = ['Marlowe Adelaide', 'Marlowe Ballarat', 'Marlowe Brisbane', 'Marlowe Canberra', 'Marlowe Events', 'Marlowe Geelong', 'Marlowe Newcastle and Hunter Valley Trade Counter', 'Marlowe Parramatta'].map((name, i) => ({ id: 'x' + i, name, n: 3 + i, who: `${3 + i} members`, how: i % 3 ? 'open' : 'ask', owner: 'Priya Nair', c: i % 6 + 1 }));
+let teams, mail, open, st, all;
+const order = { invited: 0, open: 1, ask: 2 };
+function act(t) {
+  const s = st[t.id]; if (s === 'busy') return `<button class="ui-btn" aria-busy="true" data-id="${t.id}">Join</button>`;
+  if (s === 'in') return `<button class="ui-btn ui-btn--primary" data-open="${t.id}">Open</button>`;
+  if (s === 'asked') return `<div class="st">Asked just now<br><button class="ui-link" data-undo="${t.id}" aria-label="Take back the request to ${esc(t.name)}">Take it back</button></div>`;
+  return `<button class="ui-btn ${t.how === 'invited' && !open ? 'ui-btn--primary' : ''}" data-join="${t.id}" aria-label="${t.how === 'ask' ? 'Ask to join' : 'Join'} ${esc(t.name)}">${t.how === 'ask' ? 'Ask to join' : 'Join'}</button>`;
+}
+const sub = (t) => st[t.id] === 'in' ? 'You are a member now.' : st[t.id] === 'asked' ? `${t.owner} gets an email. You hear from us when they answer.` : t.how === 'invited' ? t.by : t.how === 'open' ? `Anyone with ${mail.split('@')[1]} can join` : `${t.owner} decides who joins`;
+const item = (t) => `<li data-t="${t.id}"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--${t.c}">${esc(initials(t.name))}</span><div><p class="nm">${esc(t.name)}</p><p>${t.who}</p><p>${sub(t)}</p></div><div class="act">${act(t)}</div></li>`;
+const create = (only) => `<div class="new" id="new">${only ? '' : `<div><p><b>Something separate?</b></p><p class="ui-small ui-muted">A new workspace is empty, and your colleagues do not see it.</p></div>${open ? '' : '<button class="ui-btn" id="make">Create a workspace</button>'}`}${open || only ? `<form id="form" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="name">Company or team name</label><input class="ui-input" id="name" maxlength="80" autocomplete="organization" aria-describedby="where"><p class="ui-error" id="name-e" hidden></p><p class="state" id="where"></p></div><div id="dupe" role="status"></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="go">Create workspace</button>${only ? '' : '<button class="ui-btn" type="button" id="cancel">Cancel</button>'}</div></form>` : ''}</div>`;
+function draw() {
+  el('me').textContent = mail; const dom = mail.split('@')[1], l = [...teams].sort((a, b) => order[a.how] - order[b.how]), show = all ? l : l.slice(0, 5);
+  el('view').innerHTML = l.length ? `<header><h1 tabindex="-1">Your team is already here</h1><p class="lead">${l.length} workspaces belong to people at ${dom}.</p></header><ul class="teams" id="teams">${show.map(item).join('')}</ul>${l.length > show.length ? `<button class="ui-btn ui-btn--ghost" id="more" style="justify-self:start">Show ${l.length - show.length} more</button>` : ''}${create(false)}`
+    : `<header><h1 tabindex="-1">Create your workspace</h1><p class="lead">${ui.state === 'private-email' ? 'Is your team already here? Then sign in with your work email, or ask them for an invitation.' : `Nobody at ${dom} has one that you can join.`}</p>${ui.state === 'private-email' ? '<p style="margin:var(--sp-3) 0 0"><button class="ui-btn" id="other">Use my work email</button></p>' : ''}</header>${create(true)}`;
+  if (el('name')) where();
+}
+function where() { const s = slug(el('name').value); el('where').textContent = s ? `Address: ${s}${free(s) ? '' : '-au'}${HOST}` : 'The web address is made from the name.'; }
+const twin = (v) => teams.find((t) => st[t.id] !== 'in' && slug(v).length > 5 && (slug(t.name) === slug(v) || slug(t.name).startsWith(slug(v) + '-') || slug(v).startsWith(slug(t.name))));
+let warned = '';
+function dupe() { const t = twin(el('name').value), id = t ? t.id : ''; if (id === warned) return; warned = id; el('dupe').innerHTML = t ? `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(t.name)} is already here</p><p>With ${t.n} members. A second one shares nothing with it.</p></div><button class="ui-btn ui-btn--sm" type="button" data-see="${t.id}">Show it</button></div>` : ''; }
+function patch(id) { const li = $(`[data-t="${id}"]`); if (li) li.outerHTML = item(teams.find((t) => t.id === id)); }
+function err(t) { el('name-e').hidden = !t; el('name-e').innerHTML = t ? errText(t) : ''; t ? el('name').setAttribute('aria-invalid', 'true') : el('name').removeAttribute('aria-invalid'); }
+el('view').addEventListener('input', (e) => { if (e.target.id === 'name') { where(); dupe(); if (e.target.value.trim()) err(''); } });
+el('view').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.join) { const t = teams.find((x) => x.id === b.dataset.join); if (t.how === 'ask') { st[t.id] = 'asked'; patch(t.id); $(`[data-undo="${t.id}"]`).focus(); ui.say(`Asked to join ${t.name}`); } else { st[t.id] = 'busy'; patch(t.id); $(`[data-id="${t.id}"]`).focus(); setTimeout(() => { st[t.id] = 'in'; patch(t.id); const o = $(`[data-open="${t.id}"]`); o.focus(); ui.settle(o); ui.say(`You joined ${t.name}`); }, 700); } }
+  if (b.dataset.undo) { delete st[b.dataset.undo]; patch(b.dataset.undo); $(`[data-join="${b.dataset.undo}"]`).focus(); ui.say('Request taken back'); }
+  if (b.dataset.open) ui.toast(`This would open ${teams.find((t) => t.id === b.dataset.open).name}`);
+  if (b.id === 'make') { open = true; teams.forEach((t) => patch(t.id)); warned = ''; el('new').outerHTML = create(false); where(); el('name').focus(); el('new').scrollIntoView({ block: 'nearest' }); }
+  if (b.id === 'cancel') { open = false; teams.forEach((t) => patch(t.id)); el('new').outerHTML = create(false); el('make').focus(); }
+  if (b.id === 'more') { all = true; const i = 5; draw(); $$('#teams button')[i]?.focus(); }
+  if (b.dataset.see) { if (!$(`[data-t="${b.dataset.see}"]`)) { const v = el('name').value; all = true; draw(); el('name').value = v; where(); warned = ''; dupe(); } const x = $(`[data-t="${b.dataset.see}"] button`); x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); }
+  if (b.id === 'other') { mail = 'priya@marlowe.example'; teams = TEAMS; ui.setState('default'); $('h1').focus(); }
+});
+el('view').addEventListener('submit', (e) => { e.preventDefault(); const n = el('name').value.trim(), b = el('go'); if (b.getAttribute('aria-busy') || b.getAttribute('aria-disabled')) return; if (!n) { err('Give it a name your team will recognise.'); el('name').focus(); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!b.isConnected) return; b.removeAttribute('aria-busy'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Workspace created`; el('cancel')?.remove(); el('dupe').innerHTML = ''; ui.say('Workspace created'); }, 800); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; teams = s === 'nobody-yet' || s === 'private-email' ? [] : s === 'many' ? [...TEAMS, ...MANY] : TEAMS; mail = s === 'private-email' ? 'priya.nair@homemail.example' : s === 'nobody-yet' ? 'priya@nair-interiors.example' : 'priya@marlowe.example'; open = s === 'same-name'; st = {}; all = false; warned = '';
+  if (s === 'joined') st.mos = 'in'; if (s === 'asked') st.mft = 'asked'; draw(); if (s === 'same-name') { el('name').value = 'Marlowe Office'; where(); dupe(); }
+}));
+</script>
+</body>
+</html>

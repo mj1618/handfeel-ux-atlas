@@ -3,7 +3,7 @@
 
 Whom to call today and why. Note what they said, and they come back on the promised day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Somebody who spends an hour a week, or a whole job, on late payers.

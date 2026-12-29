@@ -76,3 +76,4 @@ The styles stand under each other, 52 px high. The button fills the width.
 - [Tick to agree](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/tick-to-agree.md): Read the terms, tick one box, press one button. No signature is drawn.
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.

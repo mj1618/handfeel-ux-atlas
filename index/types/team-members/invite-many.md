@@ -3,7 +3,7 @@
 
 Paste a list of addresses, check who it found, and send all invitations at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: The first day of a new team, a new season or class, or moving over from another tool.
@@ -93,8 +93,9 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md): Share one link, or let anybody with your company email join, within limits you set.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
 - Alternative to [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- Alternative to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
+- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/pending-invites.md): Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
 
 ## Tested by agents, not by people
 

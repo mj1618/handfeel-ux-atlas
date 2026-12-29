@@ -3,7 +3,7 @@
   "name": "People and avatars",
   "section": "foundations-elements",
   "job": "Show who somebody is, and let people get to them.",
-  "summary": "Profile pictures and initials: with a name, in a stack, with a card, as a picker, as a filter, and live.",
+  "summary": "Profile pictures and initials: with a name, on a contact card, in a stack, as a picker, as a filter, and live.",
   "usefulness": 82,
   "aka": [
     "avatar",
@@ -15,7 +15,12 @@
     "profile picture",
     "assignee picker",
     "hover card",
-    "presence"
+    "presence",
+    "person card",
+    "contact card",
+    "profile card",
+    "user card",
+    "team member card"
   ],
   "tags": [
     "people",
@@ -23,7 +28,8 @@
     "assignee",
     "presence",
     "initials",
-    "profile"
+    "profile",
+    "contact"
   ],
   "decide": [
     {
@@ -40,6 +46,11 @@
       "if": "Three or more people belong to one thing, such as a project, a meeting or a chat",
       "use": "stack-that-opens",
       "because": "The row stays one line high for 3 people or 300, and one press gives every name and role."
+    },
+    {
+      "if": "One person is the one to contact, on an order, a project or a contact page",
+      "use": "person-card",
+      "because": "Number, address and hours are in view, and can be pressed or copied without opening anything."
     },
     {
       "if": "Colleagues do not all know each other, and names turn up inside text",
@@ -90,6 +101,14 @@
         "3 to hundreds",
         "List slides up from below",
         "Members with roles"
+      ],
+      "person-card": [
+        "Writes, calls or copies",
+        "Yes, one press",
+        "Yes",
+        "One, or a small team",
+        "Full width, large rows",
+        "Up-to-date contact details"
       ],
       "card-on-hover-or-press": [
         "Opens a contact card",
@@ -155,7 +174,9 @@
     "table-filters",
     "popovers-tooltips",
     "sync-presence",
-    "share-dialogs"
+    "share-dialogs",
+    "people-directories",
+    "customer-profiles"
   ],
   "sources": [
     {
@@ -252,6 +273,14 @@
       "publisher": "Figma",
       "howUsed": "Pressing a picture follows that person, a border in their colour shows it, and \"Stop following\" ends it.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Person card component",
+      "url": "https://learn.microsoft.com/en-us/graph/toolkit/components/person-card",
+      "publisher": "Microsoft",
+      "howUsed": "A card with picture, name and role, then sections for contact details, organisation and messages.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -607,6 +636,137 @@
         "any",
         "projects",
         "booking"
+      ],
+      "origin": "sourced"
+    },
+    {
+      "id": "person-card",
+      "name": "Contact card",
+      "usefulness": 66,
+      "idea": "Picture, name, role and every way to reach one person, always in view.",
+      "bestFor": "“Your contact” beside a customer, order or project, contact pages and team pages",
+      "avoidWhen": "The name is one of many in a table or a text: use a name with a detail, and a card on hover",
+      "tradeoffs": {
+        "gains": [
+          "Nothing to open: the number and the address can be read, pressed and copied",
+          "Works the same with mouse, finger, keyboard and on paper",
+          "Says who to ask when somebody is away or has left"
+        ],
+        "costs": [
+          "Takes as much room as a small form, for one person",
+          "Wrong within weeks if nobody keeps the details up to date",
+          "Many cards side by side are slower to search than a list"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Graph Toolkit"
+      ],
+      "spec": {
+        "anatomy": [
+          "Full card, 320 px wide. On top, centred: picture 88 px, name, role",
+          "Then one row each, 44 px high, with an icon: email address, phone number, where they are now with their local time, and the place they work",
+          "The email address and the phone number are links, each with a Copy button at the end of its row",
+          "At the bottom one filled button: Message",
+          "Short card, for lists and side panels: picture 40 px, name and role beside it, and under them Email and Call as icon buttons"
+        ],
+        "flow": [
+          "Read the number, or press it: the phone app opens with it. The email address opens the email app",
+          "Press Copy: it says \"Copied\"",
+          "Press Message: the rows make way for a text field with Send and Back, in the same card",
+          "Send: the rows come back, with \"Your message went out at 2:41 pm.\" above the button"
+        ],
+        "behaviour": [
+          "The order is always who, how to reach them, when. A missing number is left out; it is not shown in grey",
+          "Never more than one filled button for each page: short cards have only plain ones",
+          "Away: the date they are back in place of the ways to reach them, and a button for the person who helps meanwhile, \"Email Ingrid\"",
+          "Left: the date, and a button for the person who has the work now. The card stays, because old records point to it",
+          "A company has a square picture and the name to ask for",
+          "Long names wrap; they are never cut",
+          "Side by side, all cards of a row have the same height and the pictures line up",
+          "A half-written message is kept when you go back"
+        ],
+        "states": [
+          "All kinds: the full card, and six short ones: usual, company, away, left, long name, nobody",
+          "Writing",
+          "Sent",
+          "Team: nine short cards in a grid",
+          "Loading: name, role and picture at once, grey bars in the rows",
+          "Failed: \"We could not load the contact details.\" with Try again",
+          "Nobody yet: a dashed circle and Choose a person"
+        ],
+        "keyboard": [
+          "Tab: email address, its Copy button, phone number, its Copy button, Message",
+          "Enter: opens the link or presses the button",
+          "Message puts the focus in the text field. Escape goes back to the card, focus on Message"
+        ],
+        "phone": "The card has the full width and its rows are 52 px high, so the number can be pressed with a thumb. Short cards stand under each other. The number is a real phone link.",
+        "a11y": [
+          "An article with the name of the person as its heading, so screen reader users can jump from card to card",
+          "The picture is hidden from screen readers: the name is right below it",
+          "Icon buttons say whom they reach: \"Call Linnea, 0491 570 737\"",
+          "Away and Left are words, not only a colour"
+        ],
+        "copy": [
+          "\"In the office until 5:30 pm\", not \"Available\"",
+          "\"Away until Thursday 7 January\", then what to do: \"Email Ingrid\"",
+          "\"This customer has no contact here\", with \"Choose a person\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Full width, near the top of the record, with the number as a phone link. Offer to save it to the contacts of the phone."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the side column of the record. On its side, the short card."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Picture and name, then two round buttons: call and message."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Reception: large picture and name, and one button, \"Tell Kwame I am here\"."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The end of a message: name, role, phone and address as plain text, so they can be copied."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Call our contact at Harbour Timber.\" It says the name before it dials."
+        }
+      ],
+      "alternatives": [
+        "card-on-hover-or-press",
+        "person-line",
+        "people-directories",
+        "customer-profiles",
+        "description-lists"
+      ],
+      "states": [
+        "all-kinds",
+        "writing",
+        "sent",
+        "team",
+        "loading",
+        "failed"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "any",
+        "crm",
+        "support",
+        "hr",
+        "property"
       ],
       "origin": "sourced"
     },

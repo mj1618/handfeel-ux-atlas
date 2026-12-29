@@ -89,7 +89,8 @@ One column: person first, then the panel. Three times in a row, 44 px high, all 
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md): Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 - Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Plain email from a person](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
+- Alternative to [Need help line](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
+- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
 
 ## Tested by agents, not by people
 

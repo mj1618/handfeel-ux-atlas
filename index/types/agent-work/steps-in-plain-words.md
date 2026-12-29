@@ -99,4 +99,5 @@ The same list at full width. Steps are at least 44 px high, account names wrap u
 - [Staged progress steps](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 - Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.

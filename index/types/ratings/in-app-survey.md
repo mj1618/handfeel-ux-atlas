@@ -88,6 +88,8 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
 
 ## Tested by agents, not by people
 

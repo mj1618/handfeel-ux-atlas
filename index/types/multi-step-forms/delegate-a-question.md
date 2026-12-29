@@ -3,7 +3,7 @@
 
 Ask somebody else for one answer. They reply from a link, and it lands in your form.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Applications, onboarding and questionnaires that one person fills in, where one or two answers sit with an accountant, partner or colleague.

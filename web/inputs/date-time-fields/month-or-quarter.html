@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month, quarter or year picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, 760px); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px 28px 28px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 0 40px; align-content: start; }
+  .cap { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .big > .cap { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .big.has-room { min-height: 428px; } .rest { display: grid; gap: 14px; align-content: space-between; } .rest > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { flex: none; margin-top: 2px; }
+
+  .pop { width: 320px; padding: 12px; }
+  .pop .ui-segment { display: flex; margin-bottom: 8px; } .pop .ui-segment > button { flex: 1; }
+  .year { display: flex; align-items: center; height: 36px; margin-bottom: 4px; } .year > :nth-child(2) { flex: 1; text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .year small { display: block; font-size: var(--fs-12); line-height: 14px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  /* Months in the order of a wall calendar: three across, four down. Quarters two by two, years three across. */
+  .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-height: 188px; align-content: start; } .cells.is-quarter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cells > [role="row"] { display: contents; }
+  .cell { position: relative; min-width: 0; height: 44px; padding: 0 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; } .is-quarter .cell { height: 92px; font-weight: var(--fw-medium); } .cell small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cell:hover { background: var(--wash-2); } .cell[aria-current] { font-weight: var(--fw-strong); } .cell[aria-current]::after { content: ""; position: absolute; left: calc(50% - 2px); bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; } .is-quarter .cell[aria-current]::after { bottom: 14px; }
+  .cell[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; background: none; } .cell[aria-disabled] small { color: inherit; }
+  .cell.is-picked { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .cell.is-picked small { color: inherit; }
+  .note { margin: 8px 0 0; padding: 8px 4px 0; border-top: 1px solid var(--line); min-height: 29px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 440px); } .card { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } .big.has-room { min-height: 476px; } .rest > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); } .pop { width: min(320px, calc(100vw - 32px)); } .year { height: 44px; } .cell { height: 48px; } .is-quarter .cell { height: 100px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card">
+    <div class="big has-room"><p class="cap" id="which">Open</p><div id="period"></div></div>
+    <div class="rest">
+      <div><p class="cap">Month</p><div id="month"></div></div>
+      <div><p class="cap">Quarter</p><div id="quarter"></div></div>
+      <div><p class="cap">Year starts in July</p><div id="own"></div></div>
+      <div><p class="cap">Year</p><div id="year"></div></div>
+      <div><p class="cap">Error</p><div id="wrong"></div></div>
+      <div><p class="cap">Disabled</p><div id="off"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const D = ui.date, now = D.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const SHORT = D.MONTHS.map((m) => m.slice(0, 3)), cap = (s) => s[0].toUpperCase() + s.slice(1);
+  /* A month is one number: year times 12 plus the month. A quarter or a year is its first month and its length, so all three compare and step the same way. */
+  const NOW = now.getFullYear() * 12 + now.getMonth(), LEN = { month: 1, quarter: 3, year: 12 };
+  const yearOf = (m) => Math.floor(m / 12), monthOf = (m) => ((m % 12) + 12) % 12, my = (m) => `${SHORT[monthOf(m)]} ${yearOf(m)}`;
+
+  /* kinds: which of month, quarter and year can be chosen. start: the month the year begins with, 0 is January, 6 is July. min and max: first and last month there is, each with its reason. */
+  function periodField(id, { label, kinds = ['month'], start = 0, min = [NOW - 60, ''], max = [NOW + 36, ''], hint, off = false }) {
+    const root = $(`#${id}`), first = (kind, m) => (kind === 'month' ? m : m - monthOf(m - start) % LEN[kind]);
+    let kind = kinds[0], value = null, seen = NOW, focus = NOW; // seen: any month of the year that is shown
+    const HINT = hint ?? { month: 'Type may 2027 or 5/27, or pick a month', quarter: 'Type q2 2027, or pick a quarter', year: 'Type 2027, or pick a year' }[kind];
+    root.innerHTML = `<div class="ui-field"><label class="ui-label" for="${id}-i">${label}</label><div class="ui-control"><input class="ui-input" id="${id}-i" autocomplete="off" aria-describedby="${id}-b"${off ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Pick a ${kinds.join(', ').replace(/, (\w+)$/, ' or $1')}" aria-haspopup="dialog" aria-expanded="false"${off ? ' disabled' : ''}>${ui.icon('calendar')}</button></div><p class="back" id="${id}-b"></p></div>`;
+    const input = $('input', root), btn = $('button', root), back = $('.back', root);
+    const pop = document.createElement('div'); pop.className = 'ui-popover pop'; pop.popover = 'manual'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', label); root.append(pop);
+    const isOpen = () => pop.matches(':popover-open'), ours = (t) => pop.contains(t) || root.contains(t);
+
+    const fy = (m) => yearOf(first('year', m) + 11); // a year is named after the year it ends in
+    const nameYear = (m) => (start ? `FY${String(fy(m)).slice(2)}` : String(yearOf(m)));
+    const name = (k, m) => (k === 'month' ? `${D.MONTHS[monthOf(m)]} ${yearOf(m)}` : k === 'quarter' ? `Q${monthOf(m - start) / 3 + 1} ${nameYear(m)}` : nameYear(m));
+    const days = (k, m) => { const a = new Date(yearOf(m), monthOf(m), 1, 12), b = new Date(yearOf(m + LEN[k]), monthOf(m + LEN[k]), 0, 12); if (k === 'month') return `1 to ${b.getDate()} ${D.MONTHS[b.getMonth()]} ${b.getFullYear()}`; return `1 ${SHORT[a.getMonth()]}${a.getFullYear() === b.getFullYear() ? '' : ` ${a.getFullYear()}`} to ${b.getDate()} ${SHORT[b.getMonth()]} ${b.getFullYear()}`; };
+    const runs = (k, m) => m <= NOW && NOW < m + LEN[k];
+    const why = (k, m) => (m + LEN[k] - 1 < min[0] ? min[1] || `Starts with ${my(min[0])}` : m > max[0] ? max[1] || `Ends with ${my(max[0])}` : '');
+    const says = (k, m) => `${days(k, m)}${runs(k, m) ? ', not over yet' : ''}`;
+
+    /* Reads what people write: may, may 27, 5/27, 2027-05, q3, q3 2027, fy27, 2027, this month, last quarter. No year: this one. */
+    function read(text) {
+      const s = text.trim().toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' '), full = (y) => (y === undefined ? null : +y + (y.length < 3 ? 2000 : 0)); let m;
+      if (!s) return {};
+      const at = (k, x) => (kinds.includes(k) ? { k, m: x } : { bad: `This is a ${k}. Choose a ${kinds.join(' or a ')}.` });
+      // Without a year: this year, or the nearest year in which it can be chosen. In May, q3 of a report is the one of last year.
+      const near = (k, x) => at(k, why(k, x) ? [x - 12, x + 12].find((z) => !why(k, z)) ?? x : x);
+      if ((m = s.match(/^(this|last|next) (month|quarter|year)$/))) return at(m[2], first(m[2], NOW) + { this: 0, last: -1, next: 1 }[m[1]] * LEN[m[2]]);
+      if ((m = s.match(/^(?:q ?([1-9])|([1-9])q)(?: ?(?:\/ ?)?(?:fy ?)?(\d{4}|\d\d))?$/))) { const n = +(m[1] ?? m[2]); if (n > 4) return { bad: 'There are four quarters, Q1 to Q4.' }; const y = full(m[3]); const x = (y === null ? first('year', NOW) : (start ? (y - 1) * 12 + start : y * 12)) + (n - 1) * 3; return y === null ? near('quarter', x) : at('quarter', x); }
+      if ((m = s.match(/^(?:fy ?)?(\d{4})$/) ?? s.match(/^fy ?(\d\d)$/))) { const y = full(m[1]); return at('year', start ? (y - 1) * 12 + start : y * 12); }
+      let mo = -1, y = null;
+      if ((m = s.match(/^(\d{1,2}) ?[/-] ?(\d{4}|\d\d)$/) ?? s.match(/^(\d{1,2})$/))) { mo = +m[1] - 1; y = full(m[2]); if (mo < 0 || mo > 11) return { bad: 'Months go from 1 to 12.' }; }
+      else if ((m = s.match(/^(\d{4})-(\d{1,2})$/)) && m[2] > 0 && m[2] < 13) { y = +m[1]; mo = m[2] - 1; }
+      else if ((m = s.match(/^([a-z]{3,}) ?'?(\d{4}|\d\d)?$/))) { mo = D.MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[1] === 'sept' ? 'sep' : m[1])); y = full(m[2]); }
+      return mo < 0 ? { bad: `Write it like ${kinds.includes('month') ? 'May 2027 or 5/27' : kinds.includes('quarter') ? `Q2 ${nameYear(NOW)}` : nameYear(NOW)}.` } : y === null ? near('month', yearOf(NOW) * 12 + mo) : at('month', y * 12 + mo);
+    }
+    const line = (text, bad) => { back.classList.toggle('is-bad', !!bad); back.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; bad ? input.setAttribute('aria-invalid', true) : input.removeAttribute('aria-invalid'); };
+    function take(k, m, write = true) { value = { k, m }; kind = k; seen = focus = m; if (write) ui.write(input, name(k, m)); line(says(k, m)); if (isOpen()) draw(); }
+    function settle() { const r = read(input.value); if (!r.k && !r.bad) { value = null; line(HINT); return true; } const no = r.bad ?? why(r.k, r.m); if (no) { value = null; line(/[.]$/.test(no) ? no : `${no}.`, true); return false; } take(r.k, r.m); return true; }
+
+    /* The panel: kind on top if there is a choice, then the year with its arrows, then the cells, then one line that says what the pressed or pointed cell covers. */
+    const cells = () => { if (kind === 'year') { const y0 = first('year', NOW) - 12 * 7, page = Math.floor((first('year', seen) - y0) / 144); return Array.from({ length: 12 }, (_, i) => y0 + page * 144 + i * 12); } const y = first('year', seen); return Array.from({ length: 12 / LEN[kind] }, (_, i) => y + i * LEN[kind]); };
+    const cellText = (m) => (kind === 'month' ? SHORT[monthOf(m)] : kind === 'year' ? nameYear(m) : `Q${monthOf(m - start) / 3 + 1}<small>${SHORT[monthOf(m)]} to ${SHORT[monthOf(m + 2)]}</small>`);
+    function draw() {
+      const list = cells(), step = kind === 'year' ? 144 : 12, cols = kind === 'quarter' ? 2 : 3; focus = first(kind, focus); if (!list.includes(focus)) focus = list.find((m) => runs(kind, m)) ?? list[0];
+      const title = kind === 'year' ? `${nameYear(list[0])} to ${nameYear(list[11])}` : start ? `${nameYear(seen)}<small>${my(list[0])} to ${my(list[0] + 11)}</small>` : yearOf(seen), unit = kind === 'year' ? 'years' : 'year';
+      const go = (d) => { const away = d < 0 ? list[0] - 1 < min[0] : list[0] + step > max[0]; return `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="${d}" aria-label="${d < 0 ? 'Earlier' : 'Later'} ${unit}"${away ? ' disabled' : ''}>${ui.icon(d < 0 ? 'chevron-left' : 'chevron-right', 'sm')}</button>`; };
+      const row = (i) => `<div role="row">${list.slice(i, i + cols).map((m) => { const no = why(kind, m), on = value?.k === kind && value.m === m; return `<button class="cell${on ? ' is-picked' : ''}" type="button" role="gridcell" data-m="${m}" tabindex="${m === focus ? 0 : -1}" aria-selected="${on}" aria-label="${name(kind, m)}${kind === 'quarter' ? `, ${my(m)} to ${my(m + 2)}` : ''}${no ? `. ${no}` : ''}"${no ? ' aria-disabled="true"' : ''}${runs(kind, m) ? ' aria-current="date"' : ''}>${cellText(m)}</button>`; }).join('')}</div>`;
+      const body = `<div class="year">${go(-1)}<span aria-live="polite">${title}</span>${go(1)}</div><div class="cells is-${kind}" role="grid" aria-label="${label}">${Array.from({ length: Math.ceil(list.length / cols) }, (_, i) => row(i * cols)).join('')}</div>`;
+      if (!pop.firstChild) { pop.innerHTML = `${kinds.length > 1 ? `<div class="ui-segment" role="group" aria-label="Choose by">${kinds.map((k) => `<button type="button" value="${k}" aria-pressed="false">${cap(k)}</button>`).join('')}</div>` : ''}<div class="body"></div><p class="note"></p>`; }
+      $$('.ui-segment button', pop).forEach((b) => b.setAttribute('aria-pressed', b.value === kind)); $('.body', pop).innerHTML = body; tell();
+    }
+    const tell = (m) => { const x = m ?? (value?.k === kind ? value.m : null); $('.note', pop).textContent = x === null ? `Now: ${name(kind, first(kind, NOW))}` : why(kind, x) || says(kind, x); };
+    const step = (d) => { const n = kind === 'year' ? 144 : 12; if ((d < 0 ? cells()[0] - 1 < min[0] : cells()[0] + n > max[0])) return false; seen += d * n; focus += d * n; draw(); return true; };
+    function open(by = true) { if (value) { kind = value.k; seen = focus = value.m; } else seen = focus = NOW; draw(); ui.show(pop, input.parentElement, { manual: true }); btn.setAttribute('aria-expanded', true); if (by) $('.cell[tabindex="0"]', pop).focus({ focusVisible: by !== 'mouse' }); }
+    function shut(back) { if (!isOpen()) return; ui.hide(pop); btn.setAttribute('aria-expanded', false); if (back) btn.focus({ focusVisible: back !== 'mouse' }); }
+
+    btn.addEventListener('click', (e) => { if (isOpen()) return shut(); if (input.value && !input.hasAttribute('aria-invalid')) settle(); open(e.detail ? 'mouse' : 'key'); });
+    pop.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'), c = e.target.closest('.cell');
+      if (g) { step(+g.dataset.go); const n = $(`[data-go="${g.dataset.go}"]`, pop); (n.disabled ? $('.cell[tabindex="0"]', pop) : n).focus({ focusVisible: !e.detail }); }
+      if (c) { const m = +c.dataset.m; if (c.ariaDisabled) { focus = m; tell(m); return ui.say(why(kind, m)); } take(kind, m); shut(e.detail ? 'mouse' : 'key'); ui.say(`${name(kind, m)}, ${says(kind, m)}`); }
+    });
+    // Another kind keeps the place: from May to the quarter with May in it. Nothing is chosen by that alone.
+    pop.addEventListener('ui:change', (e) => { e.stopPropagation(); kind = e.detail.value; draw(); });
+    pop.addEventListener('pointermove', (e) => { const c = e.target.closest('.cell'); if (e.pointerType === 'mouse') tell(c ? +c.dataset.m : undefined); }); pop.addEventListener('pointerleave', () => tell());
+    pop.addEventListener('focusin', (e) => { const c = e.target.closest('.cell'); if (c?.matches(':focus-visible')) tell(+c.dataset.m); });
+    pop.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { const all = $$('button:not([tabindex="-1"]):not(:disabled)', pop), i = all.indexOf(document.activeElement); if (e.shiftKey ? i === 0 : i === all.length - 1) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); } return; }
+      if (!e.target.closest('.cell')) return; const cols = kind === 'quarter' ? 2 : 3, n = LEN[kind];
+      if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); step(e.key === 'PageUp' ? -1 : 1); return $('.cell[tabindex="0"]', pop).focus(); }
+      const list = cells(), to = { ArrowRight: focus + n, ArrowLeft: focus - n, ArrowDown: focus + n * cols, ArrowUp: focus - n * cols, Home: list[0], End: list.at(-1) }[e.key]; if (to === undefined) return; e.preventDefault();
+      if (!list.includes(to)) { const d = to < list[0] ? -1 : 1, k = kind === 'year' ? 144 : 12, was = focus; focus = to - d * k; if (!step(d)) { focus = was; } } else focus = to;
+      draw(); $('.cell[tabindex="0"]', pop).focus();
+    });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !ours(e.target)) { shut(); } });
+    document.addEventListener('focusin', (e) => { if (isOpen() && !ours(e.target)) shut(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut('key'); } });
+    input.addEventListener('focus', () => input.select());
+    input.addEventListener('input', () => { const r = read(input.value); if (r.k && !why(r.k, r.m)) { line(`${name(r.k, r.m)}: ${says(r.k, r.m)}`); if (isOpen()) { kind = r.k; seen = focus = r.m; draw(); } } else if (back.classList.contains('is-bad') || !input.value) line(HINT); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) { if (input.value) settle(); open('key'); } else $('.cell[tabindex="0"]', pop).focus(); } if (e.key === 'Enter') { e.preventDefault(); if (settle()) shut(); input.select(); } });
+    input.addEventListener('blur', (e) => { if (!pop.contains(e.relatedTarget)) settle(); });
+    line(HINT);
+    return { input, take, settle, open, first, set(k) { kind = k; seen = focus = NOW; }, line };
+  }
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'forms', RECORDS = [2025 * 12 + 6, 'Records start in July 2025'], DONE = [NOW, 'Has not started yet'];
+  const report = periodField('period', { label: 'Report period', kinds: ['month', 'quarter', 'year'], start: S === 'own-year' ? 6 : 0, min: RECORDS, max: DONE, hint: 'Type april, q1 or 2026, or pick' });
+  periodField('month', { label: 'Statement for', max: DONE }).take('month', NOW - 1);
+  periodField('quarter', { label: 'Tax return for', kinds: ['quarter'], max: DONE }).take('quarter', NOW - 4);
+  periodField('own', { label: 'Budget for', kinds: ['quarter'], start: 6 }).take('quarter', NOW + 2);
+  periodField('year', { label: 'Annual report', kinds: ['year'], max: DONE }).take('year', (yearOf(NOW) - 1) * 12);
+  const bad = periodField('wrong', { label: 'First pay month' }); bad.input.value = '13/27'; bad.settle();
+  const off = periodField('off', { label: 'Books closed until', off: true }); off.take('month', NOW - 2); off.line('Only the accountant can change this');
+  $('#which').textContent = { quarters: 'Open, by quarter', years: 'Open, by year', 'own-year': 'Open, the year starts in July', 'before-the-first': 'Outside the range', typed: 'Being typed' }[S] ?? 'Open';
+  if (S === 'forms') report.take('month', NOW - 1);
+  if (S === 'quarters') report.take('quarter', NOW - 4);
+  if (S === 'years') report.take('year', (yearOf(NOW) - 1) * 12);
+  if (S === 'own-year') report.take('quarter', NOW - 4);
+  if (S === 'before-the-first') { report.input.value = 'march 2025'; report.settle(); }
+  if (S === 'typed') { report.input.value = 'q1'; report.input.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (!['before-the-first', 'typed'].includes(S)) report.open(false);
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 While you type, it lists what it will use, marks what it assumed, and lets you change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.

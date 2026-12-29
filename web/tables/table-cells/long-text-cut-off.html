@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long text cut off (truncated cell)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-table { table-layout: fixed; } .c1 { width: 24%; } .c3 { width: 25%; } .c4 { width: 116px; }
+  .ui-table tbody :is(th, td) { padding-block: 10px; } .top tbody :is(th, td) { vertical-align: top; }
+  .long > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 1); overflow: hidden; }
+  .long { display: block; width: 100%; padding: 2px 4px; margin: -2px -4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; line-height: 20px; }
+  button.long { cursor: pointer; } button.long:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  /* Cut in the middle: the first half gives way, the last part always stays. */
+  .mid { display: flex; min-width: 0; } .mid > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .mid > :nth-child(2) { flex: none; white-space: pre; }
+  .read { width: 440px; max-width: calc(100vw - 32px); } .read p { margin: 0 0 var(--sp-3); max-height: 240px; overflow: auto; overflow-wrap: anywhere; } .read h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 20px; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); } .rows, .rows tbody { display: block; } .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .rows tbody :is(th, td) { display: block; height: auto; padding: 0; border: 0; } .rows tbody tr:hover { background: none; }
+    .rows th { grid-area: 1 / 1; } .rows .when { grid-area: 1 / 2; color: var(--text-muted); font-size: var(--fs-13); } .rows .note { grid-area: 2 / 1 / auto / span 2; } .rows .file { grid-area: 3 / 1 / auto / span 2; color: var(--text-muted); font-size: var(--fs-13); }
+    button.long { padding-block: 12px; margin-block: -12px; } .rows tbody tr { row-gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, with long notes</h1>
+  <div><span class="ui-segment" role="group" aria-label="Lines of text in a row"><button aria-pressed="true" data-value="1">1 line</button><button aria-pressed="false" data-value="2">2 lines</button><button aria-pressed="false" data-value="99">All</button></span></div>
+  <div class="ui-tablewrap"><table class="ui-table rows" id="t">
+    <thead><tr><th scope="col" class="c1">Project<span class="kind">Wraps, never cut</span></th><th scope="col">Latest note<span class="kind">Cut at the end, press to read</span></th><th scope="col" class="c3">File<span class="kind">Cut in the middle</span></th><th scope="col" class="c4">Updated<span class="kind">Never cut</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div class="ui-popover read" id="read" popover aria-labelledby="readTitle" tabindex="-1" autofocus><h2 id="readTitle"></h2><p id="readText"></p><button class="ui-btn ui-btn--sm" id="copy" data-ui-copy="#readText"><i data-ui-icon="copy sm"></i>Copy text</button></div>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  const NOTES = {
+    1: ['Client signed off the home page and the menu. Photos of the new shop arrive on Tuesday, and the opening hours still need checking with both branches before we publish.', 'harbour-bakery-homepage-signed-off-version-07.pdf', '2026-12-28'],
+    2: ['Ready to send.', 'newsletter-december.docx', '2026-12-27'],
+    3: ['The supplier changed how appointments are exported, so the import has to be written again. Elena has asked for two more weeks and will confirm the new date with the client on Monday. Nothing else is waiting for this part, but training cannot be booked until the date is certain.', 'northside-physiotherapy-appointments-export-2026-12-18-final.csv', '2026-12-24'],
+    4: ['First round of logos went to the client on Friday, with three directions and a note about colours on dark backgrounds.', 'alder-finch-brand-guidelines-round-1.pdf', '2026-12-22'],
+    5: ['Paused until March.', 'intranet-plan.xlsx', '2026-12-09'],
+    6: ['Printed copies were delivered to the trust, and the web version is online. The final invoice has been sent.', 'marlow-community-trust-annual-report-2026-print-ready.pdf', '2026-12-11'],
+  };
+  const file = (f) => `<span class="mid" title="${f}"><span aria-hidden="true">${f.slice(0, -10)}</span><span aria-hidden="true">${f.slice(-10)}</span><span class="ui-sr">${f}</span></span>`;
+  $('rows').innerHTML = PROJECTS.map((p) => `<tr><th scope="row">${e(p.name)}</th><td class="note"><span class="long" data-id="${p.id}"><span>${e(NOTES[p.id][0])}</span></span></td><td class="file">${file(NOTES[p.id][1])}</td><td class="when"><span class="date">${date(NOTES[p.id][2])}</span></td></tr>`).join('');
+  /* Only text that is really cut becomes a button. Measured again whenever the column changes its width. */
+  function measure() {
+    document.querySelectorAll('.long').forEach((el) => {
+      const text = el.firstElementChild, cut = text.scrollHeight > text.clientHeight + 2; if (cut === (el.tagName === 'BUTTON')) return;
+      const n = document.createElement(cut ? 'button' : 'span'), had = document.activeElement === el; n.className = 'long'; n.dataset.id = el.dataset.id; n.append(text);
+      if (cut) { n.type = 'button'; n.dataset.uiPopover = 'read'; } el.replaceWith(n); if (had) n.focus();
+    });
+  }
+  let width = 0; new ResizeObserver(([x]) => { if (x.contentRect.width !== width) { width = x.contentRect.width; measure(); } }).observe($('t'));
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('button.long'); if (b) { $('readTitle').textContent = `${PROJECTS.find((p) => p.id === +b.dataset.id).name}, latest note`; $('readText').textContent = b.textContent; } }, true);
+  const lines = (n) => { $('t').style.setProperty('--lines', n); $('t').classList.toggle('top', n !== '1'); document.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === n)); measure(); };
+  document.addEventListener('ui:change', (ev) => { if (ev.target.closest('.ui-segment')) lines(ev.detail.value); });
+  if (ui.state === 'two-lines') lines('2'); if (ui.state === 'all-lines') lines('99');
+</script>
+</body>
+</html>

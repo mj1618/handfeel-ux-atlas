@@ -3,7 +3,7 @@
 
 All open invoices to tick and pay together, and a running balance of everything below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay by invoice: wholesale, agencies, schools, property.

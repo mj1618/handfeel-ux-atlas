@@ -3,8 +3,8 @@
 
 Let someone add files, see that they arrived, and fix the ones that did not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload, upload from phone, QR code upload, mobile upload, send photos from phone to computer, continue on phone, bulk upload to checklist, smart matching, auto-categorise documents, document classification, match files to requests.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: uploads/details-for-each-file.
+9 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload, upload from phone, QR code upload, mobile upload, send photos from phone to computer, continue on phone, bulk upload to checklist, smart matching, auto-categorise documents, document classification, match files to requests, upload with metadata, bulk upload details, file metadata, edit details before saving, tag files on upload, apply to all files, batch upload form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a form needs one file, or two or three: **File upload button** (`file-upload-button`). It takes one line and works the same everywhere.
 - If people add several files to one record: **Dropzone with file list** (`dropzone-with-file-list`). They can drop them together, and each file reports for itself.
 - If the form is on a computer, but the photos or papers are on the phone: **Upload from phone by QR code** (`upload-from-phone-by-qr-code`). Nobody has to mail files to themselves. Add it beside Choose files, not instead.
+- If every file needs a name, a type or a date before it is saved: **Upload many files with details** (`details-for-each-file`). One table for all, one value for many, and the gaps are counted.
 - If you need a few specific papers and somebody checks them: **Document checklist** (`document-checklist`). It shows what is missing and sends back only the wrong one.
 - If you need five or more papers, and people have them in one folder: **Bulk upload sorted into a checklist** (`bulk-upload-sorted-into-checklist`). One drop fills most of the list. Needs software that reads the first page.
 - If you need a set of pictures in a fixed shape: **Image slots with crop** (`image-slots-with-crop`). Every place says which picture belongs there.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | File upload button | One, up to five | Button, or drop on it | The form asks for it | One line | Error in the field | The same |
 | Dropzone with file list | Two to twenty at once | Drop, press, paste | The person | 150 px and a row each | Reason and retry per file | Area becomes a button |
 | Upload from phone by QR code | One to ten photos | Phone camera or gallery | The person | A button, then a panel | Phone goes on, or new code | A Take photo button instead |
+| Upload many files with details | Two to about fifty | Drop, press, paste | The person, with set details | A row of fields each | Try again, or save the rest | Good, a card per file |
 | Document checklist | One at a time, per item | Button or drop, per item | You: a fixed list | A row per document | Sent back with a reason | Good, camera first |
 | Bulk upload sorted into a checklist | The whole pile at once | Drop anywhere, button, paste | You: a fixed list | A row per document | One question, or Move | Good, choose several at once |
 | Image slots with crop | Fixed places, about five | Press or drop on a place | You: named places | Large | Sentence under the place | Good, sheet instead of dragging |
@@ -48,27 +50,32 @@ Drop files on one area or press it; each file gets its own row below. Best for: 
 Scan a code with your phone, take a photo there, and it appears in the form on your computer. Best for: Forms filled in on a computer that need photos from a phone: receipts, ID, product photos, damage. Avoid when: The files are already on the computer, or most people fill in the form on their phone anyway. In the test: The photo you just took turns up in the form beside what you were typing. Both screens say what arrived, and a wrong one goes away on either.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/upload-from-phone-by-qr-code.html)
 
-### 4. Document checklist (`document-checklist`)
+### 4. Upload many files with details (`details-for-each-file`)
+
+One row per file with its name, type and date. Set a value once for all, and see what is missing. Best for: Files that have to be found again later: media libraries, project papers, product files, contracts, records. About 2 to 50 at once. Avoid when: The file name is enough, or the details can be read from the file. Then do not ask.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/details-for-each-file.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/details-for-each-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/details-for-each-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/details-for-each-file.html)
+
+### 5. Document checklist (`document-checklist`)
 
 A list of the documents you need, each with its own upload button and status. Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee. Avoid when: You do not know beforehand which files will come, or nobody checks them. In the test: Calm. It says what is missing, what is wrong with a paper, and when you are done.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/document-checklist.html)
 
-### 5. Bulk upload sorted into a checklist (`bulk-upload-sorted-into-checklist`)
+### 6. Bulk upload sorted into a checklist (`bulk-upload-sorted-into-checklist`)
 
 Drop all papers at once; each goes to its place on the list, and a doubtful one asks. Best for: Five or more known papers that people keep in one folder: loans, tax returns, new suppliers, new employees. Avoid when: One to three papers, or nothing in your product can read a page. Then each document gets its own button. In the test: You let go of the folder and the list fills itself. One doubtful paper asks one clear question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/bulk-upload-sorted-into-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/bulk-upload-sorted-into-checklist.html)
 
-### 6. Image slots with crop (`image-slots-with-crop`)
+### 7. Image slots with crop (`image-slots-with-crop`)
 
 Named places show which photos you need; crop, swap or replace each in place. Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape. Avoid when: Files of any kind, or an open number of photos without roles. In the test: You see the shop page fill up. Swap, crop and replace feel direct, and Undo makes them safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/image-slots-with-crop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/image-slots-with-crop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/image-slots-with-crop.html)
 
-### 7. Full-page drop target (`full-page-drop-target`)
+### 8. Full-page drop target (`full-page-drop-target`)
 
 Drag files anywhere over the page; a frame and one line say where they will go. Best for: File lists, folders, boards and chats: pages that are about one place. Avoid when: A page has several fields that take files, or most people are on phones. In the test: With a mouse the fastest way in: let go anywhere. On a phone it is a list with an upload button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/full-page-drop-target.html)
 
-### 8. Background upload queue (`background-upload-queue`)
+### 9. Background upload queue (`background-upload-queue`)
 
 Uploads run in a small corner panel while you keep working on other pages. Best for: Dozens to thousands of files, or large ones such as video, that take minutes. Avoid when: One or two files that belong to a form: show them in the form. In the test: You forget about it, which is the point. Problems wait in the panel while the rest goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/background-upload-queue.html)
@@ -93,6 +100,7 @@ Uploads run in a small corner panel while you keep working on other pages. Best 
 - A double press on a remove button that takes the next file as well.
 - Placing files automatically without showing where and why. Name the place, and say what was read on the page.
 - Guessing when two places are possible. Ask one question, with the page beside it.
+- Asking for ten details per file. People then type anything. Ask for what is needed to find the file again.
 
 ## Test results
 
@@ -129,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [File and document lists](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=uploads. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.json

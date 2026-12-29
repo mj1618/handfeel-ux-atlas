@@ -84,6 +84,7 @@ The panel fills the width with both buttons under each other, 48 px high. The br
 - [Permission on click](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/permission-on-click.md): Nothing is asked until you press the button that needs it, such as Use my location.
 - [Switch in settings](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/settings-switch.md): The site never asks. A switch on the settings page brings the browser’s question.
 - [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
 - Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
 

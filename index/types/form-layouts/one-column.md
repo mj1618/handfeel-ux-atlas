@@ -91,9 +91,9 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
+- Alternative to [Single centred column](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/one-centred-column.md) in Page layouts, grids and sections: Everything stands in one column in the middle, in order of importance.
+- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/required-and-optional-marks.md) in Field labels, help text and required marks: A star, the word “optional”, both in words, or one line for the whole form.
 - Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
-- Alternative to [Heading and space, no card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
-- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md): First choose a type from a short page. The next page asks only what that type needs.
 
 ## Tested by agents, not by people
 

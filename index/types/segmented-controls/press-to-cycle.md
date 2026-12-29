@@ -76,7 +76,7 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 ## Also consider
 
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 
 ## Tested by agents, not by people

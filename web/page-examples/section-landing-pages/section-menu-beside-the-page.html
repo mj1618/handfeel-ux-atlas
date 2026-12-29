@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance: overview with a section menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); outline: none; }
+  .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 62ch; }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .note p { margin: 0; color: var(--text-muted); flex: 1 1 280px; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .dest { max-width: 760px; } .dest .ui-crumbs { margin-bottom: var(--sp-3); } .dest .ui-list { margin-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .dest .only { margin: var(--sp-5) 0 0; } .dest .ui-form { margin-top: var(--sp-6); }
+  .dest .ui-two { white-space: normal; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .plain a { min-height: 24px; } }
+  .wrap { max-width: 1200px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-12); }
+  .menu h2 { margin: var(--sp-4) 0 var(--sp-1); padding: 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .menu a { display: flex; align-items: center; min-height: 32px; padding: 4px var(--sp-3); border-radius: var(--r-md); color: var(--text); text-decoration: none; } .menu a:hover { background: var(--wash-1); } .menu a[aria-current] { background: var(--wash-accent); color: var(--accent); font-weight: var(--fw-medium); }
+  #open { display: none; }
+  .over { max-width: 720px; } .over h2 { margin: var(--sp-8) 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .over .lead { font-size: var(--fs-16); line-height: 24px; }
+  .days { margin: 0; border-top: 1px solid var(--line); } .days > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .days dt { font-weight: var(--fw-medium); } .days dd { margin: 0; color: var(--text-muted); }
+  .who { display: flex; align-items: center; gap: var(--sp-3); } .who p { margin: 0; }
+  .dest .ui-crumbs { display: none; }
+  @media (max-width: 860px) {
+    .wrap { display: block; } #open { display: flex; width: 100%; justify-content: space-between; margin-bottom: var(--sp-5); min-height: 48px; }
+    .menu a { min-height: 44px; } .menu h2 { padding: 0; } .menu a { padding-inline: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .menu a[aria-current] { background: none; }
+    .menu a::after { content: ''; width: 7px; height: 7px; margin-left: auto; margin-right: 4px; border: solid var(--text-muted); border-width: 1.5px 1.5px 0 0; rotate: 45deg; flex: none; }
+    .menu:not(.is-open) { display: none; } .menu { margin-bottom: var(--sp-8); } .over h2 { margin-top: var(--sp-6); }
+    .days > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#/">Northgate</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#/">Sales</a><a class="ui-tab" href="#/">Stock</a><a class="ui-tab" href="#/" aria-current="page">Finance</a><a class="ui-tab" href="#/">People</a><a class="ui-tab" href="#/">Settings</a></nav></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Northgate</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Northgate</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/"><span>Sales</span></a></li><li><a class="ui-nav__item" href="#/"><span>Stock</span></a></li><li><a class="ui-nav__item" href="#/" aria-current="page"><span>Finance</span></a></li><li><a class="ui-nav__item" href="#/"><span>People</span></a></li><li><a class="ui-nav__item" href="#/"><span>Settings</span></a></li></ul></div></dialog>
+<main class="wrap"><button class="ui-btn" type="button" id="open" aria-expanded="false" aria-controls="menu"><span id="here"></span><i data-ui-icon="chevron-down sm"></i></button><nav class="menu" id="menu" aria-label="Finance"></nav><div id="right"><div id="hub"></div><div id="page" hidden></div></div></main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* The area: 16 pages. Name, one line, and a few rows [title, detail, amount, tag] for the page behind the link */
+  const PAGES = {
+    invoices: ['Invoices', 'Send, chase and print what customers owe you', [['Harbour Supplies Pty Ltd', 'INV-2051, due 16 December', '$2,090.00', 'late'], ['Bellbird Primary School', 'INV-2046, due 11 December', '$3,180.00', 'late'], ['Okafor and Daughters', 'INV-2039, due 2 December', '$1,150.00', 'late'], ['Whitlam Dental Group', 'INV-2058, due 14 January', '$5,720.00'], ['Marlow Interiors', 'INV-2060, due 27 January', '$980.00']]],
+    quotes: ['Quotes', 'Prices you offered, and which were accepted', [['Marlow Interiors', 'Q-318, accepted 22 December', '$4,400.00'], ['City of Penwick', 'Q-321, open until 15 January', '$18,250.00']]],
+    payments: ['Payments received', 'What came in by card, transfer or cash', [['Whitlam Dental Group', 'Transfer, 23 December', '$5,720.00'], ['Marlow Interiors', 'Card, 22 December', '$1,320.00']]],
+    credits: ['Refunds and credit notes', 'Money you gave back, and why', [['Bellbird Primary School', 'CN-041, two chairs returned', '$310.00']]],
+    bills: ['Bills to pay', 'What you owe suppliers and when it is due', [['Penwick Timber', 'Due Wednesday 30 December', '$2,145.50', 'due'], ['Corrigan Freight', 'Due Thursday 31 December', '$1,240.00', 'due'], ['Lakeside Power', 'Due 14 January', '$486.20']]],
+    claims: ['Expense claims', 'Receipts from the team that wait for a yes', [['Priya Raghunathan', 'Train to Penwick, 3 receipts', '$218.90', 'waiting'], ['Tomas Reyes', 'Lunch with a customer', '$96.00', 'waiting'], ['Aiko Tanabe', 'Printer paper and ink', '$184.50', 'waiting'], ['Lewis Grant', 'Parking, 4 receipts', '$113.00', 'waiting']]],
+    suppliers: ['Suppliers', 'Their bank details, terms and contacts', [['Corrigan Freight', 'Pays in 14 days', ''], ['Lakeside Power', 'Direct debit', ''], ['Penwick Timber', 'Pays in 30 days', '']]],
+    repeating: ['Repeating payments', 'Rent, software and other bills that come back', [['Office rent', 'Every month on the 1st', '$3,900.00'], ['Accounting software', 'Every month on the 12th', '$74.00']]],
+    accounts: ['Bank accounts', 'Balances and every transaction', [['Business account', 'Ending 4471', '$62,480.15'], ['Tax savings', 'Ending 9020', '$18,300.00']]],
+    match: ['Bank matching', 'Pair each bank line with an invoice or a bill', [['Card terminal', '23 December', '$1,320.00', 'open'], ['Corrigan Freight', '22 December', '-$860.00', 'open'], ['Unknown, ref 88120', '21 December', '$450.00', 'open']]],
+    gst: ['GST return', 'What you owe the tax office, by quarter', [['October to December', 'Not lodged, due 28 February', '$7,940.00'], ['July to September', 'Lodged 21 October', '$8,115.00']]],
+    documents: ['Tax documents', 'Past returns and statements to download', [['Annual statement 2025-26', 'PDF, 1.2 MB', ''], ['GST return, July to September', 'PDF, 240 KB', '']]],
+    profit: ['Profit and loss', 'What you earned and spent, by month', [['December so far', 'Earned $71,200, spent $52,900', '$18,300'], ['November', 'Earned $68,400, spent $55,100', '$13,300']]],
+    aged: ['Who owes what', 'Unpaid invoices by customer and age', [['Bellbird Primary School', '17 days late', '$3,180.00'], ['Harbour Supplies Pty Ltd', '12 days late', '$2,090.00'], ['Okafor and Daughters', '26 days late', '$1,150.00']]],
+    forecast: ['Cash flow forecast', 'What will be in the bank in the next 12 weeks', [['Week of 4 January', 'After rent and wages', '$41,700'], ['Week of 8 February', 'The lowest point', '$21,300']]],
+    budgets: ['Budgets', 'Planned against actual, by team', [['Workshop', '86% of $24,000 used', '$20,640'], ['Office', '71% of $9,000 used', '$6,390']]],
+  };
+  const GROUPS = [['Money coming in', ['invoices', 'quotes', 'payments', 'credits']], ['Money going out', ['bills', 'claims', 'suppliers', 'repeating']], ['Bank and tax', ['accounts', 'match', 'gst', 'documents']], ['Reports and planning', ['profit', 'aged', 'forecast', 'budgets']]];
+  const MINE = ['invoices', 'quotes', 'bills', 'claims', 'suppliers', 'budgets'];
+  const can = (id) => ui.state !== 'limited' || MINE.includes(id);
+  const groups = () => GROUPS.map(([name, ids]) => [name, ids.filter(can)]).filter(([, ids]) => ids.length);
+  const TAGS = { late: 'Late', due: 'Due this week', waiting: 'Waiting for a yes', open: 'Not matched yet' };
+  /* A link may lead into a page as it is needed: #/invoices, #/invoices/late, #/invoices/new */
+  const NEW = { invoices: ['New invoice', 'Customer', 'Save draft'], payments: ['Record a payment', 'Paid by', 'Save payment'], bills: ['Enter a bill', 'Supplier', 'Save bill'], credits: ['Refund a customer', 'Customer', 'Save refund'], repeating: ['New repeating payment', 'Pay to', 'Save payment'] };
+  function pageHTML(id, how) {
+    const [name, line, rows] = PAGES[id], make = how === 'new' && NEW[id];
+    const list = rows.filter((r) => !TAGS[how] || r[3] === how);
+    return `<div class="dest"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#/">Finance</a></li>${make ? `<li><a href="#/${id}">${name}</a></li>` : ''}<li aria-current="page">${make ? make[0] : name}</li></ol></nav>
+      <h1 tabindex="-1">${make ? make[0] : name}</h1>${make ? `<form class="ui-form"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="f1">${make[1]}</label><input class="ui-input" id="f1" required></div><div class="ui-field is-half"><label class="ui-label" for="f2">Amount</label><input class="ui-input ui-input--num" id="f2" inputmode="decimal" required></div></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${make[2]}</button><a class="ui-btn" href="#/">Cancel</a></div></form>`
+      : `<p class="lead">${line}</p>${TAGS[how] ? `<p class="only"><span class="ui-chip"><button type="button" data-all>Show <b>${TAGS[how]}</b></button><button type="button" data-all aria-label="Show all"><i data-ui-icon="x sm"></i></button></span></p>` : ''}
+      <ul class="ui-list ui-list--flush">${list.map((r) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${e(r[0])}</span><small>${e(r[1])}</small></span><span class="ui-list__end"><span class="ui-num">${r[2]}</span></span></li>`).join('')}</ul>`}</div>`;
+  }
+  const route = () => { const [, id, how] = location.hash.split('/'); return PAGES[id] && can(id) ? [id, how] : []; };
+  let from = null, away = false;
+  /* hub() draws the landing page; where(id) says into what the page is drawn */
+  function show() {
+    const [id, how] = route();
+    $('hub').hidden = !!id; $('page').hidden = !id;
+    if (id) {
+      $('page').innerHTML = pageHTML(id, how); away = true;
+      const form = $('page').querySelector('form');
+      if (form) form.onsubmit = (ev) => { ev.preventDefault(); ui.toast(`Saved: ${e($('f1').value)}`, { kind: 'good' }); location.hash = '#/' + id; };
+      $('page').querySelectorAll('[data-all]').forEach((b) => { b.onclick = () => { location.hash = '#/' + id; }; });
+      scrollTo(0, 0); $('page').querySelector('h1').focus({ preventScroll: true });
+    } else if (away) { away = false; const back = from && document.querySelector(`#hub a[href="${from}"]`); if (back) { back.focus({ preventScroll: true }); back.scrollIntoView({ block: 'nearest' }); } }
+    document.title = id ? PAGES[id][0] + ' - Finance' : 'Finance';
+  }
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('#hub a[href^="#/"]'); if (a) from = a.getAttribute('href'); if (ev.target.closest('#nav a')) ui.close('nav'); });
+  const askNote = () => ui.state !== 'limited' ? '' : `<div class="note"><p>You see ${MINE.length} of the ${Object.keys(PAGES).length} pages in Finance. Dana Whitfield can open the others for you.</p><button class="ui-btn" type="button" id="ask">Ask Dana for access</button></div>`;
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('#ask'); if (b && !b.dataset.done) { b.dataset.done = 1; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = ui.icon('check') + 'Asked just now'; ui.say('Dana Whitfield has been asked for access'); } });
+  $('menu').innerHTML = `<a href="#/" data-id="">Overview</a>` + groups().map(([name, ids]) => `<h2>${name}</h2><ul class="plain">${ids.map((id) => `<li><a href="#/${id}" data-id="${id}">${PAGES[id][0]}</a></li>`).join('')}</ul>`).join('');
+  $('hub').innerHTML = `<div class="over"><h1 tabindex="-1">Finance</h1><p class="lead">Everything about money at Northgate: what customers owe, what we owe, and how the year is going.</p>
+    <h2>When things happen</h2><dl class="days"><div><dt>Invoices go out</dt><dd>Every Friday. An urgent <a class="ui-link" href="#/invoices">invoice</a> can go at any time.</dd></div><div><dt>Bills are paid</dt><dd>Tuesdays and Thursdays. Enter a <a class="ui-link" href="#/bills">bill</a> by noon the day before.</dd></div><div><dt>Claims are repaid</dt><dd>With the next wages, when the <a class="ui-link" href="#/claims">claim</a> has a yes by the 20th.</dd></div></dl>
+    <h2>Who to ask</h2><div class="who"><span class="ui-avatar ui-avatar--3">DW</span><p>Dana Whitfield looks after Finance.<br><span class="ui-muted">Extension 214, weekdays until 4 pm</span></p></div>${askNote()}</div>`;
+  function mark() {
+    const [id] = route(); $('menu').classList.remove('is-open'); $('open').setAttribute('aria-expanded', 'false'); $('here').textContent = id ? 'Finance: ' + PAGES[id][0] : `Finance: all ${groups().flatMap((g) => g[1]).length} pages`;
+    $('menu').querySelectorAll('a').forEach((a) => { if (a.dataset.id === (id || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  $('open').onclick = () => { const open = $('menu').classList.toggle('is-open'); $('open').setAttribute('aria-expanded', open); };
+  $('open').onkeydown = $('menu').onkeydown = (ev) => { if (ev.key === 'Escape' && $('menu').classList.contains('is-open')) { $('menu').classList.remove('is-open'); $('open').setAttribute('aria-expanded', 'false'); $('open').focus(); } };
+  let first = true;
+  const go = () => { mark(); show(); if (!first && !route()[0]) { scrollTo(0, 0); $('hub').querySelector('h1').focus({ preventScroll: true }); } first = false; };
+  if (ui.state === 'page-open' && !location.hash) history.replaceState(null, '', '#/bills');
+  addEventListener('hashchange', go); go();
+</script>
+</body>
+</html>

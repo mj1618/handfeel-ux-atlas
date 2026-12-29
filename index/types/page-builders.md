@@ -4,13 +4,15 @@
 Make a web page without code, and put it online.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder.
+8 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder, page tree, site map, sitemap editor, site structure, pages panel, draft and published pages, reorder pages, hide page from menu, block inserter, block picker, add block, insert block, component picker, plus button between blocks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people without design training make whole pages, or you are not sure: **Section-based page builder** (`section-builder`). Ready sections keep every page tidy, also on phones.
+- If the site has many pages, and people ask what is online and where it is: **Page tree with publish state** (`page-tree`). One list shows order, menu and state. Every site builder needs it beside the editor.
 - If the pages exist, and people only change words and pictures: **Inline visual editing** (`inline-editing`). Nothing to learn, and the design cannot be broken.
+- If people add small parts in the middle of a page: **Block inserter** (`add-a-block`). The place is chosen first, and pictures show what each block is. Add it to any editor.
 - If designers want to place each part freely: **Drag-and-drop page builder** (`drag-and-drop-grid`). The only one with free placement. Plan for a second layout for phones.
 - If people get stuck on an empty page: **AI page generator** (`ai-page-draft`). It plans and writes the first version. Add it in front of another editor.
 - If pages are seen by many, or go live at a set time: **Publish checklist** (`publish-checklist`). It catches dead buttons and wrong dates. Add it to any editor.
@@ -21,7 +23,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Step of the work | You work on | Can the layout break? | On a phone | Work to build |
 |---|---|---|---|---|---|
 | Section-based page builder | Build and change | A list of sections | No | Good, two tabs | High |
+| Page tree with publish state | Arrange and publish pages | A tree of all pages | Does not touch it | Good, a menu moves pages | Medium |
 | Publish checklist | Go live | A list of checks | Does not touch it | Very good | Low |
+| Block inserter | Add one part | The gap in the page | No | Good, a sheet from below | Medium |
 | Inline visual editing | Change words and pictures | The page itself | No | Very good | Medium |
 | Drag-and-drop page builder | Build and change | Parts on a grid | Yes, easily | Only the phone layout | Very high |
 | AI page generator | Start a page | A request and a draft | No | Good | Medium, plus running costs |
@@ -34,27 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Build a page from ready sections: a list at the left, the page in the middle, settings at the right. Best for: Shops, company sites and landing pages made by people who are not designers. The default for a page builder. Avoid when: People only ever correct words on pages somebody else designed, or designers need to place things freely.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/section-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/section-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/section-builder.html)
 
-### 2. Publish checklist (`publish-checklist`)
+### 2. Page tree with publish state (`page-tree`)
+
+All pages of the site in their order, each marked live, draft or hidden. Drag one to move it. Best for: Sites of about 5 to 100 pages where people decide which pages exist, where they stand in the menu and what is online. Avoid when: There is one page to make, or there are hundreds of dated posts. Posts need a table with filters.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/page-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/page-tree.html)
+
+### 3. Publish checklist (`publish-checklist`)
 
 Before a page goes live: what to fix, when it goes live, and how it looks in search results. Best for: Any page, post or product that many people see, and every page that goes live at a set time. Add it to any editor. Avoid when: Small corrections to a live page; there a short list of changes is enough. Or nothing can be checked by machine.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/publish-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/publish-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/publish-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/publish-checklist.html)
 
-### 3. Inline visual editing (`inline-editing`)
+### 4. Block inserter (`add-a-block`)
+
+Press the plus between two parts and pick a block by its picture. It lands right there. Best for: Editors with ten or more small parts: text, picture, button, columns, product. It goes into any page or article editor. Avoid when: There are fewer than six kinds, where a short menu does. Or people type all the time: then / at the cursor is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/add-a-block.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/add-a-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/add-a-block-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/add-a-block.html)
+
+### 5. Inline visual editing (`inline-editing`)
 
 Press a text or picture on the finished page and change it right there. The design stays locked. Best for: Sites that a designer built and other people keep up to date: opening hours, prices of a sale, team pictures, a new sentence. Avoid when: People add and order whole parts of a page, or the same text appears on many pages.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/inline-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/inline-editing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/inline-editing.html)
 
-### 4. Drag-and-drop page builder (`drag-and-drop-grid`)
+### 6. Drag-and-drop page builder (`drag-and-drop-grid`)
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones. Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages. Avoid when: Many people without an eye for layout edit the site, or most work is done on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/drag-and-drop-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/drag-and-drop-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/drag-and-drop-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/drag-and-drop-grid.html)
 
-### 5. AI page generator (`ai-page-draft`)
+### 7. AI page generator (`ai-page-draft`)
 
 Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up. Best for: The first version of a page, for people who stop at an empty one. Followed by one of the other editors. Avoid when: The page already exists and needs a small change, or every word has to be approved by a lawyer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/ai-page-draft.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/ai-page-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/ai-page-draft-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/ai-page-draft.html)
 
-### 6. Side-by-side translation editor (`translation-editor`)
+### 8. Side-by-side translation editor (`translation-editor`)
 
 Every text of the page in two columns: the original at the left, the translation at the right. Best for: Sites and shops in two or more languages, where a page changes after it was translated. Avoid when: The site has one language, or each country has its own pages with other content.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/translation-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/translation-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/translation-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/translation-editor.html)
@@ -70,9 +84,11 @@ Every text of the page in two columns: the original at the left, the translation
 - A checklist where everything is a warning. Block only what is broken for visitors.
 - A scheduled time without its time zone.
 - Generated text with dates, prices or quotes nobody gave. Mark the gap and ask.
+- Hidden and draft as one word. Say apart whether a page can be opened, and whether it is in the menu.
+- A new block that lands at the end of the page when people pressed plus in the middle.
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Course builders](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Course builders](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=page-builders. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.json

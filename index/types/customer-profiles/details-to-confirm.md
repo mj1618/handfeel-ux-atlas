@@ -3,7 +3,7 @@
 
 During a call, asks you to check the three details that are old and needed soon.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. A profile shows an address from 2021 and one from yesterday alike, so nobody knows which to trust, and customers are asked again for what they just said. Closest: verification cards in call centres (ServiceNow, LeadSquared), which check who is calling, not whether a detail is still true. Here each detail has the date it was last known to be right, and only those both old and soon needed come up. It fails if staff confirm without asking, or if weak reasons teach them to skip it.
@@ -82,6 +82,7 @@ Questions first, all details below. Still right and It changed share the row, an
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
+- Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 - Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
 

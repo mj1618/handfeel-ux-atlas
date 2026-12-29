@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One card in the middle of the page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  body { background: var(--bg); min-height: 100dvh; display: flex; flex-direction: column; }
+  .top { border: 0; } .hold { flex: 1; display: grid; justify-items: center; align-content: start; padding: clamp(var(--sp-4), 11vh, 120px) var(--sp-4) var(--sp-12); }
+  .card { width: 100%; max-width: 400px; padding: var(--sp-8); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: var(--sp-5); min-width: 0; }
+  .card[hidden] { display: none; } .card h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .card p { margin: 0; overflow-wrap: anywhere; } .card p > .ui-link { display: inline-block; padding: 4px 0; } .card header { display: grid; gap: var(--sp-1); }
+  .card form { display: grid; gap: var(--sp-5); } .under { margin-top: var(--sp-5); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+
+  .ok { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--good); background: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+  @media (max-width: 480px) { body { background: var(--surface); } .hold { padding: var(--sp-4) 0 var(--sp-8); } .card { border: 0; border-radius: 0; padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Northgate Supplies</b><button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-layout" data-ui-press aria-pressed="false">Show layout</button></header>
+<main class="hold">
+  <section class="card" id="signin" data-lay="Card">
+    <header><h1>Sign in</h1><p class="ui-muted">See your orders and confirm deliveries.</p></header>
+    <form id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="username" value="priya@harbour.example"></div>
+      <div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control ui-control--xl"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Sign in</button>
+    </form>
+    <p><a class="ui-link" href="#x">Forgot your password?</a></p>
+  </section>
+  <section class="card" id="task" hidden data-lay="Card">
+    <header><h1 tabindex="-1">When can we deliver?</h1><p class="ui-muted">Order #4182, five products for Harbour Bakery.</p></header>
+    <form id="task-form"><fieldset class="ui-choices"><legend>Delivery day</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="Tuesday 29 December" checked><span>Tuesday 29 December</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="Wednesday 30 December"><span>Wednesday 30 December</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="Monday 4 January"><span>Monday 4 January</span></label></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Confirm delivery day</button></form>
+    <p><a class="ui-link" href="#x">None of these work</a></p>
+  </section>
+  <section class="card" id="done" hidden data-lay="Card">
+    <span class="ok"><i data-ui-icon="check"></i></span>
+    <header><h1 tabindex="-1">Delivery confirmed</h1><p class="ui-muted" id="when">Order #4182 arrives on Tuesday 29 December, before noon.</p></header>
+    <button class="ui-btn ui-btn--xl ui-btn--block" id="change">Change the day</button>
+    <p><a class="ui-link" href="#x">See all orders</a></p>
+  </section>
+  <section class="card" id="expired" hidden data-lay="Card">
+    <header><h1 tabindex="-1">This link has expired</h1><p class="ui-muted">Links to confirm a delivery work for 7 days. We can send a new one to priya@harbour.example.</p></header>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="resend">Send a new link</button>
+  </section>
+  <p class="under">Need help? Call 02 5550 0199, weekdays 8 to 5</p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const cards = ['signin', 'task', 'done', 'expired'];
+  // Every step is a new card in the same place, with the same width and the same top edge
+  const show = (id, focus = true) => { cards.forEach((c) => { $(c).hidden = c !== id; }); ui.settle($(id)); if (focus) $(id).querySelector('h1').focus(); sizes(); };
+  const error = (text) => { $('pw-e').hidden = !text; $('pw-e').querySelector('span').textContent = text || ''; text ? $('pw').setAttribute('aria-invalid', 'true') : $('pw').removeAttribute('aria-invalid'); };
+  $('form').addEventListener('submit', (ev) => { ev.preventDefault(); if ($('go').getAttribute('aria-busy')) return; if (!$('pw').value) { error('Enter your password'); return $('pw').focus(); }
+    error(''); $('go').setAttribute('aria-busy', 'true');
+    setTimeout(() => { $('go').removeAttribute('aria-busy'); if ($('pw').value.length < 6) { error('That password does not match this email'); $('pw').focus(); } else show('task'); }, 700); });
+  $('pw').addEventListener('input', () => error(''));
+  $('task-form').addEventListener('submit', (ev) => { ev.preventDefault(); $('when').textContent = `Order #4182 arrives on ${new FormData(ev.target).get('day')}, before noon.`; show('done'); });
+  $('change').addEventListener('click', () => show('task'));
+  $('resend').addEventListener('click', () => { const b = $('resend'); if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done ui-btn--xl ui-btn--block'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}New link sent`; ui.say('New link sent'); });
+  // Show layout: number, name and live width of every part
+  const parts = () => [...document.querySelectorAll('[data-lay]')].filter((el) => el.offsetParent);
+  const sizes = () => parts().forEach((el, i) => { el.dataset.size = `${i + 1}  ${el.dataset.lay}, ${Math.round(el.getBoundingClientRect().width)} px`; });
+  const showLayout = (on) => { document.body.classList.toggle('lay', on); $('show-layout').setAttribute('aria-pressed', on); sizes(); };
+  $('show-layout').addEventListener('click', () => queueMicrotask(() => showLayout($('show-layout').getAttribute('aria-pressed') === 'true')));
+  addEventListener('resize', sizes);
+  if (ui.state === 'layout-shown') showLayout(true);
+  if (ui.state === 'error') { $('pw').value = 'maple'; error('That password does not match this email'); }
+  const open = { 'single-task': 'task', done: 'done', 'link-expired': 'expired' }[ui.state]; if (open) show(open, false);
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat types per person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; padding-bottom: var(--sp-8); }
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line-press); } .kinds > div { padding: var(--sp-4) var(--sp-5); display: grid; gap: 4px; align-content: start; } .kinds > div + div { border-left: 1px solid var(--line); } .kinds > div:first-child { padding-left: 0; }
+#ok:empty { display: none; }
+.kinds h2 { font-size: var(--fs-16); } .kinds .p b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .rows { list-style: none; padding: 0; } .row .eff { grid-column: 1 / -1; padding-left: 40px; font-size: var(--fs-13); } .row .ui-segment button { min-width: 64px; }
+.bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); } .bar[hidden] { display: none; } .bar p { flex: 1 1 260px; }
+@media (max-width: 640px) { .kinds { grid-template-columns: minmax(0, 1fr); } .kinds > div { padding: var(--sp-3) 0; } .kinds > div + div { border-left: 0; border-top: 1px solid var(--line); } .row { grid-template-columns: minmax(0, 1fr); } .row .eff { padding-left: 0; } .row .ui-segment { display: flex; } .row .ui-segment button { flex: 1; } .bar { padding: var(--sp-3); } .bar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Seat types</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section class="kinds" id="kinds" aria-label="What each seat can do"></section>
+  <div id="ok"></div>
+  <ul class="rows" id="rows" aria-label="People and their seat"></ul>
+  <div class="bar" id="bar" data-ui-foot hidden><p id="sum" aria-live="polite"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save"></button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// name, email, seat, days since the last sign-in
+const P = [['Imogen Kaur', 'imogen', 1, 0], ['Malik Osei', 'malik', 1, 0], ['Priya Raghunathan', 'priya', 1, 0], ['Oluwaseun Adebayo-Fitzgerald', 'oluwaseun', 1, 1], ['Aiko Tanaka', 'aiko', 1, 2], ['Chloe Nguyen', 'chloe', 1, 4], ['Tom Whitfield', 'tom', 1, 34], ['Daniela Moreau', 'daniela', 1, 63], ['Jonas Lindqvist', 'jonas', 1, 74], ['Ruth Tanner', 'ruth', 1, 96], ['Sam Delgado', 'sam', 0, 0], ['Bettina Krause', 'bettina', 0, 3], ['Ravi Menon', 'ravi', 0, 12]].map((p, i) => ({ i, n: p[0], e: p[1] + '@harrow.example', seat: !!p[2], d: p[3] }));
+const ago = d => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago';
+const avatar = p => '<span class="ui-avatar ui-avatar--' + (p.i % 6 + 1) + '">' + p.n.split(' ').map(w => w[0]).slice(0, 2).join('') + '</span>';
+const person = (p, sub) => '<span class="ui-person">' + avatar(p) + '<span class="ui-two"><span>' + p.n + '</span><small>' + (sub || p.e) + '</small></span></span>';
+// a seat bought today is paid for 17 of the 31 days up to 14 January
+const SEAT = 24, part = x => Math.round(x * 17 / 31 * 100) / 100;
+const K = { full: { n: 'Full', p: 24, d: 'Create and send invoices, quotes and reports' }, light: { n: 'Light', p: 9, d: 'Add hours and expenses, comment, approve' }, view: { n: 'View', p: 0, d: 'Read and download everything' } }, ORDER = ['view', 'light', 'full'];
+const L = P.slice(0, 11), START = ['full', 'full', 'full', 'full', 'full', 'full', 'light', 'full', 'light', 'full', 'view'];
+L.forEach((p, i) => { p.was = p.now = START[i]; }); const DRAFT = { Chloe: '3 draft invoices stay and can be read', Ruth: '1 draft quote stays and can be read' };
+if (S === 'changed' || S === 'saved') { L[5].now = 'light'; L[10].now = 'full'; }
+const bill = k => L.reduce((s, p) => s + K[p[k]].p, 0), up = p => ORDER.indexOf(p.now) > ORDER.indexOf(p.was);
+const LOSE = { 'full-light': 'can no longer make or send invoices', 'full-view': 'can only read', 'light-view': 'can no longer add hours or expenses' }, GET = { 'light-full': 'can make and send invoices', 'view-full': 'can make and send invoices', 'view-light': 'can add hours and expenses' };
+function eff(p) { if (p.now === p.was) return ''; const f = p.n.split(' ')[0], k = p.was + '-' + p.now; return up(p) ? '<p class="eff"><b>Today:</b> ' + f + ' ' + GET[k] + '. ' + m(part(K[p.now].p - K[p.was].p)) + ' now, ' + m(K[p.now].p - K[p.was].p) + ' more a month.</p>' : '<p class="eff"><b>From 14 January:</b> ' + f + ' ' + LOSE[k] + '. ' + (DRAFT[f] ? DRAFT[f] + '. ' : '') + m(K[p.was].p - K[p.now].p) + ' less a month.</p>'; }
+const seg = p => p.i === 0 ? '<span class="ui-muted">Owner, always Full</span>' : '<span class="ui-segment" role="group" aria-label="Seat of ' + p.n + '" data-p="' + p.i + '">' + ['full', 'light', 'view'].map(k => '<button type="button" data-value="' + k + '" aria-pressed="' + (p.now === k) + '">' + K[k].n + '</button>').join('') + '</span>';
+function heads() { $('#kinds').innerHTML = ['full', 'light', 'view'].map(k => { const n = L.filter(p => p.now === k).length; return '<div><h2>' + K[k].n + '</h2><p class="p"><b>' + (K[k].p ? m(K[k].p) : 'Free') + '</b>' + (K[k].p ? ' a month' : '') + '</p><p class="ui-muted">' + K[k].d + '</p><p>' + n + (n === 1 ? ' person' : ' people') + '</p></div>'; }).join(''); $('#lead').textContent = L.length + ' people, ' + m(bill('was')) + ' a month. Next bill Thursday 14 January.'; }
+function sum() { heads(); const c = L.filter(p => p.now !== p.was), today = part(c.filter(up).reduce((s, p) => s + K[p.now].p - K[p.was].p, 0)); $('#bar').hidden = !c.length; $('#sum').innerHTML = '<b>' + m(bill('was')) + ' becomes ' + m(bill('now')) + ' a month</b><br><span class="ui-small ui-muted">' + c.length + (c.length === 1 ? ' change' : ' changes') + ', ' + (today ? m(today) + ' today for the time until 14 January' : 'nothing to pay today') + '</span>'; $('#save').textContent = today ? 'Save and pay ' + m(today) : 'Save changes'; return { c, today }; }
+function draw() { $('#rows').innerHTML = L.map(p => '<li class="row" id="r' + p.i + '">' + person(p) + seg(p) + eff(p) + '</li>').join(''); sum(); }
+draw();
+$('#rows').addEventListener('ui:change', e => { const g = e.target.closest('[data-p]'), p = L[g.dataset.p], r = $('#r' + p.i); p.now = e.detail.value; const o = r.querySelector('.eff'); if (o) o.remove(); r.insertAdjacentHTML('beforeend', eff(p)); $('#ok').innerHTML = ''; sum(); });
+$('#drop').onclick = () => { L.forEach(p => { p.now = p.was; }); draw(); $('#rows button').focus(); };
+function save() { const s = sum(), ups = s.c.filter(up).length, down = s.c.length - ups, b = m(bill('now')); L.forEach(p => { p.was = p.now; }); draw(); $('#ok').innerHTML = '<div class="ui-alert ui-alert--good">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="okt">Saved. Your bill is ' + b + ' a month from 14 January</p><p>' + (s.today ? 'You paid ' + m(s.today) + ' today. ' : '') + (down ? (down === 1 ? '1 person keeps' : down + ' people keep') + ' the larger seat until then.' : '') + '</p></div></div>'; }
+$('#save').onclick = () => { save(); $('#okt').focus(); }; if (S === 'saved') save();
+</script>
+</body>
+</html>

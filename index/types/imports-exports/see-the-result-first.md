@@ -3,7 +3,7 @@
 
 See the finished list before saving, with new, changed and troubled rows marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: People who fear breaking the list they have, and files that update existing records.
@@ -94,7 +94,7 @@ Rows become cards: name, company, email and phone, then the rest on one line. Wr
 - [Batch edits with review](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - Alternative to [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- Alternative to [Test run first](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
+- Alternative to [Bulk edit branches](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 
 ## Tested by agents, not by people
 

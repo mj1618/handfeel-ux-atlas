@@ -3,7 +3,7 @@
 
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Trained people who work in one table all day on a large screen
@@ -89,6 +89,7 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 - terminal: Type a few letters to cut thousands of lines down, with a preview of the current one. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
 - phone: Look up only: numbers fixed, columns scroll, tap for the full value. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - tablet: With a keyboard attached the same grid; without one, 40 px rows and handles at the corners of the block.
+- Equivalent to [Table with a totals row](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
 ## Also consider
 
@@ -97,7 +98,6 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - Alternative to [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
 - Alternative to [Density switch on the table](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-switch.md) in Row density and display settings: Compact, Standard or Comfortable: one press above the table changes the rows.
-- Alternative to [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
 
 ## Tested by agents, not by people
 

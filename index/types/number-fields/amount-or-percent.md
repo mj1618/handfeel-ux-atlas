@@ -3,7 +3,7 @@
 
 One field with a $ and % switch that always shows the other value.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Discounts, deposits, tips and commission.
@@ -83,6 +83,7 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Preset values with custom option](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/with-own-value.md) in Segmented controls and toggles: Usual values are one click; “Custom” turns into a field for any other.
+- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
 ## Tested by agents, not by people
 

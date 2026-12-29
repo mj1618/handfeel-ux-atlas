@@ -3,7 +3,7 @@
 
 One column per total, split into the same few parts, stacked or side by side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two questions at once: sales by category and channel, tickets by team and kind, hours by project and person.

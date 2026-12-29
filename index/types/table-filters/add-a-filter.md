@@ -97,8 +97,8 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
 - Alternative to [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- Alternative to [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- Alternative to [Avatar filter](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/faces-that-filter.md) in People and avatars: A row of avatars above a list; press one to show only that person’s items.
+- Alternative to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/search-filters-and-action.md) in Toolbars over tables and lists: Search at the left, filters beside it, view settings and New invoice at the right.
+- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Comments, tickets, questions about a booking or an order, above all with people who rarely sign in.
@@ -85,6 +85,7 @@ The comment is in sight without scrolling. Reply is the button of the mail progr
 - phone: Reply from the notification, without opening the app. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
 - watch: Short ready answers or dictation. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
 - web page: The conversation on the record, where the answers land. See [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Equivalent to [Request page with status](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
 
 ## Also consider
 
@@ -92,6 +93,7 @@ The comment is in sight without scrolling. Reply is the button of the mail progr
 - [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
 - [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
+- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
 - Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md): Many updates in one email: what waits for you on top, the rest grouped by topic.
 
 ## Tested by agents, not by people

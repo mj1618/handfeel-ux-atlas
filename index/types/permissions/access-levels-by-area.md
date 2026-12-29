@@ -84,6 +84,7 @@ Each row stacks: name, sentence, then four choices across the full width, 42 px 
 - [Custom role editor](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/user-groups.md) in Team members and invitations: Choose a group, set what its members may do, and see who is in by hand or by a rule.
 - Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md): Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
 ## Tested by agents, not by people

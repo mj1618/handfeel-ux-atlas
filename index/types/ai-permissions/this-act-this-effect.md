@@ -93,6 +93,7 @@ One column: email, then the reasons. Send email and Don’t send stay at the bot
 - [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
 - Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
 
 ## Tested by agents, not by people

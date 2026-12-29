@@ -87,7 +87,7 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
 - Alternative to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
 - Alternative to [App launcher grid](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
-- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
+- Alternative to [Overview with a section menu](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/section-menu-beside-the-page.md) in Section landing pages: The menu of the area stays at the side; the first page explains how things work here.
 
 ## Tested by agents, not by people
 

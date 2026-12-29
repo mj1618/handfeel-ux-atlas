@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay button with the amount</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  /* All labels lie in one cell, so the button is as wide as the longest and never moves */
+  .says { display: grid; justify-items: center; align-items: center; } .says > [data-s] { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; visibility: hidden; } .says > .is-on { visibility: visible; }
+  .turn { width: 15px; height: 15px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-spin .7s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .turn { animation-duration: 1.6s !important; } }
+  .ui-btn[data-now="working"], .ui-btn[data-now="working"]:hover { cursor: progress; background: color-mix(in oklab, var(--primary) 86%, var(--primary-mix)); color: var(--on-primary); }
+  .ui-btn[data-now="done"], .ui-btn[data-now="done"]:hover { cursor: default; background: color-mix(in oklab, var(--good) 12%, var(--surface)); border-color: transparent; color: var(--good); }
+  .cell .tell { margin-top: 10px; } .sum { display: grid; gap: 8px; margin: 0; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { margin: 0; } .sum dt { color: var(--text-muted); } .sum .is-all { padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-16); } .sum .is-all dt { color: var(--text); } .sum .is-all * { font-weight: var(--fw-strong); }
+  .ui-btn[data-now="bank"], .ui-btn[data-now="bank"]:hover, .ui-btn[data-now="check"], .ui-btn[data-now="check"]:hover { cursor: progress; background: var(--surface-2); color: var(--text); border-color: transparent; }
+  .says { font-variant-numeric: tabular-nums; } #tell { min-height: 36px; } .cell .ui-btn { width: 100%; max-width: 252px; }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Pay button with the amount</h1>
+<div class="top">
+<section aria-label="Try it"><h2 class="cap">Try it: change the delivery, then pay</h2><div class="ui-card box">
+<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Delivery" id="how"><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="9.5" checked><span class="ui-choice__text"><span>Standard, $9.50</span><span class="ui-small ui-muted">Wednesday 30 December</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="18"><span class="ui-choice__text"><span>Express, $18.00</span><span class="ui-small ui-muted">Tomorrow by 6 pm</span></span></label></div>
+<div class="ui-field"><label class="ui-label" for="with">Pay with</label><span class="ui-select"><select id="with"><option>Card ending 4417</option><option>Card ending 0926</option></select></span></div>
+<dl class="sum"><div><dt>Laptop stand</dt><dd class="ui-num">$59.00</dd></div><div><dt>Delivery</dt><dd class="ui-num" id="post">$9.50</dd></div><div class="is-all"><dt>Total</dt><dd class="ui-num" id="all">$68.50</dd></div></dl>
+<button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="pay" data-now="idle" aria-describedby="tell"><span class="says"><span data-s="idle" class="is-on"><span>Pay <span data-n>$68.50</span></span></span><span data-s="working"><i class="turn"></i>Paying</span><span data-s="bank"><i class="turn"></i>Waiting for your bank</span><span data-s="check"><i class="turn"></i>Checking</span><span data-s="done"><i data-ui-icon="check"></i><span>Paid <span data-n>$68.50</span></span></span><span data-s="failed">Try again</span></span></button><p class="tell" id="tell" role="status">You will get the receipt by email.</p></div></section>
+<div class="states">
+<section class="cell"><h2 class="cap">1. Before: the exact amount</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Pay $68.50</span></span></button></section>
+<section class="cell"><h2 class="cap">2. Paying: a second press does nothing</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="working" aria-disabled="true"><span class="says"><span data-s="working" class="is-on"><i class="turn"></i>Paying</span></span></button></section>
+<section class="cell"><h2 class="cap">3. The bank asks for a yes</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="bank"><span class="says"><span data-s="bank" class="is-on"><i class="turn"></i>Waiting for your bank</span></span></button><p class="tell">Approve it in your bank’s app. This page moves on by itself.</p></section>
+<section class="cell"><h2 class="cap">4. Paid</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="done" aria-disabled="true"><span class="says"><span data-s="done" class="is-on"><i data-ui-icon="check"></i>Paid $68.50</span></span></button><p class="tell">Order 10482. The receipt is in your email.</p></section>
+<section class="cell"><h2 class="cap">Card declined</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Pay $68.50</span></span></button><p class="tell is-bad">The bank said no to card 4417. Nothing was taken. Choose another card.</p></section>
+<section class="cell"><h2 class="cap">Connection lost on the way</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-now="check"><span class="says"><span data-s="check" class="is-on"><i class="turn"></i>Checking</span></span></button><p class="tell">Finding out if it went through. Do not pay again.</p></section>
+<section class="cell"><h2 class="cap">Nothing to pay today</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary">Place order</button><p class="tell">$68.50 goes on the invoice for January.</p></section>
+<section class="cell"><h2 class="cap">Part of it now</h2><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-num">Pay $20.00 deposit</button><p class="tell">$48.50 is due on 15 January.</p></section>
+</div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /** Shows one of the button's labels. It keeps the focus: aria-disabled, never disabled. */
+  const now = (b, s) => { b.dataset.now = s; $$('[data-s]', b).forEach((x) => x.classList.toggle('is-on', x.dataset.s === s)); if (/working|done|bank|check/.test(s)) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); };
+  const tell = (el, html = '', kind = '') => { el.innerHTML = html; el.className = 'tell' + (kind ? ' is-' + kind : ''); };
+  const b = $('#pay'), t = $('#tell'), S = ui.state, QUIET = 'You will get the receipt by email.';
+  const sum = () => 59 + +$('#how input:checked').value;
+  const lock = (on) => { $$('#how input').forEach((x) => { x.disabled = on; }); $('#with').disabled = on; };
+  const NO = 'The bank said no to this card. Nothing was taken. Choose another card.', PAID = 'Order 10482. The receipt is in your email.', BANK = 'Approve it in your bank’s app. This page moves on by itself.', LOST = 'The connection dropped. Finding out if it went through, do not pay again.';
+  $('#how').addEventListener('change', () => { $('#post').textContent = ui.money(+$('#how input:checked').value); $('#all').textContent = ui.money(sum()); $$('[data-n]', b).forEach((x) => { x.textContent = ui.money(sum()); }); tell(t, QUIET); ui.say('Total ' + ui.money(sum())); });
+  $('#with').onchange = () => { now(b, 'idle'); tell(t, QUIET); };
+  b.onclick = async () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    lock(true); now(b, 'working'); tell(t, ''); ui.say('Paying ' + ui.money(sum())); await wait(1600);
+    if (S === 'declined' && $('#with').value.endsWith('4417')) { lock(false); now(b, 'idle'); return tell(t, NO, 'bad'); }
+    if (S === 'bank') { now(b, 'bank'); tell(t, BANK); await wait(4000); }
+    if (S === 'lost') { now(b, 'check'); tell(t, LOST); await wait(4000); }
+    now(b, 'done'); tell(t, PAID); ui.say('Paid ' + ui.money(sum()));
+  };
+  if (S === 'paying') { lock(true); now(b, 'working'); tell(t); }
+  if (S === 'bank') { lock(true); now(b, 'bank'); tell(t, BANK); setTimeout(() => { now(b, 'done'); tell(t, PAID); }, 6000); }
+  if (S === 'lost') { lock(true); now(b, 'check'); tell(t, LOST); setTimeout(() => { now(b, 'done'); tell(t, 'It did go through, once. ' + PAID); }, 6000); }
+  if (S === 'declined') tell(t, NO, 'bad');
+  if (S === 'paid') { lock(true); now(b, 'done'); tell(t, PAID); }
+})();
+</script>
+</body>
+</html>

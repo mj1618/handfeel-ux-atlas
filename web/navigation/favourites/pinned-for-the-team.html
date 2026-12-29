@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned for the whole team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .as { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .as p { margin: 0; }
+  .board { display: grid; gap: 12px; } .board__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; } .board__h h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); display: flex; align-items: center; gap: 8px; }
+  .pins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .pins li { position: relative; display: grid; align-content: start; gap: 4px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .pins li:hover { background: var(--wash-1); }
+  .pins a { color: inherit; text-decoration: none; font-weight: var(--fw-strong); padding-right: 32px; } .pins a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .pins a:focus-visible { outline: 0; } .pins a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pins p { margin: 0; } .pins .dots { position: absolute; top: 8px; right: 8px; z-index: 1; } .pins small { margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .sec { margin: 8px 0 -8px; font-size: var(--fs-16); font-weight: var(--fw-strong); } #swap .ui-choice { min-height: 32px; }
+  @media (min-width: 768px) { .frame { height: 540px; } }
+  @media (max-width: 767px) { .pins { grid-template-columns: 1fr; } .as { padding: 12px 16px 0; } .stagebox { gap: 12px; } }
+</style>
+</head>
+<body>
+<div class="stagebox">
+  <div class="as"><p class="ui-small ui-muted">Seen by</p><span class="ui-segment" role="group" aria-label="Seen by" id="as"><button type="button" aria-pressed="true" data-value="priya">Priya, who may pin</button><button type="button" aria-pressed="false" data-value="dana">Dana, who reads</button></span></div>
+  <div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#home" data-go="home">Home</a><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#reports" data-go="reports">Reports</a></nav>
+      <div class="bar__end"><span class="ui-avatar ui-avatar--3 me" title="Priya Nair">PN</span></div></header>
+    <div class="body"><main class="pg" id="pg"></main></div>
+  </div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="tm" popover aria-label="Pinned for everyone"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mk" aria-labelledby="mkt"><button class="ui-sheet__grip" type="button"></button><form id="mf" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mkt">Pin for everyone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="mw">What</label><span class="ui-select"><select id="mw"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="my">Why they should look</label><input class="ui-input" id="my" maxlength="80" placeholder="New prices from Monday" autocomplete="off"><p class="ui-error" id="my-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words why, so people know if it is for them</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mu">Until</label><div class="ui-control" data-ui-date id="mub"><input class="ui-input" id="mu" data-value="2027-01-11" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">It comes down by itself after this day.</p></div>
+    <fieldset class="ui-choices ui-field" id="swap" hidden></fieldset></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mo">Pin for 8 people</button></div></form></dialog>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+/* One place, three at most, each with a reason and an end. Whoever may pin sees who has opened it. */
+let me = 'priya', pins = [{ id: 'hours', why: 'Please fill in December by Wednesday', until: '2026-12-31', by: 'Priya Nair', seen: 6 }, { id: 'rebrand', why: 'The new logo files are here', until: '2027-01-11', by: 'Priya Nair', seen: 3 }], ended = null, editing = null, target = ''; const hidden = new Set(), MAX = 3;
+const dayOf = (iso) => D.text(D.fromIso(iso), false), may = () => me === 'priya';
+KIND.home = ['Home', 'home'];
+const card = (p) => `<li data-id="${p.id}"><a href="#${p.id}" data-go="${p.id}">${esc(T[p.id].name)}</a><p>${esc(p.why)}</p><small>${may() ? `Until ${dayOf(p.until)}. Opened by ${p.seen} of 8` : `${p.by}, until ${dayOf(p.until)}`}</small><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm dots" type="button" data-ui-menu="tm" data-ui-align="end" data-of="${p.id}" aria-label="${may() ? 'Change' : 'Options for'} ${esc(T[p.id].name)}">${icon('more', 'sm')}</button></li>`;
+view = ((old) => (page) => {
+  if (page !== 'home') return old(page); const list = may() ? pins : pins.filter((p) => !hidden.has(p.id)), away = !may() && pins.length - list.length;
+  return `<div class="pg__h"><h1 tabindex="-1">Home</h1></div>
+    ${ended && may() ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p>“${esc(T[ended.id].name)}” came down yesterday, as planned.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Pin again</button></div>` : ''}
+    ${list.length || may() || away ? `<section class="board" aria-labelledby="bh"><div class="board__h"><h2 id="bh">${icon('pin')}Pinned for everyone</h2>${may() ? `<button class="ui-btn ui-btn--sm" type="button" id="more">${icon('plus', 'sm')}Pin something</button>` : ''}</div>${list.length ? `<ul class="pins">${list.map(card).join('')}</ul>` : `<p class="ui-muted">${away ? '' : 'Nothing is pinned. Up to three things can stand here for all 8 people.'}</p>`}${away ? `<button class="ui-btn ui-btn--link" style="justify-self:start" type="button" id="unhide">Show ${away} you have hidden</button>` : ''}</section>` : ''}
+    <h2 class="sec">Changed lately</h2><ul class="rows">${['i2046', 'welcome', 'harbour', 'openday'].map((id) => rowHtml(T[id])).join('')}</ul>`;
+})(view);
+extra = (id) => (may() && !pins.some((p) => p.id === id) ? `<div><button class="ui-btn ui-btn--sm" type="button" data-pinthis="${id}">${icon('pin', 'sm')}Pin for everyone</button></div>` : pins.some((p) => p.id === id) ? `<p class="ui-small ui-muted">Pinned for everyone: ${esc(pins.find((p) => p.id === id).why)}</p>` : '');
+function form(id, old) {
+  editing = old || null; $('#mkt').textContent = old ? 'Change the pin' : 'Pin for everyone'; $('#mo').textContent = old ? 'Save' : 'Pin for 8 people'; $('#my-e').hidden = true; $('#my').removeAttribute('aria-invalid');
+  $('#mw').innerHTML = Object.entries(KIND).filter(([k]) => k !== 'home').map(([k, x]) => `<optgroup label="${x[0]}">${Object.values(T).filter((t) => t.kind === k && (t.id === id || !pins.some((p) => p.id === t.id))).map((t) => `<option value="${t.id}"${t.id === id ? ' selected' : ''}>${esc(t.name)}${k === 'invoices' ? `, ${esc(t.fact)}` : ''}</option>`).join('')}</optgroup>`).join('');
+  $('#my').value = old?.why || ''; $('#mub').uiSet(old?.until || D.iso(D.addDays(TODAY, 14)));
+  const full = !old && pins.length >= MAX; $('#swap').hidden = !full; if (full) $('#swap').innerHTML = `<legend>Three are pinned already. Which one comes down?</legend>${pins.map((p, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sw" value="${p.id}"${i === 0 ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(T[p.id].name)}</span><span class="ui-small ui-muted">Until ${dayOf(p.until)}, opened by ${p.seen} of 8</span></span></label>`).join('')}`;
+  ui.open('mk'); requestAnimationFrame(() => $(id ? '#my' : '#mw').focus());
+}
+$('#mf').onsubmit = (e) => {
+  e.preventDefault(); const why = $('#my').value.trim(), until = $('#mub').uiValue; if (!why) { $('#my-e').hidden = false; $('#my').setAttribute('aria-invalid', 'true'); $('#my').setAttribute('aria-describedby', 'my-e'); $('#my').focus(); return; } if (!until) { $('#mu').focus(); return; }
+  const was = [...pins], id = $('#mw').value; if (editing) { pins = pins.map((p) => (p === editing ? { ...p, id, why, until } : p)); hidden.delete(id); } else { if (!$('#swap').hidden) pins = pins.filter((p) => p.id !== $('[name=sw]:checked').value); pins = [{ id, why, until, by: 'Priya Nair', seen: 1 }, ...pins]; hidden.delete(id); }
+  if (ended?.id === id) ended = null; const old = editing; ui.close('mk'); go('home'); ui.toast(old ? 'Pin changed for everyone' : `Pinned for everyone until ${dayOf(until)}`, { kind: 'good', action: 'Undo', onAction: () => { pins = was; go('home', false); } });
+};
+document.addEventListener('pointerdown', (e) => { const o = e.target.closest('[data-of]'); if (o) fill(o.dataset.of); }, true); document.addEventListener('focusin', (e) => { const o = e.target.closest?.('[data-of]'); if (o) fill(o.dataset.of); });
+function fill(id) { target = id; const r = (d, ic, w) => `<button class="ui-menu__item" type="button" data-do="${d}">${icon(ic)}<span>${w}</span></button>`; $('#tm').innerHTML = may() ? `${r('edit', 'edit', 'Change reason or end')}${pins[0].id !== id ? r('first', 'arrow-up', 'Put first') : ''}${r('down', 'pin', 'Take down for everyone')}` : r('hide', 'eye-off', 'Hide for me'); }
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]'), t = e.target.closest('[data-pinthis]'); if (e.target.closest('#more')) form(); if (t) form(t.dataset.pinthis); if (e.target.closest('#again')) { form(ended.id); $('#my').value = ended.why; } if (e.target.closest('#unhide')) { hidden.clear(); go('home'); }
+  if (!d) return; const w = d.dataset.do, was = [...pins], id = target; ui.hide($('#tm')); const undo = (say) => ui.toast(say, { action: 'Undo', onAction: () => { pins = was; hidden.delete(id); go('home', false); } });
+  if (w === 'edit') { form(id, pins.find((p) => p.id === id)); return; }
+  if (w === 'first') { pins = [pins.find((p) => p.id === id), ...pins.filter((p) => p.id !== id)]; go('home'); } if (w === 'down') { pins = pins.filter((p) => p.id !== id); go('home'); undo('Taken down for everyone'); } if (w === 'hide') { hidden.add(id); go('home'); undo('Hidden for you. The others still see it.'); }
+});
+$('#as').addEventListener('ui:change', (e) => { me = e.detail.value; document.querySelector('.me').outerHTML = me === 'priya' ? '<span class="ui-avatar ui-avatar--3 me" title="Priya Nair">PN</span>' : '<span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span>'; go(app.page, false); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') pins = []; if (s === 'full') pins.push({ id: 'overdue', why: 'Ring these customers this week', until: '2027-01-04', by: 'Priya Nair', seen: 8 }); if (s === 'ended') ended = { id: 'openday', why: 'Who can help on the day?' }; if (s === 'reader') { me = 'dana'; $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'dana')); }
+  go('home', false); if (s === 'full') setTimeout(() => form('sales'), 80);
+});
+</script>
+</body>
+</html>

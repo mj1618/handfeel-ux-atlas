@@ -3,7 +3,7 @@
 
 Each card shows a state and has its own switch, button and menu.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after

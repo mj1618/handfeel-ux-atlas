@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long reading text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 940px; gap: var(--sp-5); }
+  .top { display: flex; justify-content: flex-end; }
+  .read { display: grid; grid-template-columns: 170px minmax(0, 34em); column-gap: var(--sp-10); font-size: 1.125rem; line-height: 1.75; justify-content: center; } .read > .n { grid-column: 1; margin: 0; padding-top: .45em; text-align: right; color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; } .read > :not(.n) { grid-column: 2; margin: 0 0 1.25em; text-wrap: pretty; overflow-wrap: break-word; }
+  .read > h2:not(.n) { font-size: 2rem; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; margin-bottom: .5em; text-wrap: balance; } .read > .lead:not(.n) { font-size: 1.3125rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 1.5em; } .read > h3:not(.n) { font-size: 1.375rem; line-height: 1.35; font-weight: 600; margin: 1.1em 0 .45em; }
+  .read .n.h { padding-top: 2.7em; } .read a { color: var(--accent); text-underline-offset: 3px; }
+  .read blockquote { padding-left: 1em; border-left: 3px solid var(--line-press); }
+  .is-ui.read { display: block; font-size: var(--fs-14); line-height: 20px; } .is-ui .n { display: none; } .is-ui.read > :not(.n) { margin-bottom: 10px; } .is-ui.read > h2:not(.n) { font-size: var(--fs-20); line-height: 28px; letter-spacing: 0; } .is-ui.read > .lead:not(.n) { font-size: inherit; line-height: inherit; } .is-ui.read > h3:not(.n) { font-size: var(--fs-16); line-height: 24px; margin-top: var(--sp-4); }
+  @media (max-width: 860px) { .demo { padding: var(--sp-4) 20px; } .top { justify-content: start; } .read { grid-template-columns: minmax(0, 1fr); font-size: 1.0625rem; line-height: 1.7; } .read > :not(.n) { grid-column: 1; } .read > .n { display: none; } .read > h2:not(.n) { font-size: 1.75rem; } .read > .lead:not(.n) { font-size: 1.1875rem; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Long reading text</h1>
+  <div class="top"><span class="ui-segment" role="group" aria-label="Text style" id="seg"><button aria-pressed="true" data-value="read">Reading text</button><button aria-pressed="false" data-value="ui">Interface text</button></span></div>
+  <article class="read" id="art">
+    <p class="n">Title, 32 on 38</p><h2>When to send a payment reminder</h2>
+    <p class="n">Lead, 21 on 33, grey, once</p><p class="lead">Most late invoices are forgotten, not refused. Three short messages at the right moment bring in the money and keep the customer.</p>
+    <p class="n">Body, 18 on 32, about 66 characters in a line</p><p>Send the first reminder three days before the invoice is due. It is a service, not a demand: the person who pays has forty other bills on the desk, and yours is now on top. Say the amount, the date and how to pay. Nothing else is needed.</p>
+    <p>The second goes out the day after the due date. Keep it friendly and assume a mistake. In many companies the invoice is still waiting for somebody to approve it, and your message gives your contact a reason to ask. <a href="#wording">Use our wording</a> or write your own.</p>
+    <p class="n h">Heading, 22 on 30, more space above than below</p><h3>When a week has passed</h3>
+    <p>Now pick up the phone. A call of two minutes tells you more than a third email: whether the goods were wrong, whether the person has left, or whether money is short this month. Write down what was agreed and the day it will be paid.</p>
+    <blockquote>We moved the first reminder to before the due date. The number of late invoices fell from nineteen to six in one quarter.</blockquote>
+    <p>If the agreed day passes as well, stop new deliveries until the account is settled. Tell the customer before you do it, in writing, with the date on which it starts.</p>
+  </article>
+</main>
+<script>
+const art = document.getElementById('art'), seg = document.getElementById('seg');
+const show = (v) => art.classList.toggle('is-ui', v === 'ui');
+seg.addEventListener('ui:change', (ev) => show(ev.detail.value));
+art.addEventListener('click', (ev) => { if (ev.target.closest('a')) { ev.preventDefault(); ui.toast('Opens the reminder wording'); } });
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'as-interface-text') { seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'ui')); show('ui'); }
+  if (ui.state === 'text-at-200-percent') document.documentElement.style.fontSize = '200%';
+});
+</script>
+</body>
+</html>

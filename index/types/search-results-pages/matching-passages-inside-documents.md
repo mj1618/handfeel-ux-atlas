@@ -96,6 +96,7 @@ Places are full-width rows under the title: heading at the left, page at the rig
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Looks like a normal table. Click a value to change it, and it saves itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices.
@@ -98,9 +98,9 @@ Each row becomes a block: the name, then price, stock and status as three boxes 
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
+- Alternative to [Empty cells](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/empty-cells.md) in Table cells: A dash, "Not yet", "n/a", "No access" or an Add button says why there is no value.
+- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 - Alternative to [Deal table by stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
-- Alternative to [Batch edits with review](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md): Changes are collected and marked, reviewed as old and new, then applied together.
-- Alternative to [Pay run table](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-run-table.md) in Pay runs and payslips: A row per person. Type hours, overtime and extras, and the net pay beside them follows.
 
 ## Tested by agents, not by people
 

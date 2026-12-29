@@ -90,6 +90,7 @@ Nearly the same. Search and chips stay under the top bar while scrolling, and th
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Documents by type and date](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/documents-by-type-and-date.md) in File and document lists: Statements, contracts and letters under their year, with tabs per type and new ones marked.
 
 ## Tested by agents, not by people
 

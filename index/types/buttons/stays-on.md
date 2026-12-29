@@ -3,7 +3,7 @@
 
 Press once and it stays on. Press again and it is off.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Follow, save, star, favourite, notify me: small things for one person
@@ -78,6 +78,7 @@ The same button with a 44 px touch area. There is no hover, so no Unfollow word:
 
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
 
 ## Tested by agents, not by people
 

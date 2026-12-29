@@ -3,7 +3,7 @@
 
 One page with the end date, what changes, a pause as the other choice, and the button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every subscription that is sold online. In many countries leaving must be as easy as joining.
@@ -89,6 +89,7 @@ One column: choices, what changes, amounts with both buttons, export last.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- Alternative to [Trial ended page](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
 
 ## Tested by agents, not by people
 

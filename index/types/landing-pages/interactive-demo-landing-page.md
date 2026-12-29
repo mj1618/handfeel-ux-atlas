@@ -3,7 +3,7 @@
 
 The first screen is a working tool you can use without an account.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that give a useful result from very little input: planners, calculators, editors, converters, charts

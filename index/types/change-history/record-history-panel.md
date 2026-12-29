@@ -85,8 +85,8 @@ History becomes a second tab beside Details, using the full width. The filter sp
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md) in Activity and timelines: Tabs show only messages, orders, money or files, and keep your place in time.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Last updated date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/last-updated-date.md) in Last updated and content freshness: A quiet line under the title says when the page was changed and last checked.
+- Alternative to [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/tables-per-kind-of-record.md) in Admin panels and customer accounts: Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
 - Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
-- Alternative to [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 
 ## Tested by agents, not by people
 

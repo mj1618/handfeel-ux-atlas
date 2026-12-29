@@ -85,6 +85,7 @@ The best case: the wallet sheet comes up from the bottom. Buttons are full width
 - [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
 - Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 Type email and password in one form, then sign in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where most people have a password and one kind of account.
@@ -97,8 +97,8 @@ One column over the whole width, without the card. Fields and buttons are 44 px 
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 - Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md) in Sign-in page designs: One small sheet with the form in the middle of an almost empty, softly lit page.
+- Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
 - Alternative to [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- Alternative to [Full colour field](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/colour-field-sign-in.md) in Sign-in page designs: The form is written straight on one strong colour that fills the page, with no card.
 
 ## Tested by agents, not by people
 

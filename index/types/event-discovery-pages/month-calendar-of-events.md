@@ -3,7 +3,7 @@
 
 A whole month with event names in each day, and the chosen day in full beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One venue, club, school or library with up to about three events a day and regular visitors

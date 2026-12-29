@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New message: choose people first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { display: grid; grid-template-columns: 304px minmax(0, 1fr); height: 100dvh; } .app > * { min-width: 0; min-height: 0; }
+  .side { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); } .side > header { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 12px 0 20px; } .side h1 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .talks { flex: 1; margin: 0; padding: 0 8px 16px; list-style: none; overflow-y: auto; } .talks button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .talks button:hover { background: var(--wash-1); } .talks button[aria-current="true"] { background: var(--wash-accent); } .talks .ui-two { flex: 1; min-width: 0; } .talks time { flex: none; align-self: start; margin-top: 4px; font-size: var(--fs-12); color: var(--text-muted); } .talks b { font-weight: var(--fw-medium); } .side__none { margin: 8px 20px; color: var(--text-muted); }
+  .pane { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; } .pane > header { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px 0 24px; border-bottom: 1px solid var(--line); } .pane h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .pane > header > div { flex: 1; min-width: 0; } .pane > header p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .to { display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: 10px 24px; border-bottom: 1px solid var(--line); cursor: text; } .to[hidden] { display: none; } .to:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); } .to > label { line-height: 32px; color: var(--text-muted); }
+  .who { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-height: 152px; overflow-y: auto; } .who input { flex: 1 1 160px; min-width: 0; width: 100%; height: 32px; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; } .who input::placeholder { color: var(--text-muted); opacity: 1; }
+  .ui-token.chip { height: 32px; padding: 0 0 0 4px; gap: 6px; border-radius: 16px; font-weight: var(--fw-regular); font-size: var(--fs-14); } .chip > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; } .chip > .ui-avatar { width: 24px; height: 24px; font-size: 10px; } .ui-token.chip > button { height: 32px; width: 28px; border-radius: 16px; flex: none; }
+  .pane > .body { grid-row: 3; } .pane > .dock { grid-row: 4; }
+  .body { overflow-y: auto; overscroll-behavior: contain; } .people { max-width: 640px; padding: 8px 16px 24px; } .people[hidden] { display: none; } .people .ui-option { min-height: 52px; } .people .ui-listbox__label { position: static; padding-top: 12px; } .people .ui-option[aria-selected="true"] > .ui-option__check { visibility: visible; }
+  .with { display: grid; align-content: end; min-height: 100%; box-sizing: border-box; gap: 16px; padding: 24px; } .with[hidden] { display: none; }
+  .intro { display: grid; justify-items: start; gap: 8px; max-width: 520px; } .intro h3 { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; } .intro p { margin: 0; color: var(--text-muted); } .intro .ui-field { width: min(320px, 100%); margin-top: 8px; } .warn { display: flex; align-items: flex-start; gap: 8px; } .intro .warn { color: var(--text); } .warn .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+  .before { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); } .before > span { flex: 1 1 220px; }
+  .dock { padding: 4px 24px 20px; } .mc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 6px 6px 6px 12px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .mc:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .mc textarea { display: block; box-sizing: border-box; width: 100%; min-height: 36px; max-height: 136px; padding: 7px 0; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; line-height: 22px; field-sizing: content; } .mc textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .note { margin: 8px 4px 0; font-size: var(--fs-13); line-height: 20px; color: var(--bad); } .note:empty { display: none; } .phone { display: none !important; }
+  .ui-bubble { white-space: pre-wrap; }
+  @media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } .app[data-show="new"] .side, .app[data-show="list"] .pane { display: none; } .side { border: 0; background: var(--surface); } .phone { display: inline-flex !important; } .desk { display: none !important; } .pane > header { padding: 0 16px 0 8px; gap: 4px; } .to { padding: 8px 16px; } .who input { font-size: var(--fs-16); height: 40px; } .to > label { line-height: 40px; } .ui-token.chip, .ui-token.chip > button { height: 40px; } .ui-token.chip { border-radius: 20px; } .ui-token.chip > button { width: 36px; } .people { padding: 4px 8px 24px; } .with { padding: 16px; } .dock { padding: 4px 12px 12px; } .mc textarea { font-size: var(--fs-16); min-height: 44px; padding-block: 11px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="app" id="app" data-show="new">
+  <section class="side" aria-label="Conversations"><header><h1>Messages</h1><button class="ui-btn" type="button" id="new"><i data-ui-icon="edit"></i>New message</button></header><ul class="talks" id="talks"></ul></section>
+  <section class="pane" aria-labelledby="title">
+    <header id="head"></header>
+    <div class="to" id="to"><label for="find">To</label><div class="who" id="who"><input id="find" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="people" aria-expanded="true" placeholder="Type a name, or choose below"></div></div>
+    <div class="body" id="body"><div class="people ui-listbox" id="people" role="listbox" aria-label="People" aria-multiselectable="true"></div><div class="with" id="with" hidden></div></div>
+    <div class="dock"><form class="mc" id="box" novalidate><textarea id="text" rows="1" aria-label="Message" placeholder="Write a message"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" id="send" aria-label="Send" aria-disabled="true"><i data-ui-icon="arrow-up"></i></button></form><p class="note" id="note" role="alert"></p></div>
+  </section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui, touch = matchMedia('(pointer: coarse)'), narrow = matchMedia('(max-width: 760px)'), MOST = 8;
+const P = Object.fromEntries([['dana', 'Dana Whitlock', 'Banksia Dental Group', 4, 1], ['malik', 'Malik Osei', 'Warehouse', 2], ['priya', 'Priya Raman', 'Support', 5], ['tom', 'Tom Arden', 'Deliveries', 3], ['carla', 'Carla Marchetti', 'Marchetti Catering', 6, 1], ['alex', 'Alexandra Papadopoulos-Whitmore', 'Bellweather Community Housing', 3, 1], ['daniel', 'Daniel Ashworth', 'Kestrel Cycles', 1, 1], ['daniela', 'Daniela Rossi', 'Belbird Primary School', 2, 1], ['marek', 'Marek Nowak', 'Nowak Interiors', 5, 1], ['ruth', 'Ruth Adeyemi', 'Belbird Primary School', 6, 1], ['yuki', 'Yuki Tanabe', 'Accounts, back on Monday 4 January', 4]].map(([id, name, from, tint, out]) => [id, { id, name, from, tint, out: !!out }]));
+/* newest first. me: true for what you wrote. */
+let TALKS = [
+  { id: 't1', with: ['dana'], at: '4:05 pm', msgs: [['dana', 'Hi, our order #4182 has not arrived yet. When will the chairs be here?', '1:12 pm'], ['me', 'They arrive on Wednesday 30 December, between 9 am and 1 pm.', '1:40 pm'], ['dana', 'Perfect. Can the driver bring them up to level 2?', '3:52 pm'], ['me', 'Yes, he can. There is a lift.', '4:05 pm']] },
+  { id: 't2', with: ['malik'], at: '3:20 pm', msgs: [['malik', 'The van leaves at 7 tomorrow. Is the Perth pallet complete?', '3:14 pm'], ['me', 'Yes, all six chairs are on it.', '3:20 pm']] },
+  { id: 't3', with: ['priya', 'tom'], at: '11:30 am', msgs: [['priya', 'Tom, can you ring customers half an hour before you arrive?', '11:02 am'], ['tom', 'Will do, starting tomorrow.', '11:30 am']] },
+  { id: 't4', with: ['malik', 'priya', 'tom'], name: 'New year roster', at: 'Thu', msgs: [['tom', 'I can work on Saturday 2 January.', 'Thursday, 2:10 pm'], ['me', 'Thanks Tom. Malik, are you free too?', 'Thursday, 2:18 pm']] },
+  { id: 't5', with: ['carla'], at: 'Wed', msgs: [['carla', 'The four tables are lovely, thank you.', 'Wednesday, 10:15 am']] },
+];
+if (ui.state === 'none') TALKS = [];
+let chosen = [], group = '', open = null, browse = true, serial = 9, draft = false;
+const t0 = Date.now(), now = () => `4:${String(Math.min(59, 40 + Math.floor((Date.now() - t0) / 6e4))).padStart(2, '0')} pm`;
+const first = (id) => P[id].name.split(' ')[0], names = (l, cut = 9) => { const n = l.map(l.length > 1 ? first : (id) => P[id].name); return n.length > cut ? `${n.slice(0, cut).join(', ')} and ${n.length - cut} more` : n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0]; };
+const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(), face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${P[id].tint}" aria-hidden="true">${initials(P[id].name)}</span>`, faces = (l) => (l.length === 1 ? face(l[0]) : `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${icon('users', 'sm')}</span>`);
+const titleOf = (t) => t.name || names(t.with, 3), same = (a, b) => a.length === b.length && a.every((x) => b.includes(x)), known = () => TALKS.find((t) => same(t.with, chosen));
+const chat = (t, l) => `<div class="ui-chat">${l.map(([who, text, at]) => `<div class="ui-bubble${who === 'me' ? ' ui-bubble--me' : ''}">${esc(text)}</div><span class="ui-chat__meta${who === 'me' ? ' ui-chat__meta--me' : ''}">${who === 'me' ? '' : `${esc(first(who))}, `}${at}</span>`).join('')}</div>`;
+
+function drawSide() {
+  $('#talks').innerHTML = `${draft && open ? `<li><button type="button" data-talk="new"><span class="ui-avatar ui-avatar--square" aria-hidden="true">${icon('edit', 'sm')}</span><span class="ui-two"><b>New message</b><small>Draft: ${esc($('#text')._draft || (chosen.length ? names(chosen, 3) : ''))}</small></span></button></li>` : ''}${TALKS.map((t) => { const [w, text] = t.msgs.at(-1); return `<li><button type="button" data-talk="${t.id}"${open === t.id ? ' aria-current="true"' : ''}>${faces(t.with)}<span class="ui-two"><b>${esc(titleOf(t))}</b><small>${w === 'me' ? 'You: ' : t.with.length > 1 ? `${first(w)}: ` : ''}${esc(text)}</small></span><time>${t.at}</time></button></li>`; }).join('')}`;
+  if (!TALKS.length) $('#talks').innerHTML = '<li class="side__none">No conversations yet. The first one starts at the right.</li>';
+}
+function drawHead() {
+  const t = TALKS.find((x) => x.id === open), back = `<button class="ui-btn ui-btn--ghost ui-btn--icon phone" type="button" data-back aria-label="All messages">${icon('arrow-left')}</button>`;
+  $('#head').innerHTML = t ? `${back}${faces(t.with)}<div><h2 id="title">${esc(titleOf(t))}</h2><p>${t.name || t.with.length > 1 ? t.with.map((id) => P[id].name).join(', ') : esc(P[t.with[0]].from)}</p></div>` : `${back}<div><h2 id="title">New message</h2></div>${TALKS.length ? `<button class="ui-btn ui-btn--ghost ui-btn--icon desk" type="button" data-leave aria-label="Close">${icon('x')}</button>` : ''}`;
+  $('#to').hidden = !!t; $('#text').placeholder = t ? `Message ${t.name || names(t.with, 3)}` : chosen.length ? `Message ${names(chosen, 3)}` : 'Write a message';
+}
+function drawChips() { const find = $('#find'); $$('.chip').forEach((c) => c.remove()); find.insertAdjacentHTML('beforebegin', chosen.map((id) => `<span class="ui-token chip" data-id="${id}">${face(id)}<span>${esc(P[id].name)}</span><button type="button" tabindex="-1" data-off aria-label="Remove ${esc(P[id].name)}">${icon('x', 'sm')}</button></span>`).join('')); find.placeholder = chosen.length ? 'Add another person' : 'Type a name, or choose below'; }
+const option = (id, sub, q = '') => `<div class="ui-option" role="option" data-id="${id}" aria-selected="${chosen.includes(id)}">${face(id)}<span class="ui-two"><span>${ui.mark(P[id].name, q)}</span><small>${sub ?? ui.mark(P[id].from, q)}</small></span>${icon('check').replace('ui-icon', 'ui-icon ui-option__check')}</div>`;
+/* With nothing typed: who you talked to last, then everybody by name. Typing looks at first name, last name and company, and at group names. */
+function drawPeople() {
+  const q = $('#find').value.trim(), hit = (s) => q.toLowerCase().split(/\s+/).every((w) => s.toLowerCase().split(/[\s-]+/).some((x) => x.startsWith(w))), all = Object.keys(P).sort((a, b) => P[a].name.localeCompare(P[b].name)); let html;
+  if (!q) { const last = TALKS.filter((t) => t.with.length === 1).map((t) => t.with[0]); html = `${last.length ? `<div class="ui-listbox__label">Recent</div>${last.map((id) => { const [w, x] = TALKS.find((t) => same(t.with, [id])).msgs.at(-1); return option(id, `${w === 'me' ? 'You: ' : ''}${esc(x)}`); }).join('')}<div class="ui-listbox__label">Everybody else</div>` : '<div class="ui-listbox__label">Everybody</div>'}${all.filter((id) => !last.includes(id)).map((id) => option(id)).join('')}`; }
+  else { const hits = all.filter((id) => hit(`${P[id].name} ${P[id].from}`)), groups = chosen.length ? [] : TALKS.filter((t) => t.with.length > 1 && hit(`${t.name ?? ''} ${t.with.map((id) => P[id].name).join(' ')}`)), mail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(q); html = `${hits.map((id) => option(id, undefined, q)).join('')}${groups.length ? `<div class="ui-listbox__label">Groups you are in</div>${groups.map((t) => `<div class="ui-option" role="option" data-talk="${t.id}">${faces(t.with)}<span class="ui-two"><span>${ui.mark(titleOf(t), q)}</span><small>${ui.mark(t.with.map((id) => P[id].name).join(', '), q)}</small></span></div>`).join('')}` : ''}${mail ? `<div class="ui-option" role="option" data-mail="${esc(q)}"><span class="ui-avatar">${icon('mail', 'sm')}</span><span class="ui-two"><span>Write to ${esc(q)}</span><small>They get an email with a link to this conversation</small></span></div>` : ''}${!hits.length && !groups.length && !mail ? `<p class="ui-listbox__none">Nobody found for “${esc(q)}”. To reach somebody new, type their email address.</p>` : ''}`; }
+  $('#people').innerHTML = html;
+}
+/* The space under To shows people while you choose, and what you already said to each other once you have chosen */
+function draw() {
+  drawSide(); drawHead(); const t = TALKS.find((x) => x.id === open), list = !t && (browse || !chosen.length || !!$('#find').value.trim());
+  $('#people').hidden = !list; $('#with').hidden = list; $('#find').setAttribute('aria-expanded', list); if (list) { drawPeople(); nav.refresh(); return; } nav.set(null);
+  const k = t ?? known(), w = $('#with');
+  if (t) w.innerHTML = chat(t, t.msgs);
+  else if (k) w.innerHTML = `<p class="before" role="status"><span>${k.with.length > 1 ? `${k.with.length > 2 ? `All ${k.with.length + 1} of you` : 'The three of you'} already have a conversation${k.name ? `, “${esc(k.name)}”` : ''}.` : `You and ${first(k.with[0])} have talked before.`} Your message goes there.</span><button class="ui-btn ui-btn--sm" type="button" data-open="${k.id}">Open it</button></p>${chat(k, k.msgs.slice(-3))}`;
+  else {
+    const out = chosen.filter((id) => P[id].out), inside = chosen.filter((id) => !P[id].out), many = chosen.length > 1;
+    w.innerHTML = `<div class="intro"><span class="ui-avatars">${chosen.slice(0, 5).map((id) => face(id, 'ui-avatar--lg')).join('')}</span><h3>${many ? `New group with ${esc(names(chosen))}` : esc(P[chosen[0]].name)}</h3><p>${many ? 'Everybody in the group sees everything written here. You can add people later.' : `${esc(P[chosen[0]].from)}. This is your first message to ${esc(first(chosen[0]))}.`}</p>${many && out.length && inside.length ? `<p class="warn">${icon('alert')}<span>${esc(names(out))} ${out.length > 1 ? 'are customers and read' : 'is a customer and reads'} what the team writes.</span></p>` : ''}${many ? `<div class="ui-field"><label class="ui-label" for="gname">Group name <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="gname" value="${esc(group)}" placeholder="${esc(names(chosen, 3))}" autocomplete="off"></div>` : ''}</div>`;
+    const g = $('#gname'); if (g) g.oninput = () => { group = g.value; };
+  }
+  requestAnimationFrame(() => { $('#body').scrollTop = 1e6; });
+}
+const find = $('#find'), text = $('#text'), note = (t = '') => { $('#note').textContent = t; };
+const nav = ui.listbox(find, $('#people'), { pick(o) {
+  if (o.dataset.talk) return go(o.dataset.talk);
+  let id = o.dataset.id; if (o.dataset.mail) { id = o.dataset.mail; P[id] = { id, name: id, from: 'By email', tint: 1, out: true }; }
+  if (chosen.includes(id)) return drop(id); if (chosen.length >= MOST) return note(`${MOST} people is the most here. Make a channel for more.`);
+  chosen.push(id); find.value = ''; browse = false; draft = true; note(); drawChips(); draw(); find.focus(); ui.say(`${P[id].name} added. ${known() ? 'You have talked before.' : ''}`);
+} });
+function drop(id) { chosen = chosen.filter((x) => x !== id); browse = browse && !!chosen.length; note(); drawChips(); draw(); find.focus(); ui.say(`${P[id].name} removed`); }
+function go(id) { if (!open) text._draft = text.value; open = id; text.value = ''; note(); find.value = ''; ready(); $('#app').dataset.show = 'new'; draw(); text.focus({ preventScroll: true }); }
+/* Leaving a new message keeps it: it waits on top of the list as a draft */
+function fresh() { if (open) { open = null; text.value = text._draft ?? ''; } browse = !chosen.length; $('#app').dataset.show = 'new'; ready(); drawChips(); draw(); (chosen.length ? text : find).focus(); }
+const ready = () => { $('#send').setAttribute('aria-disabled', !text.value.trim()); };
+find.addEventListener('input', () => { note(); draw(); });
+find.addEventListener('click', () => { if (!browse && chosen.length) { browse = true; draw(); } });
+find.addEventListener('keydown', (e) => {
+  if (e.isComposing) return; const list = !$('#people').hidden;
+  if (e.key === 'Backspace' && !find.selectionEnd && chosen.length) { e.preventDefault(); $$('.chip button').at(-1).focus(); }
+  else if (e.key === 'Escape' && chosen.length && list) { e.preventDefault(); find.value = ''; browse = false; draw(); }
+  else if (e.key === 'ArrowDown' && !list) { e.preventDefault(); e.stopImmediatePropagation(); browse = true; draw(); }
+  else if (e.key === 'Enter' && !list) { e.preventDefault(); text.focus(); }
+}, true);
+$('#who').addEventListener('keydown', (e) => { const c = e.target.closest('.chip'); if (!c) return; const all = $$('.chip button'), i = all.indexOf(e.target), to = { ArrowLeft: i - 1, ArrowRight: i + 1, Escape: 99 }[e.key]; if (to !== undefined) { e.preventDefault(); (all[Math.max(0, to)] ?? find).focus(); } if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); drop(c.dataset.id); } });
+$('#to').addEventListener('click', (e) => { const off = e.target.closest('[data-off]'); if (off) drop(off.closest('.chip').dataset.id); else if (!e.target.closest('.chip, input')) { find.focus(); find.click(); } });
+text.addEventListener('focus', () => { if (!open && chosen.length && browse && !find.value.trim()) { browse = false; draw(); } });
+text.addEventListener('input', () => { if (!open) draft = !!text.value.trim() || !!chosen.length; note(); ready(); });
+text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && (!touch.matches || e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!e.repeat) send(); } });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+function send() {
+  const words = text.value.trim(); if (!open && !chosen.length) { note('Choose who this goes to first.'); return find.focus(); } if (!words) return text.focus();
+  let t = TALKS.find((x) => x.id === open) ?? known(), was = open; if (!t) t = { id: `n${++serial}`, with: chosen, name: chosen.length > 1 ? group.trim() : '', msgs: [] };
+  t.msgs.push(['me', words, now()]); t.at = now(); TALKS = [t, ...TALKS.filter((x) => x !== t)]; if (!was) { chosen = []; group = ''; draft = false; text._draft = ''; }
+  open = t.id; text.value = ''; ready(); drawChips(); draw(); text.focus({ preventScroll: true }); ui.say(`Sent to ${titleOf(t)}`);
+}
+$('#new').onclick = fresh;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-talk]:not([role]), [data-open], [data-back], [data-leave]'); if (!b) return; if (b.dataset.talk === 'new') return fresh(); if (b.dataset.talk) return go(b.dataset.talk); if (b.dataset.open) { const keep = text.value; go(b.dataset.open); text.value = keep; text._draft = ''; chosen = []; draft = false; ready(); return drawSide(); } if ('leave' in b.dataset) return go(TALKS[0].id); if (!open) text._draft = text.value; if (!open && draft) { open = 'none'; drawSide(); open = null; } $('#app').dataset.show = 'list'; $('#new').focus(); });
+
+/* ---- states ---- */
+const s = ui.state, set = (l, words = '') => { chosen = l; browse = false; draft = true; text.value = words; };
+if (s === 'earlier-talk') set(['dana'], 'One more thing: the driver rings half an hour before.');
+if (s === 'new-group') set(['dana', 'malik'], 'Dana, this is Malik. He packs your chairs and can answer questions about the pallet.');
+if (s === 'group-exists') set(['tom', 'priya', 'malik']);
+if (s === 'no-match') find.value = 'zoe';
+if (s === 'sent') { set(['daniel'], 'Hi Daniel, your two desks are ready. Would Tuesday 5 January suit you for the delivery?'); queueMicrotask(() => { send(); text.blur(); }); }
+drawChips(); ready(); draw();
+</script>
+</body>
+</html>

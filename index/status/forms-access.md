@@ -4,29 +4,29 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Sign-in `sign-in` | page | 97 | reviewed | `sign-in` | 8 of 13 | Let a known person into their account |
+| Sign-in `sign-in` | page | 97 | built | `sign-in` | 8 of 13 | Let a known person into their account |
 | Form layout `form-layouts` | layout | 94 | reviewed | `form-layouts` | 10 of 13 | Arrange labels, fields, groups and buttons so that a form is easy to fill |
 | Form validation `form-validation` | flow | 90 | reviewed | `form-validation` | 8 of 10 | Tell people what is wrong, when it helps them and where they can fix it |
-| Sign-up `sign-up` | flow | 90 | reviewed | `sign-up` | 7 of 10 | Make a new account with as few questions as possible |
-| Form field with label, help and error `form-field` | component | 88 | reviewed | `text-fields` | 2 of 6 | Label, input, hint and error as one unit that belongs together |
+| Sign-up `sign-up` | flow | 90 | built | `sign-up` | 7 of 10 | Make a new account with as few questions as possible |
+| Form field with label, help and error `form-field` | component | 88 | built | `text-fields` `field-labels` | 6 of 6 | Label, input, hint and error as one unit that belongs together |
 | Error message on a field `field-error` | element | 86 | reviewed | `form-validation` | 2 of 4 | Say what is wrong with one field and how to mend it |
-| Multi-step form `multi-step-forms` | flow | 82 | reviewed | `multi-step-forms` | 6 of 7 | Split a long form into ordered parts with a clear way back |
+| Multi-step form `multi-step-forms` | flow | 82 | built | `multi-step-forms` | 6 of 7 | Split a long form into ordered parts with a clear way back |
 | Password reset `account-recovery` | flow | 80 | reviewed | `account-recovery` | 2 of 4 | Get back in with a new password when the old one is forgotten |
 | Saving changes `saving-changes` | flow | 79 | reviewed | `saving-changes` `sync-presence` | 8 of 10 | Keep what was edited, and show that it was kept |
-| Verify your email address `email-verification` | flow | 78 | built | `connect-and-verify` | 1 of 4 | Prove that an email address belongs to the person |
+| Verify your email address `email-verification` | flow | 78 | built | `connect-and-verify` | 2 of 4 | Prove that an email address belongs to the person |
 | Two-factor check `extra-checks` | flow | 78 | reviewed | `extra-checks` | 4 of 6 | Ask for a second proof after the password |
 | Line items and repeating rows `line-items` | section | 78 | reviewed | `line-items` | 7 of 7 | Enter several similar lines, such as products on an invoice, and see the total |
 | Setup checklist `setup-checklists` | component | 77 | reviewed | `setup-checklists` | 5 of 5 | List what is left to do before the product is useful |
-| Social sign-in button `social-sign-in-button` | component | 77 | mapped |  | 0 of 4 | Button that names an outside account |
+| Social sign-in button `social-sign-in-button` | component | 77 | built | `sign-in` | 0 of 4 | Button that names an outside account |
 | Create or edit page `edit-page` | page | 74 | reviewed | `form-layouts` | 4 of 7 | A form or full page to make or change one record |
 | Form buttons `form-actions` | component | 74 | reviewed | `saving-changes` `buttons` | 3 of 4 | Save, cancel and other actions at the end of a form or always in view |
-| Form sent confirmation `form-sent` | page | 74 | mapped |  | 0 of 5 | Say that it arrived, give a reference and tell what happens next |
+| Form sent confirmation `form-sent` | page | 74 | built | `form-sent-pages` | 5 of 5 | Say that it arrived, give a reference and tell what happens next |
 | Sign-in page design `sign-in-page-designs` | screen | 73 | built | `sign-in-page-designs` | 5 of 5 | The look of the page around the sign-in form |
-| Accept an invitation `invitation-acceptance` | flow | 72 | reviewed | `sign-up` | 1 of 3 | See who invited you and to what, then join |
+| Accept an invitation `invitation-acceptance` | flow | 72 | built | `sign-up` | 2 of 3 | See who invited you and to what, then join |
 | Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 7 of 8 | Enter or choose how to pay: card, wallet or bank account |
-| Required and optional marks `required-optional-marks` | element | 72 | mapped |  | 1 of 4 | Show which fields must be filled and which can stay empty |
-| Sign-in dialog over the page `sign-in-dialog` | component | 72 | mapped |  | 1 of 5 | Sign in or join without losing the page you were on |
-| Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 4 of 5 | Show a question only when an earlier answer makes it needed |
+| Required and optional marks `required-optional-marks` | element | 72 | built | `field-labels` | 4 of 4 | Show which fields must be filled and which can stay empty |
+| Sign-in dialog over the page `sign-in-dialog` | component | 72 | built | `sign-in-walls` | 3 of 5 | Sign in or join without losing the page you were on |
+| Conditional fields `conditional-fields` | component | 70 | built | `choice-lists` `read-only-forms` | 4 of 5 | Show a question only when an earlier answer makes it needed |
 | Error summary `error-summary` | component | 70 | reviewed | `form-validation` `banners` | 3 of 5 | List all mistakes at the top of a form, with links to the fields |
 | First-run questions and set-up `first-run` | flow | 70 | reviewed | `first-run` | 7 of 8 | Ask a few things at the start and shape the product to the answers |
 | Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 3 | Edit one item while the list behind stays in view |
@@ -37,69 +37,69 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Add another (repeating group) `repeating-group` | component | 68 | reviewed | `line-items` | 3 of 9 | Enter the same set of fields for as many items as needed |
 | Session timeout warning `session-timeout` | component | 68 | reviewed | `account-recovery` | 2 of 6 | Warns before signing someone out and lets them stay |
 | Set up two-factor sign-in `two-factor-setup` | flow | 68 | reviewed | `extra-checks` | 1 of 4 | Add a second proof to an account and prove that it works |
-| Check your answers page `review-answers` | page | 66 | reviewed | `multi-step-forms` | 2 of 3 | Show every answer with a change link before it is sent |
+| Check your answers page `review-answers` | page | 66 | built | `multi-step-forms` | 2 of 3 | Show every answer with a change link before it is sent |
 | Unsaved changes warning `leave-page-warning` | component | 64 | reviewed | `saving-changes` | 1 of 5 | Stop people losing edits when they leave or close |
 | Set-up wizard `setup-wizard` | flow | 64 | reviewed | `multi-step-forms` `setup-checklists` | 3 of 5 | Lead through the settings a product needs before it can run |
-| Create a workspace `create-workspace` | flow | 62 | mapped |  | 1 of 6 | Name a shared space, choose its address and invite the first people |
-| Focus mark `focus-ring` | element | 62 | mapped |  | 0 of 6 | Shows where the keyboard is |
+| Create a workspace `create-workspace` | flow | 62 | built | `workspace-setup` | 4 of 6 | Name a shared space, choose its address and invite the first people |
+| Focus mark `focus-ring` | element | 62 | built | `keyboard-focus` | 5 of 6 | Shows where the keyboard is |
 | Language and region picker `language-region-pickers` | component | 62 | reviewed | `language-region-pickers` | 5 of 5 | Choose language, country, currency or time zone |
 | Rule and condition builder `rule-builders` | component | 62 | reviewed | `rule-builders` | 7 of 7 | Say when something should count or happen, without code |
 | Session expired `session-expired` | screen | 62 | reviewed | `account-recovery` | 1 of 2 | Say that the sign-in ended, and carry on at the same place after signing in |
-| Survey form `survey` | flow | 62 | mapped |  | 4 of 6 | Ask a longer set of questions, with sections and paths that depend on answers |
+| Survey form `survey` | flow | 62 | built | `surveys` | 6 of 6 | Ask a longer set of questions, with sections and paths that depend on answers |
 | Welcome screen `welcome-screen` | screen | 62 | reviewed | `first-run` | 0 of 4 | Greet a new person and offer one good first step |
 | Workspace chooser after sign-in `workspace-chooser` | screen | 62 | reviewed | `switchers` | 2 of 3 | Pick which organisation to enter, or find and join one |
 | Bot check (CAPTCHA) `bot-check` | component | 60 | mapped |  | 0 of 8 | Keep robots out of a form without making people prove much |
 | Asking for a device permission `device-permission-prompts` | flow | 60 | reviewed | `device-permission-prompts` | 6 of 7 | Ask for camera, place, microphone or messages at the right moment |
-| Enquiry and quote request form `enquiry-form` | flow | 60 | mapped |  | 1 of 5 | Tell a business what is wanted and learn what happens next and when |
-| Focus trap `focus-trap` | component | 60 | mapped |  | 0 of 0 | Keeps keyboard focus inside an open layer |
-| Sign in to continue (login wall) `login-wall` | screen | 60 | mapped |  | 0 of 4 | Hold content or an action back until people sign in, and say why |
+| Enquiry and quote request form `enquiry-form` | flow | 60 | built | `enquiry-forms` | 5 of 5 | Tell a business what is wanted and learn what happens next and when |
+| Focus trap `focus-trap` | component | 60 | built | `keyboard-focus` | 0 of 0 | Keeps keyboard focus inside an open layer |
+| Sign in to continue (login wall) `login-wall` | screen | 60 | built | `sign-in-walls` | 3 of 4 | Hold content or an action back until people sign in, and say why |
 | Form on a phone `mobile-form` | flow | 60 | reviewed | `text-fields-on-phone` | 1 of 3 | Fill a form with the right keyboard, a next key and the field always in view |
 | Request access `request-access` | flow | 59 | reviewed | `share-dialogs` `error-pages` | 3 of 6 | Ask the owner to let you in, and hear the answer |
 | Change password `change-password` | flow | 58 | reviewed | `profile-security` | 1 of 4 | Set a new password while signed in |
-| Check your email screen `check-your-email` | screen | 58 | mapped |  | 1 of 4 | Say where the link went, and what if nothing arrives |
+| Check your email screen `check-your-email` | screen | 58 | built | `sign-in-messages` | 4 of 4 | Say where the link went, and what if nothing arrives |
 | Hidden text for screen readers `hidden-text-for-screen-readers` | component | 58 | mapped |  | 0 of 0 | Text only assistive technology reads |
-| Save and come back later `save-and-return` | flow | 58 | mapped |  | 1 of 4 | Leave a long form half done and carry on another day or device |
+| Save and come back later `save-and-return` | flow | 58 | built | `multi-step-forms` | 4 of 4 | Leave a long form half done and carry on another day or device |
 | Confirm it is you before a risky step `step-up-check` | flow | 58 | reviewed | `extra-checks` | 1 of 3 | Ask for a fresh proof just before money, secrets or deletion |
-| Task list page for a long application `task-list-form` | page | 58 | reviewed | `multi-step-forms` | 2 of 3 | Show the parts of a long form with their state, done in any order |
+| Task list page for a long application `task-list-form` | page | 58 | built | `multi-step-forms` | 2 of 3 | Show the parts of a long form with their state, done in any order |
 | Allow an app to use your account `app-authorisation` | screen | 57 | mapped, brief ready |  | 0 of 8 | Say what another app may see and do, then allow or refuse it |
 | Form builder `form-builders` | flow | 57 | built | `form-builders` | 7 of 10 | Make a form from questions, order and rules without code |
-| Verify a phone number `phone-verification` | flow | 57 | mapped |  | 1 of 4 | Prove that a phone number belongs to the person |
-| Create a passkey `passkey-setup` | flow | 56 | mapped |  | 1 of 3 | Offer a passkey and store it |
+| Verify a phone number `phone-verification` | flow | 57 | built | `connect-and-verify` | 3 of 4 | Prove that a phone number belongs to the person |
+| Create a passkey `passkey-setup` | flow | 56 | built | `sign-in` | 2 of 3 | Offer a passkey and store it |
 | Password-protected page `password-protected-page` | page | 56 | mapped |  | 1 of 4 | Open one page, file or site with a shared password or code |
 | Product tour `product-tours` | component | 56 | built | `product-tours` | 7 of 9 | Show new people where things are, in the product itself |
 | Permission explanation before the prompt `permission-priming` | component | 55 | reviewed | `device-permission-prompts` | 2 of 5 | Explain why access is needed before the system asks |
 | Recovery codes `recovery-codes` | component | 55 | reviewed | `extra-checks` | 2 of 4 | Give codes to keep for the day the phone is lost |
-| Account locked or suspended `account-locked` | screen | 54 | mapped |  | 0 of 4 | Say why sign-in is blocked, for how long and what to do |
-| Role or account type choice `account-type-choice` | component | 54 | mapped |  | 1 of 3 | Ask who someone is, so that the right path and fields follow |
+| Account locked or suspended `account-locked` | screen | 54 | built | `sign-in-messages` | 3 of 4 | Say why sign-in is blocked, for how long and what to do |
+| Role or account type choice `account-type-choice` | component | 54 | built | `sign-up` | 2 of 3 | Ask who someone is, so that the right path and fields follow |
 | Create a missing item inside a form `create-within-a-form` | flow | 54 | reviewed | `comboboxes` | 1 of 3 | Make the customer or product that is missing without losing the form |
 | Duplicate record warning `duplicate-warning` | component | 54 | reviewed | `form-validation` | 2 of 3 | Say that this may exist already before a second one is made |
-| Link expired or used already `link-expired` | page | 54 | mapped |  | 0 of 6 | Say that a sign-in, reset or invite link no longer works, and send a new one |
+| Link expired or used already `link-expired` | page | 54 | built | `sign-in-messages` | 3 of 6 | Say that a sign-in, reset or invite link no longer works, and send a new one |
 | Prefilled form `prefilled-form` | component | 54 | reviewed | `form-layouts` | 1 of 4 | Show what is already known, to confirm or correct |
 | Start from a template `template-choice` | section | 54 | reviewed | `first-run` `template-gallery-pages` | 2 of 3 | Begin with a ready set-up instead of an empty page |
-| Address block `address-block` | component | 52 | mapped |  | 0 of 0 | Address shown by country rules, with a map link |
+| Address block `address-block` | component | 52 | built | `text-links` | 0 of 0 | Address shown by country rules, with a map link |
 | Card number field `card-number-field` | component | 52 | reviewed | `payment-fields` | 0 of 3 | Type card, date and code without mistakes |
 | Browser autofill and saved logins `field-autofill` | component | 52 | mapped |  | 0 of 5 | Offer saved names, addresses, cards and passwords at the field |
-| Import error review `import-errors` | section | 52 | reviewed | `imports-exports` | 2 of 3 | Show the rows that did not fit, to fix or skip |
+| Import error review `import-errors` | section | 52 | built | `imports-exports` | 2 of 3 | Show the rows that did not fit, to fix or skip |
 | Account recovery without the usual proof `lost-access-recovery` | flow | 52 | reviewed | `account-recovery` | 1 of 6 | Get back in when phone, email or passkey is gone |
-| Keep me signed in and trust this device `remember-device` | component | 52 | mapped |  | 1 of 3 | Choose how long to stay signed in on this device |
+| Keep me signed in and trust this device `remember-device` | component | 52 | built | `sign-in` | 3 of 3 | Choose how long to stay signed in on this device |
 | Sample data or demo workspace `sample-data` | flow | 52 | reviewed | `first-run` | 2 of 4 | See the product full before adding your own things |
-| Was this you? Sign-in alert `suspicious-sign-in` | flow | 52 | mapped |  | 1 of 7 | Find out if a sign-in was mine, and make the account safe if not |
+| Was this you? Sign-in alert `suspicious-sign-in` | flow | 52 | built | `sign-in-messages` | 4 of 7 | Find out if a sign-in was mine, and make the account safe if not |
 | Checker or calculator `checkers-calculators` | flow | 51 | reviewed | `checkers-calculators` | 7 of 8 | Answer a few questions and get a number or an answer at once |
-| Company details step `business-details-setup` | flow | 50 | mapped |  | 2 of 3 | Collect name, tax number and address of a firm |
+| Company details step `business-details-setup` | flow | 50 | built | `workspace-setup` | 2 of 3 | Collect name, tax number and address of a firm |
 | Sign in a TV or terminal with a code `device-code-sign-in` | flow | 50 | reviewed | `sign-in-on-tv` `sign-in-on-terminal` | 0 of 7 | The device shows a code or QR, and you finish signing in on your phone |
 | Identity verification (ID and selfie) `identity-checks` | flow | 50 | built | `identity-checks` | 10 of 13 | Prove who someone is with a document, a face or official records |
-| Signed out page `signed-out-page` | page | 50 | mapped |  | 0 of 3 | Confirm that the account was left, and offer a way back |
+| Signed out page `signed-out-page` | page | 50 | built | `sign-in-messages` | 1 of 3 | Confirm that the account was left, and offer a way back |
 | Application status page `application-status` | page | 48 | reviewed | `sign-up` `status-trackers` | 3 of 7 | Follow something you applied for until it is decided |
 | Create your first project `create-first-project` | flow | 48 | mapped |  | 2 of 3 | Make the first real thing with a little help |
 | Developer quickstart `developer-quickstart` | flow | 48 | mapped |  | 0 of 8 | Get the first event or request from my own code in minutes |
-| Start a free trial `free-trial-start` | flow | 48 | mapped |  | 0 of 4 | Begin a trial knowing when it ends and what happens then |
+| Start a free trial `free-trial-start` | flow | 48 | built | `trial-status` | 3 of 4 | Begin a trial knowing when it ends and what happens then |
 | Fill a form from text or a file `paste-to-fill` | flow | 48 | built | `paste-to-fill` | 4 of 5 | Turn an email, a document or spoken words into filled fields |
 | Sign-in failed or refused `sign-in-failed` | page | 48 | mapped |  | 0 of 4 | Say why a sign-in at a provider or company did not work, and what else is possible |
 | Warning that lets you go on `soft-warning` | component | 48 | mapped |  | 0 of 0 | Something looks odd but you may go on |
-| Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 7 | Speak instead of typing |
+| Voice input `voice-input-fields` | component | 48 | built | `voice-input-fields` `prompt-boxes` | 4 of 7 | Speak instead of typing |
 | Account already exists `account-exists-already` | flow | 46 | mapped |  | 0 of 3 | Say that this email has an account that signs in another way |
 | Connect your data during set-up `connect-data-step` | component | 46 | mapped |  | 2 of 4 | Link the outside account that makes the product useful |
-| Double submit guard `double-submit-guard` | component | 46 | reviewed | `buttons` | 1 of 3 | Stop the same form from being sent twice |
+| Double submit guard `double-submit-guard` | component | 46 | built | `buttons` | 1 of 3 | Stop the same form from being sent twice |
 | Introduction slides `intro-carousel` | section | 46 | mapped |  | 0 of 4 | A few swipe pages that say what an app does |
 | PIN entry `pin-field` | component | 46 | mapped |  | 0 of 3 | Enter a secret number you know, on a keypad |
 | Choose which service to sign in to `sign-in-destination-chooser` | page | 46 | mapped |  | 0 of 3 | Lists separate systems of one firm, so people reach the right sign-in |
@@ -107,17 +107,17 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Interest picker `interest-picker` | component | 45 | reviewed | `first-run` | 1 of 6 | Press topics or teams you like, to shape the start |
 | One-tap sign-in card `one-tap-sign-in` | component | 45 | mapped |  | 0 of 3 | Offer the account the browser already has, in a small card |
 | Who is using it? `profile-picker` | screen | 45 | mapped |  | 0 of 6 | Choose a person at the start of a shared app or device |
-| Application form `application-form` | flow | 44 | reviewed | `sign-up` `multi-step-forms` | 2 of 4 | Apply for a place, grant, loan or licence |
+| Application form `application-form` | flow | 44 | built | `sign-up` `multi-step-forms` | 2 of 4 | Apply for a place, grant, loan or licence |
 | Fingerprint or face prompt `biometric-prompt` | component | 44 | mapped |  | 1 of 4 | Confirm a person with the device's own check |
 | Calculator `calculator` | screen | 44 | reviewed | `checkers-calculators` | 7 of 21 | Keys and display with history |
 | Getting started page `getting-started-page` | page | 44 | reviewed | `setup-checklists` | 1 of 3 | One page with first steps, short lessons and help, open as long as needed |
 | Import result `import-result` | section | 44 | mapped |  | 0 of 3 | Say how many rows came in, were skipped or failed, and how to undo it |
-| Members-only content `members-only-content` | section | 44 | mapped |  | 1 of 3 | Show part of a page only to some people, and tell the others how to get it |
-| Why we ask this `privacy-note` | section | 44 | mapped |  | 0 of 3 | Say beside a field why it is needed and how it is kept |
+| Members-only content `members-only-content` | section | 44 | built | `sign-in-walls` | 3 of 3 | Show part of a page only to some people, and tell the others how to get it |
+| Why we ask this `privacy-note` | section | 44 | mapped |  | 2 of 3 | Say beside a field why it is needed and how it is kept |
 | Backdate an entry `backdate-entry` | component | 42 | mapped |  | 0 of 2 | Records something now that happened earlier, keeping both times |
 | Form logic editor `form-logic` | component | 42 | built | `form-builders` | 2 of 3 | Set which question follows which answer |
 | Quiz or test `quizzes` | flow | 42 | built | `quizzes` | 6 of 9 | Answer questions and learn how well you did |
-| Too many tries `rate-limit-notice` | component | 42 | mapped |  | 0 of 5 | Say when to try again after too many attempts |
+| Too many tries `rate-limit-notice` | component | 42 | built | `sign-in-messages` | 3 of 5 | Say when to try again after too many attempts |
 | App or screen lock `screen-lock` | flow | 41 | reviewed | `account-recovery` `pattern-unlock-grid` | 1 of 6 | Hide a session until a code or face opens it |
 | Sign in through the browser `browser-sign-in-handoff` | flow | 40 | mapped |  | 0 of 3 | A desktop or phone app opens a web page to sign in, then takes the person back |
 | Activate an account made for you `claim-account` | flow | 40 | mapped |  | 0 of 3 | First sign-in for a customer or employee whose record exists already |
@@ -126,7 +126,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Forgotten user name `forgot-username` | flow | 40 | mapped |  | 0 of 3 | Find which name or email an account uses |
 | Form drawn from a schema `form-from-schema` | flow | 40 | mapped |  | 0 of 3 | Show a usable form from a description of the data |
 | Publish and share a form `form-publish-settings` | component | 40 | mapped |  | 0 of 4 | Open a form to people: link, embed, dates and limits |
-| Last used sign-in method `last-used-method` | component | 40 | reviewed | `sign-in` | 1 of 2 | Mark how someone signed in last time |
+| Last used sign-in method `last-used-method` | component | 40 | built | `sign-in` | 1 of 2 | Mark how someone signed in last time |
 | Offer at the end of onboarding `onboarding-offer` | screen | 40 | mapped |  | 1 of 3 | Show a plan once people have said what they want |
 | Profile completeness `profile-completeness` | component | 40 | mapped |  | 1 of 7 | Show how much of a profile is filled in, and what is next |
 | Staff sign-in on a shared device `shared-device-sign-in` | flow | 40 | reviewed | `account-recovery` `sign-in-on-tablet` `sign-in-on-panel` | 2 of 3 | Change the person quickly on a till, tablet or kiosk |
@@ -140,16 +140,16 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Example file for an import `import-sample-file` | element | 38 | mapped |  | 0 of 3 | Give a file with the right columns to fill in |
 | Faces scale `mood-scale` | component | 38 | mapped |  | 0 of 5 | Say how you feel with a face |
 | Accessibility issue report `accessibility-issue-report` | screen | 37 | mapped |  | 0 of 0 | Problem, place, fix |
-| Continue on another device `device-handoff` | flow | 37 | reviewed | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
+| Continue on another device `device-handoff` | flow | 37 | built | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
 | Pair a device `device-pairing` | flow | 37 | mapped |  | 0 of 7 | Connect a new accessory or gadget by code, camera or nearness |
 | Join two accounts `account-linking` | flow | 36 | mapped |  | 0 of 3 | Bring two sign-ins of one person together, with nothing lost |
 | Get in with an invite code `beta-access` | flow | 36 | mapped |  | 0 of 3 | Open a closed product with a code or as a tester |
 | Child account set-up `child-account` | flow | 36 | mapped |  | 0 of 3 | Make and supervise an account for a child |
-| Copy of what was sent `copy-of-answers` | component | 36 | mapped |  | 0 of 3 | Keep a record of a sent form |
+| Copy of what was sent `copy-of-answers` | component | 36 | built | `form-sent-pages` | 0 of 3 | Keep a record of a sent form |
 | Correct and send again `correct-and-resubmit` | flow | 36 | mapped |  | 1 of 3 | Fix what was refused in a sent form |
 | Submit a post or listing `front-end-submission` | flow | 36 | mapped |  | 0 of 3 | Let visitors send something to be checked before it is shown |
 | Interactive tutorial `interactive-tutorial` | flow | 36 | built | `product-tours` | 3 of 5 | Learn by doing the real thing once; steps beside the work check what you did |
-| Request for missing papers `missing-documents-request` | flow | 36 | reviewed | `uploads` | 1 of 2 | Ask for a document later, and take the upload |
+| Request for missing papers `missing-documents-request` | flow | 36 | built | `uploads` | 1 of 2 | Ask for a document later, and take the upload |
 | Form that works offline `offline-form` | flow | 36 | built | `sync-presence` | 2 of 3 | Fill a form without a connection and send it later |
 | Report a problem in a place `report-problem` | flow | 36 | mapped |  | 0 of 6 | Tell those responsible about a fault, and see it get fixed |
 | Welcome back after a long time `returning-user-welcome` | flow | 36 | mapped |  | 0 of 3 | Help someone who comes back after months to find the thread |
@@ -171,7 +171,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Tell us about a change `update-details-everywhere` | flow | 34 | mapped |  | 0 of 0 | Change a detail once for several bodies |
 | Complaint form `complaint-form` | flow | 33 | mapped |  | 1 of 3 | Send a formal complaint and get a number and a date |
 | Join with a code `join-with-code` | flow | 33 | mapped |  | 1 of 3 | Type a short code or scan to get into a room, class or game |
-| Survey question step `survey-question-step` | screen | 33 | reviewed | `multi-step-forms` | 0 of 0 | One question or test per screen |
+| Survey question step `survey-question-step` | screen | 33 | built | `multi-step-forms` | 0 of 0 | One question or test per screen |
 | Client onboarding portal `client-onboarding` | flow | 32 | reviewed | `setup-checklists` `client-portal-pages` | 2 of 2 | Bring a new client through papers, signature, payment and first meeting |
 | Family and household questions `family-relationships-question` | flow | 32 | mapped |  | 1 of 3 | Say who lives together, children, and how they are related |
 | Occupation and work history `occupation-question` | component | 32 | mapped |  | 0 of 3 | Say what work someone does or did, with dates |
@@ -185,7 +185,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Override a calculated value `override-calculated-value` | element | 30 | mapped |  | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
 | Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
 | Install an app or program `software-install` | section | 30 | mapped |  | 0 of 5 | Choose place and options, then put a program on the device |
-| Work email needed `work-email-required` | component | 30 | mapped |  | 0 of 2 | Ask for a company address and offer a way on without one |
+| Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |
 | Screen reader announcement `screen-reader-announcement` | element | 29 | mapped |  | 0 of 5 | Says a change aloud to people who cannot see it |
 | Wi-Fi sign-in page `captive-portal` | page | 28 | mapped |  | 0 of 4 | Get online in a hotel, café or office after agreeing or signing in |
 | Add a fingerprint or face `fingerprint-enrolment` | flow | 28 | mapped |  | 0 of 3 | Scan a finger or face until the device knows it |
@@ -214,7 +214,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | NFC tap prompt `nfc-tap-prompt` | component | 24 | mapped |  | 0 of 0 | Hold the phone near a tag |
 | This or that question `pairwise-question` | component | 24 | mapped |  | 0 of 6 | Show two at a time to find out what people prefer |
 | Passport and travel paper details `passport-details` | flow | 24 | mapped |  | 1 of 3 | Enter number, dates and nationality of a travel paper |
-| Apply to sell or teach `seller-application` | flow | 24 | reviewed | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |
+| Apply to sell or teach `seller-application` | flow | 24 | built | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |
 | Volunteer or pledge sign-up `volunteer-signup` | flow | 24 | mapped |  | 0 of 3 | Offer time, money or help to a cause |
 | Recovery phrase backup `seed-phrase-backup` | flow | 23 | mapped |  | 0 of 5 | Write down secret words and prove it was done |
 | Administrator approval prompt `admin-elevation-prompt` | component | 22 | mapped |  | 0 of 3 | Ask an administrator to allow one change to the system |

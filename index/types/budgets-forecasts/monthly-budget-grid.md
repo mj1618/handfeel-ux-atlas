@@ -82,11 +82,11 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 
 - phone: One line at a time: a sheet with a field per month.
 - tablet: The grid with the names fixed at the left and a number pad.
-- desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 
 ## Also consider
 
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.

@@ -92,6 +92,7 @@ One column. The settings stand on top, the strip sticks under the header. In a r
 - [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
+- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 
 ## Tested by agents, not by people
 

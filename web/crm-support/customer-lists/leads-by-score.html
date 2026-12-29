@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads by score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .top { position: relative; } .top > .ui-bulk { position: absolute; inset: 0 0 auto; z-index: 2; height: 36px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } .top > .ui-bulk { position: sticky; top: 0; height: 48px; margin-bottom: 8px; } }
+  /* this option */
+  .leads { display: grid; }
+  .lead { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px var(--sp-5); padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .lead:first-child { border-top: 1px solid var(--line-press); }
+  .score { display: grid; gap: 6px; } .score b { font: var(--fw-strong) var(--fs-24)/28px var(--font-display); font-variant-numeric: tabular-nums; } .score progress { width: 48px; }
+  .lead__what { min-width: 0; display: grid; gap: 2px; } .lead__what h2 { font-size: var(--fs-14); line-height: 20px; display: flex; flex-wrap: wrap; gap: 0 8px; } .lead__what h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .lead__meta { font-size: var(--fs-13); color: var(--text-muted); }
+  .lead__do { display: flex; gap: var(--sp-2); } .lead__done { display: flex; gap: var(--sp-3); align-items: center; max-width: 380px; text-align: right; }
+  .why { grid-column: 2 / -1; margin-top: 8px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); max-width: 520px; }
+  .why li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 3px 0; } .why li span:first-child { text-align: right; } .why small { font-size: var(--fs-13); color: var(--text-muted); }
+  .why__sum { border-top: 1px solid var(--line-press); margin-top: 4px; font-weight: var(--fw-strong); }
+  .low { display: grid; gap: var(--sp-3); justify-items: start; } .low .leads { width: 100%; }
+  .outs { display: grid; gap: var(--sp-3); min-width: 260px; }
+  .lead .ui-link { justify-self: start; padding: 3px 0; margin: -2px 0; }
+  @media (max-width: 860px) { .lead { grid-template-columns: 48px minmax(0, 1fr); gap: 4px var(--sp-4); } .lead__do, .lead__done { grid-column: 1 / -1; margin-top: 8px; } .lead__do .ui-btn { flex: 1; } .lead__done { max-width: none; justify-content: space-between; text-align: left; } .why { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#">Companies</a><a class="ui-tab" href="#" aria-current="page">Leads</a><a class="ui-tab" href="#">Segments</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search everything" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Leads</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Main menu"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Companies</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="phone"></i><span>Leads</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="pie"></i><span>Segments</span></a></li></ul></nav></div></dialog>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Leads</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-demo><i data-ui-icon="plus"></i>Add lead</button></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Whose leads" id="tabs"><button class="ui-tab" role="tab" aria-controls="out" data-value="all">Everybody’s <span class="ui-tab__n" id="n-all"></span></button><button class="ui-tab" role="tab" aria-controls="out" data-value="me">Mine <span class="ui-tab__n" id="n-me"></span></button><button class="ui-tab" role="tab" aria-controls="out" data-value="none">Nobody’s yet <span class="ui-tab__n" id="n-none"></span></button></div>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="later" popover><div class="ui-menu__label" id="later-t"></div><button class="ui-menu__item" data-out="Back on the list this afternoon at 3 pm."><i data-ui-icon="clock"></i><span>This afternoon</span><span class="ui-menu__end">3 pm</span></button><button class="ui-menu__item" data-out="Back on the list tomorrow."><i data-ui-icon="clock"></i><span>Tomorrow</span><span class="ui-menu__end">Tue 29 Dec</span></button><button class="ui-menu__item" data-out="Back on the list on Monday 4 January."><i data-ui-icon="clock"></i><span>In a week</span><span class="ui-menu__end">Mon 4 Jan</span></button><button class="ui-menu__item" data-out="Back on the list on Monday 1 February."><i data-ui-icon="clock"></i><span>In February</span><span class="ui-menu__end">Mon 1 Feb</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="notfit" popover><div class="ui-menu__label">Why not a fit?</div><button class="ui-menu__item" data-out="Not a fit: too small for us."><span>Too small for us</span></button><button class="ui-menu__item" data-out="Not a fit: we do not deliver there."><span>We do not deliver there</span></button><button class="ui-menu__item" data-out="Not a fit: bought somewhere else."><span>Bought somewhere else</span></button><button class="ui-menu__item" data-out="Not a fit: not a real enquiry."><span>Not a real enquiry</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="call" popover aria-label="Call"><div class="outs" id="call-x"></div></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n, square) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}${square ? ' ui-avatar--square' : ''}" aria-hidden="true">${h(ini(n))}</span>`;
+  const unpick = () => { const a = $('#th [data-ui-all]'); a.checked = false; a.dispatchEvent(new Event('change', { bubbles: true })); };
+  const REPS = ['Priya Raghunathan', 'Malik Osei', 'Tess Holloway'];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  /* id, name, job and firm, owner, phone, reason, since, points */
+  const LEADS = [
+    ['a', 'Ingrid Sorensen', 'Office manager, Ashdown and Partners', 0, '0491 570 156', 'Asked for a quote for 40 desks, and opened it twice today', 'Quote sent yesterday', [[35, 'Asked for a quote', '27 Dec'], [25, 'Opened the quote twice today', '8:10 and 9:22 am'], [20, 'Firm of 60 people', 'We sell best to 20 to 200'], [12, 'Moves office in March', 'She wrote it in the form']]],
+    ['b', 'Joel Marin', 'Principal, Kestrel Primary School', 0, '0491 570 157', 'School moving to a new building in April, visited the chairs page 5 times', 'Came by the website, 22 Dec', [[30, 'New building in April', 'From his message'], [22, 'Chairs page 5 times', 'Since 22 Dec'], [20, 'School', 'One in three buys'], [9, 'Opened both emails', '']]],
+    ['c', 'Salma Aziz', 'Practice manager, Quarry Lane Medical Centre', null, '0491 570 158', 'Rang on Christmas Eve about a waiting room, nobody called back', 'Phoned 24 Dec', [[40, 'Phoned us', '24 Dec, 4:50 pm'], [20, 'Clinic', 'One in four buys'], [14, 'Within 50 km', 'We deliver free']]],
+    ['d', 'Maximiliana Featherstonehaugh-Papadopoulos', 'Head of property, City of Merri Libraries, Building and Property Services', 1, '0491 570 159', 'Bought from us in 2024, downloaded the new library catalogue', 'Download 23 Dec', [[30, 'Bought before', '$31,400 in 2024'], [18, 'Downloaded the catalogue', '23 Dec'], [15, 'Council', 'Slow, but large orders']]],
+    ['e', 'Hana Sato', 'Owner, Summit Physio', 2, '0491 570 110', 'Put 6 stools in the basket and left', 'Basket from 26 Dec', [[30, 'Left a basket of $3,260', '26 Dec'], [15, 'Clinic', 'One in four buys'], [10, 'Signed up for the newsletter', '']]],
+    ['f', 'Emil Brandt', 'Brandt Joinery', null, '0491 570 111', 'Asked about trade prices', 'Wrote 19 Dec', [[25, 'Asked about trade prices', '19 Dec'], [15, 'Trade', 'Orders often, in small lots'], [6, 'Opened one email', '']]],
+    ['g', 'Bao Tran', 'Student', null, '', 'Downloaded one price list', 'Download 12 Dec', [[12, 'Downloaded the price list', '12 Dec'], [5, 'Within 50 km', '']]],
+    ['h', 'Vera Lindqvist', 'Rosella Studio, Perth', 1, '0491 570 112', 'Outside our delivery area', 'Wrote 9 Dec', [[25, 'Asked for a quote', '9 Dec'], [-15, 'Perth', 'We do not deliver there yet']]],
+    ['i', 'info@quillbooks.example', 'No name given', null, '', 'Only left an email address', 'Newsletter, 2 Dec', [[8, 'Signed up for the newsletter', '2 Dec']]]
+  ].map(([id, name, job, rep, tel, why, src, pts]) => ({ id, name, job, rep, tel, why, src, pts, score: pts.reduce((s, p) => s + p[0], 0) }));
+  let L, tab, at, low, opened; const LINE = 40;
+  const mine = (l) => (tab === 'me' ? l.rep === 0 : tab === 'none' ? l.rep === null : true);
+  const first = (l) => (l.name.includes('@') ? l.name : l.name.split(' ')[0]);
+  const row = (l) => `<article class="lead" id="l-${l.id}" aria-labelledby="n-${l.id}"><div class="score">${ui.state === 'no-scores' ? '<span class="ui-muted ui-small">No score</span>' : `<b><span class="ui-sr">Score </span>${l.score}</b><progress class="ui-progress" max="100" value="${l.score}" aria-hidden="true"></progress>`}</div>
+    <div class="lead__what"><h2 id="n-${l.id}">${h(l.name)} <span>${h(l.job)}</span></h2><p>${h(l.why)}</p><p class="lead__meta">${l.src}. ${l.rep === null ? 'Nobody looks after this lead yet.' : l.rep === 0 ? 'Yours.' : 'With ' + REPS[l.rep] + '.'}</p>${ui.state === 'no-scores' ? '' : `<button class="ui-link ui-small" data-why="${l.id}" aria-expanded="${opened === l.id}">${opened === l.id ? 'Hide' : 'Why ' + l.score + '?'}</button>`}</div>
+    ${l.done ? `<div class="lead__done"><span>${h(l.done)}</span><button class="ui-btn ui-btn--sm" data-undo="${l.id}">Undo</button></div>` : `<div class="lead__do">${l.tel ? `<button class="ui-btn" data-call="${l.id}" data-ui-popover="call" data-ui-align="end">${icon('phone')}Call</button>` : `<button class="ui-btn" data-mail="${l.id}">${icon('mail')}Email</button>`}<button class="ui-btn ui-btn--ghost" data-ui-menu="later" data-ui-align="end" data-at="${l.id}" aria-label="Later: ${h(l.name)}">Later</button><button class="ui-btn ui-btn--ghost" data-ui-menu="notfit" data-ui-align="end" data-at="${l.id}" aria-label="Not a fit: ${h(l.name)}">Not a fit</button></div>`}
+    ${opened === l.id ? `<div class="why"><ul>${l.pts.map(([n, t, s]) => `<li><span class="ui-num">${n > 0 ? '+' + n : '−' + -n}</span><span>${t}${s ? ` <small>${s}</small>` : ''}</span></li>`).join('')}<li class="why__sum"><span class="ui-num">${l.score}</span><span>of 100</span></li></ul></div>` : ''}</article>`;
+  function draw() {
+    const l = L.filter(mine).sort((a, b) => b.score - a.score), top = l.filter((x) => x.score >= LINE), rest = l.filter((x) => x.score < LINE), left = top.filter((x) => !x.done).length;
+    for (const [id, f] of [['all', () => 1], ['me', (x) => x.rep === 0], ['none', (x) => x.rep === null]]) $('#n-' + id).textContent = L.filter((x) => !x.done && f(x)).length;
+    $('#lead').textContent = !L.length ? '' : ui.state === 'no-scores' ? 'Newest first. Scores start when 20 leads have been won or lost.' : left ? `${left} worth a call today, the likeliest first.` : 'You have been through everybody worth a call.';
+    $('#out').innerHTML = !L.length ? `<div class="ui-empty"><i data-ui-art="chat"></i><h3>No leads yet</h3><p>Everybody who asks for a quote, rings or leaves a basket comes in here with a score.</p><div class="ui-empty__actions"><button class="ui-btn" data-demo>Connect your website form</button></div></div>`
+      : (top.length ? `<div class="leads">${top.map(row).join('')}</div>` : `<p class="ui-muted">${tab === 'me' ? 'You have no leads with 40 points or more.' : 'None with 40 points or more.'}</p>`) + (rest.length ? `<div class="low"><button class="ui-btn ui-btn--ghost ui-btn--fold" id="low" aria-expanded="${low}">${icon(low ? 'chevron-up' : 'chevron-down', 'sm')}${low ? 'Hide' : 'Show'} ${rest.length} under 40 points</button>${low ? `<div class="leads">${rest.map(row).join('')}</div>` : ''}</div>` : '');
+  }
+  const get = (id) => L.find((x) => x.id === id);
+  const done = (l, t) => { l.done = t; if (opened === l.id) opened = null; draw(); ui.settle($('#l-' + l.id)); $(`[data-undo=${l.id}]`).focus(); ui.say(l.name + '. ' + t); };
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-at]'))) { at = get(x.dataset.at); $('#later-t').textContent = 'Show ' + first(at) + ' again'; }
+    if ((x = on('[data-call]'))) { at = get(x.dataset.call); const f = h(first(at)); $('#call-x').innerHTML = `<div class="ui-two ui-two--wrap"><b>${h(at.name)}</b><small>${h(at.why)}</small></div><div class="ui-row"><span class="ui-num ui-title">${at.tel}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${at.tel}">Copy</button></div><p class="ui-small ui-muted">How did it go?</p><button class="ui-btn" data-out="Interested. A deal was opened${at.rep === null ? ', and the lead is yours' : ''}." data-take>Interested, open a deal</button><button class="ui-btn" data-out="No answer. Back on the list tomorrow.">No answer</button><button class="ui-btn" data-out="Not now. Back on the list on Monday 1 February.">Not now</button>`; }
+    if ((x = on('[data-mail]'))) { at = get(x.dataset.mail); done(at, 'Email started just now. Back on the list if no reply comes by Friday.'); }
+    if ((x = on('[data-out]'))) { const m = x.closest('[popover]'); if (x.matches('[data-take]') && at.rep === null) { at.rep = 0; at.took = true; } ui.hide(m); done(at, x.dataset.out); }
+    if ((x = on('[data-undo]'))) { const l = get(x.dataset.undo); l.done = null; if (l.took) { l.rep = null; l.took = false; } draw(); $(`#l-${l.id} .lead__do button`).focus(); }
+    if ((x = on('[data-why]'))) { const id = x.dataset.why; opened = opened === id ? null : id; draw(); $(`[data-why=${id}]`).focus({ preventScroll: true }); }
+    if (on('#low')) { low = !low; draw(); $('#low').focus({ preventScroll: true }); } }, true);
+  $('#tabs').addEventListener('ui:change', (e) => { if (tab !== e.detail.value) { tab = e.detail.value; draw(); } });
+  document.addEventListener('ui:state', () => { L = ui.state === 'empty' ? [] : structuredClone(LEADS); tab = 'all'; low = ui.state === 'low-scores'; opened = ui.state === 'why-this-score' ? 'a' : null; if (ui.state === 'no-scores') { L = L.slice(0, 4); L.forEach((l, i) => (l.score = 60 - i)); } if (ui.state === 'some-done') { get('a').done = 'Interested. A deal was opened.'; get('c').done = 'No answer. Back on the list tomorrow.'; } draw(); if ($('#tabs [aria-selected=true]')?.dataset.value !== 'all') queueMicrotask(() => $('#tabs [data-value=all]').click()); if (low) setTimeout(() => $('#low').scrollIntoView({ block: 'start' }), 60); });
+  L = structuredClone(LEADS); tab = 'all'; low = false; draw();
+}
+</script>
+</body>
+</html>

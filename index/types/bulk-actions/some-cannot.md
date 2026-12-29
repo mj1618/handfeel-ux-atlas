@@ -86,13 +86,13 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 
 ## Also consider
 
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Toolbar that turns into bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/turns-into-bulk-actions.md) in Toolbars over tables and lists: Tick a row and the search row becomes a dark bar with the count and the actions.
 - Alternative to [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md) in Invoice editors: Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
 ## Tested by agents, not by people
 

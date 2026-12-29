@@ -3,7 +3,7 @@
 
 No box at all: a heading, and more space above it than below it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with one column, records, articles, settings and forms
@@ -76,3 +76,4 @@ One column with 32 px between groups. The two columns stand below each other in 
 - [Space only](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/space-only.md) in Dividers and grouping: Groups are far apart, things in a group are close. No line at all.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.

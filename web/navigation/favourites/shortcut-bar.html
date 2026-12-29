@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortcut bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .cuts { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .cuts ul { flex: 0 1 auto; min-width: 0; display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow: hidden; } .cuts li { flex: none; border-radius: var(--r-md); } .cuts li[hidden] { display: none; }
+  .cuts li a { display: flex; align-items: center; gap: 6px; max-width: 200px; min-height: 32px; padding: 0 8px; border-radius: var(--r-md); color: inherit; text-decoration: none; font-size: var(--fs-13); } .cuts li a:hover { background: var(--wash-1); } .cuts li a[aria-current] { background: var(--wash-2); } .cuts li a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cuts li a:focus-visible { outline-offset: -2px; } .cuts .ui-icon { width: 16px; height: 16px; flex: none; }
+  .cuts .ui-btn { flex: none; } .cuts__end { margin-left: auto; display: flex; gap: 4px; } .cuts p { margin: 0; padding: 0 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .edit { width: 420px; } .edit ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .edit li { display: flex; align-items: center; gap: 4px; } .edit li .ui-input { flex: 1; min-width: 0; margin-right: 4px; } .edit > p { margin: 0 0 12px; }
+  @media (min-width: 768px) { .frame { height: 380px; } }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; } .forms > div { display: grid; gap: 8px; align-content: start; min-width: 0; } .forms p { margin: 0; }
+  .words { display: flex; flex-wrap: wrap; gap: 4px 20px; } .words a { min-height: 32px; display: inline-flex; align-items: center; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .tiles a { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); color: inherit; text-decoration: none; text-align: center; font-size: var(--fs-13); overflow-wrap: anywhere; } .tiles a:hover { background: var(--wash-1); }
+  @media (max-width: 767px) { .cuts { padding: 0 8px; min-height: 52px; } .cuts ul { overflow-x: auto; scrollbar-width: none; flex: 1; } .cuts li a { min-height: 44px; } .cuts #over { display: none !important; } .edit { width: 100%; max-height: 80dvh; overflow: auto; } .cuts .word, #add-t { display: none; } .forms { grid-template-columns: minmax(0, 1fr); padding: 0 16px; } .words a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#reports" data-go="reports">Reports</a></nav>
+      <div class="bar__end"><span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span></div></header>
+  <nav class="cuts" aria-label="Your shortcuts"><ul id="cuts"></ul><p id="none" hidden>Keep the pages you use most in this row.</p><button class="ui-btn ui-btn--ghost ui-btn--sm" id="over" type="button" data-ui-menu="rest" hidden></button><div class="cuts__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="add" data-ui-popover="new" data-ui-align="end"><i data-ui-icon="plus sm"></i><span id="add-t">Add this page</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change" data-ui-popover="edit" data-ui-align="end" aria-label="Edit shortcuts"><i data-ui-icon="edit sm"></i><span class="word">Edit</span></button></div></nav>
+  <div class="body"><main class="pg" id="pg"></main></div>
+</div>
+<section class="forms" id="forms" aria-label="The same shortcuts in other forms"><div><p class="ui-small ui-muted">As tiles on the home page</p><div class="tiles" id="tiles"></div></div><div><p class="ui-small ui-muted">Names only</p><div class="words" id="words"></div></div></section>
+</div>
+<div class="ui-menu ui-menu--sheet" id="rest" popover aria-label="More shortcuts"></div>
+<div class="ui-popover ui-popover--sheet" id="new" popover aria-label="Add a shortcut"><form class="ui-stack" id="nf"><div class="ui-field"><label class="ui-label" for="nn">Name in the row</label><input class="ui-input" id="nn" maxlength="40" autocomplete="off"><p class="ui-help">Short names leave room for more.</p></div><button class="ui-btn ui-btn--primary">Add shortcut</button></form></div>
+<div class="ui-popover ui-popover--sheet edit" id="edit" popover aria-label="Edit shortcuts"></div>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+let cuts = ['harbour', 'overdue', 'rebrand', 'sales', 'hours']; Object.assign(names, { overdue: 'Overdue', sales: 'Sales', hours: 'Hours' });
+const all = { invoices: 1, projects: 1, customers: 1, reports: 1 }; Object.keys(all).forEach((k) => { names[k] ||= KIND[k][0]; });
+const pic = (id) => (T[id] ? iconOf(id) : icon(KIND[id][1])), phone = matchMedia('(max-width: 767px)');
+function draw() {
+  $('#cuts').innerHTML = cuts.map((id) => `<li data-id="${id}"><a href="#${id}" data-go="${id}" draggable="false" title="${esc(T[id]?.name || nameOf(id))}"${app.page === id ? ' aria-current="page"' : ''}>${pic(id)}<span>${esc(nameOf(id))}</span></a></li>`).join('');
+  const has = cuts.includes(app.page); $('#none').hidden = !!cuts.length; $('#cuts').hidden = $('#change').hidden = !cuts.length; $('#add-t').textContent = has ? 'Added' : 'Add this page'; $('#add').disabled = has; $('#add').setAttribute('aria-label', $('#add-t').textContent); fit();
+  $('#forms').hidden = !cuts.length; $('#tiles').innerHTML = cuts.map((id) => link(id, `${pic(id)}<span>${esc(nameOf(id))}</span>`)).join(''); $('#words').innerHTML = cuts.map((id) => link(id, esc(nameOf(id))).replace('<a ', '<a class="ui-link" ')).join('');
+}
+/* What does not fit goes behind a number, from the right, so the first ones never move */
+function fit() {
+  const li = $$('#cuts li'), over = $('#over'); li.forEach((x) => { x.hidden = false; }); over.hidden = true; if (phone.matches || !li.length) return;
+  const room = $('.cuts').clientWidth - $('.cuts__end').offsetWidth - 40, w = li.map((x) => x.offsetWidth + 2); let sum = 0, n = 0; const total = w.reduce((a, b) => a + b, 0); if (total > room) { while (n < w.length && sum + w[n] < room - 84) sum += w[n++]; } else n = w.length;
+  li.forEach((x, i) => { x.hidden = i >= n; }); if (n < li.length) { over.hidden = false; over.innerHTML = `${li.length - n} more${icon('chevron-down', 'sm')}`; $('#rest').innerHTML = cuts.slice(n).map((id) => `<button class="ui-menu__item" type="button" data-go="${id}">${pic(id)}<span>${esc(nameOf(id))}</span></button>`).join(''); }
+}
+new ResizeObserver(fit).observe($('.cuts'));
+$('#new').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#nn').value = nameOf(app.page); requestAnimationFrame(() => $('#nn').select()); });
+$('#nf').onsubmit = (e) => { e.preventDefault(); const id = app.page, v = $('#nn').value.trim(); if (v) names[id] = v; cuts.push(id); ui.hide($('#new')); draw(); const li = $(`#cuts [data-id="${id}"]`); if (li.hidden) ui.toast(`Added, behind “${$('#over').textContent}”`, { action: 'Move to the front', onAction: () => { cuts = [id, ...cuts.filter((x) => x !== id)]; draw(); } }); else { li.classList.add('is-fresh'); li.scrollIntoView({ block: 'nearest', inline: 'end' }); } ui.say(`${nameOf(id)} added`); $('a', li.hidden ? $('#cuts li') : li).focus({ preventScroll: true }); };
+function drawEdit() { $('#edit').innerHTML = `<p class="ui-small ui-muted">Only you see this row. First is furthest left.</p><ol>${cuts.map((id, i) => `<li data-id="${id}">${['up', 'down'].map((w) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-mv="${w}" aria-label="Move ${esc(nameOf(id))} ${w}"${(w === 'up' ? i === 0 : i === cuts.length - 1) ? ' disabled' : ''}>${icon(`arrow-${w}`, 'sm')}</button>`).join('')}<input class="ui-input" value="${esc(nameOf(id))}" maxlength="40" aria-label="Name of ${esc(T[id]?.name || nameOf(id))}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-rm aria-label="Remove ${esc(nameOf(id))}">${icon('x', 'sm')}</button></li>`).join('')}</ol>`; }
+$('#edit').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') drawEdit(); });
+$('#edit').addEventListener('change', (e) => { const id = e.target.closest('li').dataset.id, v = e.target.value.trim(); names[id] = v || T[id]?.name || KIND[id][0]; e.target.value = names[id]; draw(); });
+$('#edit').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); ui.hide($('#edit')); } });
+$('#edit').addEventListener('click', (e) => {
+  const li = e.target.closest('li'), mv = e.target.closest('[data-mv]'), id = li?.dataset.id;
+  if (mv) { shift(cuts, id, mv.dataset.mv === 'up' ? -1 : 1); draw(); drawEdit(); const b = $(`#edit [data-id="${id}"] [data-mv=${mv.dataset.mv}]`); (b.disabled ? $(`#edit [data-id="${id}"] input`) : b).focus(); ui.say(`${nameOf(id)}, ${cuts.indexOf(id) + 1} of ${cuts.length}`); }
+  if (e.target.closest('[data-rm]')) { const i = cuts.indexOf(id); cuts.splice(i, 1); draw(); drawEdit(); if (cuts.length) $(`#edit li:nth-child(${Math.min(i, cuts.length - 1) + 1}) [data-rm]`).focus(); else ui.hide($('#edit')); ui.toast(`${nameOf(id)} removed`, { action: 'Undo', onAction: () => { cuts.splice(i, 0, id); draw(); if ($('#edit').matches(':popover-open')) drawEdit(); } }); }
+});
+sortable($('#cuts'), 'li', (ids) => { cuts = [...ids, ...cuts.filter((x) => !ids.includes(x))]; draw(); }, true);
+document.addEventListener('went', draw);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') cuts = []; if (s === 'many') cuts = ['harbour', 'overdue', 'rebrand', 'sales', 'hours', 'eastern', 'welcome', 'signs', 'invoices', 'openday', 'margin', 'cedar'];
+  go(s === 'many' ? 'labels' : 'i2045', false); if (s === 'edit') setTimeout(() => $('#change').click(), 80);
+});
+</script>
+</body>
+</html>

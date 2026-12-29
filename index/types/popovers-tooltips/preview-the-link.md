@@ -85,6 +85,8 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
+- Alternative to [External link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/external-link.md) in Links: A small arrow and the words "opens in new tab" say that you leave this site.
 
 ## Tested by agents, not by people
 

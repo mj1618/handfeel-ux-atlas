@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark app, light page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<script>
+  /* Before the first paint: which two looks there are, and which one this page opens in. */
+  const opened = hf.theme, openedDark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  const LOOKS = { light: openedDark ? 'plain' : opened, dark: openedDark ? opened : 'plain-dark' };
+  let byUs = false; const setLook = (look) => { byUs = true; hf.setTheme(LOOKS[look]); byUs = false; };
+  const lookNow = () => getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light';
+  setLook(/[?&]state=light/.test(location.search) ? 'light' : 'dark');
+</script>
+<style>
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1000px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+  .win { border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 2px); background: var(--surface); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+  .bar b { margin-right: 20px; font-weight: var(--fw-strong); } .bar .link { padding: 6px 10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; font-weight: var(--fw-medium); } .bar .link:hover { background: var(--wash-1); color: var(--text); } .bar .link[aria-current] { color: var(--text); } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .inside { padding: 20px 24px 8px; } .inside h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .inv { display: grid; grid-template-columns: minmax(0, 1fr) 96px 112px; gap: 4px 16px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .inv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .inv > .ui-num { text-align: right; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .bar { padding: 8px 12px 8px 16px; } .bar .link { display: none; } .inside { padding: 16px 16px 4px; } .inv { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; } }
+  .wrap { max-width: 1040px; } .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); } .tools b { flex: 1 1 0; min-width: 0; } .page-look { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+  .desk { padding: 28px; background: var(--bg); } .sheet { max-width: 620px; margin-inline: auto; padding: 36px 40px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); display: grid; gap: 20px; }
+  .to { margin: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; } .to dt { color: var(--text-muted); font-size: var(--fs-13); } .to dd { margin: 0; font-weight: var(--fw-medium); } .line { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-top: 1px solid var(--border); } .line--head { border: 0; padding-block: 0; color: var(--text-muted); font-size: var(--fs-13); } .sheet .line { margin-block: -10px 0; } .line--sum { border-top: 2px solid var(--text); }
+  .foot { padding: 10px 20px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); min-height: 41px; }
+  @media (max-width: 640px) { .tools { padding: 10px 16px; } .desk { padding: 16px 12px; } .sheet { padding: 24px 18px; } .foot { padding-inline: 16px; } .page-look { width: 100%; justify-content: space-between; order: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Dark app, light page</h1>
+  <section class="win" aria-label="An invoice editor"><div class="bar"><b>Harrow Street</b><a class="link" href="#x" aria-current="page">Invoices</a><a class="link" href="#x">Customers</a><a class="link" href="#x">Reports</a><div class="end"><button class="ui-btn ui-btn--icon ui-btn--lg" id="swap"></button><span class="ui-avatar ui-avatar--5">PR</span></div></div>
+    <div class="tools"><b>Invoice for Bellbird Primary School</b><span class="page-look" id="page-look"><span id="pl">Page</span><span class="ui-segment" role="group" aria-labelledby="pl" id="paper-look"><button data-value="light"><i data-ui-icon="sun sm"></i>Light</button><button data-value="dark"><i data-ui-icon="moon sm"></i>Dark</button></span></span><button class="ui-btn" data-ui-dialog="see">Preview</button></div>
+    <div class="desk"><article class="sheet" id="sheet" aria-label="The invoice"><div class="ui-spread"><b class="ui-title">Tax invoice</b><span class="ui-num">INV-2046</span></div>
+    <dl class="to"><div><dt>Bill to</dt><dd>Bellbird Primary School</dd></div><div><dt>Due</dt><dd>27 January 2027</dd></div></dl>
+    <div class="line line--head"><span>Description</span><span>Amount</span></div><div class="line"><span>Bookkeeping, December</span><span class="ui-num">2,850.00</span></div><div class="line"><span>Payroll for 14 staff</span><span class="ui-num">1,050.00</span></div><div class="line line--sum"><b>Total AUD, with GST</b><b class="ui-num">4,290.00</b></div><div class="ui-field"><label class="ui-label" for="msg">Note to the customer</label><textarea class="ui-textarea" id="msg" rows="2">Thank you. The new payroll dates are on page two.</textarea></div></article></div>
+    <p class="foot" id="foot" role="status"></p></section>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="see"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What Bellbird Primary School gets</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="sheet as-light" aria-label="Preview of the invoice"><div class="ui-spread"><b class="ui-title">Tax invoice</b><span class="ui-num">INV-2046</span></div>
+    <dl class="to"><div><dt>Bill to</dt><dd>Bellbird Primary School</dd></div><div><dt>Due</dt><dd>27 January 2027</dd></div></dl>
+    <div class="line line--head"><span>Description</span><span>Amount</span></div><div class="line"><span>Bookkeeping, December</span><span class="ui-num">2,850.00</span></div><div class="line"><span>Payroll for 14 staff</span><span class="ui-num">1,050.00</span></div><div class="line line--sum"><b>Total AUD, with GST</b><b class="ui-num">4,290.00</b></div><p id="msg-copy"></p></article></div></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], I = ui.icon;
+  const INV = [['Bellbird Primary School', 'Sent', '$4,290.00'], ['Okafor and Daughters', 'Late', '$1,860.50'], ['Marlow Street Dental', 'Sent', '$742.00'], ['Fernhill Property Management', 'Paid', '$12,480.00'], ['Castellano Catering', 'Paid', '$318.40']];
+  $$('[data-invoices]').forEach((el) => { el.innerHTML = '<h2>Invoices</h2>' + INV.slice(0, +el.dataset.invoices).map(([n, s, m]) => `<div class="inv"><span>${n}</span><span>${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : `<span class="ui-muted">${s}</span>`}</span><span class="ui-num">${m}</span></div>`).join(''); });
+  /* Lets one part of the page wear a look that the page itself does not have now. */
+  const rules = [...document.styleSheets].flatMap((s) => [...s.cssRules]), decl = (sel) => rules.filter((r) => r.selectorText?.replaceAll("'", '"') === sel).map((r) => r.style.cssText).join(';');
+  document.head.append(Object.assign(document.createElement('style'), { textContent: ['light', 'dark'].map((l) => `.as-${l} { ${decl(':root')}; ${decl(`html[data-theme="${LOOKS[l]}"]`)}; color: var(--text); }`).join('\n') }));
+
+  let app = ui.state === 'light' ? 'light' : 'dark', paper = ui.state === 'dark-page' ? 'dark' : 'light';
+  function draw(quiet) {
+    if (!quiet) setLook(app); const next = app === 'dark' ? 'light' : 'dark', shown = app === 'dark' ? paper : 'light', b = $('#swap');
+    b.innerHTML = I(next === 'dark' ? 'moon' : 'sun'); b.setAttribute('aria-label', `Switch the app to ${next}`); b.dataset.uiTip = `Switch the app to ${next}`;
+    $('#page-look').hidden = app === 'light'; $$('#paper-look button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === paper));
+    $('#sheet').className = `sheet as-${shown}`; $('#foot').textContent = shown === 'dark' ? 'Dark only for you. It is sent and printed on white.' : 'This is how it is sent and printed.';
+  }
+  $('#swap').onclick = () => { app = app === 'dark' ? 'light' : 'dark'; draw(); };
+  $('#paper-look').addEventListener('ui:change', (e) => { paper = e.detail.value; draw(); });
+  $('#see').addEventListener('ui:open', () => { $('#msg-copy').textContent = $('#msg').value; });
+  hf.on('theme', () => { if (!byUs) { app = lookNow(); draw(true); } });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -98,9 +98,9 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
+- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
 - Alternative to [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
-- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
-- Alternative to [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md): One question per page: the working answer first, the explanation below it.
 
 ## Tested by agents, not by people
 

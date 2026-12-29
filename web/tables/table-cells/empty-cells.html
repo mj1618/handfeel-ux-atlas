@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty cells</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-table { table-layout: fixed; } .c1 { width: 23%; }
+  .none { color: var(--text-muted); } .lock { display: inline-flex; align-items: center; gap: 4px; margin: 0 -6px; padding: 3px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; cursor: pointer; } .lock:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
+  .add { display: inline-flex; align-items: center; gap: 4px; height: 28px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .add:hover { background: var(--wash-2); }
+  .fail { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px; white-space: normal; } .fail .ui-btn { margin-right: -8px; }
+  .edit { display: flex; } .edit .ui-input { width: 100%; min-width: 0; }
+  .lock, .add { white-space: nowrap; }
+  @media (min-width: 641px) and (max-width: 960px) { .rows :is(th, td):nth-child(4) { display: none; } .ui-table :is(th, td) { --_px: 8px; } .kind { white-space: normal; } .demo .ui-table thead th { height: 68px; } }
+  .why { width: 288px; max-width: calc(100vw - 32px); } .why p { margin: 0 0 var(--sp-3); }
+  @media (max-width: 640px) { :is(.lock, .add) { min-height: 44px; } .edit { max-width: 180px; } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .rows, .rows tbody { display: block; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-press); }
+    .rows tbody tr:hover { background: none; }
+    .rows tbody :is(th, td), .rows tbody tr:has(.ui-two) > * { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: auto; min-height: 36px; padding: 4px 0; border: 0; text-align: right; }
+    .rows tbody th { font-size: var(--fs-16); text-align: left; }
+    .rows tbody td::before { content: attr(data-label); flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+    .rows tbody td > * { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, with cells that have no value</h1>
+  <div class="ui-tablewrap"><table class="ui-table rows" id="t">
+    <thead><tr><th scope="col" class="c1">Project<span class="kind">&nbsp;</span></th><th scope="col">Phone<span class="kind">Nobody filled it in</span></th><th scope="col">Signed off<span class="kind">Still to come</span></th><th scope="col">Travel<span class="kind">Never has one</span></th><th scope="col">Order number<span class="kind">You can fill it in</span></th><th scope="col" class="is-num">Margin<span class="kind">You may not see it</span></th><th scope="col" class="is-num">Paid<span class="kind">Zero is a value</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div class="ui-popover why" id="why" popover tabindex="-1" autofocus aria-label="No access"><p id="whyText"></p><button class="ui-btn ui-btn--sm" id="ask">Ask for access</button></div>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  const dash = '<span class="none"><span aria-hidden="true">–</span><span class="ui-sr">Not filled in</span></span>';
+  const CELLS = {
+    1: ['02 5550 1842', '14 Dec 2026', '$320.00', 'PO-88213', null, 14880], 2: [null, null, 'na', null, null, 0], 3: ['02 5550 7716', null, '$1,240.50', '4500021977', null, 'fail'],
+    4: [null, null, '$0.00', null, null, 1332], 5: ['na', 'na', 'na', 'na', 'na', 'na'], 6: ['02 5550 3098', '9 Dec 2026', '$86.00', null, null, 11904],
+  };
+  const short = '<span class="none"><span aria-hidden="true">n/a</span><span class="ui-sr">Does not apply</span></span>';
+  let asked = false; const readOnly = ui.state === 'read-only';
+  const order = (p) => { const v = CELLS[p.id][3]; return v === 'na' ? short : readOnly ? (v ? e(v) : dash) : v ? `<button class="lock" style="color:inherit" data-edit="${p.id}" aria-label="Order number ${e(v)} for ${e(p.name)}, change">${e(v)}</button>` : `<button class="add" data-edit="${p.id}" aria-label="Add order number for ${e(p.name)}">${ui.icon('plus', 'sm')}Add</button>`; };
+  const margin = (p) => CELLS[p.id][4] === 'na' ? short : `<button class="lock" data-ui-popover="why" data-ui-align="end" aria-label="No access to the margin of ${e(p.name)}${asked ? ', asked' : ', why?'}">${ui.icon('lock', 'sm')}${asked ? 'Asked' : 'No access'}</button>`;
+  const paid = (p) => { const v = CELLS[p.id][5]; return v === 'na' ? short : v === 'fail' ? `<span class="fail"><span>Not loaded</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-retry="${p.id}" data-ui-tip="Try again" aria-label="Load paid amount for ${e(p.name)} again">${ui.icon('refresh', 'sm')}</button></span>` : `<span>${ui.money(v)}</span>`; };
+  const plain = (v, none) => v === 'na' ? short : v ? `<span class="date">${v}</span>` : none;
+  $('rows').innerHTML = PROJECTS.map((p) => { const c = CELLS[p.id]; return `<tr data-id="${p.id}"><th scope="row">${e(p.name)}</th><td data-label="Phone">${plain(c[0], dash)}</td><td data-label="Signed off">${plain(c[1], '<span class="none">Not yet</span>')}</td><td data-label="Travel">${plain(c[2], dash)}</td><td data-label="Order number" class="order">${order(p)}</td><td data-label="Margin" class="is-num margin">${margin(p)}</td><td data-label="Paid" class="is-num paid">${paid(p)}</td></tr>`; }).join('');
+  const cell = (id, name) => document.querySelector(`tr[data-id="${id}"] .${name}`), of = (id) => PROJECTS.find((p) => p.id === id);
+  function edit(id) {
+    const td = cell(id, 'order'), old = CELLS[id][3];
+    td.innerHTML = `<span class="edit"><input class="ui-input ui-input--sm" aria-label="Order number for ${e(of(id).name)}" autocomplete="off" maxlength="16"></span>`;
+    const input = td.querySelector('input'); let over = false; input.value = old ?? ''; input.focus(); input.select();
+    const done = (save, back) => { if (over) return; over = true; const v = save ? input.value.trim() || null : old; CELLS[id][3] = v; td.innerHTML = order(of(id)); if (back) td.querySelector('button').focus(); if (v !== old) ui.toast(v ? `Order number ${v} saved` : 'Order number removed', { action: 'Undo', onAction() { CELLS[id][3] = old; td.innerHTML = order(of(id)); } }); };
+    input.addEventListener('keydown', (k) => { if (k.isComposing) return; if (k.key === 'Enter') { k.preventDefault(); done(true, true); } if (k.key === 'Escape') { k.preventDefault(); done(false, true); } });
+    input.addEventListener('blur', () => done(true, false));
+  }
+  const explain = () => { $('whyText').textContent = asked ? 'Imogen Kerr has your request. You get a message when she answers.' : 'Only Finance can see margins. Imogen Kerr can give you access.'; $('ask').hidden = asked; };
+  explain();
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-edit], [data-retry], #ask'); if (!b) return;
+    if (b.dataset.edit) return edit(+b.dataset.edit);
+    if (b.id === 'ask') { asked = true; ui.hide($('why')); PROJECTS.forEach((p) => { const x = cell(p.id, 'margin').querySelector('.lock'); if (x) { x.lastChild.textContent = 'Asked'; x.setAttribute('aria-label', `No access to the margin of ${p.name}, asked`); } }); explain(); return ui.toast('Imogen Kerr was asked for access'); }
+    const id = +b.dataset.retry, td = cell(id, 'paid'); b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { CELLS[id][5] = 46800; td.innerHTML = paid(of(id)); ui.say(`Paid ${ui.money(46800)}`); td.tabIndex = -1; td.focus({ focusVisible: false }); }, 700);
+  });
+</script>
+</body>
+</html>

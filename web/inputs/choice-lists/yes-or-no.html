@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yes or no question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1072px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .ask { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask > legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; }
+  .ask > .ui-error { margin: -4px 0 8px; }
+  /* Same size, same weight, same place in every question: neither answer is the expected one */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ans { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-weight: var(--fw-medium); cursor: pointer; }
+  @media (hover: hover) { .ans:hover { border-color: var(--text-muted); } }
+  .ans:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .ans:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ans > .ui-radio:focus-visible { outline: 0; }
+  .ans--wide { grid-column: 1 / -1; }
+  .is-bad .ans, .is-bad .ui-radio { border-color: var(--bad); }
+  .then { margin: 12px 0 0; } .then p { margin: 0; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; } .go p { margin: 0; }
+  @media (max-width: 960px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; gap: 28px; } .cell > h2 { margin-bottom: 10px; } .ans { min-height: 52px; } .go > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="cell"><h2>Nothing selected</h2>
+<form id="form" novalidate><fieldset class="ask" id="live" aria-describedby="live-e"><legend>Is this order a gift?</legend>
+  <p class="ui-error" id="live-e" hidden><i data-ui-icon="alert sm"></i><span>Select yes or no</span></p>
+  <div class="two"><label class="ans"><input class="ui-radio" type="radio" name="live" value="Yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="live" value="No"><span>No</span></label></div>
+</fieldset><div class="go"><button class="ui-btn ui-btn--primary">Continue</button><p id="saved" role="status"></p></div></form></section>
+<section class="cell"><h2>Selected</h2>
+<fieldset class="ask"><legend>Is this order a gift?</legend><div class="two"><label class="ans"><input class="ui-radio" type="radio" name="sel" value="Yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="sel" value="No" checked><span>No</span></label></div></fieldset></section>
+<section class="cell"><h2>With “Not sure”</h2>
+<fieldset class="ask" id="home"><legend>Will someone be home on Tuesday 5 January?</legend><div class="two"><label class="ans"><input class="ui-radio" type="radio" name="home" value="Yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="home" value="No"><span>No</span></label><label class="ans ans--wide"><input class="ui-radio" type="radio" name="home" value="Not sure" checked><span>Not sure</span></label></div>
+<div class="then" id="home-then" role="status"></div></fieldset></section>
+<section class="cell"><h2>Yes needs a detail</h2>
+<fieldset class="ask" id="gate"><legend>Is there a code for the front gate?</legend><div class="two"><label class="ans"><input class="ui-radio" type="radio" name="gate" value="Yes" checked id="gate-yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="gate" value="No"><span>No</span></label></div>
+<div class="then ui-field" id="gate-then"><label class="ui-label" for="code">Gate code</label><input class="ui-input" id="code" maxlength="12" autocomplete="off" value="4417#" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the gate code, or select No</span></p></div></fieldset></section>
+<section class="cell"><h2>An answer that stops the order</h2>
+<fieldset class="ask" id="age"><legend>Are you 18 or over?</legend><div class="two"><label class="ans"><input class="ui-radio" type="radio" name="age" value="Yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="age" value="No" checked><span>No</span></label></div>
+<div class="then" id="age-then" role="status"></div></fieldset></section>
+<section class="cell"><h2>Error</h2>
+<fieldset class="ask is-bad" id="err" aria-describedby="err-e"><legend>Is this order a gift?</legend>
+  <p class="ui-error" id="err-e"><i data-ui-icon="alert sm"></i><span>Select yes or no</span></p>
+  <div class="two"><label class="ans"><input class="ui-radio" type="radio" name="err" value="Yes"><span>Yes</span></label><label class="ans"><input class="ui-radio" type="radio" name="err" value="No"><span>No</span></label></div></fieldset></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (id) => document.getElementById(id);
+  const live = $('live'), code = $('code');
+  const bad = (set, on) => { const e = set.querySelector('.ui-error'); e.hidden = !on; e.style.visibility = ''; set.classList.toggle('is-bad', on); };
+  /* A solved error keeps its room until the next try, or the answers would jump under a second press */
+  const solved = (set) => { set.querySelector('.ui-error').style.visibility = 'hidden'; set.classList.remove('is-bad'); };
+  live.addEventListener('change', () => { solved(live); $('saved').textContent = ''; });
+  $('err').addEventListener('change', () => solved($('err')));
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const c = live.querySelector(':checked');
+    if (c) { bad(live, false); $('saved').textContent = `Saved: ${c.value}`; return; }
+    bad(live, true); ui.say('Select yes or no'); live.querySelector('input').focus();
+  });
+
+  /* What an answer leads to is said right under it, at once */
+  const line = (icon, text) => `<div class="ui-alert ui-alert--${icon === 'alert' ? 'warn' : 'plain'}">${ui.icon(icon)}<div class="ui-alert__body"><p>${text}</p></div></div>`;
+  const HOME = { Yes: '', No: 'We leave it with a neighbour, or at the store for you to pick up.', 'Not sure': 'That is fine. The driver sends a message an hour before.' };
+  const tellHome = () => { const t = HOME[$('home').querySelector(':checked')?.value]; $('home-then').innerHTML = t ? `<p class="ui-small ui-muted">${t}</p>` : ''; };
+  const tellAge = () => { $('age-then').innerHTML = $('age').querySelector(':checked')?.value === 'No' ? line('alert', 'Wine is only delivered to people aged 18 or over. Take it out of the basket to go on.') : ''; };
+  $('home').addEventListener('change', tellHome); $('age').addEventListener('change', tellAge);
+
+  /* The detail belongs to Yes. It keeps what was typed when somebody looks at No. */
+  const codeBad = (on) => { $('code-e').hidden = !on; on ? code.setAttribute('aria-invalid', 'true') : code.removeAttribute('aria-invalid'); };
+  $('gate').addEventListener('change', (e) => { if (e.target.type === 'radio') { $('gate-then').hidden = !$('gate-yes').checked; codeBad(false); } });
+  $('gate-yes').closest('label').addEventListener('click', (e) => { if (e.detail > 0) setTimeout(() => code.focus()); });
+  code.addEventListener('input', () => code.value.trim() && codeBad(false));
+  code.addEventListener('blur', () => setTimeout(() => { if ($('gate-yes').checked && !code.value.trim() && !$('gate').contains(document.activeElement)) codeBad(true); }, 150));
+
+  /* Y and N answer the question that has the focus */
+  document.addEventListener('keydown', (e) => {
+    if (!e.target.matches('.ans input') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const to = [...e.target.closest('.two').querySelectorAll('input')].find((r) => r.value === { y: 'Yes', n: 'No' }[e.key.toLowerCase()]);
+    if (to) { e.preventDefault(); to.focus(); if (!to.checked) to.click(); }
+  });
+  if (ui.state === 'chosen') live.querySelector('[value=Yes]').checked = true;
+  if (ui.state === 'error') bad(live, true);
+  if (ui.state === 'detail-missing') { code.value = ''; codeBad(true); }
+  tellHome(); tellAge();
+</script>
+</body>
+</html>

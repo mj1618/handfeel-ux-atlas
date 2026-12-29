@@ -74,6 +74,7 @@ This is the phone form. On its side, the bar is 56 px high and the button at mos
 - desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
 - phone: A record with its next step under the thumb. See [Record page on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/)
 - watch: The main action follows the round edge at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- Equivalent to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
 
 ## Also consider
 

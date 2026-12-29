@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate a workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.dup { max-width: 1000px; margin-inline: auto; width: 100%; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--sp-10); align-items: start; }
+.take { border-top: 1px solid var(--line); } .take .ui-choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; margin: 0; }
+.take .ui-num { color: var(--text-muted); font-size: var(--fs-13); padding-top: 1px; }
+.two { grid-template-rows: auto 1fr; row-gap: var(--sp-6); } .two .side { grid-row: 1 / span 2; grid-column: 2; } .send { grid-column: 1; }
+.side { position: sticky; top: var(--sp-6); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.side h2 { margin: 0; font-size: var(--fs-14); } .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--fs-13); } .side li { display: flex; gap: var(--sp-2); min-width: 0; } .side li .ui-icon { flex: none; margin-top: 2px; } .side .no { color: var(--text-muted); }
+.prog { max-width: 560px; display: grid; gap: var(--sp-5); } .prog h1, .ui-pagehead h1 { outline: 0; } .prog ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .prog li { display: flex; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; } .prog li > .ui-btn { margin-inline-start: auto; } .prog li .ic { width: 20px; flex: none; display: grid; place-items: center; }
+.prog li p { margin: 0; min-width: 0; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .two .side { position: static; grid-row: auto; grid-column: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page dup">
+  <div id="plan" class="ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#ws">Workspaces</a></li><li aria-current="page">Copy a workspace</li></ol></nav><div class="ui-pagehead__title"><h1>Copy a workspace</h1></div><p class="ui-pagehead__lead">Start with the setup of one you have. Its customers and invoices stay where they are.</p></header>
+    <form class="two" id="form" novalidate>
+      <div class="ui-stack ui-stack--lg">
+        <div class="ui-field"><label class="ui-label" for="from">Copy from</label><span class="ui-select"><select id="from"></select></span><p class="ui-help" id="from-h"></p></div>
+        <div class="ui-field"><label class="ui-label" for="name">Name of the new workspace</label><input class="ui-input" id="name" maxlength="80" autocomplete="off" placeholder="Marlowe Interiors" aria-describedby="where"><p class="ui-error" id="name-e" hidden></p><p class="ui-help" id="where"></p></div>
+        <fieldset class="ui-choices" style="gap:0"><legend style="margin-bottom:var(--sp-2)">Take along</legend><div class="take" id="take"></div></fieldset>
+      </div>
+      <aside class="side" aria-label="What the new workspace starts with"><h2 id="side-t"></h2><ul id="yes" aria-live="polite"></ul><h2>Stays behind</h2><ul id="no" class="no"></ul></aside>
+      <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create the copy</button></div>
+    </form>
+  </div>
+  <section class="prog" id="prog" hidden><header><h1 class="ui-title" tabindex="-1" id="prog-t"></h1><p class="ui-muted" style="margin:4px 0 0" id="prog-s"></p></header><ul id="prog-l" aria-live="polite"></ul><div class="ui-row ui-row--wrap" id="prog-a"></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+const SRC = [
+  { id: 'mos', name: 'Marlowe Office Supplies', by: '14 members, used since 2019', n: { look: 0, roles: 5, lists: 42, tpl: 9, auto: 6, people: 14 }, left: ['1,204 invoices', '318 customers', '2,140 files', 'Bank and card connections'] },
+  { id: 'mft', name: 'Marlowe Family Trust', by: '2 members, used since 2022', n: { look: 0, roles: 2, lists: 11, tpl: 2, auto: 0, people: 2 }, left: ['86 invoices', '7 customers', '120 files', 'Bank connection'] },
+];
+const PARTS = [
+  { id: 'look', name: 'Settings', sub: 'Currency, tax rates, number formats, logo', say: () => 'Settings and logo', on: true, fixed: true },
+  { id: 'roles', name: 'Roles and permissions', sub: 'What each role may see and change', say: (n) => `${n} roles`, on: true },
+  { id: 'lists', name: 'Accounts, categories and tags', sub: 'The lists people choose from', say: (n) => `${n} accounts and categories`, on: true },
+  { id: 'tpl', name: 'Templates', sub: 'Invoices, quotes and emails', say: (n) => `${n} templates`, on: true },
+  { id: 'auto', name: 'Automations', sub: 'Copied switched off, so nothing is sent by surprise', say: (n) => `${n} automations, switched off`, on: true, needs: 'lists' },
+  { id: 'people', name: 'People', sub: 'They get access at once, and one email', say: (n) => `${n} people, with their roles`, on: false, needs: 'roles' },
+];
+let src, on, timers = [], breaks = false;
+function draw() {
+  el('from-h').textContent = src.by; const has = (p) => p.fixed || src.n[p.id] > 0;
+  el('take').innerHTML = PARTS.map((p) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${p.id}" ${on.has(p.id) && has(p) ? 'checked' : ''} ${p.fixed || !has(p) ? 'disabled' : ''}><span class="ui-choice__text"><span>${p.name}</span><span class="ui-small ui-muted">${p.fixed ? 'Always copied: currency, tax rates, number formats, logo' : has(p) ? p.sub : 'None in this workspace'}</span></span><span class="ui-num">${p.fixed ? '' : src.n[p.id]}</span></label>`).join('');
+  side();
+}
+const chosen = () => PARTS.filter((p) => p.fixed || on.has(p.id) && src.n[p.id] > 0);
+function side() {
+  const n = el('name').value.trim(); el('side-t').textContent = `${n || 'The new workspace'} starts with`;
+  el('yes').innerHTML = chosen().map((p) => `<li>${ui.icon('check', 'sm')}<span>${p.say(src.n[p.id])}</span></li>`).join('') + (on.has('people') ? '' : `<li>${ui.icon('user', 'sm')}<span>Only you as a member</span></li>`);
+  el('no').innerHTML = src.left.map((x) => `<li>${ui.icon('minus', 'sm')}<span>${x}</span></li>`).join('');
+  const s = slug(n); el('where').textContent = s ? `Address: ${s}${free(s) ? '' : '-2'}${HOST}` : 'The web address is made from the name.';
+}
+function err(t) { el('name-e').hidden = !t; el('name-e').innerHTML = t ? errText(t) : ''; t ? el('name').setAttribute('aria-invalid', 'true') : el('name').removeAttribute('aria-invalid'); }
+el('take').addEventListener('change', (e) => {
+  const p = PARTS.find((x) => x.id === e.target.dataset.p), say = [];
+  if (e.target.checked) { on.add(p.id); if (p.needs && !on.has(p.needs)) { on.add(p.needs); say.push(`${PARTS.find((x) => x.id === p.needs).name} added too: ${p.name.toLowerCase()} need them.`); } }
+  else { on.delete(p.id); PARTS.filter((x) => x.needs === p.id && on.has(x.id) && src.n[x.id]).forEach((x) => { on.delete(x.id); say.push(`${x.name} taken off too: they need ${p.name.toLowerCase()}.`); }); }
+  $$('#take input').forEach((i) => { if (!i.disabled) i.checked = on.has(i.dataset.p); }); side(); if (say.length) ui.toast(say.join(' '), { replace: true });
+});
+el('from').addEventListener('change', () => { src = SRC.find((s) => s.id === el('from').value); draw(); });
+el('name').addEventListener('input', () => { err(''); side(); });
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const n = el('name').value.trim(), s = SRC.find((x) => x.name.toLowerCase() === n.toLowerCase()); if (!n || s) { err(!n ? 'Give the new workspace a name.' : `You already have ${esc(s.name)}. Choose another name.`); el('name').focus(); return; } run(false);
+});
+function line(p, st) { return `<li><span class="ic">${st === 'ok' ? ui.icon('check') : st === 'now' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Copying"></span>' : st === 'bad' ? `<span style="color:var(--warn);display:grid">${ui.icon('alert')}</span>` : ui.icon('circle', 'sm')}</span><p>${p.say(src.n[p.id])}${st === 'bad' ? '<br><span class="ui-small ui-muted">Not copied. The rest is fine.</span>' : ''}</p>${st === 'bad' ? '<button class="ui-btn ui-btn--sm" id="again">Copy again</button>' : ''}</li>`; }
+function run(instant, stop = 99) {
+  const n = el('name').value.trim(), l = chosen(), bad = breaks ? l.findIndex((p) => p.id === 'tpl') : -1; timers.forEach(clearTimeout); timers = [];
+  el('plan').hidden = true; el('prog').hidden = false; el('prog-t').textContent = `Creating ${n}`; el('prog-s').textContent = 'About ten seconds. You can close this page; it goes on.'; el('prog-a').innerHTML = '';
+  const at = (i) => { el('prog-l').innerHTML = l.map((p, k) => line(p, k < i ? (k === bad ? 'bad' : 'ok') : k === i ? 'now' : 'wait')).join(''); if (i === l.length) end(n, l, bad); };
+  if (instant) at(Math.min(stop, l.length)); else { el('prog-t').focus(); for (let i = 0; i <= l.length; i++) timers.push(setTimeout(() => at(i), i * 550)); }
+}
+function end(n, l, bad) {
+  el('prog-t').textContent = bad > -1 ? `${n} is ready, without its templates` : `${n} is ready`;
+  const todo = [['Connect a bank account', 'Connect']]; if (l.some((p) => p.id === 'auto')) todo.push([`Switch on the ${src.n.auto} automations you want`, 'See them']); if (!l.some((p) => p.id === 'people')) todo.push(['Invite people', 'Invite']);
+  el('prog-s').textContent = `Copied from ${src.name}, which has not changed.`;
+  el('prog-a').innerHTML = `<div style="flex:1 1 100%"><h2 class="ui-heading" style="margin:0 0 var(--sp-2)">What a copy cannot do for you</h2><ul>${todo.map(([t, b]) => `<li><p>${t}</p><button class="ui-btn ui-btn--sm" data-do="${t}">${b}</button></li>`).join('')}</ul></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="open">Open ${esc(n)}</button>`;
+  ui.settle(el('prog-a')); ui.say(`${n} is ready`);
+}
+el('prog').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'again') { breaks = false; b.closest('li').outerHTML = line(PARTS[3], 'ok'); el('prog-t').textContent = `${el('name').value.trim()} is ready`; el('prog-t').focus(); ui.say('Templates copied'); } else ui.toast(b.id === 'open' ? 'This would open the new workspace' : `This would open: ${b.dataset.do}`); });
+document.addEventListener('click', (e) => { if (e.target.closest('.ui-crumbs a')) e.preventDefault(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; timers.forEach(clearTimeout); src = SRC[s === 'small-source' ? 1 : 0]; on = new Set(PARTS.filter((p) => p.on).map((p) => p.id)); breaks = s === 'part-failed'; el('plan').hidden = false; el('prog').hidden = true; err('');
+  el('from').innerHTML = SRC.map((x) => `<option value="${x.id}"${x === src ? ' selected' : ''}>${x.name}</option>`).join(''); el('name').value = s === 'default' && !hf.preview ? '' : 'Marlowe Interiors'; if (s === 'with-people') on.add('people'); draw();
+  if (s === 'name-used') { el('name').value = SRC[1].name; side(); err(`You already have ${SRC[1].name}. Choose another name.`); }
+  if (s === 'copying') run(true, 3); if (s === 'done' || s === 'part-failed') run(true);
+}));
+</script>
+</body>
+</html>

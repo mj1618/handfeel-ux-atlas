@@ -85,7 +85,7 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
 
 ## Tested by agents, not by people

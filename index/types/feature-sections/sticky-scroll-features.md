@@ -3,7 +3,7 @@
 
 Texts scroll past while one picture stays in place and changes with them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page
@@ -81,7 +81,7 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
-- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Long text sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
 
 ## Tested by agents, not by people
 

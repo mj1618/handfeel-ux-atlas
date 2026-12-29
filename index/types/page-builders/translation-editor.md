@@ -3,7 +3,7 @@
 
 Every text of the page in two columns: the original at the left, the translation at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites and shops in two or more languages, where a page changes after it was translated.
@@ -89,4 +89,4 @@ One column: the original above, the field under it. The tabs scroll sideways. Tw
 
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.

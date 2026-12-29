@@ -95,7 +95,7 @@ One column. The time column is 68 px, dates lose the weekday, and the line with 
 - [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
 - Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
+- Alternative to [Hub with live figures](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/hub-with-live-figures.md) in Section landing pages: Each part of the area shows its figure and what waits there, and leads to it.
 
 ## Tested by agents, not by people
 

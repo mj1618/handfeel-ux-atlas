@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey that starts in the email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface-2); } h1, h2, p { margin: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset > legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .five label { position: relative; display: grid; place-items: center; height: 48px; border: 1px solid var(--line-field); border-radius: var(--r-md); font-weight: var(--fw-medium); cursor: pointer; } .five input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .five label:hover { background: var(--wash-1); } .five label:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .five label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ends { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0 0; }
+  .q { min-width: 0; scroll-margin-top: 88px; } .q[hidden] { display: none; } .q--more { padding-left: 16px; border-left: 2px solid var(--line-press); animation: in var(--dur-2) var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(-4px); } } .q .ui-error { margin: 8px 0 0; } .q .ui-choices { gap: 4px; } @media (max-width: 640px) { .q .ui-choice { padding-block: 8px; } .q .ui-choices { gap: 0; } }
+  .mail, .page { max-width: 640px; margin: 32px auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-sizing: border-box; } .mail[hidden], .page[hidden], .page > [hidden] { display: none !important; }
+  .mail__head { display: grid; gap: 12px; padding: 20px 28px; border-bottom: 1px solid var(--line); } .mail__head time { margin-left: auto; white-space: nowrap; } .mail__body { padding: 28px; display: grid; gap: 18px; font-size: var(--fs-16); line-height: 24px; } .mail__body h2 { font-size: var(--fs-20); line-height: var(--lh-24, 28px); }
+  .press { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .press a { display: grid; place-items: center; height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-md); color: var(--text); font-size: var(--fs-20); font-weight: var(--fw-strong); text-decoration: none; } .press a:hover { background: var(--wash-accent); border-color: var(--accent); } .mail .ends { margin-top: 6px; }
+  .page { padding: 28px; } .page > div, .page form { display: grid; gap: 28px; } .got { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); } .got > div:first-child { display: flex; align-items: center; gap: 12px; } .got > div:first-child > div { flex: 1; min-width: 0; } .got .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 688px) { .mail, .page { margin: 0; border: 0; border-radius: 0; min-height: 100dvh; } .mail__head { padding: 16px; } .mail__body, .page { padding: 20px 16px; } .press { gap: 6px; } .actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<article class="mail" id="mail"><header class="mail__head"><h1 class="ui-title">How is Harrow Office working for you?</h1><div class="ui-row"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-two"><span>Harrow Office</span><small>to imogen@pellrowe.example</small></span><time class="ui-small ui-muted">Mon 28 Dec, 9:12 am</time></div></header>
+  <div class="mail__body"><p>Hello Imogen,</p><p>You have ordered from us for a year now. We would like to know how it is going. One press is enough, and a few more questions follow if you have 2 minutes.</p>
+    <div><h2 style="margin-bottom:12px" id="mq">Overall, how satisfied are you with Harrow Office?</h2><div class="press" id="press" role="group" aria-labelledby="mq"></div><p class="ends ui-small ui-muted"><span>Very dissatisfied</span><span>Very satisfied</span></p></div>
+    <p class="ui-small ui-muted">Your press opens a page of harrowoffice.example with this answer filled in. We see it together with the name of your company. Open until Friday 15 January. <a class="ui-link" href="#stop">No more surveys by email</a></p></div></article>
+<section class="page" id="page" hidden>
+  <div id="ask"><div><h1 class="ui-title" id="page-t" tabindex="-1">Thank you, your answer is saved</h1><p class="ui-muted" style="margin-top:4px" id="page-p"></p></div>
+    <div class="got"><div><i data-ui-icon="check"></i><div><p class="ui-small ui-muted">Overall, how satisfied are you with Harrow Office?</p><p><b id="got"></b></p></div><button class="ui-btn ui-btn--sm" type="button" id="change" aria-expanded="false" aria-controls="again">Change</button></div><div id="again" hidden></div></div>
+    <form id="form" novalidate></form></div>
+  <div id="end" hidden><div><h1 class="ui-title" id="end-t" tabindex="-1"></h1><p style="margin-top:8px" id="end-p"></p></div><div class="ui-row"><button class="ui-btn" type="button" id="edit">Change my answers</button></div></div>
+</section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  /* the survey. A question with "if" is asked only when it returns true */
+  const YOU = 'imogen@pellrowe.example', PARTS = ['Your experience', 'How you order', 'Support', 'What comes next'];
+  const Q = [
+    { id: 'sat', part: 0, kind: 'scale', q: 'Overall, how satisfied are you with Harrow Office?', names: ['Very dissatisfied', 'Dissatisfied', 'Neither', 'Satisfied', 'Very satisfied'] },
+    { id: 'bad', part: 0, kind: 'many', q: 'What let you down?', opts: ['Late delivery', 'Wrong or damaged items', 'Prices', 'Hard to find things', 'Slow answers from support', 'Something else'], opt: true, if: (a) => a.sat && a.sat <= 3 },
+    { id: 'good', part: 0, kind: 'many', q: 'What works well for you?', opts: ['Fast delivery', 'The range of products', 'Prices', 'Easy to order again', 'Help from support', 'Something else'], opt: true, if: (a) => a.sat > 3 },
+    { id: 'often', part: 1, kind: 'one', q: 'How often do you order from us?', opts: ['Every week', 'Every month', 'A few times a year', 'I have ordered once'] },
+    { id: 'who', part: 1, kind: 'one', q: 'Who places the orders in your company?', opts: ['Only me', 'A few of us', 'Somebody else'] },
+    { id: 'people', part: 1, kind: 'one', q: 'How many people order?', opts: ['2 to 5', '6 to 20', 'More than 20'], if: (a) => a.who === 'A few of us' },
+    { id: 'help', part: 2, kind: 'one', q: 'Have you contacted our support in the last three months?', opts: ['Yes', 'No'] },
+    { id: 'solved', part: 2, kind: 'one', q: 'Was it solved?', opts: ['Yes', 'Partly', 'No'], if: (a) => a.help === 'Yes' },
+    { id: 'first', part: 3, kind: 'one', q: 'What should we improve first?', opts: ['Delivery times', 'Prices', 'Range of products', 'The website', 'Invoices and accounts', 'Nothing, it works for me'] },
+    { id: 'more', part: 3, kind: 'text', q: 'Is there anything else we should know?', opt: true }];
+  const asked = (a) => Q.filter((q) => !q.if || q.if(a)), has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const said = (q, a) => { const v = a[q.id]; return !has(v) ? 'No answer' : q.kind === 'scale' ? `${v}, ${q.names[v - 1]}` : Array.isArray(v) ? v.join(', ') : v; };
+  const DEMO = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month', who: 'A few of us', people: '2 to 5', help: 'Yes', solved: 'Partly', first: 'Delivery times', more: 'Please tell us the day before when a delivery comes in two parts.' };
+  const field = (q) => {
+    const err = `<p class="ui-error" id="${q.id}-e" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer</span></p>`, tail = q.opt ? ' <span class="ui-label__hint">Optional</span>' : '';
+    const inner = q.kind === 'text' ? `<div class="ui-field"><label class="ui-label" for="${q.id}">${q.q}${tail}</label><textarea class="ui-textarea" id="${q.id}" name="${q.id}" maxlength="1000"></textarea></div>`
+      : q.kind === 'scale' ? `<fieldset aria-describedby="${q.id}-e"><legend>${q.q}</legend><div class="five">${q.names.map((n, i) => `<label><input type="radio" name="${q.id}" value="${i + 1}" aria-label="${i + 1}, ${n}"><span>${i + 1}</span></label>`).join('')}</div><p class="ends ui-small ui-muted"><span>${q.names[0]}</span><span>${q.names[4]}</span></p>${err}</fieldset>`
+      : `<fieldset class="ui-choices" aria-describedby="${q.id}-e"><legend>${q.q}${q.kind === 'many' ? ' <span class="ui-muted ui-small">Choose all that fit, or none</span>' : ''}</legend>${q.opts.map((o) => `<label class="ui-choice"><input class="${q.kind === 'many' ? 'ui-check' : 'ui-radio'}" type="${q.kind === 'many' ? 'checkbox' : 'radio'}" name="${q.id}" value="${o}"><span>${o}</span></label>`).join('')}${err}</fieldset>`;
+    return `<div class="q ${q.if ? 'q--more' : ''}" id="q-${q.id}" ${q.if ? 'hidden' : ''}>${inner}</div>`;
+  };
+  function read(form) { const a = {}; Q.forEach((q) => { const els = [...form.querySelectorAll(`[name="${q.id}"]`)]; if (!els.length) return; a[q.id] = q.kind === 'text' ? els[0].value.trim() : q.kind === 'many' ? els.filter((e) => e.checked).map((e) => e.value) : q.kind === 'scale' ? +(els.find((e) => e.checked)?.value || 0) : els.find((e) => e.checked)?.value || ''; }); return a; }
+  function fill(form, a) { Q.forEach((q) => form.querySelectorAll(`[name="${q.id}"]`).forEach((e) => { if (q.kind === 'text') e.value = a[q.id] || ''; else e.checked = q.kind === 'many' ? (a[q.id] || []).includes(e.value) : String(a[q.id] || '') === e.value; })); }
+  const branch = (a) => Q.forEach((q) => { if (q.if && $('q-' + q.id)) $('q-' + q.id).hidden = !q.if(a); });
+  const wrong = (q, on) => { const e = $(q.id + '-e'); if (e) e.hidden = !on; };
+
+  let sat = 0; const names = Q[0].names;
+  $('press').innerHTML = names.map((n, i) => `<a href="#sat=${i + 1}" data-sat="${i + 1}" aria-label="${i + 1}, ${n}">${i + 1}</a>`).join('');
+  $('again').innerHTML = `<div class="five" role="group" aria-label="Change your answer">${names.map((n, i) => `<label><input type="radio" name="again" value="${i + 1}" aria-label="${i + 1}, ${n}"><span>${i + 1}</span></label>`).join('')}</div><p class="ends ui-small ui-muted"><span>${names[0]}</span><span>${names[4]}</span></p>`;
+  /* the first answer is behind us; everything here is a bonus, so nothing is required */
+  $('form').innerHTML = Q.slice(1).map((q) => field({ ...q, opt: false })).join('') + '<div class="ui-row actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Send the rest</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" id="stop">Stop here</button></div>';
+  $('q-bad').classList.remove('q--more'); $('q-good').classList.remove('q--more');
+  const all = () => ({ ...read($('form')), sat }), score = (n) => { sat = n; $('got').textContent = `${n}, ${names[n - 1]}`; document.querySelector(`[name=again][value="${n}"]`).checked = true; branch(all()); };
+  function land(n, focus, before) { score(n); $('mail').hidden = true; $('page').hidden = false; $('ask').hidden = false; $('end').hidden = true; $('page-t').textContent = before ? 'You have answered before' : 'Thank you, your answer is saved'; $('page-p').textContent = before ? 'This is what we have. Change it here until Friday 15 January.' : 'You can stop now. If you have 2 minutes more, these 6 to 8 questions help us to act on it. Answer the ones you like.'; if (focus) { scrollTo(0, 0); $('page-t').focus(); ui.settle($('page')); } }
+  function end(rest) { $('ask').hidden = true; $('end').hidden = false; $('end-t').textContent = rest ? 'Thank you, all your answers have arrived' : 'Thank you, we have your answer'; $('end-p').textContent = `${rest ? '' : `You said ${sat}, ${names[sat - 1]}. `}We publish what we change because of this survey on Monday 1 February, and email it to everybody who took part. You can close this page.`; }
+  $('press').addEventListener('click', (e) => { const b = e.target.closest('[data-sat]'); if (b) { e.preventDefault(); land(+b.dataset.sat, true); } });
+  $('change').addEventListener('click', () => { const on = $('again').hidden; $('again').hidden = !on; $('change').setAttribute('aria-expanded', on); $('change').textContent = on ? 'Done' : 'Change'; if (on) document.querySelector('[name=again]:checked').focus(); });
+  $('again').addEventListener('change', (e) => { score(+e.target.value); ui.say(`${$('got').textContent}, saved`); });
+  $('form').addEventListener('input', () => branch(all()));
+  const finish = (rest) => { end(rest); ui.settle($('end')); scrollTo(0, 0); $('end-t').focus(); };
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const a = read($('form')); finish(asked({ ...a, sat }).some((q) => q.id !== 'sat' && has(a[q.id]))); }); $('stop').addEventListener('click', () => finish(false));
+  $('edit').addEventListener('click', () => land(sat, true, true));
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#stop"]'); if (a) { e.preventDefault(); ui.toast('You get no more surveys by email'); } });
+  const s = ui.state;
+  if (s === 'landed') land(4); if (s === 'low-score') land(2); if (s === 'answered-before') { fill($('form'), DEMO); land(4, false, true); }
+  if (s === 'sent') { land(4); end(true); } if (s === 'closed') { $('mail').hidden = true; $('page').hidden = false; $('ask').hidden = true; $('end').hidden = false; $('edit').hidden = true; $('end-t').textContent = 'This survey has closed'; $('end-p').textContent = 'It was open until Friday 15 January. If you still want to tell us something, reply to the email.'; }
+</script>
+</body>
+</html>

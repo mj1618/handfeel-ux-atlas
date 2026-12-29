@@ -95,8 +95,8 @@ Picture on top at 230 px, words and a full-width button under it, all in the fir
 - [Personalised home with Buy again](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md): Signed-in customers see what is running low, their order and past buys.
 - [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
 - Alternative to [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
+- Alternative to [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/shelves-per-subcategory.md) in Shop categories: menu and pages: One row of products for each subcategory, each with See all, and a bar that jumps to a row.
 - Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
-- Alternative to [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Measurements, a fit check and documents come first. The picture is small.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard.
@@ -95,9 +95,9 @@ Name with a small picture, version and item number, then the fit check, prices a
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 - Alternative to [Delivery and returns accordion](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/delivery-returns-accordion.md) in Shop promises: delivery, returns, warranty: Four questions about this product. The short answer shows even while they are closed.
 - Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
-- Alternative to [Shop by what you own](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-by-what-you-own.md) in Product lists and shop filters: Say once which lamp, car or printer you have. Every list then shows what fits it.
 
 ## Tested by agents, not by people
 

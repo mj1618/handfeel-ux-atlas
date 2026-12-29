@@ -87,6 +87,7 @@ The same page, narrower. Questions are 56 px high and wrap to two lines, the top
 - [Report templates by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/grouped-by-goal.md) in Section landing pages: Headings are goals such as "Get paid"; the links under them are the tasks.
 
 ## Tested by agents, not by people
 

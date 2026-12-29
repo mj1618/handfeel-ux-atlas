@@ -3,7 +3,7 @@
 
 Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out
@@ -94,6 +94,7 @@ Days, tiles and each row swipe sideways with the next one showing at the edge; â
 - [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md): The next three events as rows on your home page, with place, ticket button and a link to all.
 
 ## Tested by agents, not by people
 

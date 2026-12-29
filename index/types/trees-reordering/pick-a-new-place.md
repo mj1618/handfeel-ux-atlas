@@ -88,7 +88,7 @@ Fills the screen. The search stays on top; the path and two wide buttons stay at
 - watch: Three recent places as buttons, and "Choose on phone".
 - voice: "Move these to Office chairs", answered with the full path to confirm.
 - terminal: Type a few letters of the path, Enter moves. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md) in Categories and tags: Drag categories into one another; the menu beside it shows what customers will see.
+- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md) in Categories, tags and statuses: Drag categories into one another; the menu beside it shows what customers will see.
 
 ## Also consider
 
@@ -96,8 +96,8 @@ Fills the screen. The search stays on top; the path and two wide buttons stay at
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
 - [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 - Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
-- Alternative to [Select rows, then click where they go](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 
 ## Tested by agents, not by people
 

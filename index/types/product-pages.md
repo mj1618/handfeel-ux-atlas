@@ -3,13 +3,14 @@
 
 See whether this is the right thing, choose the version, and buy it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: PDP, product detail page, product details, item page, buy box, add to cart page, product gallery, variant picker, technical product page, quick order list, bulk order form, product builder, customiser, product landing page, quick view, quick shop, tile calculator, flooring calculator, coverage calculator, how much do I need, boxes per square metre.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-pages/description-and-details.
+8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: PDP, product detail page, product details, item page, buy box, add to cart page, product gallery, variant picker, technical product page, quick order list, bulk order form, product builder, customiser, product landing page, quick view, quick shop, tile calculator, flooring calculator, coverage calculator, how much do I need, boxes per square metre, product description, product details accordion, product details tabs, product information, description tabs, collapsible product details, materials and care, size and fit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you run an ordinary shop: a few pictures, a few choices, one item at a time: **Gallery with sticky buy box** (`gallery-with-sticky-buy-box`). Price, version, delivery day and button stay in view while people read. Everybody knows it.
+- If the page has its pictures and buy box, and now needs the text: what it is, size, care, delivery: **Product description and details** (`description-and-details`). Short points answer most people, and folded parts hold the rest without a wall of text. It goes inside any of the pages here.
 - If the buyer already knows the kind of thing and must be sure it fits or meets a standard: **Specification-first product page** (`specification-first-product-page`). Measurements, a fit check and documents come before pictures.
 - If business buyers order many sizes or colours of one product at once: **Variant order table** (`variant-order-table`). One number per version, one total and one button. A normal page needs a round for each version.
 - If it is sold in packs but bought for a wall, a floor or a garden: tiles, paint, wallpaper, soil: **Quantity calculator** (`quantity-calculator`). People know the size of their room, not how many packs they need. The page does the sum.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What comes first | Where you choose | Versions per order | Reading before buying | On a phone | Work to build and keep |
 |---|---|---|---|---|---|---|
 | Gallery with sticky buy box | Large pictures | Box beside the pictures | One at a time | Little, more below | One column, slim buy bar | Low |
+| Product description and details | Short points, then folded parts | Small card beside the text | One at a time | As much as people open | Good, parts stay folded | Low: good writing takes longest |
 | Variant order table | Table of all versions | A number in each row | Many at once | Almost none | Works, sizes fold | Medium |
 | Specification-first product page | Measurements and fit check | Row under the title | One, in any quantity | Much, made to scan | Good, long | Medium: needs complete data |
 | Quantity calculator | Picture, then your measurements | Box beside the pictures | One, for several rooms | Little, but measure first | Good, slim buy bar | Medium: needs coverage per pack |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Pictures at the left. Price, choices and button stay in view at the right. Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices. Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks. storefront-screen/product-detail-page is the same page with a bar of section names that stays on top. In the test: The page everybody expects. Price, version, day and button read as one block, and nothing moves when you add.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/gallery-with-sticky-buy-box.html)
 
-### 2. Variant order table (`variant-order-table`)
+### 2. Product description and details (`description-and-details`)
+
+Five short points on top, then folded parts for size, materials, box, delivery and guarantee. Best for: The text part of any product page with more to say than fits beside the price. Avoid when: There are fewer than about eight facts: show them all in one short table. Or buyers choose by measurements alone: put the specifications first.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/description-and-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/description-and-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/description-and-details.html)
+
+### 3. Variant order table (`variant-order-table`)
 
 Every size and colour is a row. Type how many of each, then add all at once. Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product. Avoid when: Private shoppers who buy one, or a product with more than about 100 versions: then ask for item numbers. In the test: A small spreadsheet that already knows the prices. Quick for an order of several, cold for a first purchase.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/variant-order-table.html)
 
-### 3. Specification-first product page (`specification-first-product-page`)
+### 4. Specification-first product page (`specification-first-product-page`)
 
 Measurements, a fit check and documents come first. The picture is small. Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard. Avoid when: Goods chosen by eye, or when your data is incomplete: a specification with gaps costs more trust than none. In the test: Like asking somebody at the counter who knows the figures. Dry, and it settles the question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/specification-first-product-page.html)
 
-### 4. Quantity calculator (`quantity-calculator`)
+### 5. Quantity calculator (`quantity-calculator`)
 
 Type the size of your room. The page says how many boxes you need and what they cost. Best for: Goods sold in packs and used by area, length or volume: tiles, flooring, paint, wallpaper, fabric, turf, soil. Avoid when: People buy a number of things, not an amount, or you cannot say for certain how much one pack covers. In the test: Like a shop assistant who does the sum with you: number, reason and price change at every key.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quantity-calculator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quantity-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quantity-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quantity-calculator.html)
 
-### 5. Quick view over the list (`quick-view`)
+### 6. Quick view over the list (`quick-view`)
 
 A dialog over the product list shows enough to choose and buy, then closes. Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit. Avoid when: Technical goods, short lists, or when better facts on the cards would make it unnecessary. In the test: A quick look and back again. Next stays under the pointer while the desks change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quick-view.html)
 
-### 6. Product configurator (`product-configurator`)
+### 7. Product configurator (`product-configurator`)
 
 Build it from parts. The picture and price change with every choice. Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts. Avoid when: Up to three simple choices: swatches in a buy box are quicker. Also when you cannot show the choices in a picture. In the test: Playful and safe: the picture answers every press, and a choice that cannot work explains itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/product-configurator.html)
 
-### 7. Scrolling story product page (`scrolling-story-product-page`)
+### 8. Scrolling story product page (`scrolling-story-product-page`)
 
 Scroll through one reason at a time. The price and buy button stay on top. Best for: One to five products that are new, costly or hard to understand from a picture. Avoid when: Known everyday goods, large catalogues, or people who come back to buy the same thing again. In the test: Calm and persuasive. The desk rises as you scroll, and the button is never far away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/scrolling-story-product-page.html)
@@ -79,6 +86,8 @@ Scroll through one reason at a time. The price and buy button stay on top. Best 
 - Reviews, offers and similar products between the name and the button.
 - A chosen version that is not in the address, so a shared link opens another colour.
 - A calculator that leaves out a half-filled room, or adds extra for cuts, without saying so. The number looks right and is not. Say what is in it.
+- Folded rows that say only "Details" and "More information". Put the main fact in the row, so people know what is in it and often need not open it.
+- The text the maker sent, pasted in one block. Write three to six points with a number in each, and sort the rest into parts.
 
 ## Test results
 
@@ -112,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Main action on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md), [Main action on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=product-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.json

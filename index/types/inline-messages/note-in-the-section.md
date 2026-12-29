@@ -94,6 +94,7 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 - [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 - [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md): The result appears next to the button you pressed, with Undo or a fix.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
 - Alternative to [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
 - Alternative to [Personal service status](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md) in Service status pages: Signed in, it says whether you are affected, and shows only the services you use.
 

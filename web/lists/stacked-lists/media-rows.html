@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .back { justify-self: start; margin-left: -10px; }
+  h1:focus { outline: 0; }
+  #home, #other { max-width: 1144px; margin-inline: auto; width: 100%; }
+  #other { max-width: 760px; }
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-8); align-items: start; }
+  .show > div { display: grid; gap: var(--sp-6); }
+  .head { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+  .head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head span { color: var(--text-muted); font-size: var(--fs-13); }
+
+  /* The picture is a button of its own: it plays or adds. The rest of the row is one link. */
+  .row { position: relative; align-items: center; gap: var(--sp-4); padding-block: 10px; }
+  .row a { color: inherit; text-decoration: none; }
+  .row a::after { content: ""; position: absolute; inset: 0; }
+  .row a:focus-visible { outline: 0; }
+  .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .end { flex: none; margin-left: auto; max-width: 112px; text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .end b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-regular); }
+  .pic { position: relative; z-index: 1; flex: none; width: 56px; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); cursor: pointer; overflow: hidden; }
+  .is-video .pic { width: 144px; aspect-ratio: 16 / 9; }
+  .pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pic > .ui-icon { margin: auto; }
+  .plate { position: absolute; inset: 0; display: grid; place-content: center; width: 32px; height: 32px; margin: auto; border-radius: 50%; background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .is-video .plate { width: 40px; height: 40px; }
+  .is-product .plate { width: 26px; height: 26px; margin: auto 3px 3px auto; }
+  .pic:hover .plate { background: var(--primary); color: var(--on-primary); }
+  .is-on .plate { background: var(--primary); color: var(--on-primary); }
+  .time { position: absolute; right: 4px; bottom: 6px; padding: 0 5px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 18px; font-variant-numeric: tabular-nums; }
+  .seen { position: absolute; inset: auto 0 0; height: 3px; background: color-mix(in srgb, var(--strong) 45%, transparent); }
+  .seen > i { display: block; height: 100%; background: var(--accent); }
+  .is-now .name { color: var(--accent); }
+  .is-lost .plate { background: var(--surface-2); color: var(--text-muted); }
+  .is-lost .end { color: var(--bad); }
+  .less { z-index: 1; margin-left: calc(var(--sp-2) * -1); }
+  .sum { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); }
+
+  /* What is playing stays in reach while the list is scrolled or another page is open */
+  .player { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); padding: 10px max(var(--sp-4), calc((100% - 1096px) / 2)); border-top: 1px solid var(--line); background: var(--surface); }
+  .player img, .player .nopic { display: grid; place-content: center; height: 48px; width: 48px; border-radius: var(--r-sm); object-fit: cover; background: var(--surface-2); }
+  .player.is-video img, .player.is-video .nopic { width: 86px; }
+  .player .ui-row { flex-wrap: nowrap; }
+  .line { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .line input { flex: 1; min-width: 0; }
+  body.has-player .ui-page { padding-bottom: 108px; }
+
+  .big { position: relative; width: 100%; max-width: 640px; } .big img { display: block; width: 100%; border-radius: var(--r-lg); } .is-square.big { max-width: 320px; }
+  .do { display: flex; }
+  @media (max-width: 900px) { .show { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-12); }
+    #home .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+    .row { gap: var(--sp-3); }
+    .is-video .pic { width: 120px; }
+    .is-video .end { display: none; }
+    .player { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--sp-1) var(--sp-3); padding: 6px var(--sp-2) 6px var(--sp-4); }
+    .line { grid-row: 1; grid-column: 1 / -1; margin-right: var(--sp-2); }
+    .player.is-video img, .player.is-video .nopic { width: 72px; } .player img, .player .nopic { height: 40px; width: 40px; }
+    body.has-player .ui-page { padding-bottom: 148px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="home">
+  <h1 class="ui-sr">Media list</h1>
+  <div class="show"><div><section id="videos"></section></div><div><section id="songs"></section><section id="products"></section></div></div>
+</main>
+<main class="ui-page" id="other" hidden></main>
+<section class="player" id="player" data-ui-foot aria-label="Now playing" hidden></section>
+<script>
+/* ---- pictures, drawn here so that nothing is loaded. A colour is hue, saturation, lightness ---- */
+const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+function artist() {
+  let n = 0; const defs = [];
+  const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+  const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+  const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+  const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+  const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+  const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+  const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+  const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+  const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+  const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+  /* Each stands with its foot at 0,0 and is about 120 wide */
+  const things = {
+    mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+    bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+    vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+    lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+    pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+    chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+    cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+    clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+    teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+    blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+    plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+    board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+  };
+  return { things, defs, def, stops, el, p, line, box, down, glow };
+}
+
+const asImage = (w, h, body, defs = []) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+/* A product alone on a plain wall */
+const LIFT = { mug: 62, bowl: 74, pendant: 30, vase: 42, lamp: 36, chair: 28, cushion: 48, clock: 24, plant: 34, board: 36, teapot: 60, blanket: 68 };
+function photo(kind, tone, extra) { const a = artist(), s = { mug: 1.2, bowl: 1.15, teapot: 1, blanket: 1.1, cushion: 1.05 }[kind] ?? .86; return asImage(240, 240, `<rect width="240" height="240" fill="${tint([38, 20, 92])}"/><g transform="translate(${kind === 'mug' ? 110 : 120} ${232 - LIFT[kind]}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`, a.defs); }
+/* A frame from a film: a coloured wall, a table, two or three things on it */
+function frame(wall, ...on) { const a = artist(); return asImage(320, 180, `<rect width="320" height="180" fill="${tint(wall)}"/><rect y="142" width="320" height="38" fill="${tint([wall[0], wall[1] * .7, wall[2] - 16])}"/>${on.map(([kind, tone, x, s = .8, y = 156, extra]) => `<g transform="translate(${x} ${y}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`).join('')}`, a.defs); }
+/* Record sleeves: a few plain shapes */
+const sleeve = (h, kind) => { const c = (dh, s, l) => tint([(h + dh) % 360, s, l]); return asImage(80, 80, `<rect width="80" height="80" fill="${c(0, 45, 32)}"/>` + [
+  `<circle cx="40" cy="46" r="22" fill="${c(30, 70, 66)}"/><rect y="46" width="80" height="34" fill="${c(0, 45, 24)}"/><path d="M12 56H68M20 64H60M28 72H52" stroke="${c(30, 70, 66)}" stroke-width="3"/>`,
+  [10, 24, 38, 52, 66].map((x, i) => `<rect x="${x - 4}" y="${[34, 18, 44, 24, 52][i]}" width="8" height="${[46, 62, 36, 56, 28][i]}" fill="${c(i * 14, 60, 62)}"/>`).join(''),
+  [34, 26, 18, 10].map((r, i) => `<circle cx="40" cy="40" r="${r}" fill="${c(i * 16, 50, 40 + i * 11)}"/>`).join(''),
+  `<path d="M0 80L30 26L46 54L58 38L80 80Z" fill="${c(20, 40, 58)}"/><circle cx="62" cy="18" r="7" fill="${c(40, 70, 78)}"/>`,
+][kind]); };
+
+const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const VIDEOS = [
+  ['How to care for stoneware', 'Washing, stains and what not to do', 252, frame([200, 22, 78], ['mug', 'sand', 100, .95], ['bowl', 'clay', 218, .9])],
+  ['Hang a pendant light in ten minutes', 'With the tools you have at home', 585, frame([95, 14, 74], ['pendant', 'night', 160, .72, 148]), 210],
+  ['Choose the right cushion size', 'For sofas, chairs and beds', 168, frame([14, 38, 82], ['cushion', 'mustard', 112, .85], ['cushion', 'night', 210, .72, 160, 'cream'])],
+  ['Oil a wooden chopping board', 'Twice a year is enough', 194, frame([40, 26, 82], ['board', 'walnut', 122, .8], ['bowl', 'sage', 214, .66]), 194],
+  ['Keep an aloe alive', 'Light, water and when to repot', 316, frame([210, 20, 86], ['plant', 'clay', 160, .92])],
+  ['Pack fragile things for a return', 'Use the box it came in', 141, frame([32, 26, 74], ['teapot', 'night', 116, .82], ['vase', 'cream', 226, .7])],
+].map(([name, sub, length, pic, at = 0], i) => ({ kind: 'video', id: `video-${i + 1}`, name, sub, length, pic, at }));
+const SONGS = [['Slow Morning', 'The Paper Lanterns', 214, 24, 0], ['Second Street', 'Odette Vane', 187, 265, 1], ['Long Way Round', 'Harbour Lights Trio', 243, 160, 2], ['Snow on the Hills', 'Milo Ferrant', 201, 205, 3]]
+  .map(([name, sub, length, h, k], i) => ({ kind: 'song', id: `song-${i + 1}`, name, sub, length, pic: sleeve(h, k), at: 0 }));
+const PRODUCTS = [['Stoneware mug, sand', 'mug sand', 28, 124], ['Table lamp, sage base', 'lamp sage', 145, 18], ['Linen cushion, mustard', 'cushion mustard', 62, 3], ['Wall clock, oak frame', 'clock oak', 98, 0]]
+  .map(([name, pic, price, stock], i) => ({ kind: 'product', id: `product-${i + 1}`, name, sub: stock ? stock < 6 ? `Only ${stock} left` : `${stock} in stock` : 'Out of stock', price, stock, n: 0, pic: photo(...pic.split(' ')) }));
+const LISTS = { videos: ['Videos', 'Press the picture to play', VIDEOS], songs: ['Songs', 'One plays at a time', SONGS], products: ['Products', 'Press the picture to add', PRODUCTS] };
+const EVERY = [...VIDEOS, ...SONGS, ...PRODUCTS];
+if (state === 'no-picture') EVERY.forEach((x, i) => { if (i % 3 !== 1) x.pic = ''; });
+if (state === 'long') { VIDEOS[0].name = 'How to care for stoneware mugs, bowls and serving plates so that the glaze stays bright for many years to come'; VIDEOS[0].sub = 'Washing by hand and in the machine, tea and coffee stains, and the three things you should never do'; VIDEOS[0].length = 4512; SONGS[0].name = 'Slow Morning (Live at the Old Town Hall, with the String Quartet)'; SONGS[0].sub = 'The Paper Lanterns, Odette Vane and the Harbour Lights Trio'; PRODUCTS[0].name = 'Handmade serving bowl, terracotta, 28 cm, dishwasher safe'; PRODUCTS[0].price = 1284; VIDEOS[1].name = 'Hi'; }
+
+let now = null, on = false;   // the item in the player, and whether it is running
+const picture = (x) => x.pic ? `<img src="${x.pic}" alt="">` : ui.icon(x.kind === 'song' ? 'mic' : x.kind === 'video' ? 'video' : 'image');
+const verb = (x) => x.lost ? `Try ${x.name} again` : x.kind === 'product' ? `Add ${x.name}${x.n ? `, ${x.n} in the order` : ''}` : `${x === now && on ? 'Pause' : 'Play'} ${x.name}${x.kind === 'video' && x !== now && ending(x) ? `, ${ending(x).toLowerCase()}` : ''}`;
+const mark = (x) => x.kind === 'product' ? (x.n || ui.icon('plus', 'sm')) : ui.icon(x.lost ? 'refresh' : x === now && on ? 'pause' : 'play', x.kind === 'song' ? 'sm' : '');
+function ending(x) {
+  if (x.kind === 'product') return `<b>${ui.money(x.price)}</b>${x.n ? `${x.n} in order` : ''}`;
+  if (x.lost) return 'Cannot be played';
+  if (x === now) return on ? 'Playing' : 'Paused';
+  if (x.kind === 'song') return mmss(x.length);
+  return x.at >= x.length ? 'Watched' : x.at ? `${Math.max(1, Math.round((x.length - x.at) / 60))} min left` : '';
+}
+const seen = (x) => x.kind === 'video' && x.at ? `<span class="seen"><i style="width:${Math.min(100, x.at / x.length * 100)}%"></i></span>` : '';
+const shut = (x) => x.kind === 'product' && !x.stock;
+const row = (x) => `<li class="ui-list__row ui-list__row--link row is-${x.kind}${x === now ? ' is-now' : ''}${x === now && on || x.n ? ' is-on' : ''}${x.lost ? ' is-lost' : ''}" data-id="${x.id}">
+  ${shut(x) ? `<span class="pic" style="cursor:default">${picture(x)}</span>` : `<button class="pic" type="button" data-pic aria-label="${esc(verb(x))}">${picture(x)}${x.kind === 'video' ? `<span class="time">${mmss(x.length)}</span>` : ''}${seen(x)}<span class="plate">${mark(x)}</span></button>`}
+  <span class="ui-two ui-two--wrap"><a class="name" href="#${x.id}">${esc(x.name)}</a><small>${esc(x.sub)}</small></span>
+  <span class="end">${ending(x)}</span>${x.n ? `<button class="ui-btn ui-btn--ghost ui-btn--icon less" type="button" data-less aria-label="Take one ${esc(x.name)} out">${ui.icon('minus', 'sm')}</button>` : ''}</li>`;
+/* One row is changed at a time, piece by piece, so the button that was pressed keeps the focus */
+function touch(x) {
+  const li = document.querySelector(`#home [data-id="${x.id}"]`); if (!li) return;
+  const box = document.createElement('ul'); box.innerHTML = row(x); const fresh = box.firstElementChild, a = li.querySelector('.pic'), b = fresh.querySelector('.pic');
+  li.className = fresh.className; a.setAttribute('aria-label', b.getAttribute('aria-label')); a.innerHTML = b.innerHTML;
+  li.querySelector('.end').innerHTML = fresh.querySelector('.end').innerHTML;
+  const less = li.querySelector('.less'), want = fresh.querySelector('.less'); if (want && !less) li.append(want); if (!want && less) { if (less === document.activeElement) a.focus({ focusVisible: false }); less.remove(); }
+}
+function sum() { const n = PRODUCTS.reduce((s, p) => s + p.n, 0), el = $('sum'); if (!el) return; el.hidden = !n; el.innerHTML = `<span>${n === 1 ? '1 item' : `${n} items`} in order #1043</span><b class="ui-num">${ui.money(PRODUCTS.reduce((s, p) => s + p.n * p.price, 0))}</b>`; }
+function paint() {
+  for (const [key, [title, hint, l]] of Object.entries(LISTS)) $(key).innerHTML = `<div class="head"><h2 id="h-${key}">${title}</h2><span>${hint}</span></div><div class="ui-card"><ul class="ui-list" role="list" aria-labelledby="h-${key}">${l.map(row).join('')}</ul>${key === 'products' ? '<p class="sum" id="sum" hidden></p>' : ''}</div>`;
+  sum();
+}
+
+/* ---- playing. There is no sound in this example: only the time runs ---- */
+function player() {
+  const p = $('player'); p.hidden = !now; document.body.classList.toggle('has-player', !!now); if (!now) return;
+  p.className = `player is-${now.kind}`;
+  p.innerHTML = `${now.pic ? picture(now) : `<span class="nopic">${picture(now)}</span>`}<span class="ui-two"><b>${esc(now.name)}</b><small>${esc(now.sub)}</small></span>
+    <span class="ui-row"><button class="ui-btn ui-btn--icon" id="toggle" aria-label="${on ? 'Pause' : 'Play'}">${ui.icon(on ? 'pause' : 'play')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next">${ui.icon('chevrons-right')}</button></span>
+    <span class="line"><span id="at">${mmss(now.at)}</span><input class="ui-range" type="range" id="seek" min="0" max="${now.length}" value="${now.at}" aria-label="Place in ${esc(now.name)}"><span>${mmss(now.length)}</span></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close the player">${ui.icon('x')}</button>`;
+  ui.enhance(p); $('seek').oninput = (e) => { now.at = +e.target.value; tell(); };
+}
+function tell() { $('at').textContent = mmss(now.at); const s = $('seek'); s.setAttribute('aria-valuetext', `${mmss(now.at)} of ${mmss(now.length)}`); if (document.activeElement !== s || on) s.value = now.at; const bar = document.querySelector(`#home [data-id="${now.id}"] .seen i`); if (bar) bar.style.width = now.at / now.length * 100 + '%'; else if (now.kind === 'video') touch(now); }
+function buttons() { const b = $('toggle'); if (!b) return; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); b.innerHTML = ui.icon(on ? 'pause' : 'play'); const big = $('big'); if (big) big.innerHTML = bigText(); }
+function play(x) {
+  if (x === now) { on = !on; touch(x); buttons(); return; }
+  if (x.breaks) { x.lost = true; x.breaks = false; touch(x); ui.toast(`${x.name} did not load`, { kind: 'bad' }); return; }
+  const was = now; x.lost = false; if (x.at >= x.length) x.at = 0; now = x; on = true; if (was) touch(was); touch(x); player(); buttons(); ui.say(`Playing ${x.name}`);
+}
+function shutPlayer() { const x = now; now = null; on = false; player(); touch(x); buttons(); ($('home').hidden ? $('big') : document.querySelector(`[data-id="${x.id}"] .pic`))?.focus({ focusVisible: false }); }
+const after = (x) => { const l = x.kind === 'song' ? SONGS : VIDEOS; return l[(l.indexOf(x) + 1) % l.length]; };
+setInterval(() => {
+  if (!now || !on || hf.paused) return;
+  now.at = Math.min(now.length, now.at + .5); tell();
+  if (now.at < now.length) return;
+  if (now.kind === 'song') { const x = now; x.at = 0; play(after(x)); } else { on = false; const x = now; now = null; player(); touch(x); buttons(); }
+}, 500);
+$('player').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'toggle') play(now); if (b.id === 'shut') shutPlayer(); if (b.id === 'next') { const x = now; if (x.kind === 'song') x.at = 0; play(after(x)); $('next').focus({ focusVisible: e.detail === 0 }); } });
+
+function add(p, by) {
+  if (p.n >= p.stock) return ui.toast(`Only ${p.stock} of ${p.name} left`);
+  p.n += by; touch(p); sum(); ui.say(p.n ? `${p.n} ${p.name} in the order` : `${p.name} taken out`);
+}
+$('home').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pic], [data-less], #again'); if (!b) return;
+  if (b.id === 'again') { wait(); setTimeout(() => { paint(); document.querySelector('.pic').focus({ focusVisible: false }); }, 900); return; }
+  const x = EVERY.find((i) => i.id === b.closest('li').dataset.id);
+  if (b.matches('[data-less]')) { x.n--; touch(x); sum(); ui.say(x.n ? `${x.n} ${x.name} in the order` : `${x.name} taken out`); } else if (x.kind === 'product') add(x, 1); else play(x);
+});
+
+/* ---- the words open the item on its own page; what plays goes on ---- */
+let place = 0, last = '', item = null; history.scrollRestoration = 'manual';
+const bigText = () => item.kind === 'product' ? 'Add to order' : `${ui.icon(item === now && on ? 'pause' : 'play', 'sm')}${item === now && on ? 'Pause' : item.at && item.at < item.length ? `Go on from ${mmss(item.at)}` : 'Play'}`;
+function route() {
+  const x = EVERY.find((i) => `#${i.id}` === location.hash), home = $('home'), other = $('other');
+  if (!x) { if (other.hidden) return; item = null; other.innerHTML = ''; other.hidden = true; home.hidden = false; scrollTo(0, place); document.querySelector(`a[href="#${last}"]`)?.focus({ preventScroll: true }); return; }
+  if (!home.hidden) place = scrollY; last = x.id; item = x;
+  const facts = x.kind === 'product' ? [['Price', ui.money(x.price)], ['Stock', x.sub]] : [[x.kind === 'song' ? 'Artist' : 'About', x.sub], ['Length', mmss(x.length)]];
+  other.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#home">${ui.icon('arrow-left')}Back to the list</a>${x.pic ? `<div class="big${x.kind === 'video' ? '' : ' is-square'}"><img src="${x.pic}" alt=""></div>` : ''}
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(x.name)}</h1></div></header>${shut(x) ? '' : `<div class="do"><button class="ui-btn ui-btn--primary" id="big">${bigText()}</button></div>`}
+    <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div></div>`;
+  home.hidden = true; other.hidden = false; scrollTo(0, 0); other.querySelector('h1').focus({ preventScroll: true });
+  if ($('big')) $('big').onclick = () => { if (x.kind === 'product') { add(x, 1); ui.toast(`${x.name}: ${x.n} in the order`); } else play(x); };
+}
+addEventListener('hashchange', route);
+
+const wait = () => { for (const [key, [title, , l]] of Object.entries(LISTS)) $(key).innerHTML = `<div class="head"><h2>${title}</h2></div><div class="ui-card" aria-busy="true"><ul class="ui-list" aria-hidden="true">${l.map((x) => `<li class="ui-list__row row is-${x.kind}"><span class="pic ui-skel"></span><span style="display:grid;gap:10px;flex:1"><span class="ui-skel" style="width:62%"></span><span class="ui-skel" style="width:38%"></span></span></li>`).join('')}</ul></div>`; ui.say('Loading'); };
+if (state === 'loading') wait();
+else if (state === 'empty') { document.querySelector('.show').style.gridTemplateColumns = 'minmax(0, 1fr)'; $('videos').innerHTML = `<div class="head"><h2>Videos</h2></div><div class="ui-card"><div class="ui-empty">${ui.icon('video')}<h3>No videos yet</h3><p>Videos you upload show up here, newest first.</p></div></div>`; }
+else {
+  if (state === 'playing') { VIDEOS[2].at = 96; now = VIDEOS[2]; on = true; }
+  if (state === 'added') { PRODUCTS[0].n = 2; PRODUCTS[2].n = 1; }
+  if (state === 'lost') { VIDEOS[2].lost = true; SONGS[1].breaks = true; }
+  paint(); player(); route();
+}
+</script>
+</body>
+</html>

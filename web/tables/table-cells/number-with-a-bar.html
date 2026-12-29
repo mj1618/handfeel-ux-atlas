@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number with a bar (data bar)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-table { table-layout: fixed; } .c1 { width: 28%; }
+  .bar { --_c: var(--c1); position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 28px; padding: 0 8px; isolation: isolate; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar i { position: absolute; z-index: -1; inset-block: 2px; left: calc(var(--from) * 1%); width: calc(var(--len) * 1%); border-radius: 2px; background: color-mix(in oklab, var(--_c) 26%, var(--surface)); }
+  .bar--bad { --_c: var(--bad); }
+  .bar .zero { inset-block: -8px; left: calc(var(--zero) * 1%); width: 1px; border-radius: 0; background: var(--line-press); }
+  .bar .limit { inset-block: -2px; left: auto; right: 0; width: 2px; background: var(--text-muted); }
+  .beside .bar { display: grid; grid-template-columns: minmax(0, 1fr) 84px; padding: 0; text-align: right; }
+  .beside .track { position: relative; height: 8px; border-radius: 2px; background: var(--surface-2); } .beside .bar i { inset-block: 0; z-index: auto; background: var(--_c); }
+  .beside .bar .zero { inset-block: -6px; background: var(--text-muted); } .beside .bar .limit { inset-block: -3px; background: var(--text); }
+  .track { position: absolute; inset: 0; z-index: -1; }
+  .ui-table td { padding-inline: 8px; } .none { color: var(--text-muted); }
+  .bar { min-width: 0; }
+  @media (max-width: 640px) { .rows tbody td::before { width: 76px; text-align: left; } .rows tbody td .bar { flex: 1; } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .rows, .rows tbody { display: block; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-press); }
+    .rows tbody tr:hover { background: none; }
+    .rows tbody :is(th, td), .rows tbody tr:has(.ui-two) > * { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: auto; min-height: 36px; padding: 4px 0; border: 0; text-align: right; }
+    .rows tbody th { font-size: var(--fs-16); text-align: left; }
+    .rows tbody td::before { content: attr(data-label); flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+    .rows tbody td > * { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, numbers with bars</h1>
+  <div><span class="ui-segment" role="group" aria-label="Where the bar stands"><button aria-pressed="true" data-value="behind">Behind the number</button><button aria-pressed="false" data-value="beside">Beside it</button></span></div>
+  <div class="ui-tablewrap"><table class="ui-table rows" id="t" data-ui-sort>
+    <thead><tr>
+      <th scope="col" class="c1" aria-sort="none"><button class="ui-sort">Project<i data-ui-icon="arrow-down"></i></button></th>
+      <th scope="col" class="is-num" aria-sort="descending"><button class="ui-sort">Invoiced<i data-ui-icon="arrow-down"></i></button><span class="kind">Longest bar is the largest</span></th>
+      <th scope="col" class="is-num" aria-sort="none"><button class="ui-sort">Profit<i data-ui-icon="arrow-down"></i></button><span class="kind">Left of the line is a loss</span></th>
+      <th scope="col" class="is-num" aria-sort="none"><button class="ui-sort">Budget used<i data-ui-icon="arrow-down"></i></button><span class="kind">Full cell is 100%</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  /* Every bar of a column has the same scale, and every scale has a zero. */
+  const most = Math.max(...PROJECTS.map((p) => p.invoiced)), low = Math.min(0, ...PROJECTS.map((p) => p.profit)), high = Math.max(...PROJECTS.map((p) => p.profit)), span = high - low, zero = -low / span * 100;
+  const bar = (text, from, len, { bad, mark = '' } = {}) => `<div class="bar${bad ? ' bar--bad' : ''}" style="--from:${from.toFixed(2)};--len:${len.toFixed(2)};--zero:${zero.toFixed(2)}"><span class="track" aria-hidden="true"><i></i>${mark}</span><span>${text}</span></div>`;
+  const profit = (v) => bar(ui.money(v), v < 0 ? zero + v / span * 100 : zero, Math.abs(v) / span * 100, { bad: v < 0, mark: '<i class="zero"></i>' });
+  const used = (p) => p.budget ? bar(`${p.used}%`, 0, Math.min(p.used, 100), { bad: p.used > 100, mark: p.used > 100 ? '<i class="limit"></i>' : '' }) : '<span class="none">No budget</span>';
+  $('rows').innerHTML = [...PROJECTS].sort((a, b) => b.invoiced - a.invoiced).map((p) => `<tr><th scope="row">${e(p.name)}</th>
+    <td class="is-num" data-label="Invoiced" data-value="${p.invoiced}">${bar(ui.money(p.invoiced), 0, p.invoiced / most * 100)}</td>
+    <td class="is-num" data-label="Profit" data-value="${p.profit}">${profit(p.profit)}</td>
+    <td class="is-num" data-label="Used" data-value="${p.budget ? p.used : -1}">${used(p)}</td></tr>`).join('');
+  const stand = (v) => { $('t').classList.toggle('beside', v === 'beside'); document.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  document.addEventListener('ui:change', (ev) => { if (ev.target.closest('.ui-segment')) stand(ev.detail.value); });
+  if (ui.state === 'beside') stand('beside');
+</script>
+</body>
+</html>

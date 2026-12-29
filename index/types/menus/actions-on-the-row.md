@@ -81,7 +81,7 @@ Each row shows customer, status and amount on the left, a short button such as R
 ## Also consider
 
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
 - Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.

@@ -85,6 +85,8 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 - [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
 - Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md): Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
 ## Tested by agents, not by people

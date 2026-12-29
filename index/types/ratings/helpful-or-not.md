@@ -82,6 +82,8 @@ The question stands above two buttons that share the width, 44 px high. The rest
 - [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Feedback button with a small panel](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
 - Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
 
 ## Tested by agents, not by people

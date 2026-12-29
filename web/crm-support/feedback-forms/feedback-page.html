@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, .lead { margin: 0; } .lead { margin-top: 4px; }
+  .ui-page { max-width: 720px; margin-inline: auto; } .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kinds .ui-choice { min-width: 0; } .group { display: grid; gap: 20px; } .group[hidden] { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+  .contact { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 16px; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; } .files:empty { display: none; } .files .ui-token { max-width: 100%; }
+  .done { display: grid; gap: 20px; } .done[hidden] { display: none; } .done blockquote { margin: 0; padding: 16px; background: var(--surface-2); border-radius: var(--r-md); white-space: pre-line; overflow-wrap: anywhere; } .done ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  @media (max-width: 640px) { .kinds { grid-template-columns: 1fr; gap: 8px; } .actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Books</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Invoices</a><a class="ui-tab" href="#x">Customers</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Books</span></div>
+<main class="ui-page">
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <div><h1 class="ui-title">Send feedback</h1><p class="lead ui-muted">Goes to the people who make Harrow Books. For a question about your account, <a class="ui-link" href="#support">contact support</a>.</p></div>
+    <div class="ui-alert ui-alert--bad" id="sum" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">One answer is missing</p><p><a class="ui-link" href="#main" id="jump"></a></p></div></div>
+    <fieldset><legend class="ui-label" style="margin-bottom:8px">What is it about?</legend><div class="kinds" id="kinds"></div></fieldset>
+    <div class="group">
+      <div class="ui-field"><label class="ui-label" for="part">Which part of Harrow Books?</label><span class="ui-select"><select id="part"><option>Invoices</option><option>Customers</option><option>Bills and expenses</option><option>Bank feeds</option><option>Reports</option><option>Everything, or not sure</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="main" id="main-l"></label><p class="ui-help" id="main-h"></p><textarea class="ui-textarea" id="main" maxlength="2000" aria-describedby="main-h main-e"></textarea><p class="ui-error" id="main-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="group" data-kind="problem">
+        <fieldset class="ui-choices"><legend>How often does it happen?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="Every time"><span>Every time</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="Sometimes"><span>Sometimes</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="It happened once"><span>It happened once</span></label></fieldset>
+        <div class="ui-field"><span class="ui-label">Picture or file <span class="ui-label__hint">Optional</span></span><label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><b>Add a file</b><span>up to 10 MB each</span><input type="file" id="file" multiple aria-label="Add a picture or file"></label><div class="files" id="files"></div></div>
+      </div>
+      <div class="group" data-kind="idea" hidden>
+        <div class="ui-field"><label class="ui-label" for="today">How do you do it now? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="today" style="min-height:72px"></textarea></div>
+        <fieldset class="ui-choices"><legend>How often would you use it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="use" value="Every day"><span>Every day</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="use" value="Every week"><span>Every week</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="use" value="Now and then"><span>Now and then</span></label></fieldset>
+      </div>
+      <div class="group" data-kind="praise" hidden><label class="ui-choice"><input class="ui-check" type="checkbox" id="quote"><span class="ui-choice__text"><span>You may quote me on the website</span><span class="ui-small ui-muted">We send you the exact words first</span></span></label></div>
+    </div>
+    <div class="contact"><label class="ui-choice"><input class="ui-check" type="checkbox" id="reply" checked><span class="ui-choice__text"><span>Reply to me by email</span><span class="ui-small ui-muted" id="promise"></span></span></label>
+      <div class="ui-field" id="mailbox"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="imogen@pellrowe.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@company.example</span></p></div></div>
+    <div class="ui-row actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div>
+  </form>
+  <section class="done" id="done" hidden><div><h1 class="ui-title" id="done-t" tabindex="-1"></h1><p class="lead ui-muted">Number FB-2093. <span id="copy"></span></p></div><blockquote id="echo"></blockquote><div><h2 class="ui-heading">What happens now</h2><ol id="next"></ol></div><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="back">Back to Invoices</button><button class="ui-btn ui-btn--ghost" type="button" id="again">Send something else</button></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  const KINDS = {
+    problem: { name: 'A problem', sub: 'Something is wrong', q: 'What happened, and what did you expect?', h: 'Tell us what you pressed just before it.', miss: 'Tell us what happened', send: 'Report problem', reply: 'By Wednesday 30 December, with a fix or a way around it', done: 'Your report has arrived', next: ['A person tries to make it happen again.', 'You get a reply by Wednesday 30 December.', 'We write again when it is fixed.'] },
+    idea: { name: 'An idea', sub: 'Something is missing', q: 'What would you like to be able to do?', h: 'Start with the job, not the button: “see who is late before I call”.', miss: 'Tell us what you would like to do', send: 'Send idea', reply: 'When we decide, which can take a few months', done: 'Your idea has arrived', next: ['We read it and put it beside the same idea from others.', 'Every three months we choose what to build.', 'You hear yes or not now, with the reason.'] },
+    praise: { name: 'Praise', sub: 'Something works well', q: 'What works well for you?', h: 'It helps us to leave the good parts alone.', miss: 'Tell us what works well', send: 'Send praise', reply: 'Only if we have a question', done: 'Thank you, we have passed it on', next: ['The team that built it reads your words.', 'We write only if we have a question.'] } };
+  let kind = 'problem'; const names = [];
+  $('kinds').innerHTML = Object.entries(KINDS).map(([k, v]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="${k}"><span class="ui-choice__text"><b>${v.name}</b><span class="ui-small ui-muted">${v.sub}</span></span></label>`).join('');
+  const clear = () => { $('sum').hidden = $('main-e').hidden = true; $('main').removeAttribute('aria-invalid'); };
+  function choose(k) { kind = k; const v = KINDS[k]; clear(); document.querySelector(`[name=kind][value=${k}]`).checked = true; $('main-l').textContent = v.q; $('main-h').textContent = v.h; $('send').textContent = v.send; $('promise').textContent = v.reply; $('jump').textContent = $('main-e').querySelector('span').textContent = v.miss; document.querySelectorAll('[data-kind]').forEach((g) => { g.hidden = g.dataset.kind !== k; }); }
+  $('kinds').addEventListener('change', (e) => choose(e.target.value));
+  $('reply').addEventListener('change', () => { $('mailbox').hidden = !$('reply').checked; });
+  const files = () => { $('files').innerHTML = names.map((n, i) => `<span class="ui-token"><span class="ui-truncate">${ui.escape(n)}</span><button type="button" data-off="${i}" aria-label="Remove ${ui.escape(n)}">${ui.icon('x', 'sm')}</button></span>`).join(''); };
+  document.addEventListener('ui:files', (e) => { names.push(...[...e.detail.files].map((f) => f.name)); files(); });
+  $('files').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { names.splice(+b.dataset.off, 1); files(); $('file').focus(); } });
+  const mailOk = () => !$('reply').checked || /^\S+@\S+\.\S+$/.test($('mail').value.trim());
+  const mailErr = (on) => { $('mail-e').hidden = !on; on ? $('mail').setAttribute('aria-invalid', 'true') : $('mail').removeAttribute('aria-invalid'); };
+  $('mail').addEventListener('blur', () => mailErr(!mailOk())); $('mail').addEventListener('input', () => { if (mailOk()) mailErr(false); });
+  $('main').addEventListener('input', () => { if ($('main').value.trim()) clear(); });
+  function missing(focus) { $('sum').hidden = $('main-e').hidden = false; $('main').setAttribute('aria-invalid', 'true'); if (focus) $('sum').focus(); }
+  function done() { const v = KINDS[kind]; $('form').hidden = true; $('done').hidden = false; $('done-t').textContent = v.done; $('echo').textContent = $('main').value.trim(); const mail = $('reply').checked; $('copy').textContent = mail ? `A copy is on its way to ${$('mail').value.trim()}.` : 'You asked for no reply, so note the number if you want to come back to it.'; $('next').innerHTML = (mail ? v.next : v.next.slice(0, 1)).map((t) => `<li>${t}</li>`).join(''); }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (!$('main').value.trim()) return missing(true); if (!mailOk()) { mailErr(true); $('mail').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); done(); ui.settle($('done')); scrollTo(0, 0); $('done-t').focus(); }, 500); });
+  $('again').addEventListener('click', () => { $('form').reset(); names.length = 0; files(); choose('problem'); $('mailbox').hidden = false; $('form').hidden = false; $('done').hidden = true; document.querySelector('[name=kind]').focus(); });
+  $('back').addEventListener('click', () => ui.toast('Goes back to the page you came from'));
+  document.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (a.id === 'jump') $('main').focus(); if (a.hash === '#support') ui.toast('Opens the support form'); });
+  const s = ui.state; choose(s === 'idea' || s === 'praise' ? s : 'problem');
+  if (s === 'missing') missing();
+  if (s === 'sent') { $('main').value = 'I pressed Send on INV-2044 and the page stayed grey. The customer got the invoice twice. I expected one email and a message that it was sent.'; done(); }
+</script>
+</body>
+</html>

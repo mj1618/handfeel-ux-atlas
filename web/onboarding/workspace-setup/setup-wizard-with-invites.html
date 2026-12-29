@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup wizard with team invites</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wiz { max-width: 640px; margin-inline: auto; width: 100%; padding: var(--sp-8) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .brand b { color: var(--text); font-size: var(--fs-16); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: 0; } .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .acts .ui-btn--ghost { margin-inline-start: auto; }
+.inv { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 132px var(--h-lg); gap: var(--sp-2); align-items: start; } .inv .ui-error { grid-column: 1 / -1; }
+.inv .ui-btn--icon { width: var(--h-lg); height: var(--h-lg); }
+.sum { margin: 0; } .sum .ui-icon { vertical-align: -3px; } .sum dd { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .inv li { grid-template-columns: minmax(0, 1fr) var(--h-lg); } .inv li .ui-select { grid-column: 1; grid-row: 2; } .inv .ui-error { grid-row: 3; } .wiz { padding-top: var(--sp-5); gap: var(--sp-6); } .acts .ui-btn--primary { flex: 1 1 100%; order: -1; } }
+</style>
+</head>
+<body>
+<main class="wiz">
+  <div class="brand"><b>Daybook</b><span class="ui-truncate">priya@marlowe.example</span></div>
+  <ol class="ui-steps" id="steps" aria-label="Setup"></ol>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate></form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+const STEPS = ['Name', 'Company', 'People', 'Done'], ROLES = ['Admin', 'Member', 'Read only'];
+let at, top_, d;
+const wsAddr = () => { const s = slug(d.name); return s + (free(s) ? '' : '-au') + HOST; };
+const blank = () => ({ name: '', abn: '', street: '', suburb: '', state: 'VIC', post: '', skip: {}, people: [{ e: '', r: 'Member' }, { e: '', r: 'Member' }, { e: '', r: 'Member' }] });
+const F = (id, label, v, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}</label>${o.opts ? `<span class="ui-select"><select id="${id}">${o.opts.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select></span>` : `<input class="ui-input" id="${id}" value="${esc(v)}" ${o.attr || ''}>`}${o.help ? `<p class="ui-help" id="${id}-h">${o.help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden></p></div>`;
+const row = (p, i) => `<li><input class="ui-input" type="email" id="p${i}" value="${esc(p.e)}" aria-label="Email ${i + 1}" placeholder="${i ? '' : 'name@company.com'}" autocomplete="off"><span class="ui-select"><select id="r${i}" aria-label="Role of person ${i + 1}">${ROLES.map((r) => `<option${r === p.r ? ' selected' : ''}>${r}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${i}" aria-label="Remove line ${i + 1}"><i data-ui-icon="x sm"></i></button><p class="ui-error" id="p${i}-e" hidden></p></li>`;
+const goodMail = (v) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v);
+const VIEW = [
+  () => `<header><h1 tabindex="-1">Name your workspace</h1><p class="lead">Use the name your team uses. It shows at the top of every page.</p></header>${F('name', 'Company or team name', d.name, { attr: 'autocomplete="organization" maxlength="80"', help: `<span id="url"></span>` })}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Create workspace</button></div>`,
+  () => `<header><h1 tabindex="-1">Company details</h1><p class="lead">Printed on your invoices. You need them before you send the first one.</p></header>${F('abn', 'ABN', d.abn, { attr: 'inputmode="numeric"', help: '11 digits' })}<div class="ui-fields">${F('street', 'Street', d.street, { attr: 'autocomplete="address-line1"' })}${F('suburb', 'Suburb or town', d.suburb)}${F('state', 'State', d.state, { opts: ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'], cls: 'is-half is-keep' })}${F('post', 'Postcode', d.post, { attr: 'inputmode="numeric" maxlength="4"', cls: 'is-half is-keep' })}</div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Save and go on</button><button class="ui-btn ui-btn--lg" type="button" data-back>Back</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-skip>Skip for now</button></div>`,
+  () => `<header><h1 tabindex="-1">Invite your team</h1><p class="lead">They get an email with a link to join ${esc(d.name)}.</p></header><div class="ui-stack ui-stack--sm"><ul class="inv" id="inv" aria-label="People to invite">${d.people.map(row).join('')}</ul><div class="ui-spread"><button class="ui-btn ui-btn--ghost" type="button" id="more"><i data-ui-icon="plus sm"></i>Add a line</button><button class="ui-btn ui-btn--ghost" type="button" data-ui-copy="https://${wsAddr()}/join/4Q7M"><i data-ui-icon="link sm"></i>Copy an invitation link</button></div><p class="ui-help">You can paste a whole list of addresses into one line.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--lg" type="button" data-back>Back</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-skip>Skip for now</button></div>`,
+  () => { const p = d.people.filter((x) => x.e); return `<header><h1 tabindex="-1">${esc(d.name)} is ready</h1><p class="lead">${d.skip[1] || d.skip[2] ? 'What you skipped is also in Settings.' : 'Everything is set up.'}</p></header><dl class="ui-dl ui-dl--rows sum"><div><dt>Address</dt><dd>${wsAddr()}</dd></div><div><dt>Company details</dt><dd>${d.skip[1] ? 'Not filled in yet' : `ABN ${esc(d.abn)}<br>${d.street || d.suburb ? `${esc([d.street, d.suburb].filter(Boolean).join(', '))} ${d.state} ${esc(d.post)}` : 'No address yet'}`}</dd><button class="ui-btn ui-btn--sm" type="button" data-to="1">${d.skip[1] ? 'Add details' : 'Edit'}</button></div><div><dt>People</dt><dd>${d.skip[2] ? 'Only you' : `You, and ${p.length} invited:<br>${p.map((x) => esc(x.e)).join('<br>')}`}</dd>${d.skip[2] ? '<button class="ui-btn ui-btn--sm" type="button" data-to="2">Invite people</button>' : ''}</div></dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="open">Open workspace</button></div>`; },
+];
+function err(id, t) { const e = el(id + '-e'), i = el(id); e.hidden = !t; e.innerHTML = t ? errText(t) : ''; if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id + '-e'); } else i.removeAttribute('aria-invalid'); return !t; }
+function steps() { el('steps').innerHTML = STEPS.map((s, i) => `<li${i === at ? ' aria-current="step"' : i < top_ && !d.skip[i] ? ' class="is-done"' : ''}>${i < top_ && i !== at && i > 0 && top_ < 3 ? `<a href="#${i}" data-to="${i}">${s}</a>` : s}</li>`).join(''); }
+function show(i, focus = true) { at = i; top_ = Math.max(top_, i); el('form').innerHTML = VIEW[i](); steps(); if (i === 0) url(); if (i === 2) sendText(); if (focus) { const f = i === 0 ? el('name') : i === 1 ? el('abn') : i === 2 ? el('p0') : $('h1'); f.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('.acts')); ui.say(`Step ${i + 1} of 4, ${STEPS[i]}`); } }
+const url = () => { const s = slug(el('name').value); el('url').textContent = s ? `Your address will be ${s}${free(s) ? '' : '-au'}${HOST}` : 'The web address is made from the name.'; };
+const sendText = () => { const n = d.people.filter((p) => p.e.trim()).length; el('send').textContent = n > 1 ? `Send ${n} invitations` : n ? 'Send 1 invitation' : 'Send invitations'; };
+const keep = () => { if (at === 1) for (const k of ['abn', 'street', 'suburb', 'state', 'post']) d[k] = el(k).value.trim(); };
+const testAbn = () => { const n = el('abn').value.replace(/\D/g, '').length; return err('abn', !n ? 'Enter the ABN, or skip this step.' : n !== 11 ? `An ABN has 11 digits. This one has ${n}.` : ''); };
+function people(strict) {
+  const seen = new Set(['priya@marlowe.example']); let first = null;
+  d.people.forEach((p, i) => { const v = p.e.trim().toLowerCase(), t = !v ? '' : !goodMail(v) ? 'Not a whole address. Write it like name@company.com' : v === 'priya@marlowe.example' ? 'That is you. You are already in.' : seen.has(v) ? 'This person is already in the list.' : ''; seen.add(v); if (!err('p' + i, t) && !first) first = el('p' + i); });
+  if (!first && strict && !d.people.some((p) => p.e.trim())) { err('p0', 'Enter at least one address, or skip this step.'); first = el('p0'); } return first;
+}
+const form = el('form');
+form.addEventListener('input', (e) => { const id = e.target.id; if (id === 'name') { url(); if (e.target.value.trim()) err('name', ''); } if (/^p\d+$/.test(id)) { d.people[+id.slice(1)].e = e.target.value; err(id, ''); sendText(); } if (id === 'abn' && e.target.getAttribute('aria-invalid')) testAbn(); if (id === 'post') err('post', ''); });
+form.addEventListener('change', (e) => { const id = e.target.id; if (/^r\d+$/.test(id)) d.people[+id.slice(1)].r = e.target.value; if (/^p\d+$/.test(id) && e.target.value) people(false); if (id === 'abn' && e.target.value) { const x = e.target.value.replace(/\D/g, ''); if (testAbn()) ui.write(e.target, x.replace(/(\d\d)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')); } });
+form.addEventListener('paste', (e) => { if (!/^p\d+$/.test(e.target.id)) return; const l = (e.clipboardData.getData('text').match(/[^\s,;<>]+@[^\s,;<>]+/g) || []); if (l.length < 2) return; e.preventDefault(); const i = +e.target.id.slice(1), r = d.people[i].r, rest = d.people.filter((p, j) => j !== i && p.e); d.people = [...rest, ...l.map((x) => ({ e: x, r }))]; el('inv').innerHTML = d.people.map(row).join(''); people(false); sendText(); el('p' + (d.people.length - 1)).focus(); ui.say(`${l.length} addresses added`); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const b = $('.acts .ui-btn--primary'); if (b.getAttribute('aria-busy')) return;
+  if (at === 0) { const v = el('name').value.trim(); if (!v) { err('name', 'Give it a name your team will recognise.'); el('name').focus(); return; } d.name = v; b.setAttribute('aria-busy', 'true'); setTimeout(() => show(1), 700); return; }
+  if (at === 1) { keep(); const ok = testAbn(), p = err('post', d.post && !/^\d{4}$/.test(d.post) ? 'A postcode has 4 digits.' : ''); if (!ok || !p) { (ok ? el('post') : el('abn')).focus(); return; } d.skip[1] = false; show(d.back ? 3 : 2); return; }
+  if (at === 2) { const f = people(true); if (f) { f.focus(); return; } d.skip[2] = false; d.people = d.people.filter((p) => p.e.trim()); b.setAttribute('aria-busy', 'true'); setTimeout(() => show(3), 700); }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return;
+  if ('skip' in b.dataset) { keep(); d.skip[at] = true; show(d.back ? 3 : at + 1); }
+  if ('back' in b.dataset) { keep(); if (at === 1) { d.back ? show(3) : (show(0), $('.acts .ui-btn--primary').textContent = 'Save name'); } else show(d.back ? 3 : at - 1); }
+  if (b.dataset.to) { e.preventDefault(); if (at === 3) d.back = true; keep(); show(+b.dataset.to); if (d.back) $$('[data-back]').forEach((x) => { x.textContent = 'Cancel'; }); if (d.back) $$('[data-skip]').forEach((x) => { x.hidden = true; }); if (+b.dataset.to === 2 && !d.people.length) { d.people = blank().people; show(2); } }
+  if (b.id === 'more') { d.people.push({ e: '', r: 'Member' }); el('inv').insertAdjacentHTML('beforeend', row(d.people.at(-1), d.people.length - 1)); el('p' + (d.people.length - 1)).focus(); }
+  if (b.dataset.off) { const i = +b.dataset.off; d.people.splice(i, 1); if (!d.people.length) d.people.push({ e: '', r: 'Member' }); el('inv').innerHTML = d.people.map(row).join(''); people(false); sendText(); el('p' + Math.min(i, d.people.length - 1)).focus(); }
+  if (b.id === 'open') ui.toast('This would open your new workspace');
+});
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; d = blank(); top_ = 0; const full = () => { d.name = 'Marlowe Office Supplies'; }, co = () => Object.assign(d, { abn: '98 000 417 206', street: '120 Wharf Road', suburb: 'Port Melbourne', post: '3207' }), ppl = () => { d.people = [{ e: 'tom@marlowe.example', r: 'Admin' }, { e: 'mei@marlowe.example', r: 'Member' }, { e: '', r: 'Member' }]; };
+  if (s === 'default' && !hf.preview) { show(0, false); return; } full();
+  if (s === 'default') { co(); ppl(); show(2, false); } if (s === 'company') show(1, false); if (s === 'people') { co(); show(2, false); }
+  if (s === 'wrong-address') { co(); ppl(); d.people[1].e = 'mei@marlowe'; d.people[2].e = 'tom@marlowe.example'; show(2, false); people(false); }
+  if (s === 'done') { co(); ppl(); d.people.pop(); show(3, false); } if (s === 'done-with-gaps') { d.skip = { 1: true, 2: true }; d.people = []; show(3, false); }
+}));
+</script>
+</body>
+</html>

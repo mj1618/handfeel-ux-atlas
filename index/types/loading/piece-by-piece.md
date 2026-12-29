@@ -80,6 +80,8 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md): See why a page did not open, and carry on.
+- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
+- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ui-library/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
 
 ## Tested by agents, not by people
 

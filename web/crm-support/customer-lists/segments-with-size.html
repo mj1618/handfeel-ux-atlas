@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer segments with size and use</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .top { position: relative; } .top > .ui-bulk { position: absolute; inset: 0 0 auto; z-index: 2; height: 36px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } .top > .ui-bulk { position: sticky; top: 0; height: 48px; margin-bottom: 8px; } }
+  /* this option */
+  tr[data-row] { cursor: pointer; } td .ui-two--wrap { padding: 2px 0; }
+  .n { display: grid; gap: 4px; justify-items: end; } .n progress { width: 72px; }
+  .seg { display: grid; grid-auto-rows: max-content; gap: var(--sp-6); } .seg section { display: grid; gap: var(--sp-2); min-width: 0; }
+  .seg__n { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; } .seg__n b { font: var(--fw-strong) var(--fs-32)/36px var(--font-display); font-variant-numeric: tabular-nums; }
+  .rules { display: grid; gap: 6px; } .rules li { padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+  #seg { width: min(480px, 100vw); }
+  @media (max-width: 640px) { .ui-table tbody tr { position: relative; padding-inline-end: 48px !important; } .ui-table td.is-menu { position: absolute; inset: 8px 0 auto auto; } .n progress { display: none; } [data-m="meta"] .ui-two { display: grid !important; } td[data-m="meta-end"]:not(:empty)::after { content: " in 30 days"; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#">Companies</a><a class="ui-tab" href="#">Leads</a><a class="ui-tab" href="#" aria-current="page">Segments</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search everything" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Segments</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Main menu"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Companies</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="phone"></i><span>Leads</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="pie"></i><span>Segments</span></a></li></ul></nav></div></dialog>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Segments</h1></div><div class="ui-pagehead__actions"><a class="ui-btn ui-btn--primary" href="#"><i data-ui-icon="plus"></i>New segment</a></div><p class="ui-pagehead__lead">Groups of customers that fill and empty by themselves. You have 240 customers.</p></header>
+  <div id="note"></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow ui-table--roomy" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Segment<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Customers<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Last 30 days<i data-ui-icon="arrow-down"></i></button></th><th>Used by</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div id="none"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover><div class="ui-menu__label" id="m-t"></div><button class="ui-menu__item" data-do="mail"><i data-ui-icon="mail"></i><span>Email this segment</span></button><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit rules</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Make a copy</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="seg" aria-labelledby="seg-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="seg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body seg" id="seg-x"></div><div class="ui-dialog__foot"><button class="ui-btn" data-do="edit">Edit rules</button><button class="ui-btn ui-btn--primary" data-do="mail" id="seg-mail">Email this segment</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="del" aria-labelledby="del-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2></div><div class="ui-dialog__body ui-stack" id="del-x"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" id="del-go">Delete and stop these</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n, square) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}${square ? ' ui-avatar--square' : ''}" aria-hidden="true">${h(ini(n))}</span>`;
+  const unpick = () => { const a = $('#th [data-ui-all]'); a.checked = false; a.dispatchEvent(new Event('change', { bubbles: true })); };
+  const REPS = ['Priya Raghunathan', 'Malik Osei', 'Tess Holloway'];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* Harbour Office sells desks and chairs to firms, schools and clinics. 240 customers, the same in every option. */
+  const FIRST = 'Elspeth Nadia Callum Priyanka Ruth Bao Imani Declan Yusra Tess Marcus Anh Freya Owen Salma Pietro Greta Kofi Lucia Rafe Hana Bridget Emil Noor Theo Asha Colm Vera Idris Maeve'.split(' '), LAST = 'Moray Ferrante Doyle Nair Ashdown Tran Osman Byrne Karim Reeve Lindgren Pryce Aziz Conti Weiss Mensah Marin Tolland Sato Quill Brandt Haddow Vance'.split(' ');
+  const PLACE = ['Melbourne', 'Geelong', 'Ballarat', 'Sydney', 'Hobart', 'Melbourne', 'Bendigo'], TAGS = ['Office', 'School', 'Office', 'Clinic', 'Trade', 'Office'];
+  const FIRM = { Office: ['Architects', 'Accountants', 'Studio', 'Legal'], School: ['Primary School', 'College', 'Kindergarten'], Clinic: ['Dental', 'Physio', 'Medical Centre'], Trade: ['Fitouts', 'Joinery', 'Interiors'] };
+  const CUST = Array.from({ length: 240 }, (_, i) => { const r = (k) => { let x = Math.imul(i * 31 + k * 7919 + 5, 2654435761); x = Math.imul(x ^ (x >>> 15), 2246822507); x ^= x >>> 13; return (x >>> 0) / 2 ** 32; }, first = FIRST[i % 30], last = LAST[(i * 7 + Math.floor(i / 23)) % 23], tag = TAGS[Math.floor(r(1) * 6)], firm = ['Calder', 'Bellbird', 'Northgate', 'Harlow', 'Juniper', 'Wattle Grove', 'Fenwick', 'Tidewater', 'Millbrook', 'Rosella', 'Summit'][Math.floor(r(2) * 11)] + ' ' + FIRM[tag][Math.floor(r(3) * FIRM[tag].length)];
+    const since = Math.floor(12 + r(4) * r(4) * 1900), orders = i % 29 === 7 ? 0 : 1 + Math.floor(r(5) ** 3 * 26), last_ = orders ? Math.min(since, Math.floor(r(6) ** 1.5 * 520)) : null;
+    return { id: i, name: first + ' ' + last, firm: i % 6 === 5 ? '' : firm, city: PLACE[Math.floor(r(7) * 7)], mail: (first + '.' + last).toLowerCase() + '@' + (i % 6 === 5 ? 'post' : firm.toLowerCase().replace(/[^a-z]/g, '')) + '.example', phone: '0491 570 ' + (110 + (i * 13) % 50), orders, spent: Math.round(orders * (180 + r(8) ** 2 * 2600) * 20) / 20, last: last_, since, tag, ok: r(9) > .24 }; });
+  Object.assign(CUST[0], { name: 'Marta Achterberg', firm: 'Lindqvist Dental Group', mail: 'marta@lindqvistdental.example', city: 'Melbourne', orders: 23, spent: 12640, last: 0, since: 2110, tag: 'Clinic', ok: true });
+  Object.assign(CUST[1], { name: 'Maximiliana Featherstonehaugh-Papadopoulos', firm: 'City of Merri Libraries, Building and Property Services', mail: 'maximiliana@merri.example', city: 'Melbourne', orders: 9, spent: 31400, last: 1, since: 960, tag: 'Office', ok: true });
+
+  /* ---- this option ---- */
+  /* name, rules in words, test, change in 30 days, used by [kind, name, state] */
+  const SEGS = [
+    ['Not ordered for 6 months', ['Last order more than 180 days ago'], (c) => c.last > 180, 7, [['Campaign', 'We miss you', 'Goes out every month'], ['Discount', 'BACK10', 'On']]],
+    ['Big spenders', ['Spent more than $10,000.00 in total'], (c) => c.spent > 10000, 3, [['Campaign', 'Spring showroom evening', 'Planned for 12 Jan'], ['Discount', 'VIP free delivery', 'On']]],
+    ['Schools', ['Tag is School'], (c) => c.tag === 'School', 2, [['Campaign', 'Back to school', 'Planned for 18 Jan']]],
+    ['New customers', ['Customer for less than 90 days'], (c) => c.since < 90, -4, [['Automation', 'Welcome, three emails', 'On']]],
+    ['Ordered once', ['Exactly 1 order', 'Last order more than 30 days ago'], (c) => c.orders === 1 && c.last > 30, 5, [['Automation', 'How is your chair?', 'On']]],
+    ['Clinics in Melbourne, for the opening of the new waiting room showroom', ['Tag is Clinic', 'City is Melbourne'], (c) => c.tag === 'Clinic' && c.city === 'Melbourne', 0, []],
+    ['Spent over $100,000', ['Spent more than $100,000.00 in total'], (c) => c.spent > 1e5, 0, []]
+  ].map(([name, rules, test, delta, used], i) => ({ id: 's' + i, name, rules, delta, used, who: CUST.filter(test) }));
+  const BROKEN = { id: 'sx', name: 'Summer sale buyers', rules: ['Tag is Summer sale'], delta: 0, used: [['Discount', 'SUMMER15', 'On, but nobody gets it']], who: [], broken: true };
+  let L, at;
+  const pct = (n) => (n && n < 2.4 ? 'under 1' : Math.round(n / 2.4)) + '%';
+  const change = (n) => (n ? `${n > 0 ? '+' : '−'}${Math.abs(n)}` : '<span class="ui-muted">No change</span>');
+  const usedText = (s) => (s.used.length ? `<span class="ui-two ui-two--wrap"><span>${h(s.used[0][1])}</span><small>${s.used[0][0]}${s.used.length > 1 ? `, and ${s.used.length - 1} more` : ''}</small></span>` : '<span class="ui-muted">Not used</span>');
+  function draw() {
+    $('#tb').innerHTML = L.map((s) => `<tr data-row="${s.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span><button class="rowlink" data-open="${s.id}">${h(s.name)}</button></span><small>${s.rules.join(', and ')}</small></span></td><td class="is-num" data-m="end" data-value="${s.who.length}">${s.broken ? '<span class="ui-badge ui-badge--bad">Cannot count</span>' : `<span class="n"><span><b>${s.who.length}</b> <span class="ui-muted">${pct(s.who.length)}</span></span><progress class="ui-progress" max="240" value="${s.who.length}" aria-hidden="true"></progress></span>`}</td><td class="is-num" data-m="meta-end" data-value="${s.delta}">${s.broken ? '' : change(s.delta)}</td><td data-m="meta">${usedText(s)}</td><td class="is-num is-menu" data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m" data-ui-align="end" data-more="${s.id}" aria-label="Actions for ${h(s.name)}">${icon('more')}</button></td></tr>`).join('');
+    $('#wrap').hidden = !L.length; const b = L.some((s) => s.broken);
+    $('#note').innerHTML = b ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">“Summer sale buyers” cannot be counted</p><p>Its tag “Summer sale” was deleted on 14 December, so the discount SUMMER15 reaches nobody.</p></div><button class="ui-btn ui-btn--sm" data-open="sx">Look at it</button></div>` : '';
+    $('#none').innerHTML = L.length ? '' : `<div class="ui-empty"><i data-ui-art="people"></i><h3>No segments yet</h3><p>Start with one that most shops need. You can change it later.</p><div class="ui-empty__actions">${[0, 1, 3].map((i) => `<button class="ui-btn" data-start="${i}">${SEGS[i].name}</button>`).join('')}</div></div>`;
+  }
+  function open(id, by) { const s = at = L.find((x) => x.id === id); $('#seg-t').textContent = s.name; $('#seg-mail').disabled = !s.who.length; const yes = s.who.filter((c) => c.ok).length;
+    const now = s.who.length, line = Array.from({ length: 13 }, (_, i) => Math.max(0, Math.round(now - s.delta * (12 - i) / 4.3 + ((i * 5) % 3 - 1) * (i === 12 || !s.delta ? 0 : 1))));
+    $('#seg-x').innerHTML = (s.broken ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The tag “Summer sale” does not exist any more</p><p>Choose another tag, or delete the segment.</p></div></div>` : `<section><div class="seg__n"><b>${now}</b><span class="ui-muted">${now === 1 ? 'customer' : 'customers'}, ${pct(now)} of all${s.delta ? `. ${s.delta > 0 ? s.delta + ' more' : -s.delta + ' fewer'} than 30 days ago` : ''}</span></div>${now ? `<p class="ui-small ui-muted">${yes} of them may be emailed.</p>` : '<p class="ui-small ui-muted">Nobody fits today. People come in by themselves when they do.</p>'}</section>${now ? '<figure class="ui-chart" id="chart"><figcaption>Customers in it, last 12 weeks</figcaption></figure>' : ''}`)
+      + `<section><h3>Who is in it</h3><ul class="rules">${s.rules.map((r) => `<li>${r}</li>`).join('')}</ul></section><section><h3>What uses it</h3>${s.used.length ? `<ul class="ui-list ui-list--flush">${s.used.map(([k, n, w]) => `<li><div class="ui-list__row"><span class="ui-two ui-list__main"><span>${h(n)}</span><small>${k}. ${w}</small></span></div></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing. You can change or delete it freely.</p>'}</section>`
+      + (now ? `<section><h3>Came in last</h3><ul class="ui-list ui-list--flush">${s.who.slice(0, 5).map((c) => `<li><div class="ui-list__row">${face(c.name)}<span class="ui-two ui-list__main"><span>${h(c.name)}</span><small>${c.firm ? h(c.firm) : 'Private customer'}</small></span><span class="ui-list__end ui-num">${money(c.spent)}</span></div></li>`).join('')}</ul></section>` : '');
+    ui.open('seg', by); if (now) ui.chart($('#chart'), { type: 'line', height: 150, zero: false, labels: line.map((_, i) => ui.date.text(back((12 - i) * 7), false)), series: [{ name: 'Customers', values: line }] }); }
+  const remove = () => { const s = at, i = L.indexOf(s); L.splice(i, 1); draw(); toast(`${s.name} was deleted`, { action: 'Undo', ms: 10000, onAction() { L.splice(i, 0, s); draw(); } }); ($(`[data-more="${L[Math.min(i, L.length - 1)]?.id}"]`) ?? $('h1')).focus?.(); };
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-more]'))) { at = L.find((s) => s.id === x.dataset.more); $('#m-t').textContent = at.name; $('#m [data-do=mail]').disabled = !at.who.length; return; }
+    if ((x = on('[data-do]'))) { const d = x.dataset.do; if (d === 'edit') { ui.hide($('#m')); toast('Opens the rules of “' + at.name + '”', { kind: 'info' }); } if (d === 'mail') toast(`New email to ${at.who.filter((c) => c.ok).length} customers in “${at.name}”`, { kind: 'info' });
+      if (d === 'copy') { L.splice(L.indexOf(at) + 1, 0, { ...at, id: at.id + 'c' + L.length, name: at.name + ', copy', used: [], delta: 0 }); draw(); toast('Copy made. Nothing uses it yet.', { kind: 'good' }); }
+      if (d === 'del') { ui.hide($('#m')); if (!at.used.length) return remove(); $('#del-t').textContent = `Delete “${at.name}”?`; $('#del-x').innerHTML = `<p>${at.used.length === 1 ? 'One thing uses' : at.used.length + ' things use'} this segment. Without it, ${at.used.length === 1 ? 'it reaches' : 'they reach'} nobody.</p><ul class="ui-list ui-list--flush">${at.used.map(([k, n, w]) => `<li><div class="ui-list__row"><span class="ui-two"><span>${h(n)}</span><small>${k}. ${w}</small></span></div></li>`).join('')}</ul>`; ui.open('del', $(`[data-more="${at.id}"]`)); } return; }
+    if (on('#del-go')) { ui.close('del'); setTimeout(remove, 40); }
+    if ((x = on('[data-start]'))) { L.push({ ...SEGS[+x.dataset.start], used: [], delta: 0 }); draw(); $('[data-open]').focus(); }
+    if ((x = on('[data-row], [data-open]')) && !on('.is-menu')) open(x.dataset.row ?? x.dataset.open, on('[data-open]') ?? x.querySelector('[data-open]')); });
+  document.addEventListener('ui:state', () => { for (const d of ['seg', 'del']) if ($('#' + d).open) ui.close(d); L = ui.state === 'empty' ? [] : ui.state === 'rule-broken' ? [BROKEN, ...SEGS] : [...SEGS]; draw(); if (ui.state === 'segment-open') open('s0', $('[data-open=s0]')); if (ui.state === 'delete-in-use') { at = L[0]; setTimeout(() => $('#m [data-do=del]').click(), 40); }
+    if (ui.state === 'counting') $$('#tb tr').forEach((r) => { r.cells[1].innerHTML = '<span class="ui-skel" style="width:48px"></span>'; r.cells[2].innerHTML = '<span class="ui-skel" style="width:48px"></span>'; }); });
+  L = [...SEGS]; draw();
+}
+</script>
+</body>
+</html>

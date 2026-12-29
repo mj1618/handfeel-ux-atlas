@@ -96,6 +96,8 @@ The player goes edge to edge and stays at the top while the page scrolls under i
 - [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [Theatre mode page](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md): The video fills the whole width on a dark ground. Everything else is below it.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- Alternative to [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
 
 ## Tested by agents, not by people
 

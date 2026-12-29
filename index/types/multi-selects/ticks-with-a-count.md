@@ -98,7 +98,7 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 48 px and 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - Alternative to [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
 - Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
-- Alternative to [Picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md) in Dialogs: Search a long list, tick what you want and add it all at once.
+- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
 
 ## Tested by agents, not by people
 

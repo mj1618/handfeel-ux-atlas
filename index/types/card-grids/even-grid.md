@@ -3,7 +3,7 @@
 
 Cards of one size, with picture, name and facts always in the same place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, projects, templates, courses and people that are chosen by sight
@@ -83,7 +83,6 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 - watch: One item per screen or a plain list; no grid. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - car: A short list with large rows, because a grid takes too long to look over. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
 - Equivalent to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- Equivalent to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
 
 ## Also consider
 
@@ -93,6 +92,7 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - Alternative to [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
+- Alternative to [Article card](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
 
 ## Tested by agents, not by people
 

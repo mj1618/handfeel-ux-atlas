@@ -2,8 +2,8 @@
  "id": "editable-grids",
  "name": "Editable tables",
  "section": "tables",
- "job": "Change many values right in the table, and know that they are saved.",
- "summary": "Edit by cell, row, column or like a spreadsheet, with review, pasted lists matched by SKU, and filling.",
+ "job": "Change or add many values right in the table, and know that they are saved.",
+ "summary": "Edit by cell, row, column or like a spreadsheet, add rows by typing, review changes, paste lists by SKU, fill.",
  "usefulness": 72,
  "aka": [
   "inline editing table",
@@ -16,7 +16,12 @@
   "editable table",
   "paste by SKU",
   "match on paste",
-  "bulk price update"
+  "bulk price update",
+  "add row",
+  "new row",
+  "insert row",
+  "inline add",
+  "quick add"
  ],
  "tags": [
   "inline edit",
@@ -31,6 +36,11 @@
    "if": "People mostly read the table and correct a value now and then",
    "use": "cell-by-cell",
    "because": "It costs no room and no mode. Click, type, Enter. Build this first."
+  },
+  {
+   "if": "New records are typed in one after the other, each with a few short fields",
+   "use": "quick-add-row",
+   "because": "The empty row is always there and Enter opens the next, so there is no form to open and close. It goes together with inline cell editing."
   },
   {
    "if": "One value per row has to be typed for a whole list: a count, a price, a mark, hours",
@@ -85,6 +95,14 @@
     "Nothing: click a value",
     "Good: boxes per row",
     "Medium: focus, errors, undo"
+   ],
+   "quick-add-row": [
+    "Many new rows in a go",
+    "Enter or Add",
+    "A row with faults stays open",
+    "Nothing: type in the last row",
+    "Good: a small form",
+    "Medium: checks, order, paste"
    ],
    "one-column-open": [
     "One value in every row",
@@ -149,7 +167,7 @@
   "Row numbers, row height, column widths people can drag",
   "Edit opens on one click or on a double click (one click for occasional users, double where clicking opens the record)",
   "Enter goes down or stays: down is what spreadsheets do",
-  "An empty row at the end for adding, or an Add button above",
+  "Where adding is rare: an Add button above the table that opens the empty row, instead of showing it all the time",
   "Colour of a changed cell, and whether the old value is struck through beside it",
   "Accepting sums in number fields: +5%, -2, 12+6"
  ],
@@ -166,7 +184,8 @@
   "Two people edit the same cell and the last one wins silently",
   "Arrow keys move between cells while somebody is correcting a word inside one",
   "A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell",
-  "A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted"
+  "A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted",
+  "A new row jumps to its sorted or filtered place the moment it is added and is gone from view. Leave it where it was typed until the next sort"
  ],
  "usedIn": [
   "stock-control",
@@ -345,6 +364,30 @@
    "howUsed": "A file changes prices and stock of products found by ID or SKU. A test lists what each row will do before anything is saved, and skipped rows are named with the reason.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Add and remove rows",
+   "url": "https://docs.devexpress.com/WPF/6123/controls-and-libraries/data-grid/data-editing-and-validation/add-and-remove-rows",
+   "publisher": "DevExpress",
+   "howUsed": "An empty row at the top or the bottom where people type a new record; values are checked before it is added",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Add new row",
+   "url": "https://www.telerik.com/products/wpf/documentation/controls/radgridview/features/gridview-new-row",
+   "publisher": "Telerik",
+   "howUsed": "A new row that is always shown above or below the items, or not at all",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Add or move columns and cells",
+   "url": "https://support.google.com/docs/answer/54813?hl=en",
+   "publisher": "Google",
+   "howUsed": "A row is inserted above or below another from its menu, several at once when several are marked",
+   "accessed": "2026-12-29",
+   "verified": true
   }
  ],
  "variants": [
@@ -480,15 +523,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "table-cells/empty-cells",
+     "as": "alternative"
+    },
+    {
+     "ref": "editable-grids/quick-add-row",
+     "as": "alternative"
+    },
+    {
      "ref": "pipelines/table-by-stage",
-     "as": "alternative"
-    },
-    {
-     "ref": "editable-grids/change-now-apply-later",
-     "as": "alternative"
-    },
-    {
-     "ref": "pay-runs/pay-run-table",
      "as": "alternative"
     }
    ],
@@ -499,6 +542,133 @@
     706
    ],
    "previewPhone": "web/tables/editable-grids/previews/cell-by-cell-phone.jpg"
+  },
+  {
+   "id": "quick-add-row",
+   "name": "Quick add row",
+   "usefulness": 67,
+   "idea": "An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.",
+   "bestFor": "Typing in many short records in one sitting: products, contacts, tasks, stock, price list lines",
+   "avoidWhen": "A new record needs more than about seven fields, long text or files (open a form), or the rows make up one document with a total, such as an invoice (line items)",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to open or close between two records",
+     "What was added stands right above, so repeats and gaps are seen",
+     "Rows can be put in at the right place, not only at the end",
+     "Rows copied from a spreadsheet go in at once"
+    ],
+    "costs": [
+     "Only fields that are columns can be filled",
+     "The row takes room even when nobody is adding",
+     "The plus between rows shows only when pointed at",
+     "In a sorted table people have to be told where the new row will go"
+    ]
+   },
+   "seenIn": [
+    "DevExpress grid new item row",
+    "Telerik RadGridView"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title on the left. On the right “Added. 13 products” and Undo",
+     "Ordinary table: product, SKU, supplier, cost, price, in stock",
+     "Last row, light grey with open fields: placeholders say what goes in (“Add a product”, “Automatic”, 0.00), and Add at the end",
+     "Between two rows, only when pointed at: a round plus at the left end of the line, and the line lights up across the table",
+     "Under the table one line of help"
+    ],
+    "flow": [
+     "Click the last row and type a name. Tab goes to the next field",
+     "Enter, in any field, adds the row. It appears above, tinted green for two seconds, and the cursor is back in the empty name field",
+     "Point at a row and press the plus on its lower line: an empty row opens there. Enter adds it and opens the next one under it. Esc or Enter in an empty row closes it",
+     "Click an added row to correct it: it turns into the same fields. Enter saves, Esc puts the old values back",
+     "Paste rows from a spreadsheet: each line becomes a row"
+    ],
+    "behaviour": [
+     "The empty row stays at the lower edge of the window when the table is longer",
+     "Name and price are needed. Cost may stay empty and shows a dash; an empty stock counts as 0; an empty SKU is made from the name",
+     "The supplier of the last row is kept for the next one, because people enter products supplier by supplier. Only repeat what truly repeats",
+     "Enter in a completely empty row adds nothing",
+     "A row with a fault is not added. The first wrong field gets the focus, the reason stands beside it, everything typed stays",
+     "Checked when the row is added, not while typing. The mark goes away as soon as the field is changed",
+     "What is half typed stays when somebody clicks elsewhere, opens a plus or presses Undo. It is never added by itself",
+     "Esc empties the row; a message offers Undo for six seconds",
+     "When rows are pasted, good lines are added at once. Lines with a fault come into the empty row one after the other with the reason, and the line above says “2 to check”",
+     "Undo takes the last row or the last paste back",
+     "A new row stays where it was typed, also in a sorted or filtered table, until the next sort",
+     "Opening another row while one is being changed saves the first, or stays there when it has a fault"
+    ],
+    "states": [
+     "Ready: the empty row",
+     "Row between two others",
+     "Not added: “MUG-SGE is already used by Stoneware mug, Sage.”",
+     "Changing an added row",
+     "Empty table: “No products yet. Type the first one below, or paste rows from a spreadsheet.”",
+     "No permission to add: no empty row and no plus",
+     "Saving fails: the row stays with a mark and Try again"
+    ],
+    "keyboard": [
+     "Tab, Shift + Tab: from field to field, the last one is Add",
+     "Enter: add and start the next. Esc: empty or close the row",
+     "On a row: Enter changes it, + opens an empty row below it, Up and Down go from row to row, Down from the last one goes to the empty row",
+     "Ctrl or Cmd + Z: take the last row back, when the field has not been changed"
+    ],
+    "phone": "Rows become a two-line list. The empty row is a small form at the end with labels above the fields and a wide Add; a bar with “Add a product” at the bottom jumps to it and goes away when it is in view. After Add the form is empty again. To put a row in between, tap the row above and press “Add below”.",
+    "a11y": [
+     "A real table; every field is named after its column",
+     "“Added. 13 products” is a status that is read out",
+     "Wrong fields have aria-invalid, and the reason is announced",
+     "The plus is a button with a name: “Add a product below Tea towel, Striped”. The + key does the same"
+    ],
+    "copy": [
+     "The placeholder of the first field is the instruction: “Add a product”",
+     "Reasons say what is wrong and what fits: “Whole items only, such as 24.”",
+     "Add for new rows, Save for changed ones"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "line-items/line-opens-in-full",
+     "how": "A small form at the end of the list that is empty again after each Add"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same row above the keyboard, with a number pad for prices and counts"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Add soy candle fig, twenty-two dollars, thirty-five in stock.” It reads the row back before adding"
+    }
+   ],
+   "alternatives": [
+    "line-items/keyboard-grid",
+    "editable-grids/cell-by-cell",
+    "editable-grids/like-a-spreadsheet",
+    "imports-exports"
+   ],
+   "states": [
+    "ready",
+    "between",
+    "refused",
+    "changing",
+    "empty"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/editable-grids/quick-add-row.html",
+   "preview": "web/tables/editable-grids/previews/quick-add-row.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/tables/editable-grids/previews/quick-add-row-phone.jpg"
   },
   {
    "id": "one-column-open",
@@ -787,15 +957,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "editable-grids/quick-add-row",
+     "as": "alternative"
+    },
+    {
      "ref": "time-tracking/fill-in-the-week",
      "as": "alternative"
     },
     {
      "ref": "bank-reconciliation/spreadsheet-coding",
-     "as": "alternative"
-    },
-    {
-     "ref": "imports-exports/paste-it",
      "as": "alternative"
     }
    ],
@@ -1510,11 +1680,12 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "table-cells",
+  "uploads",
+  "keyboard-focus",
   "bank-reconciliation",
   "change-history",
-  "key-value-editors",
-  "pay-runs",
-  "education-screen"
+  "key-value-editors"
  ],
  "path": "web/tables/editable-grids",
  "doc": "index/types/editable-grids.md",

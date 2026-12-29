@@ -92,9 +92,9 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
 - [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 - [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/quick-create-dialog.md) in New button and create menu: Two to four fields over the page you are on, then Create, or Create and open.
 - Alternative to [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - Alternative to [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
-- Alternative to [Switch that reveals settings](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md) in Checkboxes and switches: Turn it on and its settings open underneath; turn it off and they fold away.
 
 ## Tested by agents, not by people
 

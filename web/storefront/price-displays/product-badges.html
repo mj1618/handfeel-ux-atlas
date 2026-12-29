@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product badges</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: stretch; } .top > section { display: grid; grid-template-rows: auto 1fr; }
+  .buybox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding: 20px; align-items: start; } .buybox .pic { height: 100%; min-height: 220px; } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .right .tell { min-height: 18px; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; } .price b, .price strong { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .price s, .price .was { color: var(--text-muted); font-size: var(--fs-16); } .price .ui-badge { align-self: center; } .price small { font-size: var(--fs-14); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .card { padding: 14px; display: grid; gap: 10px; align-content: start; } .card .pic { aspect-ratio: 4 / 3; } .card h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card p { margin: 0; } .card .price b, .cell .price b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .card .price s, .cell .price s, .cell .price .was { font-size: var(--fs-14); } .card .price, .cell .price { gap: 2px 8px; }
+  .cell .tell { margin-top: 6px; } .buybox .ui-field { gap: 6px; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .top > section + section { max-width: 260px; } }
+  @media (max-width: 640px) { .buybox { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .buybox .pic { min-height: 0; height: auto; aspect-ratio: 16 / 9; } }
+  .row .card { align-content: start; } .mark { position: absolute; top: 22px; left: 22px; padding: 0 10px; height: 28px; line-height: 28px; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); box-shadow: 0 0 0 1px var(--line-press); white-space: nowrap; } .mark.is-sale { background: var(--strong); color: var(--on-strong); box-shadow: none; } .is-out { background: var(--surface-2); color: var(--text-muted); } .mark[hidden] { display: none; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 32px; align-items: center; padding: 20px; } .rule .card { position: relative; } .rule h2 { margin: 0 0 4px; font-size: var(--fs-16); } .rule ol { list-style: none; margin: 12px 0 0; padding: 0; } .rule li { display: flex; align-items: center; border-top: 1px solid var(--line); } .rule li .ui-choice { flex: 1; min-height: 34px; align-items: center; } .rule li > span { font-size: var(--fs-13); color: var(--text-muted); } .rule li > .is-win { color: var(--text); font-weight: var(--fw-strong); }
+  .over { display: block; margin-bottom: 6px; } .mini { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; } .mini p { margin: 0; }
+  @media (max-width: 640px) { .rule { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .row { gap: 12px; } .row .card { padding: 10px; } .row .mark { top: 16px; left: 16px; } .rule .card { width: min(240px, 100%); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-stand" viewBox="0 0 64 64"><rect class="k" x="14" y="9" width="36" height="25" rx="2"/><rect class="a" x="16.5" y="11.5" width="31" height="20" rx="1"/><path class="k" d="M10 35h44l-1.5 3h-41z"/><path class="v" d="M12 38.500h40V41H12zM18 41h5l-3.5 11h-5zM41 41h5l3.5 11h-5z"/><path class="v" d="M12 51.500h40V55H12z"/></symbol>
+  <symbol id="p-mouse" viewBox="0 0 64 64"><rect class="k" x="20" y="12" width="24" height="40" rx="12"/><path class="m" d="M31.3 12h1.400v15h-1.400z"/><rect class="q" x="30" y="17" width="4" height="8" rx="2"/><path class="m" d="M20 27h24v1.200H20z"/></symbol>
+  <symbol id="p-books" viewBox="0 0 64 64"><rect class="b" x="11" y="41" width="42" height="9" rx="1.5"/><path class="l" d="M15 47.500h38v1.300H15z"/><rect class="a" x="13" y="31" width="40" height="9" rx="1.5"/><path class="l" d="M17 37.500h36v1.300H17z"/><g transform="rotate(-6 32 24)"><rect class="y" x="12" y="19" width="40" height="9" rx="1.5"/><path class="l" d="M16 25.500h36v1.300H16z"/><path class="k" d="M44 19h2.500v9H44z"/></g></symbol>
+  <symbol id="p-lamp" viewBox="0 0 64 64"><rect class="k" x="14" y="51" width="24" height="4" rx="2"/><path data-l="k" stroke-width="3" d="M26 51 18 32l19-15"/><circle class="m" cx="18" cy="32" r="3"/><path class="k" d="m33 15 7-6 14 12-15 7z"/><path class="y" d="m39 28 15-7-.5 5-9.5 5z"/></symbol>
+  <symbol id="p-headset" viewBox="0 0 64 64"><path data-l="k" stroke-width="4" d="M15 35v-4a17 17 0 0 1 34 0v4"/><rect class="k" x="11" y="32" width="10" height="17" rx="4.5"/><rect class="k" x="43" y="32" width="10" height="17" rx="4.5"/><rect class="m" x="18" y="34" width="4" height="13" rx="2"/><rect class="m" x="42" y="34" width="4" height="13" rx="2"/><path data-l="k" stroke-width="2" d="M48 49c0 5-5 6-11 6"/><rect class="b" x="31" y="52.5" width="8" height="5" rx="2.5"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Product badges</h1>
+<section><h2 class="cap">One mark on the picture, in the same corner every time</h2><div class="row">
+<article class="card ui-card" style="position:relative"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-lamp"/></svg><span class="mark is-sale">Sale</span><h3>Desk lamp</h3><p class="price"><b>$49.00</b><s><span class="ui-sr">Was </span>$64.00</s></p></article>
+<article class="card ui-card" style="position:relative"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-headset"/></svg><span class="mark">New</span><h3>Headset with microphone</h3><p class="price"><b>$119.00</b></p></article>
+<article class="card ui-card" style="position:relative"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-books"/></svg><span class="mark">Bestseller</span><h3>A5 notebooks, pack of 3</h3><p class="price"><b>$24.00</b></p></article>
+<article class="card ui-card" style="position:relative"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-stand"/></svg><span class="mark is-out">Sold out</span><h3>Laptop stand</h3><p class="price"><b>$59.00</b></p></article>
+</div></section>
+<section class="ui-card rule" aria-label="Which badge shows"><div><h2>Several are true? Only the first one shows</h2><p class="ui-muted" style="margin:0">Tick what is true for this product.</p><ol id="facts"></ol></div>
+<article class="card ui-card"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><span class="mark" id="mark"></span><h3>Wireless mouse</h3><p class="price" id="mp"></p></article></section>
+<div class="row">
+<section class="cell"><h2 class="cap">Above the name</h2><span class="ui-badge over" style="width:max-content">New</span><b class="ui-strong">Headset with microphone</b></section>
+<section class="cell"><h2 class="cap">In a list row</h2><div class="mini"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-lamp"/></svg><p><b class="ui-strong">Desk lamp</b><br><span class="ui-badge ui-badge--accent">Sale</span></p></div></section>
+<section class="cell"><h2 class="cap">With the number</h2><span class="ui-badge ui-badge--accent over" style="width:max-content">25% off</span><p class="tell">When people compare discounts.</p></section>
+<section class="cell"><h2 class="cap">Few left: only when it is true</h2><span class="ui-badge ui-badge--warn over" style="width:max-content">3 left</span><p class="tell">From real stock, gone when it is refilled.</p></section>
+</div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const F = [['out', 'Sold out', 'Sold out'], ['few', 'Fewer than 5 left', '3 left'], ['sale', 'Costs less than before', 'Sale'], ['new', 'In the shop for less than 30 days', 'New'], ['best', 'Among the 10 most sold', 'Bestseller']];
+  const on = new Set(ui.state === 'sold-out-wins' ? ['out', 'sale', 'new', 'best'] : ui.state === 'none' ? [] : ['sale', 'new', 'best']);
+  $('#facts').innerHTML = F.map(([k, t]) => '<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="' + k + '"' + (on.has(k) ? ' checked' : '') + '><span>' + t + '</span></label><span></span></li>').join('');
+  const show = () => {
+    const win = F.find(([k]) => on.has(k)), m = $('#mark'); m.hidden = !win; m.textContent = win ? win[2] : ''; m.className = 'mark' + (win?.[0] === 'sale' ? ' is-sale' : win?.[0] === 'out' ? ' is-out' : '');
+    $$('#facts li').forEach((li, i) => { const s = li.lastElementChild; s.textContent = !on.has(F[i][0]) ? '' : F[i] === win ? 'Shown' : 'Not shown'; s.className = F[i] === win ? 'is-win' : ''; });
+    $('#mp').innerHTML = on.has('sale') ? '<b>$29.00</b><s><span class="ui-sr">Was </span>$39.00</s>' : '<b>$39.00</b>';
+  };
+  $('#facts').addEventListener('change', (e) => { const k = e.target.dataset.k; if (e.target.checked) on.add(k); else on.delete(k); if (e.target.checked && (k === 'out' || k === 'few')) { const o = k === 'out' ? 'few' : 'out'; on.delete(o); $('[data-k="' + o + '"]').checked = false; } show(); ui.say($('#mark').hidden ? 'No badge' : 'Badge: ' + $('#mark').textContent); });
+  show();
+})();
+</script>
+</body>
+</html>

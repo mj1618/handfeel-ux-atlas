@@ -90,6 +90,7 @@ One column: text, then Yes and No side by side, then the date. The two buttons f
 - [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md): One question per screen about your settings. Keep each answer or change it.
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
+- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.win { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+.tbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 10px var(--sp-4); min-height: 56px; background: var(--surface-2); color: var(--text); }
+.tbar > p { flex: 1 1 280px; min-width: 0; text-wrap: pretty; } .tbar b { font-weight: var(--fw-strong); }
+.tbar__end { display: flex; align-items: center; gap: var(--sp-2); }
+.tbar--warn { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); }
+.tbar--bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+.tbar--good { background: color-mix(in oklab, var(--good) 11%, var(--surface)); }
+.win__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.win__top > span:first-child { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-strong); min-width: 0; } .win__top > span:last-child { display: flex; align-items: center; gap: var(--sp-3); }
+.win__body { padding: var(--sp-4); }
+.forms { list-style: none; padding: 0; display: grid; gap: var(--sp-5); }
+.forms li > span { display: block; margin-bottom: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+.forms .tbar { border-radius: var(--r-md); }
+@media (max-width: 640px) { .tbar { position: relative; } .tbar.has-x > p { padding-right: 36px; } .tbar .x { position: absolute; top: 4px; right: 4px; } .tbar__end { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="win" aria-label="The app with the trial bar">
+    <div id="live"></div>
+    <div class="win__top"><span><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-truncate">Harrow and Finch</span></span><span><button class="ui-btn ui-btn--sm" id="pill" hidden></button><span class="ui-avatar ui-avatar--1" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span></div>
+    <div class="win__body"><div class="ui-spread"><h1 style="font-size:var(--fs-20)">Invoices</h1><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New invoice</button></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody><tr><td data-m="title"><span class="ui-two"><span>Bellbird Primary School</span><small>INV-2046, sent 22 Dec</small></span></td><td data-m="status"><span class="ui-status ui-status--part">Sent</span></td><td class="is-num" data-m="end">$4,290.00</td></tr><tr><td data-m="title"><span class="ui-two"><span>Okafor and Daughters</span><small>INV-2045, paid 21 Dec</small></span></td><td data-m="status"><span class="ui-status ui-status--done">Paid</span></td><td class="is-num" data-m="end">$1,860.00</td></tr></tbody></table></div></div>
+  </section>
+  <section class="ui-stack"><div class="ui-heading"><h2>The same bar at other moments</h2></div>
+    <ul class="forms">
+      <li><span>12 days left: quiet, can be hidden</span><div data-bar="early"></div></li>
+      <li><span>Last day: stays until it is solved</span><div data-bar="last"></div></li>
+      <li><span>After the end</span><div data-bar="ended"></div></li>
+      <li><span>A plan is chosen</span><div data-bar="chosen"></div></li>
+      <li><span>For somebody who cannot buy</span><div data-bar="member"></div></li>
+    </ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" data-ui-strict><form id="payf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Choose a plan</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Studio" checked><span class="ui-choice__text"><span><b>Studio</b>, $48.00 a month</span><span class="ui-small ui-muted">What you are trying now. Up to 5 people, unlimited invoices</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Business"><span class="ui-choice__text"><span><b>Business</b>, $78.00 a month</span><span class="ui-small ui-muted">Up to 15 people, approvals and job costs</span></span></label></div>
+    <div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="cn">Card number</label><input class="ui-input" id="cn" inputmode="numeric" autocomplete="cc-number" aria-describedby="cn-e"><p class="ui-error" id="cn-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="ce">Expiry</label><input class="ui-input" id="ce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-describedby="ce-e"><p class="ui-error" id="ce-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cc">Security code</label><input class="ui-input" id="cc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cc-e"><p class="ui-error" id="cc-e" hidden></p></div>
+    </div>
+    <p id="paysum"></p>
+  </div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="paygo"></button></div>
+</form></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// choosing a plan: the same dialog in every option. when: '' = pays today
+const PRICE = { Studio: 48, Business: 78 };
+let payWhen = '', payDone = null;
+const digits = s => s.replace(/\D/g, '');
+const RULES = { cn: v => digits(v).length >= 13 ? '' : 'Enter all the numbers on the front of the card', ce: v => /^(0[1-9]|1[0-2])\/?\d\d$/.test(v.replace(/\s/g, '')) ? '' : 'Write it like 04/29', cc: v => /^\d{3,4}$/.test(v.trim()) ? '' : 'The 3 or 4 numbers on the back' };
+const checkField = id => { const f = document.getElementById(id), e = document.getElementById(id + '-e'), t = RULES[id](f.value); e.textContent = t; e.hidden = !t; f.setAttribute('aria-invalid', !!t); return !t; };
+function paySum() { const p = $('#payf').plan.value, c = m(PRICE[p]);
+  $('#paysum').innerHTML = payWhen ? '<b>$0.00 today.</b> First payment ' + c + ' on ' + payWhen + ', then every month. Cancel before then and nothing is charged.' : '<b>' + c + ' today</b>, then on the 28th of every month.';
+  $('#paygo').textContent = payWhen ? 'Choose ' + p : 'Pay ' + c; }
+function choosePlan(when, done, by) { payWhen = when; payDone = done; $('#payf').reset(); Object.keys(RULES).forEach(id => { document.getElementById(id).removeAttribute('aria-invalid'); document.getElementById(id + '-e').hidden = true; }); paySum(); ui.open('pay', by); }
+$('#payf').addEventListener('change', e => { if (e.target.name === 'plan') paySum(); });
+$('#payf').addEventListener('focusout', e => { if (RULES[e.target.id] && e.target.value) checkField(e.target.id); });
+$('#payf').addEventListener('submit', e => { e.preventDefault(); const bad = Object.keys(RULES).filter(id => !checkField(id)); if (bad.length) return document.getElementById(bad[0]).focus();
+  const plan = $('#payf').plan.value, card = digits($('#cn').value).slice(-4); ui.close('pay', 'done'); payDone({ plan, card, price: m(PRICE[plan]) }); });
+const END = 'Thursday 31 December';
+const KINDS = {
+  early: { t: '12 days left in your Studio trial.', d: 'It ends Saturday 9 January.', when: 'Saturday 9 January', x: 1 },
+  soon: { c: 'warn', t: '3 days left in your Studio trial.', d: 'It ends ' + END + '. No card is saved, so nothing is charged.', when: END, x: 1 },
+  last: { c: 'warn', t: 'Your trial ends today at 5:00 pm.', d: 'After that you can read and export, but not change anything.', when: '' },
+  ended: { c: 'bad', t: 'Your trial ended yesterday.', d: 'Nothing is deleted. You can read and export until you choose a plan.', when: '' },
+  member: { c: 'warn', t: '3 days left in the Studio trial.', d: 'Imogen Kaur chooses the plan.', ask: 1, x: 1 }
+};
+const say = (el, k, title, text, end, x) => { el.innerHTML = '<div class="tbar tbar--' + k + (x ? ' has-x' : '') + '" role="region" aria-label="Trial"><p tabindex="-1"><b>' + title + '</b> ' + text + '</p><span class="tbar__end">' + end + (x ? '<button class="ui-btn ui-btn--ghost ui-btn--icon x" data-do="hide" aria-label="' + x + '">' + ui.icon('x', 'sm') + '</button>' : '') + '</span></div>'; };
+function bar(el, kind) { const k = KINDS[kind], live = el.id === 'live'; el.kind = kind;
+  if (kind === 'chosen') return chosen(el, { plan: 'Studio', price: '$48.00', card: '4471' }, END);
+  say(el, k.c || 'quiet', k.t, k.d, k.ask ? '<button class="ui-btn" data-do="ask">Ask Imogen</button>' : '<button class="ui-btn" data-do="plan">Choose a plan</button>', k.x ? 'Hide until tomorrow' : ''); }
+function chosen(el, r, when) { el.kind = 'chosen'; say(el, 'good', r.plan + (when ? ' starts ' + when + '.' : ' is on.'), when ? r.price + ' goes to the card ending ' + r.card + ' that day.' : 'You paid ' + r.price + ' with the card ending ' + r.card + '.', when ? '<button class="ui-btn" data-do="undo">Cancel plan</button>' : '', 'Close'); }
+const live = $('#live'), pill = $('#pill');
+document.querySelectorAll('[data-bar]').forEach(el => bar(el, el.dataset.bar));
+const first = { 'last-day': 'last', ended: 'ended', 'plan-chosen': 'chosen', member: 'member' }[S] || 'soon';
+bar(live, first); live.first = first;
+const hide = el => { if (el === live) { el.innerHTML = ''; pill.textContent = el.kind === 'chosen' ? 'Studio starts 31 Dec' : '3 days left'; pill.hidden = el.kind === 'chosen' && el.first === 'ended'; } else { const back = el.kind, html = el.innerHTML; el.innerHTML = '<p class="ui-small ui-muted">Hidden until tomorrow. <button class="ui-link" data-do="show">Show it again</button></p>'; el.was = html; } };
+if (S === 'hidden') hide(live);
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const el = b.closest('#live, [data-bar]'), k = KINDS[el.kind];
+  const focus = () => el.querySelector('p').focus();
+  if (b.dataset.do === 'plan') { const from = el.kind; choosePlan(k.when, r => { el.from = from; chosen(el, r, k.when); requestAnimationFrame(focus); }, b); }
+  if (b.dataset.do === 'undo') { bar(el, el.from || 'soon'); focus(); ui.toast('Plan cancelled. Nothing is charged'); }
+  if (b.dataset.do === 'ask') { say(el, 'warn', k.t, 'You asked Imogen Kaur today. She sees it when she signs in.', '', 'Hide until tomorrow'); focus(); }
+  if (b.dataset.do === 'hide') { hide(el); if (el === live) { if (!pill.hidden) pill.focus(); } else el.querySelector('button').focus(); }
+  if (b.dataset.do === 'show') { el.innerHTML = el.was; el.querySelector('button').focus(); } });
+pill.onclick = () => { pill.hidden = true; live.kind === 'chosen' ? chosen(live, { plan: 'Studio', price: '$48.00', card: '4471' }, END) : bar(live, live.kind); live.querySelector('p').focus(); };
+$('#new').onclick = () => live.kind === 'ended' ? ui.toast('Choose a plan to make new invoices') : ui.toast('This opens a new invoice');
+</script>
+</body>
+</html>

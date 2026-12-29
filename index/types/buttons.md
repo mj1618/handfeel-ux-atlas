@@ -3,14 +3,16 @@
 
 Let someone press to do something, and see that it worked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 100 of 100, which is how likely a normal product needs this. Also called: action button, call to action, CTA, submit button, primary button, secondary button, ghost button, tertiary button, danger button, icon button, button sizes, button states, button hierarchy, loading button, submit button with spinner, split button, button with dropdown, disabled button, inactive button, toggle button, follow button, inline confirm, tap again to confirm.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: buttons/close-button, buttons/button-group.
+8 options, most useful first. Usefulness 100 of 100, which is how likely a normal product needs this. Also called: action button, call to action, CTA, submit button, primary button, secondary button, ghost button, tertiary button, danger button, icon button, button sizes, button states, button hierarchy, loading button, submit button with spinner, split button, button with dropdown, disabled button, inactive button, toggle button, follow button, inline confirm, tap again to confirm, button group, button strip, action group, button toolbar, joined buttons, more actions, overflow menu, close button, close icon, dismiss button, x button.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need buttons on a page, in a dialog or in a form: **Primary, secondary and quiet buttons** (`ranked-actions`). This is the base set. One filled button for the main action, plain ones for the rest.
 - If the press goes to a server and can take longer than half a second: **Loading button** (`reports-its-own-progress`). The answer appears where people are looking, and a second press does nothing.
+- If it takes away a dialog, panel, picture or message without doing anything else: **Close button** (`close-button`). Everybody looks for the cross in the top right corner. Escape has to do exactly the same.
+- If three or more actions belong to one thing and none of them is the main one: **Button group** (`button-group`). One strip reads as one set, takes less room, and the rest can go behind More.
 - If one action has two to five versions, and most people want the same one: **Split button** (`split-with-default`). The usual version stays one press. The others are behind the arrow.
 - If the button cannot work yet, and people may not know why: **Disabled button with reason** (`says-why-not-ready`). A plain grey button leaves them guessing. This one gives the reason and the way on.
 - If it switches something on for one person: follow, save, star, notify me: **Toggle button (Follow, Following)** (`stays-on`). The button shows what is on, and the same press takes it back.
@@ -22,6 +24,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Primary, secondary and quiet buttons | 1 | Runs. Danger asks in a dialog | On the page | A row of two to four | Main one full width, on top |
 | Loading button | 1 | Runs once, never twice | In the button | One button, one line | Same, full width |
+| Close button | 1, or Escape | Closes. Asks if work is unsaved | It is gone, focus goes back | A corner | 44 px, also pull down |
+| Button group | 1, or 2 behind More | Runs. Delete is kept apart | On the thing, or a message | One strip, any width | Even widths, rest in a sheet |
 | Split button | 1, or 2 for another version | Runs the usual version | Beside the button | One button and an arrow | Versions in a bottom sheet |
 | Disabled button with reason | 1 when ready | Shows what is missing | Under the button | Button and a reason | Reason above, button full width |
 | Toggle button (Follow, Following) | 1 on, 1 off | Press again to take back | In the button | One small button | Same, without the hover word |
@@ -39,22 +43,32 @@ One filled button for the main action, outlined and plain ones for the rest. Bes
 Shows a spinner while it works, then says it is done or failed. Best for: Saves, sends and payments that take half a second to ten seconds. Avoid when: The job runs for minutes. Give it its own progress place outside the button. In the test: You never wonder whether it worked, because the button itself tells you. Once pressed, there is no stopping it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/reports-its-own-progress.html)
 
-### 3. Split button (`split-with-default`)
+### 3. Close button (`close-button`)
+
+A cross in the top right corner that takes something away. Escape does the same. Best for: Dialogs, side panels, previews, pictures and messages that people open and leave without a decision. Avoid when: It would cancel, delete or send something: write the word on a button. Or there is a decision to make: Cancel and the action are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/close-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/close-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/close-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/close-button.html)
+
+### 4. Button group (`button-group`)
+
+Related buttons in one joined strip or one row. What does not fit goes behind More. Best for: Three to eight actions on one thing: an invoice, a selected row, a document, a picture to zoom. Avoid when: Only one of the buttons can be on at a time (segmented control), or the versions are of one action (split button).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/button-group.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/button-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/button-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/button-group.html)
+
+### 5. Split button (`split-with-default`)
 
 Press the button for the usual action, or the arrow for other versions of it. Best for: One action with two to five versions, where one is chosen most of the time. Avoid when: The actions are not related. Use a menu button. In the test: As quick as a plain button for the usual case. The other versions explain themselves in one line each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html)
 
-### 4. Disabled button with reason (`says-why-not-ready`)
+### 6. Disabled button with reason (`says-why-not-ready`)
 
 Greyed out, with the reason and what to do about it right below. Best for: Actions that are blocked for now: something missing, a wait, a limit, a permission. Avoid when: This person will never be able to use it. Leave it out. In the test: Being stopped feels fair, because the button says what is missing and takes you there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/says-why-not-ready.html)
 
-### 5. Toggle button (Follow, Following) (`stays-on`)
+### 7. Toggle button (Follow, Following) (`stays-on`)
 
 Press once and it stays on. Press again and it is off. Best for: Follow, save, star, favourite, notify me: small things for one person. Avoid when: It changes things for other people, or is part of a settings page. Use a switch. In the test: Instant, and just as easy to take back. The only one where changing your mind costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/stays-on.html)
 
-### 6. Two-press confirm button (`press-again-to-confirm`)
+### 8. Two-press confirm button (`press-again-to-confirm`)
 
 The first press turns it red and asks. The second press does it. Best for: Small deletes, repeated down a list, that cannot be undone. Avoid when: It can be undone (do it, offer Undo), or the loss is large or shared (use a dialog). In the test: Quick and safe for one row after another. The red button and the line in the row make the question clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/press-again-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/press-again-to-confirm.html)
@@ -71,6 +85,8 @@ The first press turns it red and asks. The second press does it. Best for: Small
 - Relying on the button to stop a double order. The server has to refuse the second one too.
 - A finished button in the same grey as a disabled one. It looks as if nothing happened.
 - An icon alone that nobody knows, or without a name for screen readers.
+- A cross that may mean close, cancel or delete. Ask when something would be lost, or write the word.
+- Joined buttons for a choice that stays on. That is a segmented control.
 
 ## Test results
 
@@ -101,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md)
+[Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=buttons. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.json

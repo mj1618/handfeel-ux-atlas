@@ -3,7 +3,7 @@
 
 A text box with five buttons on top: bold, italic, two lists and link.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs.
@@ -84,6 +84,8 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
+- Alternative to [Add or edit a link](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/add-a-link.md): Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
+- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
 
 ## Tested by agents, not by people
 

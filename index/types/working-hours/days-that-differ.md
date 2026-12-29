@@ -3,7 +3,7 @@
 
 A list of single days that differ from the week, with the visits already booked on them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Public holidays, training, closing early, and one person being away.

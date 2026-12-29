@@ -3,7 +3,7 @@
   "name": "Opening hours and booking rules",
   "section": "calendar-booking",
   "job": "Let a business say when it is open and when people can book.",
-  "summary": "Weekly hours, special days, booking rules, team shifts, and why a time is not offered.",
+  "summary": "Weekly hours, special days, services, booking rules, team shifts, and why a time is not offered.",
   "usefulness": 58,
   "aka": [
     "availability settings",
@@ -19,7 +19,13 @@
     "minimum notice",
     "staff shifts",
     "rota",
-    "availability troubleshooter"
+    "availability troubleshooter",
+    "services list",
+    "service menu setup",
+    "event types",
+    "appointment types",
+    "booking types",
+    "service duration and price"
   ],
   "tags": [
     "booking",
@@ -28,13 +34,19 @@
     "hours",
     "holidays",
     "shifts",
-    "settings"
+    "settings",
+    "services"
   ],
   "decide": [
     {
       "if": "You need one place to set the normal week",
       "use": "rows-per-day",
       "because": "Everybody can fill it in. Build this one first."
+    },
+    {
+      "if": "People can book different things, with their own length, price or person",
+      "use": "bookable-services",
+      "because": "The hours say when, the services say what. Nearly every booking product needs both."
     },
     {
       "if": "Some days are different: holidays, training, closing early",
@@ -84,6 +96,14 @@
         "One schedule at a time",
         "Good, but long",
         "Low"
+      ],
+      "bookable-services": [
+        "A list of services, with preview",
+        "Not for this",
+        "Yes, for the length",
+        "Ticked for each service",
+        "Good, preview on a press",
+        "Medium: form and live preview"
       ],
       "days-that-differ": [
         "A list of dates",
@@ -155,7 +175,8 @@
     "Rules that hide every time. Say \"Nobody can book next week\" before the person saves, and which rule does it.",
     "Two owners for the same hours: the clinic and each person. Say that both must be open.",
     "A drag grid as the only way. Keys and typed times have to do the same.",
-    "Opening hours that do not reach the booking page, the website footer or the reminder emails."
+    "Opening hours that do not reach the booking page, the website footer or the reminder emails.",
+    "A longer service that also stretches the visits already booked, so that they run into each other. Keep them as they were booked, and say so."
   ],
   "usedIn": [
     "booking-screen",
@@ -167,7 +188,8 @@
     "date-time-fields",
     "calendars",
     "event-editors",
-    "notification-preferences"
+    "notification-preferences",
+    "services-pages"
   ],
   "sources": [
     {
@@ -313,6 +335,30 @@
       "howUsed": "Text such as \"Mon-Fri 9:00-18:00, Sat 10:00-14:00, Sun closed\" fills in the days. The page describes no review step, which our option adds.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Define your services in Shared Bookings",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/bookings/define-service-offerings?view=o365-worldwide",
+      "publisher": "Microsoft",
+      "howUsed": "Name, description, place, duration, buffer, price and assigned staff for each service, and hiding one without touching its bookings. Basis for bookable-services.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Service Catalogue",
+      "url": "https://docs.bellabooking.com/service-catalog",
+      "publisher": "Bella Booking",
+      "howUsed": "Duration, price with \"From\", a live look at the price, an online booking toggle, order, duplicate and archive.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Fresha catalog",
+      "url": "https://www.fresha.com/help-center/knowledge-base/catalog",
+      "publisher": "Fresha",
+      "howUsed": "Services with where they are offered and who performs them, variants, add-ons and extra time as separate steps.",
+      "accessed": "2026-12-29",
+      "verified": true
     }
   ],
   "variants": [
@@ -364,7 +410,8 @@
           "A closing time before the opening time is on the next day. Under the row: \"Closes at 1 am on Saturday.\"",
           "More than 14 hours because of that is probably a slip: \"That is 20 hours, until 5 am on Thursday.\" with the link \"Close at 5 pm\". It can still be saved.",
           "Overlapping stretches are an error with the link \"Join them\". So are equal times and a night that runs into the hours of the next day.",
-          "Hours are checked when a time is chosen, with Enter, or when a field is left, not while typing. Save goes to the first wrong field.", "A warning that appears because a field was left waits until the press is over. Otherwise it pushes Save away from under the pointer and the press is lost.",
+          "Hours are checked when a time is chosen, with Enter, or when a field is left, not while typing. Save goes to the first wrong field.",
+          "A warning that appears because a field was left waits until the press is over. Otherwise it pushes Save away from under the pointer and the press is lost.",
           "Shorter hours: visits that now lie outside are named with day and time, \"They stay booked\". Nothing is cancelled.",
           "Midnight to midnight is \"Open 24 hours\".",
           "Saving sorts the stretches of a day. The message has an Undo."
@@ -442,6 +489,128 @@
       ]
     },
     {
+      "id": "bookable-services",
+      "name": "Bookable services",
+      "usefulness": 61,
+      "origin": "sourced",
+      "idea": "A list of what people can book, each with length, price and a switch, beside what customers see.",
+      "bestFor": "Salons, clinics, consultants, trades and studios that offer more than one kind of appointment.",
+      "avoidWhen": "There is only one kind of appointment: put its length into the booking rules. Above about 40 services add groups and a search.",
+      "tradeoffs": {
+        "gains": [
+          "Length, price and people for every service in one look",
+          "One press takes a service offline and keeps the visits",
+          "Wrong names and missing prices show in the preview, before customers see them"
+        ],
+        "costs": [
+          "Needs people and places to be set up first",
+          "The preview takes a third of the width, and a second view on a phone",
+          "Services with many versions and extras outgrow the short form"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Bookings",
+        "Bella Booking",
+        "Fresha"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, one sentence that says the order is the order customers see, and \"Add a service\"",
+          "One row for each service: switch, name, who does it and where, length, price, menu",
+          "The form opens inside the list, under its row: name, what it is for, length, price, where, who does it, Save and Cancel",
+          "Beside it \"What patients see\": the services that are on, with description, length, place and price",
+          "Row menu: Edit, Duplicate, Copy booking link, Move up, Move down, Delete"
+        ],
+        "flow": [
+          "Turn a switch: the service goes on or off the booking page at once, with Undo",
+          "Press a name: the form opens under the row and its service is marked in the preview",
+          "Change something: the preview follows at every key and says \"not saved yet\"",
+          "Save: the form closes, the row shows the new values",
+          "Add a service: an empty form at the end. Saving turns it on"
+        ],
+        "behaviour": [
+          "The switch works at once, the form waits for Save. One form is open at a time; opening another drops the first",
+          "Visits that are booked keep the length and price they were booked with. The form says so when either changes: \"31 visits booked already keep their 30 min and $85\"",
+          "Turning a service off cancels nothing. The message says how many visits stay",
+          "A service that nobody does cannot be turned on. The switch opens the form at that question",
+          "Price: fixed, from, free, or on request. The amount is only asked for the first two",
+          "Lengths from 10 minutes to 2 hours. The gap between visits is a booking rule, not part of the length",
+          "Who does it: tick people. With one person the customer sees the name, with several they choose later",
+          "A service with booked visits cannot be deleted, only turned off",
+          "A copy starts turned off, next to its original"
+        ],
+        "states": [
+          "Some on, some off: the ones that are off are grey in the list and missing in the preview",
+          "Editing, with changes not saved",
+          "Nobody does it: \"Nobody does this yet\" in the row",
+          "Missing name, amount or person: the error stands at the field, the focus goes there",
+          "All off: the preview shows the phone number instead",
+          "No services yet: what belongs here and one button",
+          "No permission: the same list without switches and menus"
+        ],
+        "keyboard": [
+          "Tab: switch, name and menu of each row",
+          "Space: turn on or off",
+          "Enter on the name: open or close the form, focus on the first field",
+          "Enter in a field: save",
+          "Escape in the form: cancel, back to the name"
+        ],
+        "phone": "Two views with a switch on top: Services and What patients see. In the list, length and price stand under the name, and the form fills the width under its row.",
+        "a11y": [
+          "Every switch is named after its service: \"First visit can be booked online\"",
+          "The name is a button with aria-expanded",
+          "The note about booked visits is a status",
+          "After moving a row the focus stays on its menu button and the new place is read out"
+        ],
+        "copy": [
+          "Name services as customers ask for them: \"Follow-up visit\", not \"SUBS-30\"",
+          "\"Home visit is off. 1 booked visit stays\"",
+          "\"Price on request\" in the form, \"Ask us\" for the customer",
+          "\"What patients see\", with the word this business uses for its customers"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list; a tap opens a page for one service with a link to its preview"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and form side by side at the counter, preview on a press"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same list in the settings of the calendar app"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Stop online bookings for home visits\", repeated back before it happens"
+        }
+      ],
+      "alternatives": [
+        "rules-with-preview",
+        "shifts-by-person",
+        "services-pages/service-cards",
+        "slot-pickers"
+      ],
+      "states": [
+        "default",
+        "editing",
+        "nobody",
+        "all-off",
+        "none"
+      ],
+      "height": 740,
+      "width": "full",
+      "apps": [
+        "booking"
+      ]
+    },
+    {
       "id": "days-that-differ",
       "name": "Special hours and holidays",
       "usefulness": 59,
@@ -491,7 +660,8 @@
           "Coming up is sorted by date, starting today. A day leaves the list when it is over.",
           "The form shows the visits as soon as the day and hours are known, and again after each change. Visits inside the new hours are not listed.",
           "Neither answer about the visits is chosen beforehand. Saving without one shows an error.",
-          "No visit is ever moved or cancelled by closing a day.", "Undo after texts were sent takes back the day, not the texts, and says so.",
+          "No visit is ever moved or cancelled by closing a day.",
+          "Undo after texts were sent takes back the day, not the texts, and says so.",
           "A day that already has special hours: \"Replaces Staff training: 12 – 3 pm\", under the date, before saving.",
           "For one person the two answers read \"Away all day\" and \"Works other hours\". The others can still be booked, and the row says \"The clinic stays open\".",
           "Several days: a first and a last day, shown as \"15 – 19 Feb\" with the number of days.",
@@ -582,7 +752,8 @@
         ],
         "costs": [
           "Needs a wide screen, so a phone shows one person",
-          "Each change needs the answer: this day or every week", "Shorter hours for the whole business mean one change per person",
+          "Each change needs the answer: this day or every week",
+          "Shorter hours for the whole business mean one change per person",
           "The most rules behind it: patterns, exceptions, leave, opening hours"
         ]
       },
@@ -612,7 +783,8 @@
           "Leave is always for the date only.",
           "An exception wins over the pattern. The pattern goes on the week after.",
           "Every second week: the same day in the weeks between is off, unless it has a shift of its own.",
-          "A person can be booked only when their shift and the opening hours overlap. A shift outside them is saved, and the form says \"The clinic is closed 7:30 – 8 am. Patients cannot book then.\"", "Special hours count here too: on a short day the head shows them, and the last row goes by them.",
+          "A person can be booked only when their shift and the opening hours overlap. A shift outside them is saved, and the form says \"The clinic is closed 7:30 – 8 am. Patients cannot book then.\"",
+          "Special hours count here too: on a short day the head shows them, and the last row goes by them.",
           "The last row counts only people who take bookings, not reception or rooms.",
           "Visits outside a shorter shift are counted in the form and again in the message: \"1 visit outside stays booked\".",
           "Public holidays close the whole column and cannot be edited here.",
@@ -730,7 +902,8 @@
           "Save rules. The marks go away and the new times are the normal ones."
         ],
         "behaviour": [
-          "Each effect is the difference between all rules and all rules without this one.", "Notice mostly bites in the first days, so its line also counts this week: \"Hides nothing next week, 3 times this week\".",
+          "Each effect is the difference between all rules and all rules without this one.",
+          "Notice mostly bites in the first days, so its line also counts this week: \"Hides nothing next week, 3 times this week\".",
           "A gap applies before and after a visit. It is not shown to patients.",
           "Notice counts from the start of the visit back to now, in hours, also over closed days.",
           "A time is offered when at least one person is free for the whole visit.",
@@ -849,7 +1022,10 @@
           "The first cell decides whether the stroke opens or closes. It does not change on the way.",
           "A stroke is always a rectangle: the same hours on every day it covers.",
           "Stretches that touch become one. Closing the middle makes two.",
-          "Exact minutes from the form are kept when something is drawn next to them.", "In the form, a closing time before the opening time is on the next day: \"Closes at 12:30 am on Saturday.\" It is drawn in both days.", "A time that cannot be read keeps the form open. If the form is left anyway, a message says that the day was not changed.", "While the form is open, a press on empty grid only closes the form. It draws nothing.",
+          "Exact minutes from the form are kept when something is drawn next to them.",
+          "In the form, a closing time before the opening time is on the next day: \"Closes at 12:30 am on Saturday.\" It is drawn in both days.",
+          "A time that cannot be read keeps the form open. If the form is left anyway, a message says that the day was not changed.",
+          "While the form is open, a press on empty grid only closes the form. It draws nothing.",
           "The label counts visits that would be left in closed time. They stay booked.",
           "Each stroke is one step in Undo.",
           "\"Show nights\" shows all 24 hours. A night is drawn in both days.",
@@ -950,7 +1126,8 @@
           "Left: all start times of the day. Each says \"Offered\" or its first reason, \"and 1 more\"",
           "Right: \"Thu 7 Jan, 3 pm is not offered\", with service, person and how many rules close it",
           "One row for each rule: its name, the fact behind it, a link to its page, and a control",
-          "A button to offer the time once, for one patient", "The closest offered times as buttons, then the checks that passed, folded"
+          "A button to offer the time once, for one patient",
+          "The closest offered times as buttons, then the checks that passed, folded"
         ],
         "flow": [
           "Choose service, person and day, and press the time a patient asked about.",
@@ -958,7 +1135,8 @@
           "Change the gap in the row. The answer, the list and the days are worked out again.",
           "A green line says what changed and what else it does: \"Opens 16 times in the next 4 weeks\", with Undo.",
           "When nothing closes the time any more, the title says \"is offered\".",
-          "For one patient only: \"Offer 3 pm this once\" opens this time and leaves the rules alone.", "Or take one of the closest offered times instead."
+          "For one patient only: \"Offer 3 pm this once\" opens this time and leaves the rules alone.",
+          "Or take one of the closest offered times instead."
         ],
         "behaviour": [
           "All rules are checked, not only the first. Each one is enough to close the time, and the text says so.",
@@ -966,7 +1144,8 @@
           "A closed day, a day off and a time in the past are the only reason shown, because the rest does not matter then.",
           "Facts have names and times: who, until when, which room. No codes.",
           "A reason that no rule can change, such as another visit, has no control and says what would help.",
-          "Changes count at once. Undo takes back the last one.", "\"This once\" is there only when nothing but rules or a room is in the way, not for a closed day, a day off, the past or another visit. If the room is taken, the message says \"without the gym room\".",
+          "Changes count at once. Undo takes back the last one.",
+          "\"This once\" is there only when nothing but rules or a room is in the way, not for a closed day, a day off, the past or another visit. If the room is taken, the message says \"without the gym room\".",
           "Another time, day, service or person clears the green lines. The changes stay.",
           "It opens on the time that was pressed when it comes from the booking page or the calendar."
         ],

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature request board with votes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; } .ui-page { max-width: 860px; margin-inline: auto; } .ask { display: grid; gap: 12px; } .ask .ui-control { max-width: none; }
+  .ideas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .idea { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .vote { display: grid; justify-items: center; align-content: center; gap: 0; width: 64px; height: 60px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .vote:hover { background: var(--wash-1); } .vote[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .vote .ui-icon { margin-top: -2px; } .vote[disabled] { border-color: transparent; background: none; cursor: default; }
+  .idea h3 { margin: 0; font-size: inherit; overflow-wrap: anywhere; } .idea p { margin: 4px 0 0; } .idea .ui-status, .idea .ui-badge { margin-top: 8px; } .idea__team { display: flex; flex-wrap: wrap; gap: 2px 12px; } .idea__team .ui-status { margin: 0; }
+  .why { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: end; } .why .ui-field { flex: 1 1 240px; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .head h2 { margin: 0; font-size: var(--fs-16); } .head[hidden] { display: none; }
+  .new { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .new[hidden] { display: none; } .new p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .idea { gap: 12px; } .new .ui-btn { width: 100%; } .head .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Books</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Invoices</a><a class="ui-tab" href="#x">Customers</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Books</span></div>
+<main class="ui-page">
+  <div class="ask"><h1 class="ui-title">What should we build next?</h1>
+    <div class="ui-field"><label class="ui-label" for="q">What are you missing?</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" maxlength="120" aria-describedby="q-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><p class="ui-help" id="q-h">Somebody may have asked already. Your vote counts the same as writing it again.</p></div></div>
+  <form class="ui-stack" id="form" hidden novalidate><div class="ui-field"><label class="ui-label" for="t">Your idea in one line</label><input class="ui-input" id="t" maxlength="120" aria-describedby="t-e"><p class="ui-error" id="t-e" hidden><i data-ui-icon="alert sm"></i><span>Write your idea in a few words</span></p></div><div class="ui-field"><label class="ui-label" for="d">What would you use it for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="d" aria-describedby="d-h"></textarea><p class="ui-help" id="d-h">Everybody can read this. Leave out names of customers.</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Post idea</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>
+  <div class="ui-stack" id="board"><div class="head"><h2 id="h" aria-live="polite"></h2><span class="ui-select ui-select--sm" id="sortbox"><select id="sort" aria-label="Order"><option value="votes">Most votes</option><option value="new">Newest</option><option value="mine">My votes</option><option value="planned">Planned</option><option value="done">Done</option></select></span></div><ul class="ideas" id="list"></ul><div class="new" id="new" hidden><p id="new-p"></p><button class="ui-btn" type="button" id="post"><i data-ui-icon="plus"></i>Post it as a new idea</button></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  const IDEAS = [
+    { id: 1, t: 'Send a reminder to several late customers at once', d: 'Tick the late invoices and send one reminder to each.', n: 214, st: 'planned', team: 'For February 2027.', on: 3, w: 'overdue chase bulk email unpaid' },
+    { id: 2, t: 'Invoices in a second currency', d: 'Show the amount in the money of the customer beside our own.', n: 187, st: 'open', on: 9, w: 'dollars euro exchange foreign multi-currency' },
+    { id: 3, t: 'Repeat an invoice every month', d: 'For rent, retainers and service contracts.', n: 162, st: 'done', team: 'Since 4 December. Open an invoice and choose Repeat.', on: 1, w: 'recurring automatic subscription monthly schedule' },
+    { id: 4, t: 'Purchase order number in the list of invoices', d: 'Accounts teams ask for it on the phone, and today you have to open each invoice.', n: 96, st: 'open', on: 12, w: 'po column reference' },
+    { id: 5, t: 'Take part payments', d: 'Record a deposit now and the rest later.', n: 88, st: 'open', on: 5, w: 'deposit instalment half partial payment' },
+    { id: 6, t: 'Sort customers by what they owe', d: 'The largest amount first.', n: 73, st: 'planned', team: 'For the first quarter of 2027.', on: 8, w: 'order debt balance outstanding customer list' },
+    { id: 7, t: 'Dark colours for the evening', d: 'White pages are hard on the eyes late at night.', n: 41, st: 'open', on: 11, w: 'dark mode theme night black' },
+    { id: 8, t: 'Fax an invoice', d: 'Two of our customers still ask for it.', n: 3, st: 'no', team: 'Fewer than ten customers would use it. A PDF can be sent with any fax service.', on: 2, w: 'send print' }];
+  const STATE = { open: '', planned: '<span class="ui-status ui-status--part">Planned</span>', done: '<span class="ui-status ui-status--done">Done</span>', no: '<span class="ui-status ui-status--stopped">Not now</span>', check: '<span class="ui-badge">Only you see this until we have checked it</span>' };
+  const SMALL = new Set('a an and the to of for in on at i we my our want would like need can could be is it with by when all more every please have'.split(' '));
+  const stems = (s) => s.toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length > 1 && !SMALL.has(w)).map((w) => w.replace(/(ing|ers|ies|es|s|ly)$/, '').slice(0, 7));
+  const score = (i, q) => { const own = stems(`${i.t} ${i.w}`), t = stems(q); return t.filter((w) => own.some((o) => o.startsWith(w) || (w.length > 3 && w.startsWith(o) && o.length > 3))).length; };
+  let q = '', whyFor = 0;
+  function pick() {
+    if (q.trim()) return IDEAS.map((i) => [score(i, q), i]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || b[1].n - a[1].n).slice(0, 4).map(([, i]) => i);
+    const by = $('sort').value, l = [...IDEAS]; if (by === 'new') return l.sort((a, b) => b.on - a.on); l.sort((a, b) => b.n - a.n); return by === 'mine' ? l.filter((i) => i.mine) : by === 'planned' || by === 'done' ? l.filter((i) => i.st === by) : l.sort((a, b) => (b.st === 'check') - (a.st === 'check'));
+  }
+  const row = (i) => { const shut = i.st === 'done' || i.st === 'no'; return `<li class="idea" data-id="${i.id}"><button class="vote" type="button" ${shut ? 'disabled' : ''} aria-pressed="${!!i.mine}" aria-label="${i.mine ? 'Take back my vote' : 'Vote'} for ${ui.escape(i.t)}, ${i.n} ${i.n === 1 ? 'vote' : 'votes'}">${shut ? '' : ui.icon(i.mine ? 'check' : 'chevron-up')}<span>${i.n}</span></button><div><h3>${ui.escape(i.t)}</h3>${i.d ? `<p class="ui-small ui-muted">${ui.escape(i.d)}</p>` : ''}${i.st === 'open' ? '' : `<p class="ui-small idea__team">${STATE[i.st]}<span>${i.team || ''}</span></p>`}${whyFor === i.id ? `<form class="why" data-why="${i.id}"><div class="ui-field"><label class="ui-label" for="why">You voted. What would you use it for? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" maxlength="200"></div><button class="ui-btn ui-btn--lg">Add</button></form>` : ''}${i.said ? `<p class="ui-small"><b>You:</b> ${ui.escape(i.said)}</p>` : ''}</div></li>`; };
+  function draw() {
+    const l = pick(), typed = q.trim(); $('list').innerHTML = l.map(row).join(''); $('sortbox').hidden = !!typed; $('new').hidden = !typed; $('list').hidden = !l.length;
+    const head = typed ? (l.length ? `${l.length} ${l.length === 1 ? 'idea' : 'ideas'} like yours` : 'Nobody has asked for this yet') : l.length ? `${l.length} ${l.length === 1 ? 'idea' : 'ideas'}` : 'You have not voted yet'; if ($('h').textContent !== head) $('h').textContent = head;
+    $('new-p').innerHTML = l.length ? 'None of these is what you mean?' : 'You would be the first.';
+  }
+  $('q').addEventListener('input', () => { q = $('q').value; whyFor = 0; draw(); }); $('sort').addEventListener('change', () => { whyFor = 0; draw(); });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('.vote'); if (!b) return; const i = IDEAS.find((x) => x.id === +b.closest('li').dataset.id); i.mine = !i.mine; i.n += i.mine ? 1 : -1; whyFor = i.mine ? i.id : 0; if (!i.mine) i.said = ''; draw(); ($('list').querySelector(`[data-id="${i.id}"] .vote`) || $('sort')).focus({ preventScroll: true }); ui.say(i.mine ? 'Voted. We email you when its status changes.' : 'Your vote is taken back'); if (i.mine) ui.toast('Voted. We email you when its status changes'); });
+  $('list').addEventListener('submit', (e) => { e.preventDefault(); const i = IDEAS.find((x) => x.id === +e.target.dataset.why); i.said = $('why').value.trim(); whyFor = 0; draw(); $('list').querySelector(`[data-id="${i.id}"] .vote`).focus({ preventScroll: true }); });
+  const writing = (on) => { $('form').hidden = !on; $('board').hidden = on; document.querySelector('.ask .ui-field').hidden = on; };
+  const compose = () => { $('t').value = q.trim().replace(/^./, (c) => c.toUpperCase()); writing(true); };
+  $('post').addEventListener('click', () => { compose(); $('d').focus(); }); $('cancel').addEventListener('click', () => { writing(false); $('q').focus(); });
+  $('t').addEventListener('input', () => { $('t-e').hidden = true; $('t').removeAttribute('aria-invalid'); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('t').value.trim(); if (!t) { $('t-e').hidden = false; $('t').setAttribute('aria-invalid', 'true'); $('t').focus(); return; } IDEAS.unshift({ id: Date.now(), t, d: $('d').value.trim(), n: 1, mine: true, st: 'check', on: 99, w: '' }); $('form').reset(); q = $('q').value = ''; $('q').dispatchEvent(new Event('input')); $('sort').value = 'votes'; writing(false); draw(); ui.settle($('list')); $('list').querySelector('.vote').focus(); ui.toast('Posted with your vote'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+  const s = ui.state, type = (t) => { q = $('q').value = t; };
+  if (s === 'similar-found') type('remind late customers'); if (s === 'nothing-like-it') type('signature on a quote'); if (s === 'new-idea') { type('signature on a quote'); compose(); }
+  if (s === 'voted') { IDEAS[1].mine = true; IDEAS[1].n++; whyFor = 2; }
+  draw();
+</script>
+</body>
+</html>

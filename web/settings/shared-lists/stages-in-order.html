@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline stages and statuses editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1080px; margin-inline: auto; width: 100%; }
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; }
+#groups { position: relative; display: grid; gap: 28px; }
+.grp h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .grp header { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .grp header span { color: var(--text-muted); font-size: var(--fs-13); }
+.st { list-style: none; margin: 0; padding: 0; } .st > li { position: relative; display: grid; grid-template-columns: 28px 36px minmax(0, 1fr) auto 40px; gap: 0 4px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.hand { display: grid; place-items: center; width: 28px; height: 40px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-sm); } .hand:hover { color: var(--text); background: var(--wash-1); }
+.st > li.is-up { z-index: 3; border-color: transparent; border-radius: var(--r-md); box-shadow: var(--shadow); background: var(--surface-float); } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; }
+.line { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--accent); z-index: 4; pointer-events: none; border-radius: 1px; }
+.dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--dot); } .colour { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: none; border-radius: var(--r-md); cursor: pointer; } .colour:hover { background: var(--wash-2); }
+.name { display: block; max-width: 100%; min-height: 32px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: text; overflow-wrap: anywhere; } .name:hover { border-color: var(--line-press); } span.name { display: grid; align-content: center; } .nm { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; } .nm .ui-input { max-width: 280px; padding-inline: 8px; }
+.nm .ui-error { width: 100%; } .n { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: var(--fs-13); text-align: right; padding-inline: 8px; }
+.add { margin: 6px 0 0 -4px; } .new { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; min-height: 48px; padding: 6px 0; } .new > .dot { justify-self: end; margin-right: 14px; } .new .ui-row { flex-wrap: wrap; } .new .ui-input { flex: 1 1 180px; max-width: 280px; } .new .ui-error { grid-column: 2; }
+.fresh { animation: arrive 2.4s var(--ease-out); } @keyframes arrive { 0%, 40% { background: var(--wash-accent); } }
+.see { position: sticky; top: 24px; display: grid; gap: 10px; } .see h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .card { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 14px; display: grid; gap: 12px; } .card p { margin: 0; }
+.now { display: flex; align-items: center; gap: 8px; justify-content: space-between; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 6px 10px; } .now span:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mini { list-style: none; margin: 0; padding: 0; } .mini li { display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--r-sm); overflow-wrap: anywhere; } .mini .t { padding: 8px 10px 2px; font-size: var(--fs-12); color: var(--text-muted); } .mini [data-now] { background: var(--wash-2); font-weight: var(--fw-medium); } .mini .ui-icon { margin-left: auto; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; } .cols .ui-choice { padding: 6px 8px; border-radius: var(--r-md); align-items: center; } .cols .ui-choice:hover { background: var(--wash-1); } .cols .ui-choice > span { display: flex; align-items: center; gap: 8px; }
+.moves { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .moves li { display: flex; gap: 8px; } .moves .ui-icon { flex: none; color: var(--text-muted); } #del .ui-dialog__body { display: grid; gap: 20px; } #del p { margin: 0; }
+@media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: 32px; } .see { position: static; } }
+@media (max-width: 640px) { .st > li { grid-template-columns: 36px 44px minmax(0, 1fr) auto 44px; gap: 0; min-height: 56px; margin-inline: -8px; } .hand { width: 36px; height: 48px; } .colour { width: 44px; height: 44px; } .name { min-height: 44px; } .n small { display: none; } .n { font-size: var(--fs-13); padding-inline: 4px; } .new { grid-template-columns: 36px minmax(0, 1fr); } .new .ui-btn { height: 44px; } .ui-select > select { height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order statuses</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="both"><div id="groups"></div>
+    <aside class="see" aria-labelledby="see-h"><h2 id="see-h">How it looks on an order</h2><div class="card"><div class="ui-spread"><b>#4182</b><span class="ui-num">$412.50</span></div><p class="ui-muted ui-small">Margaux Oyelaran, 3 products</p><div class="now"><span id="now"></span><i data-ui-icon="chevron-down sm"></i></div><ul class="mini" id="mini" aria-label="Statuses to choose from"></ul></div></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<div class="ui-popover ui-popover--sheet" id="cols" popover aria-label="Colour"><div class="cols" role="radiogroup" aria-label="Colour" id="cols-in"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="del" aria-labelledby="del-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field" id="to-box"><label class="ui-label" for="to" id="to-l"></label><span class="ui-select"><select id="to"></select></span><p class="ui-help" id="to-h"></p></div><div id="also"><p class="ui-strong" style="margin-bottom:8px">Also changes</p><ul class="moves" id="moves"></ul></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="del-go"></button></div></dialog>
+
+<script>
+/* An online home shop: the steps an order goes through, and what else in the shop uses each step. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => n.toLocaleString('en-AU'), orders = (n) => `${num(n)} ${n === 1 ? 'order' : 'orders'}`;
+const GROUPS = [['open', 'Open', 'Nobody has started'], ['active', 'Active', 'Somebody is working on it'], ['done', 'Done', 'Finished. Leaves the work list']];
+const COLOURS = [['grey', 'Grey', '--text-muted'], ['blue', 'Blue', '--c1'], ['orange', 'Orange', '--c2'], ['violet', 'Violet', '--c3'], ['yellow', 'Yellow', '--c4'], ['pink', 'Pink', '--c5'], ['green', 'Green', '--c6']];
+const START = [['New', 'open', 'grey', 18], ['Waiting for payment', 'open', 'yellow', 6], ['Picking', 'active', 'blue', 24], ['Waiting for stock', 'active', 'orange', 9, ['mail', 'Email “Your order is late”']], ['Packed', 'active', 'violet', 31, ['printer', 'Automation “Print the label”']], ['With the courier', 'active', 'blue', 142, ['mail', 'Email “Your order is on its way”']], ['Delivered', 'done', 'green', 12480], ['Returned', 'done', 'pink', 316], ['Cancelled', 'done', 'grey', 204]]
+  .map(([name, g, colour, n, use], i) => ({ id: 's' + i, name, g, colour, n, use }));
+let list, first, may, edit = null, adding = null, fresh = null, menuFor, going, next = 20;
+const by = (id) => list.find((s) => s.id === id), of = (g) => list.filter((s) => s.g === g), gName = (g) => GROUPS.find((x) => x[0] === g)[1];
+const dot = (c) => `<span class="dot" style="--dot:var(${COLOURS.find((x) => x[0] === c)[2]})" aria-hidden="true"></span>`, el = (id, part) => $('groups').querySelector(`[data-id="${id}"] ${part}`);
+
+function draw() {
+  $('lead').textContent = may ? 'The steps of an order. Drag them into order. It counts at once for everybody.' : 'The steps of an order. Only managers can change them.';
+  $('groups').innerHTML = GROUPS.map(([g, name, sub]) => `<section class="grp" data-g="${g}" aria-labelledby="g-${g}"><header><h2 id="g-${g}">${name}</h2><span>${sub}</span></header><ol class="st">${of(g).map(row).join('')}</ol>${!may ? '' : adding === g ? `<form class="new" novalidate>${dot('grey')}<div class="ui-row"><input class="ui-input" id="new" aria-label="Name of the new ${name.toLowerCase()} status" placeholder="Such as ${{ open: 'On hold', active: 'Gift wrapping', done: 'Lost' }[g]}" autocomplete="off"><button class="ui-btn">Add</button><button class="ui-btn ui-btn--ghost" type="button" data-stop>Cancel</button></div><p class="ui-error" id="new-e" hidden></p></form>` : `<button class="ui-btn ui-btn--ghost add" data-add="${g}">${ui.icon('plus')}Add to ${name}</button>`}</section>`).join('');
+  see();
+}
+const row = (s) => `<li data-id="${s.id}" class="${s.id === fresh ? 'fresh' : ''}">${may ? `<button class="hand" aria-label="Move ${esc(s.name)}. Arrow keys move it">${ui.icon('grip')}</button><button class="colour" aria-label="Colour of ${esc(s.name)}: ${COLOURS.find((c) => c[0] === s.colour)[1]}" aria-haspopup="true">${dot(s.colour)}</button>` : `<span></span><span class="colour" style="cursor:default">${dot(s.colour)}</span>`}
+  <div class="nm">${edit === s.id ? `<input class="ui-input" id="edit" value="${esc(s.name)}" aria-label="New name for ${esc(s.name)}" autocomplete="off"><p class="ui-error" id="edit-e" hidden></p>` : may ? `<button class="name" aria-label="Rename ${esc(s.name)}">${esc(s.name)}</button>` : `<span class="name" style="cursor:default;border:0">${esc(s.name)}</span>`}${s.id === first && edit !== s.id ? '<span class="ui-badge">New orders start here</span>' : ''}</div>
+  <span class="n">${num(s.n)}<small style="font-size:inherit"> ${s.n === 1 ? 'order' : 'orders'}</small></span>${may ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-haspopup="menu" aria-label="More for ${esc(s.name)}">${ui.icon('more')}</button>` : '<span></span>'}</li>`;
+function see() {
+  const cur = list.find((s) => s.name === 'Packed') || of('active')[0]; $('now').innerHTML = `${dot(cur.colour)}<b class="ui-truncate">${esc(cur.name)}</b>`;
+  $('mini').innerHTML = GROUPS.map(([g, name]) => `<li class="t">${name}</li>${of(g).map((s) => `<li ${s === cur ? 'data-now' : ''}>${dot(s.colour)}${esc(s.name)}${s === cur ? ui.icon('check', 'sm') : ''}</li>`).join('')}`).join('');
+}
+const snap = () => ({ list: list.map((s) => ({ ...s })), first });
+function said(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { list = was.list; first = was.first; fresh = null; draw(); ui.say('Undone'); } }); }
+const wrong = (name, self) => !name ? 'Give it a name' : name.length > 30 ? `Use at most 30 characters. This has ${name.length}` : list.some((s) => s.id !== self && s.name.toLowerCase() === name.toLowerCase()) ? `There is already a status called ${list.find((s) => s.id !== self && s.name.toLowerCase() === name.toLowerCase()).name}` : '';
+
+/* Every way to move ends here: dragging, arrow keys and the menu. */
+function put(id, g, at, quiet) {
+  const s = by(id), from = s.g, old = of(from).indexOf(s); if (from === g && old === at) return true;
+  if (from !== g && of(from).length === 1) { ui.toast(`${gName(from)} needs at least one status. Add another one first`, { kind: 'warn', replace: 'warn' }); return false; }
+  if (from !== g && id === first && g !== 'open') { ui.toast('New orders start here, so it stays in Open. Choose another start first', { kind: 'warn', replace: 'warn' }); return false; }
+  const was = snap(), rest = list.filter((x) => x !== s), group = rest.filter((x) => x.g === g); s.g = g; group.splice(at, 0, s);
+  list = GROUPS.flatMap(([k]) => (k === g ? group : rest.filter((x) => x.g === k))); fresh = null; draw();
+  const where = `${s.name} is number ${at + 1} of ${group.length} in ${gName(g)}`; if (quiet && from === g) ui.say(where);
+  else said(from !== g ? `${s.name} moved to ${gName(g)}. ${g === 'done' ? `${orders(s.n)} now count as finished` : from === 'done' ? `${orders(s.n)} are back on the work list` : `${orders(s.n)} moved with it`}` : where, was);
+  return true;
+}
+function step(id, d) {
+  const s = by(id), i = of(s.g).indexOf(s), gi = GROUPS.findIndex((x) => x[0] === s.g);
+  if (i + d >= 0 && i + d < of(s.g).length) put(id, s.g, i + d, true); else if (GROUPS[gi + d]) put(id, GROUPS[gi + d][0], d > 0 ? 0 : of(GROUPS[gi + d][0]).length); el(id, '.hand')?.focus();
+}
+/* Drag: the row follows, a line shows where it will land, and nothing else moves until it is dropped. */
+$('groups').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('.hand'); if (!h || e.button) return; e.preventDefault(); h.focus({ preventScroll: true });
+  const li = h.closest('li'), id = li.dataset.id, y0 = e.clientY + scrollY; let to = null, line = null, last = e.clientY, tick;
+  const move = (y) => {
+    last = y; const dy = y + scrollY - y0; if (!line && Math.abs(dy) < 4) return;
+    if (!line) { line = Object.assign(document.createElement('div'), { className: 'line' }); $('groups').append(line); li.classList.add('is-up'); document.documentElement.classList.add('is-dragging'); tick = setInterval(() => { const d = last < 60 ? -10 : last > innerHeight - 60 ? 10 : 0; if (d) { scrollBy(0, d); move(last); } }, 16); }
+    li.style.transform = `translateY(${dy}px)`; const top0 = $('groups').getBoundingClientRect().top;
+    const sec = [...$('groups').querySelectorAll('.grp')].reverse().find((s) => y >= s.getBoundingClientRect().top) || $('groups').querySelector('.grp'), rows = [...sec.querySelectorAll('.st > li')].filter((r) => r !== li);
+    let at = rows.findIndex((r) => { const b = r.getBoundingClientRect(); return y < b.top + b.height / 2; }); if (at < 0) at = rows.length; to = [sec.dataset.g, at];
+    const ref = rows[at]?.getBoundingClientRect().top ?? (rows.length ? Math.max(rows.at(-1).getBoundingClientRect().bottom, 0) : sec.querySelector('.st').getBoundingClientRect().top); line.style.top = `${ref - top0}px`;
+  };
+  const onMove = (ev) => move(ev.clientY), key = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); to = null; end(); } };
+  const end = () => { clearInterval(tick); removeEventListener('pointermove', onMove); removeEventListener('pointerup', end); removeEventListener('pointercancel', stop); removeEventListener('keydown', key, true); document.documentElement.classList.remove('is-dragging'); line?.remove(); li.classList.remove('is-up'); li.style.transform = ''; if (to) { put(id, ...to); el(id, '.hand')?.focus({ preventScroll: true }); } };
+  const stop = () => { to = null; end(); }; addEventListener('pointermove', onMove); addEventListener('pointerup', end); addEventListener('pointercancel', stop); addEventListener('keydown', key, true);
+});
+$('groups').addEventListener('keydown', (e) => {
+  const id = e.target.closest('li')?.dataset.id;
+  if (e.target.matches('.hand') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); step(id, e.key === 'ArrowUp' ? -1 : 1); }
+  if (e.target.id === 'edit') { if (e.key === 'Enter') { e.preventDefault(); rename(true); } if (e.key === 'Escape') { e.preventDefault(); edit = null; draw(); el(id, '.name').focus(); } }
+  if (e.target.id === 'new' && e.key === 'Escape') { e.preventDefault(); stopAdd(); }
+});
+function startEdit(id) { edit = id; adding = null; draw(); $('edit').focus(); $('edit').select(); }
+function rename(key) {
+  const s = by(edit), name = $('edit').value.trim().replace(/\s+/g, ' '), bad = wrong(name, s.id);
+  if (bad && key) { $('edit-e').textContent = bad; $('edit-e').hidden = false; $('edit').setAttribute('aria-invalid', 'true'); ui.say(bad); return; }
+  const was = snap(), old = s.name; edit = null; if (bad) { draw(); ui.toast(`${bad}. The name is still ${old}`, { kind: 'warn', replace: 'warn' }); return; }
+  s.name = name; draw(); if (key) el(s.id, '.name').focus(); if (name !== old) said(`${old} is now ${name} on ${orders(s.n)}`, was);
+}
+$('groups').addEventListener('focusout', (e) => { if (e.target.id === 'edit' && edit) setTimeout(() => { if (edit && document.activeElement !== $('edit') && document.hasFocus()) rename(false); }); });
+function stopAdd() { const g = adding; adding = null; draw(); $('groups').querySelector(`[data-add="${g}"]`).focus(); }
+$('groups').addEventListener('submit', (e) => {
+  e.preventDefault(); const name = $('new').value.trim().replace(/\s+/g, ' '), bad = wrong(name); if (bad) { $('new-e').textContent = bad; $('new-e').hidden = false; $('new').setAttribute('aria-invalid', 'true'); $('new').focus(); ui.say(bad); return; }
+  const was = snap(), g = adding, s = { id: 's' + next++, name, g, colour: 'grey', n: 0 }, i = list.lastIndexOf(of(g).at(-1)); list.splice(i + 1, 0, s); fresh = s.id; draw(); $('new').focus(); said(`${name} added at the end of ${gName(g)}`, was);
+});
+$('groups').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return; const id = t.closest('li')?.dataset.id;
+  if (t.matches('.name')) startEdit(id); if (t.dataset.add) { adding = t.dataset.add; draw(); $('new').focus(); } if (t.matches('[data-stop]')) stopAdd();
+  if (t.matches('.colour')) { menuFor = id; colours(); ui.show($('cols'), t); $('cols-in').querySelector(':checked').focus(); }
+  if (t.matches('[data-more]')) { menuFor = id; menu(); ui.show($('more'), t, { align: 'end' }); $('more').querySelector('button').focus(); }
+});
+function colours() { const s = by(menuFor); $('cols-in').innerHTML = COLOURS.map(([c, n]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="${c}" ${c === s.colour ? 'checked' : ''}><span>${dot(c)}${n}</span></label>`).join(''); }
+$('cols-in').addEventListener('change', (e) => { const s = by(menuFor); s.colour = e.target.value; const b = el(s.id, '.colour'); b.innerHTML = dot(s.colour); b.setAttribute('aria-label', `Colour of ${s.name}: ${COLOURS.find((c) => c[0] === s.colour)[1]}`); see(); });
+$('cols-in').addEventListener('click', (e) => { if (e.target.matches('input') && e.detail) ui.hide($('cols')); });
+$('cols-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ui.hide($('cols')); } });
+function menu() {
+  const s = by(menuFor), i = list.indexOf(s), it = (d, icon, t, cls = '', off = false) => `<button class="ui-menu__item ${cls}" role="menuitem" data-do="${d}" ${off ? 'aria-disabled="true"' : ''}>${ui.icon(icon)}<span>${t}</span></button>`;
+  $('more').innerHTML = it('name', 'edit', 'Rename') + (i ? it('up', 'arrow-up', 'Move up') : '') + (i < list.length - 1 ? it('down', 'arrow-down', 'Move down') : '') + GROUPS.filter((g) => g[0] !== s.g).map((g) => it(`to-${g[0]}`, 'arrow-right', `Move to ${g[1]}`)).join('') + (s.g === 'open' && s.id !== first ? it('first', 'flag', 'Start new orders here') : '') + '<div class="ui-menu__sep"></div>' + (of(s.g).length === 1 ? `<div class="ui-menu__label">${gName(s.g)} needs at least one status</div>` : it('del', 'trash', 'Remove', 'ui-menu__item--danger'));
+  ui.enhance($('more'));
+}
+$('more').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, id = menuFor, s = by(id); if (!d) return; ui.hide($('more'));
+  if (d === 'name') return startEdit(id); if (d === 'up' || d === 'down') { step(id, d === 'up' ? -1 : 1); el(id, '[data-more]').focus(); }
+  if (d.startsWith('to-')) { const g = d.slice(3); put(id, g, g === 'done' ? of(g).length : of(g).length); el(id, '[data-more]').focus(); }
+  if (d === 'first') { const was = snap(); first = id; draw(); el(id, '[data-more]').focus(); said(`New orders start at ${s.name}`, was); } if (d === 'del') remove(id);
+});
+function remove(id) {
+  const s = going = by(id), mates = of(s.g), i = mates.indexOf(s), near = mates[i - 1] || mates[i + 1]; if (!s.n && !s.use && s.id !== first) return gone(near);
+  $('del-t').textContent = `Remove ${s.name}?`; $('to-l').textContent = `Move its ${orders(s.n)} to`; $('to-box').hidden = !s.n;
+  $('to').innerHTML = GROUPS.map(([g, n]) => { const l = of(g).filter((x) => x !== s); return l.length ? `<optgroup label="${n}">${l.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>` : ''; }).join(''); $('to').value = near.id; sum(); ui.open('del', el(id, '[data-more]'));
+}
+function sum() {
+  const s = going, to = by($('to').value); $('del-go').textContent = s.n ? `Remove and move ${orders(s.n)}` : 'Remove'; $('to-h').textContent = to.g !== s.g ? (to.g === 'done' ? 'They then count as finished and leave the work list.' : `They then count as ${gName(to.g).toLowerCase()}.`) : i(s, to);
+  const m = [...(s.use ? [[s.use[0], `${s.use[1]} ${s.use[1].startsWith('Email') ? 'is sent' : 'runs'} at ${to.name} instead`]] : []), ...(s.id === first ? [['flag', `New orders start at ${of('open').find((x) => x !== s).name}`]] : [])]; $('also').hidden = !m.length; $('moves').innerHTML = m.map(([ic, t]) => `<li>${ui.icon(ic, 'sm')}<span>${esc(t)}</span></li>`).join('');
+}
+const i = (s, to) => list.indexOf(to) < list.indexOf(s) ? 'The step before it.' : 'A later step.';
+function gone(to) {
+  const was = snap(), s = going; to.n += s.n; if (s.use && !to.use) to.use = s.use; if (s.id === first) first = of('open').find((x) => x !== s).id; list = list.filter((x) => x !== s); fresh = s.n ? to.id : null; draw(); ui.settle($('groups')); el(to.id, '.name').focus({ preventScroll: true }); said(s.n ? `${s.name} removed. ${orders(s.n)} moved to ${to.name}` : `${s.name} removed`, was);
+}
+$('to').addEventListener('change', sum); $('del').addEventListener('close', () => { if ($('del').returnValue === 'yes') gone(by($('to').value)); });
+document.addEventListener('ui:state', (e) => {
+  const s = e.detail.state; if ($('del').open) $('del').close(''); list = START.map((x) => ({ ...x })); first = 's0'; edit = adding = fresh = null; may = s !== 'no-permission'; if (s === 'adding') adding = 'active'; if (s === 'renaming') edit = 's4'; draw();
+  requestAnimationFrame(() => { if (s === 'removing') remove('s4'); if (s === 'adding') $('new').focus({ preventScroll: true }); if (s === 'renaming') { $('edit').focus(); $('edit').select(); } if (s === 'moved') { put('s3', 'open', 2); fresh = 's3'; draw(); } });
+});
+</script>
+</body>
+</html>

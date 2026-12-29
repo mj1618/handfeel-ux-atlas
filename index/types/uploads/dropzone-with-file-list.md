@@ -3,7 +3,7 @@
 
 Drop files on one area or press it; each file gets its own row below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms and records that take a handful of files, up to about 20, of the same kinds.
@@ -92,9 +92,9 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- Alternative to [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
-- Alternative to [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
-- Alternative to [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [File list](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
 
 ## Tested by agents, not by people
 

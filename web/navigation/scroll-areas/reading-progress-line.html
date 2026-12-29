@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading progress bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  body { background: var(--surface); } .bar { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); } .bar > div:first-child { display: flex; align-items: center; gap: var(--sp-3); max-width: 1080px; margin: 0 auto; min-height: 48px; padding: 0 var(--sp-6); } .bar b { flex: 1; min-width: 0; font-weight: var(--fw-strong); } .bar .left { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .line { position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--wash-2); } .line i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .bits { display: flex; gap: 3px; max-width: 1080px; margin: 0 auto; padding: 0 var(--sp-6) var(--sp-2); } .bits a { min-width: 28px; padding: 6px 0; text-decoration: none; color: var(--text-muted); font-size: 12px; line-height: 16px; } .bits a span { display: block; } .bits a::before { content: ""; display: block; height: 4px; margin-bottom: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) calc(var(--p, 0) * 100%), var(--wash-3) 0); } .bits a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  article { max-width: 68ch; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); font-size: 16px; line-height: 27px; } article h1 { margin: 0 0 var(--sp-2); font-size: 32px; line-height: 40px; letter-spacing: -.018em; } article h2 { margin: var(--sp-10) 0 var(--sp-2); font-size: 20px; line-height: 28px; outline: 0; } article p { margin: 0 0 var(--sp-4); }
+  .rest { background: var(--surface-2); } .rest > div { max-width: 68ch; margin: 0 auto; padding: var(--sp-10) var(--sp-6) 160px; } .rest h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); } .rest li { margin-bottom: var(--sp-2); }
+  .resume { position: fixed; z-index: 12; left: 50%; translate: -50% 0; bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-1); width: max-content; max-width: calc(100vw - 32px); padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .resume .ui-btn:first-child { min-width: 0; flex: 1; white-space: normal; text-align: left; height: auto; min-height: 36px; }
+  @media (max-width: 640px) { .bar > div:first-child, .bits { padding-inline: var(--sp-4); } .bar > div:first-child { flex-wrap: wrap; padding-block: var(--sp-2); } .bar b { flex-basis: 100%; } .bar .left { margin-left: auto; } article { padding: var(--sp-5) var(--sp-4) var(--sp-10); } article h1 { font-size: 26px; line-height: 34px; } .rest > div { padding-inline: var(--sp-4); } .bits a { min-height: 44px; } .bits a span { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><div><b class="ui-truncate" id="name">Returns and refunds</b><span class="ui-segment" role="group" aria-label="Kind of bar" id="kind"><button aria-pressed="true" data-value="line">One line</button><button aria-pressed="false" data-value="bits">By section</button></span><span class="left" id="left"></span></div><nav class="bits" id="bits" aria-label="Sections" hidden></nav><div class="line" id="line" role="progressbar" aria-label="Read so far" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+<main><article id="article"></article></main>
+<aside class="rest" aria-label="Related pages"><div><h2>Related pages</h2><ul><li><a class="ui-link" href="#x">Delivery times and costs</a></li><li><a class="ui-link" href="#x">Trade accounts and invoices</a></li><li><a class="ui-link" href="#x">How we pack fragile goods</a></li></ul></div></aside>
+<div class="resume" id="resume" hidden><button class="ui-btn ui-btn--ghost" id="resume-go"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="resume-no" aria-label="Close"><i data-ui-icon="x sm"></i></button></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const TEXT = [['What you can return', ['You can return almost everything within 30 days of the day it arrives. The goods have to be unused, in the box they came in, and complete with every part and manual.', 'Some things we cannot take back once they are open: ink, toner, food, and anything made or printed for you. If one of these arrives broken or wrong, that is a different matter, and you will find it under Damaged or wrong goods.', 'Cartons that hold several packs can come back in part. We refund each unopened pack at the price you paid for it.']], ['How to send it back', ['Open the order, choose the products and tell us in a few words why they are coming back. You get a label by email within a minute. Print it, or show the code on your phone at any parcel counter.', 'For more than three cartons we send a driver. Choose a day and a half-day window. Leave the cartons where the driver can reach them without a stair, and make sure that somebody is there to hand them over.', 'Keep the receipt from the counter until you have your refund. It is the only proof that the parcel was on its way.']], ['Who pays for the return', ['If we made the mistake, we pay. That covers wrong goods, missing parts, damage on the way and anything that arrives more than five working days late.', 'If you changed your mind, the label costs $9.50 per carton. We take it off the refund, so there is nothing to pay up front. Trade accounts have two free returns a month.', 'Large goods that came on a pallet cost $65 to collect. We tell you the price before you confirm.']], ['When you get your money', ['We check returns on the day they arrive, and start the refund the same evening. Card payments take three to five working days to appear, depending on your bank.', 'If you buy on account, the amount comes off your next invoice. When the invoice is already paid, you see it as credit, and it is used first on whatever you order next.', 'You get an email when we receive the parcel and another when the money is on its way. If the second one has not come after four working days, please write to us.']], ['Damaged or wrong goods', ['Tell us within five working days. Take a picture of the carton, the label and the damage before you throw anything away. The courier asks for all three.', 'We send a replacement on the next working day, and do not wait for the old one to come back. If it is out of stock you can choose between a refund and something similar at the same price.', 'For damage that was hidden, such as a lamp that never lit, the 30 days count in the same way.']]];
+  const words = TEXT.flatMap(([h, p]) => [h, ...p]).join(' ').split(' ').length, mins = Math.max(1, Math.ceil(words / 220));
+  $('article').innerHTML = `<h1>Returns and refunds</h1><p class="ui-muted">${mins} minutes to read. Last changed on 14 December 2026.</p>` + TEXT.map(([h, p], i) => `<section id="s${i}"><h2 tabindex="-1">${h}</h2>${p.map((x) => `<p>${x}</p>`).join('')}</section>`).join('');
+  $('bits').innerHTML = TEXT.map(([h], i) => `<a href="#s${i}" title="${h}" aria-label="${h}"><span class="ui-truncate">${h}</span></a>`).join('');
+  const parts = [...document.querySelectorAll('article section')], links = [...$('bits').children], barH = () => $('bar').offsetHeight;
+  const size = () => { const all = parts.reduce((s, p) => s + p.offsetHeight, 0); parts.forEach((p, i) => { links[i].style.flex = `${p.offsetHeight / all} 1 0`; }); };
+  // 0 when the text starts, 1 when its last line is on the screen. What follows the text does not count
+  const measure = () => { const a = $('article').getBoundingClientRect(), way = a.height - (innerHeight - barH()), p = way <= 0 ? 1 : Math.min(1, Math.max(0, (barH() - a.top) / way)); return p; };
+  const draw = () => {
+    const p = measure(), left = Math.ceil(mins * (1 - p)); $('line').style.setProperty('--p', p); $('line').setAttribute('aria-valuenow', Math.round(p * 100));
+    const text = p >= 1 ? 'Read to the end' : left <= 1 ? 'About 1 minute left' : `About ${left} minutes left`; if ($('left').textContent !== text) $('left').textContent = text;
+    let now = 0; const small = innerWidth <= 640 && !$('bits').hidden; const eye = barH() + (innerHeight - barH()) * (p > .97 ? 1 : .35); parts.forEach((s, i) => { const r = s.getBoundingClientRect(); links[i].style.setProperty('--p', p >= 1 ? 1 : Math.min(1, Math.max(0, (eye - r.top) / r.height))); if (r.top <= eye) now = i; }); links.forEach((l, i) => (i === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); const name = small ? TEXT[now][0] : 'Returns and refunds'; if ($('name').textContent !== name) $('name').textContent = name;
+  };
+  const goTo = (i) => { const h = parts[i].querySelector('h2'); scrollTo({ top: h.getBoundingClientRect().top + scrollY - barH() - 20, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); };
+  links.forEach((l, i) => l.addEventListener('click', (ev) => { ev.preventDefault(); goTo(i); }));
+  const kind = (k) => { $('bits').hidden = k !== 'bits'; $('line').hidden = k === 'bits'; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); size(); draw(); };
+  $('kind').addEventListener('ui:change', (ev) => kind(ev.detail.value));
+  const closeResume = () => { $('resume').hidden = true; };
+  $('resume-go').textContent = `Continue at "${TEXT[3][0]}"`; $('resume-go').addEventListener('click', () => { closeResume(); goTo(3); }); $('resume-no').addEventListener('click', () => { closeResume(); $('article').querySelector('h2').focus({ preventScroll: true }); });
+  addEventListener('scroll', () => { draw(); if (!$('resume').hidden && scrollY > innerHeight) closeResume(); }, { passive: true }); addEventListener('resize', () => { size(); draw(); });
+  kind(ui.state === 'by-section' ? 'bits' : 'line');
+  const at = { default: .42, 'by-section': .5, start: 0, 'read-to-the-end': 1, 'come-back-later': 0 }[ui.state] ?? .42;
+  if (ui.state === 'come-back-later') $('resume').hidden = false;
+  requestAnimationFrame(() => { scrollTo(0, ($('article').offsetHeight - innerHeight + barH()) * at + (at === 1 ? 60 : 0)); draw(); });
+</script>
+</body>
+</html>

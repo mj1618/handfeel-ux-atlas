@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several items and +N</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-table { table-layout: fixed; } .c1 { width: 27%; } .c2 { width: 23%; } .c3 { width: 30%; }
+  .pack { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; padding: 3px; margin: -3px; }
+  .pack > * { flex: none; } .pack > .solo { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ref { padding-block: 3px; display: inline-block; }
+  .plus { min-width: 32px; height: 24px; padding: 0 7px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .plus:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  .faces { display: flex; gap: 2px; }
+  .all { width: 280px; max-width: calc(100vw - 32px); } .all h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .all ul { list-style: none; margin: 0; padding: 0; } .all li { display: flex; align-items: center; min-height: 36px; } .all li .ui-link { display: inline-flex; align-items: center; min-height: 32px; }
+  @media (max-width: 640px) { .rows tbody td .pack { justify-content: flex-end; flex: 1; } .pack { overflow: visible; } .plus { position: relative; min-width: 44px; height: 28px; border-radius: 14px; } .plus::after { content: ""; position: absolute; inset: -9px -1px; } .rows tbody td { min-height: 48px !important; } .rows .ref { padding-block: 12px; } .all li .ui-link { min-height: 44px; } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .rows, .rows tbody { display: block; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-press); }
+    .rows tbody tr:hover { background: none; }
+    .rows tbody :is(th, td), .rows tbody tr:has(.ui-two) > * { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: auto; min-height: 36px; padding: 4px 0; border: 0; text-align: right; }
+    .rows tbody th { font-size: var(--fs-16); text-align: left; }
+    .rows tbody td::before { content: attr(data-label); flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+    .rows tbody td > * { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, with several items in a cell</h1>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy rows" id="t">
+    <thead><tr><th scope="col" class="c1">Project<span class="kind">&nbsp;</span></th><th scope="col" class="c2">Team<span class="kind">Three faces, then +N</span></th><th scope="col" class="c3">Tags<span class="kind">As many as fit, then +N</span></th><th scope="col">Invoices<span class="kind">The newest, then +N</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div class="ui-popover all" id="all" popover aria-labelledby="allTitle" tabindex="-1"><h2 id="allTitle"></h2><ul id="allList"></ul></div>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  const INVOICES = { 1: ['INV-2288', 'INV-2251', 'INV-2207'], 2: ['INV-2290'], 3: ['INV-2279', 'INV-2263', 'INV-2240', 'INV-2219', 'INV-2196', 'INV-2171'], 4: ['INV-2284'], 5: [], 6: ['INV-2270', 'INV-2233'] };
+  /* What each kind of cell holds: one thing drawn, its line in the full list, and the word for the heading. */
+  const LISTS = {
+    team: { of: (p) => p.team, line: (k) => `<span class="ui-person">${face(k)}<span class="ui-two"><span>${e(PEOPLE[k][0])}</span><small>${PEOPLE[k][2]}</small></span></span>`, word: 'people', max: 3 },
+    tags: { of: (p) => p.tags, line: (t) => `<span class="ui-badge">${e(t)}</span>`, word: 'tags' },
+    invoices: { of: (p) => INVOICES[p.id], line: (n) => `<a class="ui-link" href="#${n}">${n}</a>`, word: 'invoices', max: 1 },
+  };
+  const plus = (p, kind, n) => `<button class="plus" data-ui-popover="all" data-kind="${kind}" data-id="${p.id}"${n ? '' : ' hidden'} aria-label="${n} more, show all ${LISTS[kind].of(p).length} ${LISTS[kind].word} on ${e(p.name)}">+${n}</button>`;
+  function team(p) {
+    if (p.team.length === 1) return `${face(p.team[0])}<span class="solo">${e(PEOPLE[p.team[0]][0])}</span>`;
+    /* +1 takes as much room as the face it hides, so four people show as four faces. */
+    const shown = p.team.length <= 4 ? p.team : p.team.slice(0, 3);
+    return `<span class="faces" role="img" aria-label="${shown.map((k) => PEOPLE[k][0]).join(', ')}">${shown.map((k) => face(k)).join('')}</span>${p.team.length > shown.length ? plus(p, 'team', p.team.length - shown.length) : ''}`;
+  }
+  const invoices = (p) => { const l = INVOICES[p.id]; return l.length ? `<a class="ui-link ui-num ref" href="#${l[0]}">${l[0]}</a>${l.length > 1 ? plus(p, 'invoices', l.length - 1) : ''}` : '<span class="ui-muted">None yet</span>'; };
+  $('rows').innerHTML = PROJECTS.map((p) => `<tr><th scope="row">${e(p.name)}</th>
+    <td data-label="Team"><div class="pack">${team(p)}</div></td>
+    <td data-label="Tags"><div class="pack" data-fit="${p.id}">${p.tags.map((t) => `<span class="ui-badge">${e(t)}</span>`).join('')}${plus(p, 'tags', 0)}</div></td>
+    <td data-label="Invoices"><div class="pack">${invoices(p)}</div></td></tr>`).join('');
+
+  /* Show as many tags as the cell has room for, never fewer than one. */
+  function fit(box) {
+    const p = PROJECTS.find((x) => x.id === +box.dataset.fit), tags = [...box.querySelectorAll('.ui-badge')], more = box.querySelector('.plus');
+    tags.forEach((t) => { t.hidden = false; }); more.hidden = true;
+    let n = tags.length; const over = () => box.scrollWidth > box.clientWidth + 1;
+    if (over()) { more.hidden = false; do { tags[--n].hidden = true; more.textContent = `+${tags.length - n}`; } while (n > 1 && over()); }
+    more.setAttribute('aria-label', `${tags.length - n} more, show all ${tags.length} tags on ${p.name}`);
+  }
+  const boxes = document.querySelectorAll('[data-fit]'), watch = new ResizeObserver((list) => list.forEach((x) => { if (x.target.lastWidth !== x.contentRect.width) { x.target.lastWidth = x.contentRect.width; fit(x.target); } }));
+  boxes.forEach((b) => watch.observe(b));
+  /* One popover for the page, filled just before it opens. The whole list stands in it, not only what was hidden. */
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.plus'); if (b) { const p = PROJECTS.find((x) => x.id === +b.dataset.id), k = LISTS[b.dataset.kind], l = k.of(p); $('allTitle').textContent = `${l.length} ${k.word} on ${p.name}`; $('allList').innerHTML = l.map((x) => `<li>${k.line(x)}</li>`).join(''); }
+    const a = ev.target.closest('a[href^="#INV"]'); if (a) { ev.preventDefault(); ui.toast(`This opens ${a.textContent}`); }
+  }, true);
+</script>
+</body>
+</html>

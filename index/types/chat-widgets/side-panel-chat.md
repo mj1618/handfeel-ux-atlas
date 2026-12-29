@@ -88,6 +88,7 @@ A sheet over the lower half, and the page above it can still be scrolled and use
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-card-at-the-side.md) in Need help blocks and help menus: A card beside the form with the ways to ask and how long each takes.
 
 ## Tested by agents, not by people
 

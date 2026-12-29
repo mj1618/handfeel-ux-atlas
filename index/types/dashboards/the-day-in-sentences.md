@@ -85,7 +85,7 @@ The same text at 18 px. The proof opens under the paragraph in full width, so th
 - [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
 - Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - Alternative to [Editorial report look](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/editorial-dashboard.md) in Dashboard designs: The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
-- Alternative to [Team activity feed](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
+- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 
 ## Tested by agents, not by people
 

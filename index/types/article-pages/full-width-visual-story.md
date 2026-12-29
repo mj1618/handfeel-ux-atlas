@@ -95,9 +95,9 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Image with caption and credit](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-with-caption.md) in Images and captions: A line below or beside the picture explains it, and a quieter one names who made it.
 - Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
 - Alternative to [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md) in Feature sections: Texts scroll past while one picture stays in place and changes with them.
-- Alternative to [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
 
 ## Tested by agents, not by people
 

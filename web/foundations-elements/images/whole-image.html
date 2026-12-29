@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole image, never cropped</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .box { display: grid; place-items: center; aspect-ratio: 1; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; }
+  .box img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+  .box.is-cut { padding: 0; } .box.is-cut img { object-fit: cover; }
+  .box.is-small img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .box.is-photo { padding: 0; }
+  .name { margin: var(--sp-3) 0 0; font-weight: var(--fw-medium); } .name + p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .own { display: flex; gap: var(--sp-6); align-items: end; } .own section { flex: var(--r) 1 0; } .own img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface-2); }
+  .long { max-width: 420px; width: 100%; margin: 0 auto; } .sheet { position: relative; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); } .sheet img { display: block; width: 100%; height: auto; }
+  .sheet:not(.is-open) { max-height: 440px; } .sheet:not(.is-open)::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: linear-gradient(transparent, var(--surface)); }
+  .long .ui-btn { margin-top: var(--sp-3); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); gap: var(--sp-6); } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); } .box { padding: var(--sp-3); } .own { gap: var(--sp-4); flex-wrap: wrap; } .own section { flex-basis: calc(var(--r) * 170px); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Whole image, never cropped</h1>
+  <div data-ui-when="default">
+    <h2 class="cap">Equal boxes, the whole product in each</h2>
+    <div class="tiles" id="fit"></div>
+  </div>
+  <div data-ui-when="default cropped">
+    <h2 class="cap">The same pictures cut to fill the box: the lamp has no top and no foot</h2>
+    <div class="tiles" id="cut"></div>
+  </div>
+  <div data-ui-when="own-shape" hidden>
+    <h2 class="cap">Every picture in its own shape, at one height</h2>
+    <div class="own" id="own"></div>
+  </div>
+  <div data-ui-when="very-tall" hidden>
+    <section class="long"><h2 class="cap">Taller than the page: the first part, then all of it</h2><div class="sheet" id="sheet"><img alt="Receipt from Harbour Supplies, 12 items" id="receipt"></div><button class="ui-btn ui-btn--block" id="all" aria-expanded="false" aria-controls="sheet">Show the whole receipt</button></section>
+  </div>
+</main>
+<script>
+/* The pictures are drawn here, so the demo needs no file. In your product these are ordinary photos. */
+const ART = {
+  defs: `<defs><linearGradient id="wa" x2="1" y2="1"><stop stop-color="#e3d8c8"/><stop offset=".55" stop-color="#cdbda8"/><stop offset="1" stop-color="#9c8a75"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#8d6744"/><stop offset="1" stop-color="#b98d62"/></linearGradient><linearGradient id="bk" x2="1" y2="1"><stop stop-color="#6d8f79"/><stop offset=".5" stop-color="#456553"/><stop offset="1" stop-color="#2b4437"/></linearGradient><linearGradient id="st" x2=".6" y2="1"><stop stop-color="#7da08a"/><stop offset="1" stop-color="#3a5848"/></linearGradient><linearGradient id="ar" x2="1"><stop stop-color="#6b8d77"/><stop offset="1" stop-color="#2f4a3c"/></linearGradient><linearGradient id="wo" x2="1"><stop stop-color="#b98654"/><stop offset="1" stop-color="#7c5431"/></linearGradient><linearGradient id="sh" x2="1" y2=".3"><stop stop-color="#fff6e2"/><stop offset="1" stop-color="#e2c795"/></linearGradient><linearGradient id="cu" x2="1" y2="1"><stop stop-color="#e2a876"/><stop offset="1" stop-color="#b06a3c"/></linearGradient><linearGradient id="po" x2="1"><stop stop-color="#f1ebe1"/><stop offset="1" stop-color="#b8ab99"/></linearGradient><linearGradient id="su" x2="0" y2="1"><stop stop-color="#f4f2ee"/><stop offset=".72" stop-color="#e6e2dc"/><stop offset=".74" stop-color="#d9d4cc"/><stop offset="1" stop-color="#ebe8e3"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe9b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient><filter id="b8" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="b20" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="20"/></filter></defs>`,
+  chair: `<ellipse cx="0" cy="398" rx="270" ry="26" fill="#2c1d10" opacity=".5" filter="url(#b8)"/><path d="M-168 340l-20 62h16l28-62zM168 340l20 62h-16l-28-62z" fill="url(#wo)"/><path d="M-176 40Q-186-62-92-70Q0-80 92-70Q186-62 176 40L168 300H-168z" fill="url(#bk)"/><path d="M-150 44Q-156-40-84-46Q0-54 84-46Q150-40 146 44" fill="none" stroke="#a9c4b2" stroke-opacity=".38" stroke-width="4"/><path d="M-52-48Q-58 90-50 220M52-48Q58 90 50 220" fill="none" stroke="#1f3529" stroke-opacity=".38" stroke-width="3"/><path d="M-150 212Q-150 188-122 186H122Q150 188 150 212V262H-150z" fill="url(#st)"/><path d="M-150 262H150V336Q150 350 136 350H-136Q-150 350-150 336z" fill="#36523f"/><path d="M-150 264H150" stroke="#1c3025" stroke-opacity=".7" stroke-width="5"/><path d="M-226 178Q-230 128-186 126Q-144 126-142 172L-138 334Q-140 352-160 352H-202Q-220 352-222 334z" fill="url(#ar)"/><path d="M226 178Q230 128 186 126Q144 126 142 172L138 334Q140 352 160 352H202Q220 352 222 334z" fill="url(#ar)"/><path d="M-214 172Q-212 142-186 140" fill="none" stroke="#c0d6c7" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/><path d="M154 172Q158 142 184 140" fill="none" stroke="#c0d6c7" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-7 -34 128)"><path d="M-112 66Q-34 80 44 66Q34 134 44 200Q-34 188-112 200Q-100 134-112 66z" fill="#1c3025" opacity=".35" transform="translate(9 9)" filter="url(#b8)"/><path d="M-112 66Q-34 80 44 66Q34 134 44 200Q-34 188-112 200Q-100 134-112 66z" fill="url(#cu)"/><path d="M-72 74Q-64 134-72 195M-34 76V192M4 74Q-4 134 4 195" fill="none" stroke="#f6d9bb" stroke-opacity=".5" stroke-width="4"/></g>`,
+  lamp: `<ellipse cx="0" cy="560" rx="84" ry="13" fill="#2c1d10" opacity=".45" filter="url(#b8)"/><circle cy="60" r="250" fill="url(#gl)"/><path d="M-3 118h7v436h-7z" fill="#3d3127"/><path d="M-52 560Q-52 548 0 548Q52 548 52 560z" fill="#3d3127"/><path d="M-58-18H58L92 122H-92z" fill="url(#sh)"/><path d="M-92 122H92" stroke="#b8924f" stroke-width="4"/>`,
+  board: `<ellipse cx="250" cy="224" rx="290" ry="18" fill="#2c1d10" opacity=".5" filter="url(#b8)"/><path d="M34 172l-10 52h13l16-52zM466 172l10 52h-13l-16-52z" fill="#5f3f24"/><rect width="500" height="176" rx="7" fill="url(#wo)"/><path d="M8 8H164V168H8zM172 8H328V168H172zM336 8H492V168H336z" fill="#8a5f39" fill-opacity=".35" stroke="#5f3f24" stroke-opacity=".55" stroke-width="2"/><path d="M70 26h32M234 26h32M398 26h32" stroke="#e9c28f" stroke-width="5" stroke-linecap="round"/>`,
+  vase: `<path d="M-6-40C-30-150-86-170-110-214M4-40C0-170 26-214 8-276M10-40C40-130 84-140 104-186" fill="none" stroke="#5d6b4b" stroke-width="5"/><g fill="#71835a"><path d="M-110-214q-52-14-46-62q44 8 46 62zM-72-160q-56 10-66-34q46-14 66 34zM-34-112q8-56 52-52q2 44-52 52z"/><path d="M8-276q-34-44 0-82q34 38 0 82zM12-214q-50-14-46-58q46 6 46 58zM14-166q46-22 72 10q-30 34-72-10z"/><path d="M104-186q4-54 50-56q4 48-50 56zM66-146q-22-46 14-70q26 38-14 70z" fill="#5c6f49"/></g><path d="M-34-44H34Q30-26 46 4Q58 40 30 66H-30Q-58 40-46 4Q-30-26-34-44z" fill="url(#po)"/>`,
+  svg(box, w, h, body) { return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice">${ART.defs}${body}</svg>`); },
+  /* The whole scene is 1600 by 1000. box cuts a part out of it: "0 0 1600 1000" is all, "740 200 640 800" is the chair. */
+  room(box, w, h) {
+    let boards = ''; for (let i = 0; i < 6; i++) boards += `<path d="M0 ${772 + i * i * 7 + i * 8}H1600" stroke="#5c3e24" stroke-opacity=".28" stroke-width="2"/>`;
+    return ART.svg(box, w, h, `<rect width="1600" height="1000" fill="url(#wa)"/><g fill="#fff4dc" opacity=".62" filter="url(#b8)"><path d="M330 90L510 130V330L330 300zM530 134L710 174V364L530 334zM330 322L510 352V552L330 532zM530 356L710 386V576L530 556z"/></g><rect y="752" width="1600" height="248" fill="url(#fl)"/><rect y="734" width="1600" height="20" fill="#efe6d8"/><path d="M0 754H1600" stroke="#5c3e24" stroke-width="3" opacity=".5"/>${boards}<g><rect x="858" y="112" width="212" height="270" fill="#2c1d10" opacity=".35" filter="url(#b8)"/><rect x="850" y="100" width="212" height="270" fill="#3b2c20"/><rect x="860" y="110" width="192" height="250" fill="#f3ece0"/><circle cx="970" cy="206" r="44" fill="#c9743f"/><path d="M884 332V270Q930 226 972 262Q1000 238 1028 262V332z" fill="#4d6b5a"/><path d="M884 332V300Q940 270 1028 306V332z" fill="#2f4a3c"/></g><ellipse cx="1090" cy="888" rx="430" ry="62" fill="#e9dfce"/><ellipse cx="1090" cy="888" rx="398" ry="53" fill="none" stroke="#b9a58a" stroke-width="4"/><g transform="translate(130 600)">${ART.board}</g><g transform="translate(262 534)">${ART.vase}</g><g transform="translate(414 600)"><path d="M0-20h132v20H0z" fill="#a9553a"/><path d="M10-38h112v18H10z" fill="#ece3d3"/><path d="M4-54h104v16H4z" fill="#3e5a4b"/></g><g transform="translate(1398 296)">${ART.lamp}</g><g transform="translate(1090 474)">${ART.chair}</g>`);
+  },
+  /* One product on a plain studio background: name is chair, lamp or board */
+  studio(name, w, h) {
+    const at = { chair: [0, 0, 640, 640, 'translate(320 150)'], lamp: [0, 0, 360, 720, 'translate(180 76)'], board: [0, 0, 760, 400, 'translate(130 116)'] }[name];
+    return ART.svg(at.slice(0, 4).join(' '), w, h, `<rect width="100%" height="100%" fill="url(#su)"/><g transform="${at[4]}">${ART[name]}</g>`);
+  },
+};
+const $ = (id) => document.getElementById(id);
+const plain = (box, w, h, move, name) => ART.svg(box, w, h, `<g transform="${move}">${ART[name]}</g>`);
+const logo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" width="96" height="32"><circle cx="16" cy="16" r="15" fill="#2f4a3c"/><path d="M7 19q4.500-6 9 0t9 0M9 12h14" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><path d="M40 8v16M40 16h9M49 8v16M69 9.500h-6a3.250 3.250 0 000 6.500h3a3.250 3.250 0 010 6.500h-7" fill="none" stroke="#2f4a3c" stroke-width="3"/></svg>');
+const ITEMS = [
+  { name: 'Floor lamp', size: 'Tall photo, 1:2', r: .5, src: plain('0 0 320 640', 320, 640, 'translate(160 46)', 'lamp'), alt: 'Floor lamp with a cream shade' },
+  { name: 'Sideboard', size: 'Wide photo, 2:1', r: 2, src: plain('0 0 560 280', 560, 280, 'translate(30 26)', 'board'), alt: 'Low wooden sideboard with three doors' },
+  { name: 'Armchair', size: 'Square photo, 1:1', r: 1, src: plain('0 0 540 540', 540, 540, 'translate(270 96)', 'chair'), alt: 'Green armchair with an orange cushion' },
+  { name: 'Harbour Supplies', size: 'Small logo, 96 by 32, not enlarged', r: 1, small: true, src: logo, alt: 'Harbour Supplies' },
+];
+const tile = (i, cut) => `<section><div class="box${cut ? ' is-cut' : ''}${i.small && !cut ? ' is-small' : ''}"><img src="${i.src}" alt="${i.alt}"></div><p class="name">${i.name}</p>${cut ? '' : `<p>${i.size}</p>`}</section>`;
+$('fit').innerHTML = ITEMS.map((i) => tile(i)).join('');
+$('cut').innerHTML = ITEMS.map((i) => tile(i, true)).join('');
+$('own').innerHTML = ITEMS.slice(0, 3).map((i) => `<section style="--r:${i.r}"><img src="${i.src}" alt="${i.alt}"><p class="name">${i.name}</p><p>${i.size}</p></section>`).join('');
+const lines = [['Shelving, 4 bays', '418.00'], ['Trolley', '159.20'], ['Safety signs', '96.00'], ['Floor marking tape', '48.40'], ['Packing tape, 36 rolls', '72.00'], ['Labels, 1,000', '38.50'], ['Work gloves, 12 pairs', '66.00'], ['Bin liners', '24.90'], ['Hand cleaner, 5 L', '31.80'], ['Torch', '44.00'], ['First aid kit', '89.00'], ['Delivery', '80.02']];
+const t = (x, y, s, more = '') => `<text x="${x}" y="${y}" font-family="monospace" font-size="15" fill="#2b2b28" ${more}>${s}</text>`;
+$('receipt').src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 860" width="420" height="860"><rect width="420" height="860" fill="#fbfaf6"/>${t(210, 60, 'HARBOUR SUPPLIES', 'text-anchor="middle" font-weight="bold"')}${t(210, 84, '18 Wharf Road, Newcastle', 'text-anchor="middle"')}${t(210, 108, '14 December 2026, 9:12 am', 'text-anchor="middle"')}${lines.map((l, i) => t(36, 170 + i * 42, l[0]) + t(384, 170 + i * 42, l[1], 'text-anchor="end"')).join('')}<path d="M36 666H384" stroke="#2b2b28" stroke-dasharray="4 4"/>${t(36, 700, 'GST included') + t(384, 700, '106.17', 'text-anchor="end"')}${t(36, 742, 'TOTAL AUD', 'font-weight="bold"') + t(384, 742, '1,167.82', 'text-anchor="end" font-weight="bold"')}${t(210, 806, 'Card ending 4471', 'text-anchor="middle"')}</svg>`);
+$('receipt').alt = 'Receipt from Harbour Supplies, 14 December 2026, 12 items, total $1,167.82';
+$('all').onclick = () => { const open = $('sheet').classList.toggle('is-open'); $('all').setAttribute('aria-expanded', open); $('all').textContent = open ? 'Show less' : 'Show the whole receipt'; if (!open) $('sheet').scrollIntoView({ block: 'nearest' }); };
+</script>
+</body>
+</html>

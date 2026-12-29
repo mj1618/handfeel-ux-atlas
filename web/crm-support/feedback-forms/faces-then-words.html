@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faces, then a comment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; display: grid; place-items: center; }
+  main { width: 100%; max-width: 640px; box-sizing: border-box; padding: 32px 24px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 20px; }
+  .card h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .card p { margin: 0; }
+  .faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; border: 0; margin: 0; padding: 0; }
+  .face { position: relative; display: grid; justify-items: center; gap: 8px; padding: 12px 2px; border-radius: var(--r-md); border: 1px solid transparent; cursor: pointer; text-align: center; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); overflow-wrap: anywhere; }
+  .face input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .face svg { width: 56px; max-width: 100%; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; } .face .eyes { stroke-width: 3; }
+  .face:hover { background: var(--wash-1); color: var(--text); } .face:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .face:has(:checked) { color: var(--text); font-weight: var(--fw-strong); border-color: var(--accent); background: var(--wash-accent); }
+  form { display: grid; gap: 16px; } .saved { display: flex; align-items: center; gap: 6px; } .saved .ui-icon { color: var(--good); } .saved .ui-btn { margin-left: auto; }
+  .more { display: grid; gap: 16px; animation: open var(--dur-2) var(--ease-out); } .more[hidden] { display: none; } @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  @media (max-width: 480px) { main { padding: 16px; } .card { padding: 20px 14px; } .faces { gap: 2px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><section class="card" aria-labelledby="q">
+  <h1 id="q" tabindex="-1">How is the new invoice editor?</h1>
+  <form id="form">
+    <fieldset class="faces" id="faces" aria-labelledby="q"></fieldset>
+    <div class="more" id="more" hidden>
+      <div class="saved ui-small"><i data-ui-icon="check sm"></i><span id="saved"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="undo">Take it back</button></div>
+      <div class="ui-field"><label class="ui-label" for="why"><span id="ask"></span> <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" maxlength="400" style="min-height:80px"></textarea></div>
+      <div class="ui-row"><button class="ui-btn ui-btn--primary">Send comment</button><button class="ui-btn ui-btn--ghost" type="button" id="no">No comment</button></div>
+    </div>
+    <p class="ui-small ui-muted" id="note">One press is enough. We use it to decide what to fix first.</p>
+  </form>
+  <div id="thanks" class="ui-stack" hidden><p id="end"></p><p class="ui-small ui-muted">Nobody answers these comments one by one. Need a reply? <a class="ui-link" href="#support">Contact support</a></p><div><button class="ui-btn" type="button" id="change">Change my answer</button></div></div>
+</section></main>
+<!-- handfeel:component:end -->
+<script>
+  const face = (d) => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path class="eyes" d="M17 19.5v2M31 19.5v2"/><path d="${d}"/></svg>`;
+  const MOODS = [
+    { id: 'bad', word: 'Bad', q: 'What went wrong?', d: 'M16 34c2.6-4.4 13.4-4.4 16 0' },
+    { id: 'so', word: 'Not great', q: 'What would make it better?', d: 'M17 32.5c3.6-2.2 9.5-2.6 14-1' },
+    { id: 'fine', word: 'Fine', q: 'What is missing?', d: 'M17 31h14' },
+    { id: 'good', word: 'Good', q: 'What do you like about it?', d: 'M16.500 29c3 4.200 12 4.200 15 0' },
+    { id: 'love', word: 'Great', q: 'What do you like about it?', d: 'M15.500 27.500h17c-1 9-16 9-17 0z' }];
+  const $ = (s) => document.getElementById(s), of = (id) => MOODS.find((m) => m.id === id); let mood = '';
+  $('faces').innerHTML = MOODS.map((m) => `<label class="face"><input type="radio" name="mood" value="${m.id}">${face(m.d)}<span>${m.word}</span></label>`).join('');
+  function pick(id) { mood = id; const m = of(id); $('more').hidden = false; $('note').hidden = true; $('ask').textContent = m.q; $('saved').textContent = `“${m.word}” is saved`; document.querySelector(`[value="${id}"]`).checked = true; }
+  function thanks() { const said = $('why').value.trim(); $('form').hidden = true; $('thanks').hidden = false; $('q').textContent = 'Thank you'; $('end').textContent = `We have your answer: ${of(mood).word}${said ? ', with your comment' : ''}. The team reads them all every Monday.`; }
+  $('faces').addEventListener('change', (e) => { pick(e.target.value); ui.say(`${of(mood).word}, saved. ${of(mood).q}`); });
+  $('undo').addEventListener('click', () => { const last = mood; mood = ''; $('form').querySelectorAll('[name=mood]').forEach((r) => { r.checked = false; }); $('more').hidden = true; $('note').hidden = false; document.querySelector(`[value="${last}"]`).focus(); ui.say('Your answer is taken back'); });
+  const end = (e) => { e.preventDefault(); if (!mood) return; thanks(); ui.settle($('thanks')); $('q').focus(); };
+  $('form').addEventListener('submit', end); $('no').addEventListener('click', (e) => { $('why').value = ''; end(e); });
+  $('why').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) end(e); });
+  $('change').addEventListener('click', () => { $('form').hidden = false; $('thanks').hidden = true; $('q').textContent = 'How is the new invoice editor?'; document.querySelector(`[value="${mood}"]`).focus(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); ui.toast('Opens the support form'); } });
+  const s = ui.state;
+  if (s === 'bad') pick('bad'); if (s === 'good') pick('love');
+  if (s === 'sent') { pick('good'); $('why').value = 'Lines are much faster to add'; thanks(); }
+</script>
+</body>
+</html>

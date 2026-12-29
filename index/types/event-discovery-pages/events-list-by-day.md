@@ -3,7 +3,7 @@
 
 A row of days with counts, and under it every event of each day in order of time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: City guides, venues, communities, campuses: any mix of 5 to 500 events where the day comes first
@@ -105,9 +105,9 @@ Same order in one column. Search has its own line, filters and days swipe sidewa
 - [Event cards by category](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md): The next three events as rows on your home page, with place, ticket button and a link to all.
 - Alternative to [Dates list for a repeating event](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
 - Alternative to [Events map with a list](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md): A map with the number of events at each place, and beside it a list of what the map shows.
-- Alternative to [Editor’s weekend picks](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/editor-s-weekend-picks.md): Ten events chosen by a named person, each with a reason to go, new every week.
 
 ## Tested by agents, not by people
 

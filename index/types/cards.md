@@ -4,7 +4,7 @@
 Show which things on a page belong together, with a box or without one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout.
+9 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout, status card, service card, health card, alert card, action required card.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the group has its own Edit, Save or total: **Card with header and footer** (`card-with-header-and-footer`). The action sits in the box it changes, so nobody asks what Save will save.
 - If five or more items of the same kind: **One card with rows** (`list-in-one-card`). Values line up under each other and twice as many rows fit.
 - If the card stands for something with its own page: **Clickable card** (`clickable-card`). The whole surface is the target, and screen readers still hear one short link.
+- If people open the page to ask one thing: is it all right, and do I have to do something?: **Status card** (`status-card`). The answer is the largest text, then what it means, then the one button that settles it.
 - If the page has one column, or you are about to put every section in a box: **Heading and space, no card** (`no-card`). A heading with more space above than below groups just as well and is calmer.
 - If each item needs reading and its own decision: **Separate cards** (`separate-cards`). One card, one case, its own buttons. Finished ones fold up.
 - If the same page is used on a phone: **Edge-to-edge card on a phone** (`edge-to-edge-on-phone`). Cards lose their sides under 480 px and rows gain about 32 px.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One card with rows | One border around all | Most | Header, foot, row | Each row | Rows with too much in them |
 | Clickable card | Border you can press | Few | On top of the link | The whole card | Buttons caught by the link |
 | Heading and space, no card | Heading and space | Many | Beside the heading | Only its buttons | Gaps that are all equal |
+| Status card | Border, state on top | 3 to 6 | One, under the reason | Only its button | An old state shown as new |
 | Separate cards | A border per item | 2 to 4 | In every card | Only its buttons | Long scrolling |
 | Edge-to-edge card on a phone | Lines above and below | Most on a phone | As in a card | As in a card | Text touching the edge |
 | Card with an inset panel | Tint inside a card | Few | Beside each value | Only its buttons | Looks disabled if grey |
@@ -58,17 +60,22 @@ The whole card is one link; buttons and menus on it still work by themselves. Be
 No box at all: a heading, and more space above it than below it. Best for: Pages with one column, records, articles, settings and forms. Avoid when: Groups of different kinds stand side by side in several columns.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/no-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/no-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/no-card.html)
 
-### 6. Separate cards (`separate-cards`)
+### 6. Status card (`status-card`)
+
+The state is the largest text, then what it means, then the one thing to do. Best for: Orders, invoices, connections, applications and services that somebody looks in on now and then. Avoid when: More than about nine at once (a table or list with a status column), a path of several steps (status tracker), or a figure to compare (stat tile).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/cards/status-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/status-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/status-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/status-card.html)
+
+### 7. Separate cards (`separate-cards`)
 
 Every item has its own card with its own text and buttons. Best for: Up to about ten cases that each need reading and a decision. Avoid when: People look for one item or compare amounts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/cards/separate-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/separate-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/separate-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/separate-cards.html)
 
-### 7. Edge-to-edge card on a phone (`edge-to-edge-on-phone`)
+### 8. Edge-to-edge card on a phone (`edge-to-edge-on-phone`)
 
 On a wide screen a card; on a phone it fills the width and loses its sides. Best for: Pages with rows or tables in cards that are also used on phones. Avoid when: The app has cards you swipe or drag, which need their sides.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/cards/edge-to-edge-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/edge-to-edge-on-phone.html)
 
-### 8. Card with an inset panel (`inset-well`)
+### 9. Card with an inset panel (`inset-well`)
 
 A quiet tinted area inside a card for details that support it. Best for: A breakdown, bank details to copy, a quoted message, or the options of a switch. Avoid when: The content is as important as the rest, or needs another tint inside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/cards/inset-well.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/inset-well.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/inset-well-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/inset-well.html)
@@ -84,9 +91,10 @@ A quiet tinted area inside a card for details that support it. Best for: A break
 - Text sizes and gaps that differ from card to card
 - A fixed height that cuts long names
 - An error that empties the whole page when only one card failed
+- A coloured dot or badge as the only sign of the state. Write the state, and what it means
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=cards. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/cards.json

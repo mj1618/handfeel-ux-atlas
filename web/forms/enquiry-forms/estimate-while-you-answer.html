@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate while you answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .form .ui-label { font-weight: var(--fw-medium); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 72px; align-items: start; margin-top: 32px; } .side { position: sticky; top: 24px; }
+  .sent { max-width: 560px; } .sent .ui-dl { width: 100%; } .sent__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .side { position: static; } }
+  /* This option */
+  .qs { display: grid; gap: 36px; } .qs fieldset { border: 0; margin: 0; padding: 0; min-width: 0; scroll-margin-top: 24px; } .qs legend { padding: 0; margin-bottom: 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .opts.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; } .exact .ui-control { width: 132px; } .exact .ui-error { width: 100%; margin: 0; }
+  .side { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; } .side h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .big { margin-top: 4px; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .track { position: relative; height: 10px; margin-top: 14px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .track i { position: absolute; inset-block: 0; left: var(--a); right: var(--b); min-width: 10px; border-radius: 5px; background: var(--accent); transition: left var(--dur-3) var(--ease-out), right var(--dur-3) var(--ease-out); } .ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .why { margin-top: 16px; } .open { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); } .open h3 { font-size: var(--fs-14); line-height: 20px; } .open li { display: flex; align-items: baseline; } .open button { min-height: 32px; } .in { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); } .in .ticks { margin-top: 8px; }
+  .keep { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line-press); max-width: 480px; } .keep .form { margin-top: 16px; } .keep .lead { font-size: var(--fs-14); line-height: 20px; margin-top: 4px; }
+  @media (max-width: 860px) { .side { position: sticky; top: 0; z-index: 3; order: -1; margin-inline: -16px; padding: 10px 16px 12px; border-width: 0 0 1px; border-radius: 0; background: var(--surface); } .side h2 { font-size: var(--fs-13); } .big { margin: 0; font-size: 22px; line-height: 28px; } .track { height: 6px; margin-top: 8px; } .ends, .open, .in, .why { display: none; } .side:has(.is-all) .why { display: block; margin-top: 6px; } html { scroll-padding-top: 108px; } .qs fieldset { scroll-margin-top: 0; } .opts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Harlow Office Interiors</b><a class="tel" href="tel:+61370106620"><i data-ui-icon="phone sm"></i>(03) 7010 6620</a></div></header>
+<main class="wrap page"><div id="ask"><h1>What does it cost to paint an office?</h1><p class="lead">The price narrows with every answer. We ask for your email at the end, and only if you want to keep it.</p>
+  <div class="cols"><div><form class="qs" id="qs"></form>
+    <section class="keep" aria-labelledby="k-h"><h2 id="k-h">Keep this estimate</h2><p class="lead">We send it with your answers. Nobody calls unless you ask for it.</p><form class="form" id="form"><div class="ui-field"><label class="ui-label" for="e-mail">Email</label><input class="ui-input" id="e-mail" type="email" autocomplete="email"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="e-visit"><span class="ui-choice__text"><span>I want a fixed price as well</span><span class="ui-small ui-muted">Somebody comes to look, 20 minutes, free</span></span></label><div class="ui-field" id="ph" hidden><label class="ui-label" for="e-phone">Phone, to agree a time</label><input class="ui-input" id="e-phone" type="tel" autocomplete="tel"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send me the estimate</button></form></section></div>
+  <aside class="side" id="side" aria-labelledby="s-h"><h2 id="s-h">Estimate, GST included</h2><p class="big" id="big"></p><div class="track"><i id="bar"></i></div><div class="ends"><span id="lo"></span><span id="hi"></span></div><p class="fine why" id="why"></p><div class="open" id="open"></div><div class="in"><h3 style="font-size:14px;line-height:20px">Always in it</h3><ul class="ticks"><li><i data-ui-icon="check"></i><span>Paint, two coats</span></li><li><i data-ui-icon="check"></i><span>Covering floors and furniture</span></li><li><i data-ui-icon="check"></i><span>Cleaning up</span></li></ul></div></aside></div></div><div id="done" hidden></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The demo runs at ten past two on the day of the page. Promises are written as days and hours from here */
+const receipt = (title, lines) => `<div class="receipt sent"><span class="receipt__mark">${ui.icon('check')}</span><h1 tabindex="-1" style="font-size:28px;line-height:36px">${title}</h1>${lines}</div>`;
+
+/* This option */
+/* Every answer has a lowest and a highest factor. What is not answered counts from its cheapest to its dearest answer, so the range can only get narrower */
+const QS = [
+  { id: 'size', q: 'How large is the office?', short: 'Size', a: [['1 to 5 people', 'About 50 to 90 m²', 50, 90], ['6 to 15 people', 'About 90 to 200 m²', 90, 200], ['16 to 40 people', 'About 200 to 480 m²', 200, 480]] },
+  { id: 'what', q: 'What shall we paint?', short: 'What to paint', a: [['Walls', 'The most common job', 17, 20], ['Walls and ceilings', '', 27, 31], ['Also doors and frames', 'Walls and ceilings too', 34, 39]] },
+  { id: 'state', q: 'What are the walls like now?', short: 'State of the walls', a: [['Clean', 'Only needs new colour', 1, 1], ['Holes and marks', 'From pictures and chairs', 1.08, 1.14], ['Damaged', 'Cracks, damp, loose plaster', 1.2, 1.4]] },
+  { id: 'when', q: 'When can we work?', short: 'Working hours', two: true, a: [['During the day', '', 1, 1], ['Evenings or weekend', 'About 15% more', 1.15, 1.15]] },
+  { id: 'stuff', q: 'Is the furniture in the way?', short: 'Furniture', two: true, a: [['The rooms are empty', '', 1, 1], ['Desks and cupboards stay', 'We move and cover them', 1.08, 1.14]] }];
+const A = {}; let exact = 0, last = null; const MIN = 900;
+$('#qs').innerHTML = QS.map((q) => `<fieldset id="q-${q.id}"><legend>${q.q}</legend><div class="opts${q.two ? ' is-two' : ''}">${q.a.map(([n, t], i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${q.id}" value="${i}"><span class="ui-choice__text"><b>${n}</b>${t ? `<span class="ui-small ui-muted">${t}</span>` : ''}</span></label>`).join('')}</div>${q.id === 'size' ? '<div class="exact ui-field"><label for="e-m2">Or the exact floor area</label><div class="ui-control"><input class="ui-input ui-input--num" id="e-m2" inputmode="decimal"><span class="ui-control__affix">m²</span></div></div>' : ''}</fieldset>`).join('');
+const span = (q) => q.id === 'size' && exact ? [exact, exact] : A[q.id] != null ? q.a[A[q.id]].slice(2) : [Math.min(...q.a.map((x) => x[2])), Math.max(...q.a.map((x) => x[3]))];
+const round = (n) => n < 3000 ? Math.round(n / 50) * 50 : Math.round(n / 100) * 100;
+function range(over) { let lo = 1, hi = 1; for (const q of QS) { const [a, b] = over?.id === q.id ? over.v : span(q); lo *= a; hi *= b; } return [Math.max(MIN, round(lo)), Math.max(MIN, round(hi))]; }
+const FULL = (() => { let lo = 1, hi = 1; for (const q of QS) { lo *= Math.min(...q.a.map((x) => x[2])); hi *= Math.max(...q.a.map((x) => x[3])); } return [Math.max(MIN, round(lo)), round(hi)]; })();
+const words = ([a, b]) => a === b ? 'About ' + cash(a) : cash(a) + ' to ' + cash(b), answered = (q) => A[q.id] != null || (q.id === 'size' && exact);
+function draw(changed) {
+  const r = range(), at = (n) => Math.max(0, Math.min(100, Math.log(n / FULL[0]) / Math.log(FULL[1] / FULL[0]) * 100)), left = QS.filter((q) => !answered(q));
+  $('#big').textContent = words(r); $('#bar').style.setProperty('--a', Math.min(96, at(r[0])) + '%'); $('#bar').style.setProperty('--b', 100 - at(r[1]) + '%'); $('#lo').textContent = cash(FULL[0]); $('#hi').textContent = cash(Math.max(FULL[1], r[1]));
+  /* The question that narrows most comes first in what is still open */
+  const gain = (q) => { const w = q.a.map((x) => { const s = range({ id: q.id, v: x.slice(2) }); return Math.log(s[1] / s[0]); }); return w.reduce((a, b) => a + b) / w.length; };
+  left.sort((a, b) => gain(a) - gain(b));
+  const why = $('#why'); why.classList.toggle('is-all', !left.length);
+  why.textContent = r[1] === MIN ? `${cash(MIN)} is the least we can come for.` : !left.length ? (exact ? 'What is left is what we can only see on the spot.' : 'Add the exact floor area to make it closer.') : changed && last && last[1] - last[0] !== r[1] - r[0] ? `Before your last answer: ${words(last)}` : left.length === QS.length ? 'Covers every office from 5 to 40 people.' : '';
+  $('#open').hidden = !left.length; $('#open').innerHTML = left.length ? `<h3>Still open</h3><ul style="margin-top:4px">${left.map((q, i) => `<li><button class="ui-link ui-link--quiet" type="button" data-q="${q.id}" style="border:0;background:none;padding:0;font:inherit;cursor:pointer">${q.short}</button>${i === 0 && left.length > 1 ? '<span class="ui-muted">, narrows it most</span>' : ''}</li>`).join('')}</ul>` : '';
+  if (changed) ui.say(words(r)); last = r;
+}
+$('#qs').addEventListener('change', (e) => { const t = e.target; if (t.type === 'radio') { A[t.name] = +t.value; if (t.name === 'size') { exact = 0; $('#e-m2').value = ''; wrong($('#e-m2'), ''); } draw(true); } else { const v = parseFloat(t.value.replace(/,/g, '')) || 0, bad = t.value.trim() && (v < 10 || v > 2000); wrong(t, bad ? 'Write a number between 10 and 2,000' : ''); if (!bad) { exact = v; if (v) { delete A.size; $$('[name=size]').forEach((x) => { x.checked = false; }); } draw(true); } } });
+$('#qs').addEventListener('submit', (e) => e.preventDefault());
+$('#open').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) { const f = $('#q-' + b.dataset.q); f.scrollIntoView({ block: 'center' }); $('input', f).focus({ preventScroll: true }); } });
+$('#e-visit').addEventListener('change', (e) => { $('#ph').hidden = !e.target.checked; $('#send').textContent = e.target.checked ? 'Send it and arrange a visit' : 'Send me the estimate'; });
+const rows = () => QS.map((q) => `<div><dt>${q.short}</dt><dd>${q.id === 'size' && exact ? exact + ' m²' : A[q.id] != null ? q.a[A[q.id]][0] : '<span class="ui-muted">Not answered</span>'}</dd></div>`).join('');
+function sent() {
+  const m = $('#e-mail').value.trim(), v = $('#e-visit').checked; $('#ask').hidden = true; const d = $('#done'); d.hidden = false;
+  d.innerHTML = receipt(words(range()), `<p>Sent to ${esc(m)}. ${v ? `Sam calls ${esc($('#e-phone').value.trim())} by ${say(day(1))}, 5 pm, to agree a time. After the visit the price is fixed.` : 'This is an estimate, not an offer. Nobody calls you.'}</p><dl class="ui-dl ui-dl--rows">${rows()}</dl><div class="sent__acts"><button class="ui-btn" type="button" id="again">Change an answer</button></div>`);
+  $('#again').onclick = () => { d.hidden = true; $('#ask').hidden = false; $('#qs input:checked, #qs input').focus(); }; ui.settle(d); scrollTo(0, 0); $('h1', d).focus({ preventScroll: true });
+}
+guard($('#form'), { 'e-mail': rule.email, 'e-phone': (v) => $('#e-visit').checked ? rule.phone(v) : '' }, sent);
+const set = (o) => { for (const k in A) delete A[k]; exact = 0; $('#qs').reset(); for (const k in o) if (k === 'm2') { exact = o.m2; $('#e-m2').value = o.m2; } else { A[k] = o[k]; $$(`[name=${k}]`)[o[k]].checked = true; } last = null; draw(); };
+const start = () => { const s = ui.state; $('#done').hidden = true; $('#ask').hidden = false; set({ 'three-answers': { size: 1, what: 1, state: 0 }, 'all-answered': { m2: 150, what: 1, state: 1, when: 1, stuff: 1 }, sent: { m2: 150, what: 1, state: 1, when: 1, stuff: 1 }, 'small-job': { m2: 20, what: 0, state: 0, when: 0, stuff: 0 } }[s] ?? {}); if (s === 'sent') { $('#e-mail').value = 'elena@marchetti.example'; sent(); } };
+document.addEventListener('ui:state', start); draw();
+</script>
+</body>
+</html>

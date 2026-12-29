@@ -20,8 +20,19 @@ Nobody has fixed these, because every demo depends on `kit/`. Do it as its own c
 - **No fixed content colours:** `--c1` to `--c8` change hue between themes, so water turns brown and "Navy" is not navy.
 - **Dialogs** do not close with the browser's Back button.
 
+Met while building wave 2 (2026-12-29), each by two or more builders:
+
+- **Icons are `display: block`**, so an icon inside a sentence or link drops to its own line. An inline form is missing.
+- **`ui-table--reflow`:** two cells with the same `data-m` are drawn on top of each other on a phone, and `check.mjs` does not see it. Without a tick cell the cards sit 14 px too far right.
+- **A theme cannot be set on a part of a page** (paper, export preview, dark ground), because tokens hang on `html[data-theme]`.
+- **`ui-tabs`** has a negative side margin: sideways scroll in an edge-to-edge panel. Every `role=tablist` with `aria-controls` hides its other panels.
+- **A width on `ui-menu--sheet` or `ui-popover--sheet`** also applies to the phone sheet. Put it in a media query.
+- **`mark`** is bold and underlined without a ground; there is no highlighter colour.
+- **Missing icons and parts:** play, plain pause, speaker, filled star, heart and bookmark, fingerprint, locate, palette; a count on the corner of an icon; a colour swatch; caution text under a field; field joined to a button.
+
 ## Faults in the test tools
 
 - `drive.mjs`: a drag with only `path` starts at the middle of the screen; give `x` and `y`. `announced` also lists alerts that are hidden. No step for holding at the end of a drag, or two touches beside a pen.
+- `drive.mjs --theme dark` is accepted and shows the light theme. The key is `plain-dark`; web demos open in `paper` unless `--theme plain` is given.
 - `measure.mjs`: sees only the first screen without `--after`; `keyboardOnly` is false for anything moved with arrow keys or in a terminal, and true for a focus ring that is hidden under the element. Correct it by hand and say so.
 - `check.mjs`: warns about 16 px checkboxes that sit in a 44 px label.

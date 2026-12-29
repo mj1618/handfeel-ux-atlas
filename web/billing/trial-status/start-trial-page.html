@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start free trial page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+h1 { font-size: var(--fs-32); line-height: var(--lh-32); letter-spacing: -.02em; text-wrap: balance; }
+.lead { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.side { padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-6); } .side h2 { font-size: var(--fs-16); margin-bottom: var(--sp-3); }
+.inc { list-style: none; padding: 0; display: grid; gap: var(--sp-2); } .inc li { display: flex; gap: var(--sp-2); } .inc svg { flex: none; }
+.dates { list-style: none; padding: 0; } .dates li { position: relative; padding: 0 0 var(--sp-4) 28px; } .dates li:last-child { padding-bottom: 0; }
+.dates li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface-2); box-sizing: content-box; margin-left: -2px; } .dates li.is-now::before { background: var(--accent); }
+.dates li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 21px; bottom: -3px; width: 2px; background: var(--line-field); }
+.dates b { display: block; } .dates p { color: var(--text-muted); }
+form { max-width: 440px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { padding: var(--sp-4); } h1 { font-size: var(--fs-24); line-height: 30px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="two">
+  <section class="ui-stack ui-stack--lg" id="left"></section>
+  <aside class="side"><div id="dates-box"><h2 id="dh">What happens when</h2><ol class="dates" id="dates" aria-labelledby="dh"></ol></div>
+    <div><h2>Everything in Studio</h2><ul class="inc"><li><i data-ui-icon="check"></i><span>Unlimited invoices and quotes</span></li><li><i data-ui-icon="check"></i><span>Up to 5 people</span></li><li><i data-ui-icon="check"></i><span>Repeat invoices and reminders</span></li><li><i data-ui-icon="check"></i><span>Import from a spreadsheet, export at any time</span></li></ul></div></aside>
+</div></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+const card = S === 'with-card', left = $('#left');
+const D = card ? [['Today', 'Studio is open. $0.00'], ['Friday 8 January', 'We email you, 3 days before the end.'], ['Monday 11 January', '$48.00 is charged, then every month. Cancel before then and you pay nothing.']] : [['Today', 'Studio is open. No card, $0.00'], ['Friday 8 January', 'We email you, 3 days before the end.'], ['Monday 11 January', 'The trial ends by itself. Choose Studio for $48.00 a month, or stay on Free. Your data stays either way.']];
+$('#dates').innerHTML = D.map((d, i) => '<li' + (i ? '' : ' class="is-now"') + '><b>' + d[0] + '</b><p>' + d[1] + '</p></li>').join('');
+const field = (id, label, extra, half) => '<div class="ui-field' + (half ? ' is-half is-keep' : '') + '"><label class="ui-label" for="' + id + '">' + label + '</label><input class="ui-input ui-input--xl" id="' + id + '" ' + extra + ' aria-describedby="' + id + '-e"><p class="ui-error" id="' + id + '-e" hidden></p></div>';
+const digits = s => s.replace(/\D/g, '');
+const RULES = { mail: v => /^\S+@\S+\.\S+$/.test(v.trim()) ? '' : 'Write the whole address, such as imogen@harrow.example', firm: v => v.trim() ? '' : 'Enter the name to show on your invoices', cn: v => digits(v).length >= 13 ? '' : 'Enter all the numbers on the front of the card', ce: v => /^(0[1-9]|1[0-2])\/?\d\d$/.test(v.replace(/\s/g, '')) ? '' : 'Write it like 04/29', cc: v => /^\d{3,4}$/.test(v.trim()) ? '' : 'The 3 or 4 numbers on the back' };
+const ids = card ? ['mail', 'firm', 'cn', 'ce', 'cc'] : ['mail', 'firm'];
+function check(id) { const f = document.getElementById(id), t = RULES[id](f.value), e = document.getElementById(id + '-e'); e.innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + t + '</span>' : ''; e.hidden = !t; f.setAttribute('aria-invalid', !!t); return !t; }
+function offer() { left.innerHTML = '<div class="ui-stack"><h1>Try Studio free for 14 days</h1><p class="lead">' + (card ? 'We ask for a card now and charge it on Monday 11 January, unless you cancel before.' : 'No card needed. It ends by itself on Monday 11 January.') + '</p></div><form id="f" novalidate class="ui-stack ui-stack--lg"><div class="ui-fields">' + field('mail', 'Work email', 'type="email" autocomplete="email"') + field('firm', 'Company', 'autocomplete="organization"') + (card ? field('cn', 'Card number', 'inputmode="numeric" autocomplete="cc-number"') + field('ce', 'Expiry', 'placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp"', 1) + field('cc', 'Security code', 'inputmode="numeric" autocomplete="cc-csc"', 1) : '') + '</div><div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Start free trial</button><p class="ui-small ui-muted">' + (card ? '$0.00 today. $48.00 on Monday 11 January unless you cancel.' : '$0.00 today, and nothing later unless you choose a plan.') + '</p></div></form>';
+  const f = $('#f'); f.addEventListener('focusout', e => { if (RULES[e.target.id] && e.target.value) check(e.target.id); });
+  f.onsubmit = e => { e.preventDefault(); const bad = ids.filter(id => !check(id)); if (bad.length) return document.getElementById(bad[0]).focus();
+    if (/^used@/.test($('#mail').value)) return used(); $('#go').setAttribute('aria-busy', 'true'); const mail = $('#mail').value.trim(); setTimeout(() => started(mail), 500); }; }
+function started(mail) { left.innerHTML = '<div class="ui-stack"><h1 tabindex="-1">Your trial runs until Monday 11 January</h1><p class="lead">Studio is open now. We sent the dates to ' + ui.escape(mail) + '.' + (card ? ' $48.00 is charged on 11 January unless you cancel before.' : '') + '</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-t="This opens your new account">Make your first invoice</button><button class="ui-btn ui-btn--lg" data-t="11 January is in your calendar">' + ui.icon('calendar') + 'Add the end date</button>' + (card ? '<button class="ui-btn ui-btn--lg" id="stop">Cancel the trial</button>' : '') + '</div>'; left.querySelector('h1').focus(); ui.settle(left); }
+function used() { $('#dates-box').hidden = true; left.innerHTML = '<div class="ui-stack"><h1 tabindex="-1">This address has had a trial</h1><p class="lead">It ran until Sunday 15 March 2026. The account and its 9 invoices are still there.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-t="This opens the sign-in page">Sign in to that account</button><button class="ui-btn ui-btn--lg" id="other">Use another address</button></div>'; left.querySelector('h1').focus(); }
+left.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) ui.toast(b.dataset.t); if (b.id === 'other') { $('#dates-box').hidden = false; offer(); $('#mail').focus(); }
+  if (b.id === 'stop') { left.innerHTML = '<div class="ui-stack"><h1 tabindex="-1">Cancelled. Nothing will be charged</h1><p class="lead">You can still use Studio until Monday 11 January.</p></div><div><button class="ui-btn ui-btn--lg" id="on">Carry on with the plan</button></div>'; left.querySelector('h1').focus(); }
+  if (b.id === 'on') started('imogen@harrow.example'); });
+S === 'started' ? started('imogen@harrow.example') : S === 'trial-used' ? used() : offer();
+if (S === 'errors') { $('#mail').value = 'imogen@harrow'; ids.forEach(check); }
+</script>
+</body>
+</html>

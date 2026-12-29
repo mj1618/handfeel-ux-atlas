@@ -86,8 +86,8 @@ Cards take the full width and the tracker in an open card runs down. The item li
 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md): The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges: One badge for a whole group: the worst status inside it, and how many have it.
-- [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges: Two statuses in one badge: payment on the left, delivery on the right.
+- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
+- [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
 - [Shared event across timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
 - Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
 

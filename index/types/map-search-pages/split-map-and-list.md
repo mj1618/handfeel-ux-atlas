@@ -97,8 +97,8 @@ The map takes the top 38% and stays there; the list scrolls under it, so the fin
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
 - Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
 - Alternative to [Near matches below exact results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/near-matches-below-exact-results.md) in Search results pages: After the exact results come those that miss by one thing, grouped by what you give up.
-- Alternative to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 
 ## Tested by agents, not by people
 

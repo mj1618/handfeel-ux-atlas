@@ -3,7 +3,7 @@
 
 Pictures at the left. Price, choices and button stay in view at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices.
@@ -101,8 +101,8 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 - Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- Alternative to [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [Large pictures in a column](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
+- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account type first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 var(--sp-8); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); }
+  .is-in .top { border-bottom: 1px solid var(--line); }
+
+  /* The question: three large cards, each one a button */
+  .choose { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 64px 0 40px; }
+  .choose > header { max-width: 560px; margin: 0 auto; text-align: center; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .kind { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; align-content: start; min-width: 0; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur-1), background var(--dur-1); }
+  .kind:hover { border-color: var(--accent); background: var(--wash-accent); } .kind:active { background: var(--wash-2); }
+  .kind > .ui-icon { width: 32px; height: 32px; margin-bottom: 8px; color: var(--accent); }
+  .kind b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .kind small { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .kind__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .kind__foot .ui-icon { flex: none; color: var(--text); }
+  .after .ui-link { display: inline-block; padding: 4px 0; } .after { margin-top: 28px; text-align: center; color: var(--text-muted); }
+
+  /* The form that fits the answer */
+  .form { width: min(400px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0; display: grid; gap: var(--sp-6); }
+  .form form { display: grid; gap: var(--sp-5); }
+  .picked { display: flex; align-items: center; gap: 12px; padding: 8px 6px 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); } .picked > .ui-icon { color: var(--accent); flex: none; } .picked > span { flex: 1; min-width: 0; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .letter { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .letter small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .letter .ui-btn { justify-self: start; }
+
+  /* Inside: the first page differs as well */
+  .inside { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 56px; display: grid; gap: 24px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); } .rows .ui-two { flex: 1; }
+  .owed { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; } .owed b { display: block; font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  @media (max-width: 860px) {
+    .choose { width: min(560px, calc(100% - 40px)); padding: 24px 0 32px; } .choose > header { text-align: left; }
+    .kinds { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
+    .kind { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: none; gap: 2px 14px; padding: 16px; } .kind > .ui-icon { grid-row: 1 / 4; margin: 2px 0 0; width: 28px; height: 28px; } .kind > :not(.ui-icon) { grid-column: 2; }
+    .kind__foot { margin-top: 8px; padding-top: 0; border: 0; } .after { text-align: left; margin-top: 20px; }
+    .top { padding: 0 20px; } .form { padding: 16px 0 32px; } .inside { width: calc(100% - 40px); padding: 24px 0 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div><button class="ui-btn ui-btn--ghost" id="me-b" data-ui-menu="me" data-ui-align="end" hidden><span id="me-kind" class="ui-truncate" style="max-width:min(200px,44vw)"></span><i data-ui-icon="chevron-down sm"></i></button></header>
+<main id="view"></main>
+<div class="ui-menu" id="me" popover></div>
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape, I = ui.icon;
+  /* The answer decides three things: what is asked, what it costs and the first page. It never decides what somebody may do for good. */
+  const KINDS = {
+    business: { icon: 'store', name: 'Send invoices', who: 'For a business, or for you if you work for yourself.', cost: 'Free for 30 days', title: 'Create your account', lead: 'Free for 30 days, no card needed.', go: 'Create account', role: 'My business' },
+    practice: { icon: 'briefcase', name: 'Look after clients’ books', who: 'For accountants and bookkeepers with several clients.', cost: 'Free for the practice', title: 'Create your practice', lead: 'The practice is free. Each client pays for their own plan.', go: 'Create practice', role: 'My practice' },
+    customer: { icon: 'receipt', name: 'Pay an invoice I received', who: 'For customers of a business that uses Plainbook.', cost: 'Always free, no password', title: 'Find your invoice', lead: 'Two details from the email or the paper are enough.', go: 'Email me the invoice', role: 'My invoices' } };
+  const KNOWN = ['emma@walsh.example', 'daniel@brightside.example'];
+  const typed = { email: '', pw: '', name: '', practice: '', clients: '1 to 10', bill: '' };
+  const mine = new Set(); let kind = '', now = 'choose', deep = false;
+
+  const field = (key, label, { type = 'text', auto = 'off', hint = '', extra = '' } = {}) => `<div class="ui-field"><label class="ui-label" for="${key}">${label}</label><input class="ui-input" id="${key}" type="${type}" autocomplete="${auto}" value="${type === 'password' ? '' : esc(typed[key])}" aria-describedby="${key}-h ${key}-e" ${extra}>${hint ? `<p class="ui-help" id="${key}-h">${hint}</p>` : ''}<p class="ui-error" id="${key}-e" hidden></p></div>`;
+  const MAIL = { type: 'email', extra: 'autocapitalize="none" spellcheck="false"' };
+  const secret = (label, auto, hint) => `<div class="ui-field"><label class="ui-label" for="pw">${label}</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="${auto}" aria-describedby="pw-h pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div>${hint ? `<p class="ui-help" id="pw-h">${hint}</p>` : ''}<p class="ui-error" id="pw-e" hidden></p></div>`;
+  const picked = () => `<div class="picked">${I(KINDS[kind].icon)}<span>${KINDS[kind].name}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-go="choose">Change<span class="ui-sr"> what you want to do</span></button></div>`;
+  const account = () => (mine.has('business') || mine.has('practice') ? `<p>You are signed in as <b>${esc(typed.email)}</b>. The same login works for both.</p>` : `${field('email', kind === 'practice' ? 'Work email' : 'Email', { ...MAIL, auto: 'username' })}${secret('Create a password', 'new-password', 'At least 10 characters. A few words are easy to remember.')}`);
+
+  const views = {
+    choose: () => `<section class="choose"><header><h1 tabindex="-1">${mine.size ? 'What else do you want to do?' : 'What do you want to do first?'}</h1><p class="lead">${mine.size ? 'It is added to the login you have.' : 'We only ask what this needs. You can add the others later, with the same login.'}</p></header>
+      <div class="kinds">${Object.entries(KINDS).map(([k, v]) => `<button type="button" class="kind" data-kind="${k}">${I(v.icon)}<b>${v.name}</b><small>${v.who}</small><span class="kind__foot"><span>${mine.has(k) ? 'You have this. Open it' : v.cost}</span>${I('arrow-right', 'sm')}</span></button>`).join('')}</div>
+      <p class="after">${mine.size ? '<button type="button" class="ui-link" data-go="inside">Back without adding anything</button>' : 'Already have an account? <button type="button" class="ui-link" data-go="exists">Sign in</button>'}</p></section>`,
+    form: () => `<section class="form">${picked()}<div><h1 tabindex="-1">${KINDS[kind].title}</h1><p class="lead">${KINDS[kind].lead}</p></div><form data-form="join" novalidate>${kind === 'business' ? account() + field('name', 'Business name', { auto: 'organization', hint: 'Printed on your invoices. Your own name is fine.' })
+      : kind === 'practice' ? `${account()}${field('practice', 'Practice name', { auto: 'organization' })}<div class="ui-field"><label class="ui-label" for="clients">How many clients?</label><span class="ui-select"><select id="clients">${['1 to 10', '11 to 50', 'More than 50'].map((o) => `<option${o === typed.clients ? ' selected' : ''}>${o}</option>`).join('')}</select></span><p class="ui-help">With more than 10 we show you how to import them from a file.</p></div>`
+      : field('email', 'Email the invoice was sent to', { ...MAIL, auto: 'email' }) + field('bill', 'Invoice number', { hint: 'At the top right of the invoice, such as INV-1042.', extra: 'autocapitalize="characters" spellcheck="false"' })}
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">${KINDS[kind].go}</button></form>${kind === 'customer' ? '' : '<p class="fine">By creating an account you agree to the terms.</p>'}</section>`,
+    exists: () => `<section class="form"><div><h1 tabindex="-1">${kind ? 'You already have an account' : 'Sign in'}</h1><p class="lead">${kind ? `Sign in, and “${KINDS[kind].name}” is added to it.` : 'You come back to what you did last.'}</p></div><form data-form="signin" novalidate>${field('email', 'Email', { ...MAIL, auto: 'username' })}${secret('Your password', 'current-password')}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Sign in</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--block" data-go="${kind ? 'form' : 'choose'}">${kind ? 'Use another email' : 'Create an account'}</button></form></section>`,
+    mail: () => `<section class="form">${picked()}<div><h1 tabindex="-1">Check your mail</h1><p class="lead">If ${esc(typed.bill)} was sent to <b style="overflow-wrap:anywhere">${esc(typed.email)}</b>, a link to it is on its way.</p></div><div class="letter"><small>In your mailbox, just now</small><span><b>Your invoice ${esc(typed.bill)}</b><br>From Bright Dental Studio, through Plainbook</span><button type="button" class="ui-btn ui-btn--primary" data-go="paid-in">Open the invoice</button></div><p class="fine">Nothing after a minute? Look in junk mail, or <button type="button" class="ui-link" data-go="form">check the two details</button>.</p></section>`,
+    inside: () => `<section class="inside">${{
+      business: () => `<div><h1 tabindex="-1">Welcome, ${esc(typed.name || 'Walsh Design')}</h1><p class="lead">Your first invoice takes about two minutes.</p></div><ul class="rows">${row('receipt', 'Create an invoice', 'With your name at the top', 'Create', 1)}${row('user-plus', 'Add a customer', 'Or import a list later', 'Add')}${row('bank', 'Connect your bank', 'See who has paid', 'Connect')}</ul>`,
+      practice: () => `<div><h1 tabindex="-1">Clients of ${esc(typed.practice || 'Walsh Bookkeeping')}</h1><p class="lead">Nobody here yet. Add a client and you see their books, not their bank login.</p></div><ul class="rows">${typed.clients === '1 to 10' ? '' : row('upload', 'Import your client list', 'A spreadsheet with names and emails', 'Import', 1)}${row('user-plus', 'Add a client', 'They get an email and say yes', 'Add', typed.clients === '1 to 10')}${row('users', 'Invite your team', 'Decide who sees which client', 'Invite')}</ul>`,
+      customer: () => `<div class="owed"><div><h1 tabindex="-1">Invoice ${esc(typed.bill || 'INV-1042')}</h1><p class="lead">From Bright Dental Studio, due 1 January 2027</p></div><div><b>$3,235.00</b></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-toast="The payment page opens here">Pay $3,235.00</button><button class="ui-btn ui-btn--lg" data-toast="The PDF is saved">${I('download')}Download</button></div><ul class="rows"><li><span class="ui-two"><span>Website design</span></span><span class="ui-num">$2,400.00</span></li><li><span class="ui-two"><span>Hosting, 12 months</span></span><span class="ui-num">$360.00</span></li><li><span class="ui-two"><span>Support, 5 hours</span></span><span class="ui-num">$475.00</span></li></ul>` }[kind]()}</section>` };
+  const row = (icon, t, s, act, main) => `<li>${I(icon)}<span class="ui-two ui-two--wrap"><span>${t}</span><small>${s}</small></span><button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-toast="This opens “${t}”">${act}<span class="ui-sr">: ${t}</span></button></li>`;
+
+  /* Every view is a step in the browser's history: Back leads to the cards, with the answers kept */
+  function show(v, { push = true, focus = true } = {}) {
+    if (push) { history.pushState({ v, kind }, ''); deep = true; } now = v; const inside = v === 'inside' || (v === 'choose' && mine.size > 0);
+    document.body.classList.toggle('is-in', inside); id('me-b').hidden = v !== 'inside';
+    if (v === 'inside') { mine.add(kind); id('me-kind').textContent = KINDS[kind].role; id('me').innerHTML = `<div class="ui-menu__label">${esc(typed.email)}</div>${[...mine].map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === kind}" data-kind="${k}">${I('check')}<span>${KINDS[k].role}</span></button>`).join('')}<div class="ui-menu__sep"></div>${mine.size < 3 ? `<button class="ui-menu__item" data-go="choose">${I('plus')}<span>Do something else too</span></button>` : ''}<button class="ui-menu__item" data-go="out">${I('logout')}<span>Sign out</span></button>`; }
+    id('view').innerHTML = views[v](); scrollTo(0, 0); if (push) ui.settle(id('view'));
+    if (focus) (v === 'form' || v === 'exists' ? [...id('view').querySelectorAll('input')].find((i) => !i.value) ?? $('input', id('view')) : $('h1', id('view'))).focus({ preventScroll: true });
+  }
+  addEventListener('popstate', (e) => { const s = e.state ?? { v: 'choose' }; if (now === 'inside' && s.v !== 'inside') return show('inside', { push: false }); kind = s.kind || kind; show(s.v, { push: false }); });
+
+  const bad = (key, text) => { const e = id(`${key}-e`); id(key).setAttribute('aria-invalid', 'true'); e.innerHTML = `${I('alert', 'sm')}<span>${text}</span>`; e.hidden = false; if (id(`${key}-h`)) id(`${key}-h`).hidden = true; return key; };
+  const fine = (key) => { const e = id(`${key}-e`); if (!e || e.hidden) return; e.hidden = true; id(key).removeAttribute('aria-invalid'); if (id(`${key}-h`)) id(`${key}-h`).hidden = false; };
+  const rules = {
+    email: (v) => (!v ? 'Type your email.' : !v.includes('@') ? 'An email has an @ in it.' : !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? 'Add the ending, such as .com' : ''),
+    pw: (v) => (!v ? 'Choose a password.' : v.length < 10 ? `${10 - v.length} more ${v.length === 9 ? 'character' : 'characters'}. Another word would do it.` : ''),
+    name: (v) => (v ? '' : 'Type the name for your invoices.'), practice: (v) => (v ? '' : 'Type the name of the practice.'),
+    bill: (v) => (/^INV-\d{4}$/.test(v) ? '' : v ? 'An invoice number looks like INV-1042.' : 'Type the invoice number.') };
+  document.addEventListener('input', (e) => { if (e.target.id in typed) { typed[e.target.id] = e.target.value; fine(e.target.id); } });
+  document.addEventListener('change', (e) => { if (e.target.id === 'clients') typed.clients = e.target.value; });
+  document.addEventListener('submit', (e) => {
+    e.preventDefault(); const f = e.target, b = $('.ui-btn--primary', f); if (b.getAttribute('aria-busy')) return;
+    const keys = [...f.querySelectorAll('input')].map((i) => i.id), join = f.dataset.form === 'join';
+    keys.forEach((k) => { typed[k] = k === 'pw' ? id(k).value : id(k).value.trim(); if (k === 'bill') typed[k] = typed[k].toUpperCase().replace(/^(INV)?[\s-]*(\d{4})$/, 'INV-$2'); if (k === 'email') typed[k] = typed[k].toLowerCase(); });
+    const taken = join && kind !== 'customer' && KNOWN.includes(typed.email), wrong = taken ? [] : keys.map((k) => { fine(k); const w = !join && k === 'pw' ? (typed.pw ? (typed.pw.length < 8 ? 'That is not the password for this account.' : '') : 'Type your password.') : rules[k](typed[k]); return w && bad(k, w); }).filter(Boolean);
+    if (wrong.length) { id(wrong[0]).focus(); return; }
+    b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { if (taken) return show('exists'); if (join && kind === 'customer') return show('mail'); if (!join) { mine.add('business'); typed.name ||= 'Walsh Design'; kind ||= 'business'; if (kind === 'practice' && !typed.practice) return show('form'); } show('inside'); }, 600);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-kind], [data-go], [data-toast]'); if (!b) return; const { kind: k, go, toast } = b.dataset;
+    if (toast) return ui.toast(toast);
+    if (b.closest('#me')) ui.hide(id('me'));
+    if (k) { kind = k; return show(mine.has(k) ? 'inside' : 'form'); }
+    if (go === 'paid-in') return show('inside');
+    if (go === 'out') { mine.clear(); kind = ''; Object.assign(typed, { email: '', pw: '', name: '', practice: '', bill: '' }); return show('choose'); }
+    if (go === 'exists') kind = '';
+    if (go === 'inside') kind = [...mine][0];
+    if (go === 'choose' && now === 'form' && history.state?.v === 'form' && deep) return history.back();
+    show(go);
+  });
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail.state, o = { push: false, focus: false }; mine.clear(); Object.assign(typed, { email: '', pw: '', name: '', practice: '', bill: '' }); kind = '';
+    if (KINDS[s]) { kind = s; show('form', o); }
+    else if (s === 'exists') { kind = 'practice'; typed.email = KNOWN[0]; show('exists', o); }
+    else if (s === 'mail-sent') { kind = 'customer'; typed.email = 'accounts@harbourdental.example'; typed.bill = 'INV-1042'; show('mail', o); }
+    else if (s === 'inside') { typed.email = KNOWN[0]; typed.name = 'Walsh Design'; kind = 'business'; mine.add('business'); kind = 'practice'; typed.practice = 'Walsh Bookkeeping'; show('inside', o); }
+    else show('choose', o);
+  });
+</script>
+</body>
+</html>

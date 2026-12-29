@@ -3,7 +3,7 @@
 
 Click Products and a wide panel shows every product group in columns.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and large sites with 15 to sixty groups that people browse.
@@ -91,7 +91,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 - [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
 - Alternative to [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
 - Alternative to [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- Alternative to [App launcher grid](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
+- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
 
 ## Tested by agents, not by people
 

@@ -93,8 +93,8 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md): Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
 - Alternative to [Candidate pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/candidate-pipeline-board.md) in Hiring and performance reviews: A column for each stage; moving a card also decides what the candidate is told.
-- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md): Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
 ## Tested by agents, not by people
 

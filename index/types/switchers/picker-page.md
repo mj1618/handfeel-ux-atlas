@@ -85,6 +85,7 @@ The same page at full width with the whole list, no scrolling box. In the app a 
 - [Searchable workspace switcher](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- Alternative to [Join your team or create new](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
 
 ## Tested by agents, not by people
 

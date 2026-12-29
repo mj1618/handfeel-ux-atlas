@@ -21,43 +21,43 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Notification bell `notification-bell` | component | 75 | reviewed | `notification-centres` | 1 of 3 | Button that shows there is news and opens it |
 | Cookie banner `cookie-consent` | component | 74 | reviewed | `banners` | 1 of 8 | Asks which cookies may be set |
 | No access page (403) `no-access-page` | page | 72 | reviewed | `error-pages` | 1 of 4 | You may not see this, and who can let you in |
-| Success page `success-page` | page | 71 | reviewed | `order-confirmation-pages` | 1 of 4 | Confirms it worked and says what comes next |
+| Success page `success-page` | page | 71 | reviewed | `order-confirmation-pages` `form-sent-pages` | 2 of 4 | Confirms it worked and says what comes next |
 | Optimistic update `optimistic-update` | flow | 70 | reviewed | `loading` | 1 of 2 | Shows the result at once, before the server has confirmed it |
 | Part of the page failed `section-error` | component | 70 | reviewed | `error-pages` | 1 of 2 | One block could not load; the rest still works |
 | Help article `help-article` | page | 69 | reviewed | `help-centres` | 2 of 2 | One question answered in full, step by step |
 | Offline notice `offline-banner` | component | 66 | built | `sync-presence` | 1 of 3 | Says the connection is gone and what still works |
 | New version available `update-available` | component | 66 | built | `sync-presence` | 1 of 4 | Says a newer version of the app is ready to load |
 | Announcement bar `announcement-bar` | section | 65 | reviewed | `promotion-sections` `banners` | 3 of 5 | Thin line of news or an offer above the site header |
-| Help icon with explanation `help-icon` | element | 65 | reviewed | `popovers-tooltips` | 2 of 5 | Small mark that opens an explanation of a term or field |
+| Help icon with explanation `help-icon` | element | 65 | reviewed | `popovers-tooltips` `field-labels` | 3 of 5 | Small mark that opens an explanation of a term or field |
 | Partial success result `partial-success` | component | 65 | reviewed | `long-jobs` `bulk-actions` | 2 of 2 | Some items worked and some failed, with the list to fix |
 | Background tasks list `background-tasks` | component | 63 | reviewed | `long-jobs` | 3 of 4 | Follows several long jobs from any page |
-| Feedback widget `feedback-widget` | component | 63 | mapped |  | 0 of 4 | Opens a short form from any page to tell the makers what you think |
+| Feedback widget `feedback-widget` | component | 63 | built | `feedback-forms` | 3 of 4 | Opens a short form from any page to tell the makers what you think |
 | Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 2 of 3 | Names each step while a long job runs |
 | What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 6 | Tells people about new features after a change |
 | Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` | 3 of 3 | Leads to the right way to reach a person |
-| Need help block `get-help-block` | component | 61 | mapped |  | 0 of 4 | Says who to ask, right where people get stuck |
+| Need help block `get-help-block` | component | 61 | built | `help-blocks` | 3 of 4 | Says who to ask, right where people get stuck |
 | Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
 | Maintenance page `maintenance-page` | page | 60 | reviewed | `error-pages` | 1 of 3 | The site is closed for now, with the time it comes back |
-| Success or failure dialog `result-dialog` | component | 60 | reviewed | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
+| Success or failure dialog `result-dialog` | component | 60 | built | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
 | Progress ring `progress-ring` | element | 59 | reviewed | `loading` | 0 of 7 | Progress as a circle, often with a number inside |
-| Feedback form `feedback-form` | flow | 58 | mapped |  | 0 of 3 | Say what is good, wrong or missing |
-| Help panel beside the page `help-panel` | component | 58 | built | `product-tours` | 2 of 3 | Help for this page opens at the side and stays while you work |
+| Feedback form `feedback-form` | flow | 58 | built | `feedback-forms` | 3 of 3 | Say what is good, wrong or missing |
+| Help panel beside the page `help-panel` | component | 58 | built | `product-tours` `help-blocks` | 2 of 3 | Help for this page opens at the side and stays while you work |
 | System and push notification `system-notification` | component | 58 | reviewed | `notification-centres-on-phone` `peek-hold-notifications` | 0 of 8 | Message shown by the phone or computer, outside the app |
-| Guidance beside a field or task `contextual-guidance` | component | 57 | mapped |  | 0 of 4 | Short advice where the decision is made |
+| Guidance beside a field or task `contextual-guidance` | component | 57 | built | `field-labels` | 3 of 4 | Short advice where the decision is made |
 | Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 1 of 3 | Two people changed the same thing; choose or merge |
 | Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 3 of 5 | Says a limit is met and what can be done |
 | Sync status `sync-status` | element | 56 | built | `sync-presence` | 2 of 3 | Tells whether changes have been sent and are the same everywhere |
-| Reason why something is unavailable `disabled-reason` | element | 55 | reviewed | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
+| Reason why something is unavailable `disabled-reason` | element | 55 | built | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
 | Outage and maintenance banner `outage-banner` | component | 55 | reviewed | `banners` | 1 of 3 | Says a service is or will be down, on every page |
 | Top loading bar `top-loading-bar` | element | 55 | reviewed | `loading` | 0 of 2 | Thin line across the top while the next page loads |
 | Callout `callout` | element | 54 | reviewed | `inline-messages` | 0 of 8 | Sets a note, tip or warning apart from the reading text |
-| New or beta badge `feature-badge` | element | 54 | mapped |  | 1 of 8 | Marks a feature as new, in test or coming soon |
-| In-app survey `in-app-survey` | component | 53 | reviewed | `ratings` | 3 of 4 | One or two questions during or right after use |
+| New or beta badge `feature-badge` | element | 54 | built | `count-badges` | 7 of 8 | Marks a feature as new, in test or coming soon |
+| In-app survey `in-app-survey` | component | 53 | reviewed | `ratings` `surveys` | 3 of 4 | One or two questions during or right after use |
 | Browser permission prompt `permission-prompt` | component | 53 | reviewed | `device-permission-prompts` | 1 of 3 | The browser asks to use camera, place, notices or files |
 | While you were away `while-you-were-away` | component | 53 | reviewed | `notification-centres` | 2 of 2 | Sums up what happened since the last visit |
 | Long wait message `long-wait-message` | component | 52 | reviewed | `loading` | 2 of 3 | Says how long it takes, and lets people leave or cancel |
-| New items button `new-items-pill` | element | 52 | reviewed | `sync-presence` `stacked-lists` | 2 of 3 | New content waits behind a button so the page does not jump |
-| Back in stock alert `notify-me` | component | 52 | reviewed | `buttons` | 1 of 7 | Leave an address and hear when it can be bought again |
+| New items button `new-items-pill` | element | 52 | built | `sync-presence` `stacked-lists` | 3 of 3 | New content waits behind a button so the page does not jump |
+| Back in stock alert `notify-me` | component | 52 | built | `buttons` `stock-delivery-messages` | 4 of 7 | Leave an address and hear when it can be bought again |
 | Refresh without losing the page `refresh-in-place` | component | 52 | reviewed | `loading` | 1 of 3 | Old content stays, marked, while new content loads |
 | New ticket form `new-ticket-form` | flow | 51 | reviewed | `contact-pages` | 2 of 6 | Topic, text and files |
 | Retry `retry-prompt` | component | 51 | reviewed | `error-pages` `alert-watch` | 3 of 4 | Try again, by hand or by itself after a failure |
@@ -69,35 +69,35 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Expandable alert `expandable-alert` | component | 49 | reviewed | `inline-messages` | 1 of 1 | Short message with the full list or text behind a press |
 | Blocking wait `busy-dialog` | component | 48 | mapped |  | 0 of 3 | Stops the screen until a job is done |
 | Countdown `countdown` | element | 48 | built | `countdowns` | 4 of 7 | Time left until a moment |
-| Status change message `status-change-message` | component | 48 | reviewed | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
+| Status change message `status-change-message` | component | 48 | built | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
 | Processing page `waiting-page` | page | 48 | reviewed | `loading` | 2 of 3 | Holds people while a check or payment runs |
 | Act from the notification `notification-actions` | component | 47 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 5 | Answer, approve or snooze without opening the app |
-| What happens next `what-happens-next` | section | 47 | reviewed | `order-confirmation-pages` | 1 of 2 | Who does what, and by when, after sending something |
-| Report a problem `bug-report-form` | component | 46 | mapped |  | 0 of 6 | Tells what broke, with a screenshot and facts |
+| What happens next `what-happens-next` | section | 47 | reviewed | `order-confirmation-pages` `form-sent-pages` | 1 of 2 | Who does what, and by when, after sending something |
+| Report a problem `bug-report-form` | component | 46 | built | `feedback-forms` | 2 of 6 | Tells what broke, with a screenshot and facts |
 | Progress toast `progress-toast` | component | 46 | reviewed | `toasts` | 1 of 2 | One message goes from working to done or failed |
 | Alert and alarm list `alert-list` | screen | 45 | reviewed | `alert-watch` `notification-centres-on-panel` | 3 of 4 | Open problems by priority, to take on and solve |
 | All caught up `all-done` | component | 45 | reviewed | `empty-states` | 1 of 5 | Says there is nothing left to do |
 | Celebration `celebration` | component | 44 | mapped |  | 0 of 4 | Marks a goal reached or a job finished with some joy |
-| Error log with fixes `error-log` | screen | 44 | reviewed | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
+| Error log with fixes `error-log` | screen | 44 | built | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
 | Explained word `glossary-term` | element | 44 | mapped |  | 0 of 11 | A term in the text opens its meaning in place |
 | Suggested next step `nudge` | component | 44 | reviewed | `attention-insights` | 1 of 3 | Points at the most useful thing to do now |
 | Offline drafts `offline-drafts` | screen | 44 | mapped |  | 0 of 0 | Keeps work made without signal and sends later |
 | Large result panel `result-panel` | component | 44 | mapped |  | 0 of 2 | Coloured box with the main outcome on top of a page |
-| Sign in to see this `sign-in-needed` | page | 44 | mapped |  | 0 of 3 | The page exists, but you have to be signed in |
+| Sign in to see this `sign-in-needed` | page | 44 | built | `sign-in-walls` | 3 of 3 | The page exists, but you have to be signed in |
 | Undo history list `undo-history` | component | 44 | mapped |  | 2 of 6 | Every step taken, to go back to any; saved versions exist, session steps do not |
-| Help menu `help-menu` | component | 43 | mapped |  | 0 of 3 | One menu to docs, support, shortcuts and what is new |
-| Notification digest `notification-digest` | component | 43 | reviewed | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
+| Help menu `help-menu` | component | 43 | built | `help-blocks` | 1 of 3 | One menu to docs, support, shortcuts and what is new |
+| Notification digest `notification-digest` | component | 43 | built | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
 | Question after buying `after-purchase-question` | component | 42 | mapped |  | 0 of 2 | One question right after an order |
 | Alert rules `alert-rules` | screen | 42 | built | `alert-watch` | 3 of 7 | Decide when to be told, on past data |
 | Offline page `offline-page` | page | 42 | reviewed | `error-pages` | 0 of 3 | Shown when a page cannot load without a connection |
 | Removed content page `page-gone` | page | 42 | mapped |  | 0 of 3 | Something was here and was taken away, and why |
 | Resend with a wait `resend-cooldown` | element | 42 | built | `countdowns` | 1 of 2 | Says when you can do it again, such as send a new code |
 | Shared editing toolbar `shared-editing-toolbar` | component | 42 | mapped |  | 0 of 0 | Tools and people in a shared space |
-| Signal in the browser tab `browser-tab-signal` | element | 41 | mapped |  | 0 of 4 | Count or mark in the tab calls people back |
+| Signal in the browser tab `browser-tab-signal` | element | 41 | built | `count-badges` | 2 of 4 | Count or mark in the tab calls people back |
 | Dry run `dry-run` | flow | 41 | reviewed | `imports-exports` `long-jobs` | 2 of 4 | Shows the effect of an action before it really runs |
 | Export being prepared `export-being-prepared` | page | 41 | reviewed | `long-jobs` | 1 of 2 | Waits for a big file, then links to it |
 | Live activity pill `activity-pill` | component | 40 | reviewed | `cutout-activity-pill` `status-trackers-on-phone` | 0 of 8 | Small pill shows a running job or timer and opens for detail |
-| Blurred image while loading `blurred-image-placeholder` | element | 40 | mapped |  | 0 of 3 | A rough picture stands in until the sharp one is there |
+| Blurred image while loading `blurred-image-placeholder` | element | 40 | built | `images` | 1 of 3 | A rough picture stands in until the sharp one is there |
 | Cookies page `cookies-page` | page | 40 | mapped |  | 0 of 1 | Explain cookies and let people change them |
 | Interruption page `interruption-page` | page | 40 | reviewed | `confirmations` | 1 of 3 | Full page that stops people to read one important thing |
 | Shared item activity `shared-item-activity` | component | 40 | mapped |  | 0 of 0 | Who is here, what changed, manage access |
@@ -115,11 +115,11 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Blocked permission help `blocked-permission` | component | 35 | reviewed | `device-permission-prompts` | 2 of 2 | Shows how to turn a refused permission back on |
 | Troubleshooter `troubleshooter` | flow | 35 | reviewed | `help-centres` | 2 of 4 | Questions that lead to the cause of a problem and its cure |
 | Welcome back message `welcome-back` | component | 35 | mapped |  | 1 of 3 | Eases people in after time away |
-| Request a call back `callback-request` | flow | 34 | mapped |  | 1 of 4 | Leave a number and a time to be phoned |
+| Request a call back `callback-request` | flow | 34 | built | `enquiry-forms` | 1 of 4 | Leave a number and a time to be phoned |
 | Grouped notifications `grouped-notifications` | component | 34 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 2 | Several messages about one thing fold into one |
 | Vibration feedback `haptic-feedback` | element | 34 | mapped |  | 0 of 3 | A short buzz confirms, warns or marks a step |
 | End of a feature notice `sunset-notice` | component | 34 | reviewed | `changelog-pages` | 1 of 3 | This goes away on a date; here is what to do |
-| Changed terms notice `terms-changed` | component | 34 | mapped |  | 1 of 3 | Tells of new rules or prices, may ask to agree; only the full policy page exists |
+| Changed terms notice `terms-changed` | component | 34 | built | `terms-consent` | 3 of 3 | Tells of new rules or prices, may ask to agree; only the full policy page exists |
 | Emergency banner `emergency-banner` | component | 33 | reviewed | `banners` | 1 of 3 | Site-wide notice of danger, closure or a serious event |
 | Live indicator `live-badge` | element | 33 | mapped |  | 0 of 3 | Marks something as happening now |
 | Incomplete results notice `partial-data` | component | 33 | mapped |  | 0 of 3 | Some of the data is missing or still coming |

@@ -87,6 +87,7 @@ The list fills the screen; a press opens the rate with “All rates” to go bac
 - [Automatic rates with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 - [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - [Rate change preview on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
+- Alternative to [Bulk edit branches](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 
 ## Tested by agents, not by people
 

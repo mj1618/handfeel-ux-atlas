@@ -3,7 +3,7 @@
 
 One long bar is the whole; its coloured parts show the shares, listed below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five parts of one total: channels, payment methods, plans, kinds of ticket, where the money went.
@@ -86,6 +86,7 @@ The bar stays across the full width at 36 px. Rows are 48 px high and drop the c
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
 - Alternative to [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
 
 ## Tested by agents, not by people

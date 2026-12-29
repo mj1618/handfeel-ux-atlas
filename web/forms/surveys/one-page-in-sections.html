@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey on one page, in sections</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2 { margin: 0; } p { margin: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset > legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .five label { position: relative; display: grid; place-items: center; height: 48px; border: 1px solid var(--line-field); border-radius: var(--r-md); font-weight: var(--fw-medium); cursor: pointer; } .five input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .five label:hover { background: var(--wash-1); } .five label:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .five label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ends { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0 0; }
+  .q { min-width: 0; scroll-margin-top: 88px; } .q[hidden] { display: none; } .q--more { padding-left: 16px; border-left: 2px solid var(--line-press); animation: in var(--dur-2) var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(-4px); } } .q .ui-error { margin: 8px 0 0; } .q .ui-choices { gap: 4px; } @media (max-width: 640px) { .q .ui-choice { padding-block: 8px; } .q .ui-choices { gap: 0; } }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 200px minmax(0, 600px); gap: 32px 56px; } .wrap > header { grid-column: 1 / -1; display: grid; gap: 8px; } .wrap > header .ui-alert { margin-top: 12px; } .wrap[hidden], .end[hidden] { display: none; }
+  .side { position: sticky; top: 24px; align-self: start; display: grid; gap: 16px; } .side ol { list-style: none; margin: 0; padding: 0; display: grid; } .side a { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; color: inherit; text-decoration: none; } .side a:hover { text-decoration: underline; } .side li .ui-icon { color: var(--text-muted); } .side__n { font-variant-numeric: tabular-nums; }
+  form { display: grid; gap: 40px; } .part { display: grid; gap: 24px; scroll-margin-top: 72px; } .part + .part { border-top: 1px solid var(--line); padding-top: 32px; } .part h2 { font-size: var(--fs-20); }
+  .end { max-width: 640px; margin: 0 auto; padding: 48px 24px; display: grid; gap: 20px; } .end dl { margin: 0; } .end dt { color: var(--text-muted); font-size: var(--fs-13); } .end dd { margin: 2px 0 12px; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 48px; gap: 24px; } .side { top: 0; z-index: 2; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); gap: 6px; } .side ol { display: none; } .actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<div class="wrap" id="wrap">
+  <header><h1 class="ui-title">How is Harrow Office working for you?</h1><p class="ui-muted">7 to 9 short questions, about 2 minutes. Open until Friday 15 January. We see your answers together with the name of your company.</p>
+    <div class="ui-alert" id="back" hidden><i data-ui-icon="history"></i><div class="ui-alert__body"><p>Your answers from before are still here.</p></div><button class="ui-btn ui-btn--sm" type="button" id="fresh">Start again</button></div>
+    <div class="ui-alert ui-alert--bad" id="sum" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="sum-t"></p><ul id="sum-l" style="margin:4px 0 0;padding-left:18px"></ul></div></div></header>
+  <aside class="side" aria-label="Progress"><div><p class="ui-small side__n" id="count" style="margin-bottom:6px"></p><progress class="ui-progress" id="bar" aria-label="Questions answered"></progress></div><ol id="nav"></ol><p class="ui-small ui-muted" id="kept" hidden>Answers are kept in this browser</p></aside>
+  <form id="form" novalidate></form>
+</div>
+<section class="end" id="end" hidden><h1 class="ui-title" id="end-t" tabindex="-1"></h1><p id="end-p"></p><div class="ui-row ui-row--wrap" id="end-b"><button class="ui-btn" type="button" id="edit">Change my answers</button></div><div id="end-a"><h2 class="ui-heading" style="margin-bottom:12px">What you answered</h2><dl id="copy"></dl></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s), KEY = 'surveys-one-page';
+  /* the survey. A question with "if" is asked only when it returns true */
+  const YOU = 'imogen@pellrowe.example', PARTS = ['Your experience', 'How you order', 'Support', 'What comes next'];
+  const Q = [
+    { id: 'sat', part: 0, kind: 'scale', q: 'Overall, how satisfied are you with Harrow Office?', names: ['Very dissatisfied', 'Dissatisfied', 'Neither', 'Satisfied', 'Very satisfied'] },
+    { id: 'bad', part: 0, kind: 'many', q: 'What let you down?', opts: ['Late delivery', 'Wrong or damaged items', 'Prices', 'Hard to find things', 'Slow answers from support', 'Something else'], opt: true, if: (a) => a.sat && a.sat <= 3 },
+    { id: 'good', part: 0, kind: 'many', q: 'What works well for you?', opts: ['Fast delivery', 'The range of products', 'Prices', 'Easy to order again', 'Help from support', 'Something else'], opt: true, if: (a) => a.sat > 3 },
+    { id: 'often', part: 1, kind: 'one', q: 'How often do you order from us?', opts: ['Every week', 'Every month', 'A few times a year', 'I have ordered once'] },
+    { id: 'who', part: 1, kind: 'one', q: 'Who places the orders in your company?', opts: ['Only me', 'A few of us', 'Somebody else'] },
+    { id: 'people', part: 1, kind: 'one', q: 'How many people order?', opts: ['2 to 5', '6 to 20', 'More than 20'], if: (a) => a.who === 'A few of us' },
+    { id: 'help', part: 2, kind: 'one', q: 'Have you contacted our support in the last three months?', opts: ['Yes', 'No'] },
+    { id: 'solved', part: 2, kind: 'one', q: 'Was it solved?', opts: ['Yes', 'Partly', 'No'], if: (a) => a.help === 'Yes' },
+    { id: 'first', part: 3, kind: 'one', q: 'What should we improve first?', opts: ['Delivery times', 'Prices', 'Range of products', 'The website', 'Invoices and accounts', 'Nothing, it works for me'] },
+    { id: 'more', part: 3, kind: 'text', q: 'Is there anything else we should know?', opt: true }];
+  const asked = (a) => Q.filter((q) => !q.if || q.if(a)), has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const said = (q, a) => { const v = a[q.id]; return !has(v) ? 'No answer' : q.kind === 'scale' ? `${v}, ${q.names[v - 1]}` : Array.isArray(v) ? v.join(', ') : v; };
+  const DEMO = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month', who: 'A few of us', people: '2 to 5', help: 'Yes', solved: 'Partly', first: 'Delivery times', more: 'Please tell us the day before when a delivery comes in two parts.' };
+  const field = (q) => {
+    const err = `<p class="ui-error" id="${q.id}-e" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer</span></p>`, tail = q.opt ? ' <span class="ui-label__hint">Optional</span>' : '';
+    const inner = q.kind === 'text' ? `<div class="ui-field"><label class="ui-label" for="${q.id}">${q.q}${tail}</label><textarea class="ui-textarea" id="${q.id}" name="${q.id}" maxlength="1000"></textarea></div>`
+      : q.kind === 'scale' ? `<fieldset aria-describedby="${q.id}-e"><legend>${q.q}</legend><div class="five">${q.names.map((n, i) => `<label><input type="radio" name="${q.id}" value="${i + 1}" aria-label="${i + 1}, ${n}"><span>${i + 1}</span></label>`).join('')}</div><p class="ends ui-small ui-muted"><span>${q.names[0]}</span><span>${q.names[4]}</span></p>${err}</fieldset>`
+      : `<fieldset class="ui-choices" aria-describedby="${q.id}-e"><legend>${q.q}${q.kind === 'many' ? ' <span class="ui-muted ui-small">Choose all that fit, or none</span>' : ''}</legend>${q.opts.map((o) => `<label class="ui-choice"><input class="${q.kind === 'many' ? 'ui-check' : 'ui-radio'}" type="${q.kind === 'many' ? 'checkbox' : 'radio'}" name="${q.id}" value="${o}"><span>${o}</span></label>`).join('')}${err}</fieldset>`;
+    return `<div class="q ${q.if ? 'q--more' : ''}" id="q-${q.id}" ${q.if ? 'hidden' : ''}>${inner}</div>`;
+  };
+  function read(form) { const a = {}; Q.forEach((q) => { const els = [...form.querySelectorAll(`[name="${q.id}"]`)]; if (!els.length) return; a[q.id] = q.kind === 'text' ? els[0].value.trim() : q.kind === 'many' ? els.filter((e) => e.checked).map((e) => e.value) : q.kind === 'scale' ? +(els.find((e) => e.checked)?.value || 0) : els.find((e) => e.checked)?.value || ''; }); return a; }
+  function fill(form, a) { Q.forEach((q) => form.querySelectorAll(`[name="${q.id}"]`).forEach((e) => { if (q.kind === 'text') e.value = a[q.id] || ''; else e.checked = q.kind === 'many' ? (a[q.id] || []).includes(e.value) : String(a[q.id] || '') === e.value; })); }
+  const branch = (a) => Q.forEach((q) => { if (q.if && $('q-' + q.id)) $('q-' + q.id).hidden = !q.if(a); });
+  const wrong = (q, on) => { const e = $(q.id + '-e'); if (e) e.hidden = !on; };
+
+  $('form').innerHTML = PARTS.map((p, i) => `<section class="part" id="part-${i}" aria-labelledby="part-${i}-t"><h2 id="part-${i}-t" tabindex="-1">${p}</h2>${Q.filter((q) => q.part === i).map(field).join('')}</section>`).join('') + '<div class="ui-row actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Send my answers</button></div>';
+  const need = (a) => asked(a).filter((q) => !q.opt);
+  function count() {
+    const a = read($('form')), n = need(a), ok = n.filter((q) => has(a[q.id])); branch(a);
+    $('count').textContent = `${ok.length} of ${n.length} answered`; $('bar').max = n.length; $('bar').value = ok.length;
+    $('nav').innerHTML = PARTS.map((p, i) => { const m = n.filter((q) => q.part === i), d = m.filter((q) => has(a[q.id])).length; return `<li><a href="#part-${i}"><span>${p}</span>${d === m.length ? `${ui.icon('check', 'sm')}<span class="ui-sr">done</span>` : `<span class="ui-muted ui-small side__n">${d} of ${m.length}</span>`}</a></li>`; }).join('');
+    return a;
+  }
+  $('form').addEventListener('input', (e) => { const before = asked(read($('form'))).length, a = count(); const q = Q.find((x) => x.id === e.target.name); if (q) wrong(q, false); try { sessionStorage.setItem(KEY, JSON.stringify(a)); $('kept').hidden = false; } catch {} if (!$('sum').hidden) problems(false); });
+  function problems(focus) { const a = read($('form')), miss = need(a).filter((q) => !has(a[q.id])); $('sum').hidden = !miss.length; if (!miss.length) return false; $('sum-t').textContent = miss.length === 1 ? 'One question has no answer yet' : `${miss.length} questions have no answer yet`; $('sum-l').innerHTML = miss.map((q) => `<li><a class="ui-link" href="#q-${q.id}">${q.q}</a></li>`).join(''); if (focus !== false) { miss.forEach((q) => wrong(q, true)); } if (focus) { scrollTo(0, 0); $('sum').focus(); } return true; }
+  function end(a) { $('wrap').hidden = true; $('end').hidden = false; $('end-t').textContent = 'Thank you, your answers have arrived'; $('end-p').textContent = 'We publish what we change because of this survey on Monday 1 February, and email it to everybody who took part. You can change your answers until Friday 15 January.'; $('copy').innerHTML = asked(a).filter((q) => has(a[q.id])).map((q) => `<dt>${q.q}</dt><dd>${ui.escape(said(q, a))}</dd>`).join(''); }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (problems(true)) return; end(read($('form'))); ui.settle($('end')); scrollTo(0, 0); $('end-t').focus(); });
+  $('edit').addEventListener('click', () => { $('wrap').hidden = false; $('end').hidden = true; scrollTo(0, 0); $('part-0-t').focus(); });
+  $('fresh').addEventListener('click', () => { const old = read($('form')); const set = (a) => { fill($('form'), a); count(); try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch {} }; set({}); $('back').hidden = true; $('sum').hidden = true; $('form').querySelector('input').focus({ preventScroll: true }); ui.toast('All answers are cleared', { action: 'Undo', onAction: () => set(old) }); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const t = $(a.hash.slice(1)); t.scrollIntoView({ block: 'start' }); (t.querySelector('.q input, input, textarea') || t).focus({ preventScroll: true }); });
+  const s = ui.state; let old = null; try { old = s === 'default' && JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+  if (s === 'came-back') old = { sat: 2, bad: ['Late delivery', 'Slow answers from support'], often: 'Every month', who: 'A few of us' };
+  if (old && Object.values(old).some(has)) { fill($('form'), old); $('back').hidden = $('kept').hidden = false; }
+  if (s === 'missing') { fill($('form'), { ...DEMO, people: '', first: '' }); }
+  count(); if (s === 'missing') problems(); if (s === 'sent') { fill($('form'), DEMO); count(); end(DEMO); }
+  if (s === 'closed') { $('wrap').hidden = true; $('end').hidden = false; $('end-b').hidden = $('end-a').hidden = true; $('end-t').textContent = 'This survey has closed'; $('end-p').textContent = 'It was open until Friday 15 January. If you still want to tell us something, write to feedback@harrowoffice.example.'; }
+</script>
+</body>
+</html>

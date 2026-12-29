@@ -85,11 +85,11 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 
 - [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/folds-to-a-menu.md): A row of choices when there is room; one dropdown button when there is not.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - Alternative to [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Section heading with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-tabs.md) in Section and card headings: Tabs stand beside the title and switch what the section below shows.
+- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/yes-or-no.md) in Radio groups and choice cards: Yes and No as two equal boxes side by side, with neither selected at the start.
 
 ## Tested by agents, not by people
 

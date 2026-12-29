@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings of one connection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; padding-bottom: 0; }
+.mark { background: var(--surface-2); color: var(--text); }
+.back { justify-self: start; margin-left: -8px; }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .top > div { flex: 1; min-width: 180px; } .top p { margin: 2px 0 0; color: var(--text-muted); }
+.top #acts { flex: none; min-width: 0; }
+.last { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); }
+.last > .ui-icon { flex: none; margin-top: 1px; } .last.is-bad > .ui-icon { color: var(--bad); }
+.last > div { flex: 1; min-width: 0; } .last p { margin: 0; text-wrap: pretty; } .last .ui-btn { flex: none; background: var(--surface); }
+.runs { list-style: none; margin: 10px 0 0; padding: 0; font-size: var(--fs-13); } .runs li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line-press); }
+.sect { display: grid; gap: 12px; } .sect > h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .sect > h2 + p { margin: -10px 0 0; color: var(--text-muted); }
+.recs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); }
+.recs > li, .cols { display: grid; grid-template-columns: minmax(200px, 1.15fr) minmax(0, 190px) minmax(0, 250px) 148px; gap: 6px 20px; align-items: center; }
+.recs > li { padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 62px; }
+.cols { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.recs .ui-choice__text > :first-child { font-weight: var(--fw-medium); }
+.fix { display: flex; align-items: center; gap: 8px; min-width: 0; } .fix .ui-icon { color: var(--text-muted); flex: none; }
+.res { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .res.is-bad { color: var(--bad); }
+.is-off > :not(.ui-choice, .note) { visibility: hidden; }
+.note { grid-column: 1 / -1; margin: 0 0 4px 46px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; display: grid; gap: 8px; } .note p { margin: 0; } .note .ui-link { font: inherit; }
+.note.is-warn > p { display: flex; gap: 8px; } .note.is-warn .ui-icon { color: var(--warn); flex: none; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; border-top: 1px solid var(--line-press); padding-top: 24px; }
+.two .ui-field, .two .ui-choices { max-width: 420px; } .two > div { display: grid; gap: 20px; }
+.bar { position: sticky; bottom: 0; z-index: 4; background: var(--surface); } .bar .ui-savebar { position: static; } .bar p b { font-weight: var(--fw-medium); }
+body:has(#bar:not([hidden])) { --toast-bottom: 76px; } .space { height: 32px; }
+.lab { display: none; }
+@media (max-width: 860px) {
+  .cols { display: none; } .recs > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 14px 0; } .recs > li > .ui-choice, .recs > li > .res { grid-column: 1 / -1; } .recs > li > .res { margin-top: -4px; }
+  .is-off > :not(.ui-choice, .note) { display: none; } .note { margin-left: 0; } .lab { display: block; margin-bottom: 4px; font-size: var(--fs-13); color: var(--text-muted); } .fix .lab { display: none; }
+  .fix { display: block; } .fix > span:last-child { display: flex; gap: 8px; align-items: center; min-height: 0; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .two :is(.ui-field, .ui-choices) { max-width: none; }
+}
+@media (max-width: 640px) { .last { flex-wrap: wrap; } .last > div { flex-basis: 70%; } .last > .ui-btn { margin-left: 32px; } .top #acts { width: 100%; } #acts > :first-child { flex: 1; } .ui-select > select { height: 44px; } }
+@media (max-width: 480px) { .recs > li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <a class="ui-btn ui-btn--ghost back" href="#connections"><i data-ui-icon="arrow-left"></i>Connections</a>
+  <header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--xl mark" aria-hidden="true">S</span><div><h1>Shelfright</h1><p>Online shop, larkfield.example. <span id="state"></span></p></div>
+    <div class="ui-row" id="acts"><button class="ui-btn" id="run"><span>Run now</span></button><button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for Shelfright"><i data-ui-icon="more"></i></button></div></header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can change this connection. Isobel Tan and Marcus Webb can help.</p></div></div>
+  <div class="last" id="last"></div>
+  <form id="form" class="ui-stack ui-stack--lg">
+    <fieldset id="all" style="border:0;margin:0;padding:0;min-width:0;display:grid;gap:32px">
+      <section class="sect" aria-labelledby="h1"><h2 id="h1">What is synced</h2><div class="cols" aria-hidden="true"><span>Records</span><span>Direction</span><span>Which ones</span><span>Last run</span></div><ul class="recs" id="recs"></ul></section>
+      <div class="two">
+        <div><div class="ui-field"><label class="ui-label" for="often">How often</label><span class="ui-select"><select id="often"><option value="now">As soon as something changes</option><option value="15">Every 15 minutes</option><option value="60">Every hour</option><option value="day">Once a day, at night</option></select></span><p class="ui-help" id="often-h"></p></div>
+          <div class="ui-field"><label class="ui-label" for="tell">If a run fails, email</label><span class="ui-select"><select id="tell"><option value="isobel">Isobel Tan</option><option value="priya">Priya Raghunathan</option><option value="admins">All admins</option><option value="none">Nobody</option></select></span></div></div>
+        <fieldset class="ui-choices" id="wins"><legend>If a customer was changed on both sides</legend>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="wins" value="new"><span class="ui-choice__text"><span>The latest change wins</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="wins" value="here"><span class="ui-choice__text"><span>The change made here wins</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="wins" value="there"><span class="ui-choice__text"><span>The change made in Shelfright wins</span></span></label></fieldset>
+      </div>
+    </fieldset>
+  </form>
+  <div class="bar" id="bar" hidden><div class="ui-savebar"><p id="msg"></p><button class="ui-btn ui-btn--ghost" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s">Save</button></div></div>
+  <div class="space"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="pause"><i data-ui-icon="pause"></i><span>Pause</span></button><button class="ui-menu__item" data-go="Match the fields"><i data-ui-icon="columns"></i><span>Match the fields</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-ui-dialog="cut"><i data-ui-icon="plug"></i><span>Disconnect</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="cut"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Disconnect Shelfright?</h2></div><div class="ui-dialog__body"><p style="margin:0">Orders and customers already here stay. New orders no longer arrive, and stock in the shop is no longer updated. To stop for a while, pause it instead.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Disconnect</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Replace 214 stock levels here?</h2></div><div class="ui-dialog__body"><p style="margin:0">The next run takes the numbers from Shelfright. 214 of your 1,209 products have another number there. The numbers of today are kept for 30 days, so you can go back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Save and replace 214</button></div></dialog>
+
+<script>
+/* Larkfield Supplies, an invented office supplier, and the connection to its online shop. It is Monday 28 December, 2:40 pm. All names are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const DIR = { in: 'From Shelfright', out: 'To Shelfright', both: 'Both ways' }, ARROW = { in: 'arrow-left', out: 'arrow-right', both: 'refresh' };
+const RECS = [
+  { id: 'orders', name: 'Orders', dirs: ['in'], which: [['paid', 'Only paid orders'], ['all', 'All orders'], ['trade', 'Orders tagged Trade']], last: '2 received' },
+  { id: 'customers', name: 'Customers', dirs: ['both', 'in', 'out'], which: [['buyers', 'Customers with an order'], ['all', 'All customers']], last: '1 received, 3 sent' },
+  { id: 'stock', name: 'Stock levels', dirs: ['out', 'in'], which: [['all', 'All products'], ['shop', 'Products in the online shop']], last: '40 sent' },
+  { id: 'tracking', name: 'Tracking numbers', dirs: ['out'], which: [['all', 'All orders'], ['parcels', 'Parcels, not pick-ups']], last: '6 sent' },
+  { id: 'products', name: 'Product names and prices', dirs: ['out', 'in'], which: [['all', 'All products'], ['shop', 'Products in the online shop']], last: '' },
+];
+const START = { orders: { on: true, dir: 'in', which: 'paid', old: false }, customers: { on: true, dir: 'both', which: 'buyers' }, stock: { on: true, dir: 'out', which: 'shop' }, tracking: { on: true, dir: 'out', which: 'all' }, products: { on: false, dir: 'out', which: 'shop' }, often: '15', tell: 'isobel', wins: 'new' };
+const RUNS = [['Today, 2:36 pm', '2 orders and 1 customer received. 40 stock levels, 6 tracking numbers and 3 customers sent'], ['Today, 2:21 pm', 'Nothing new'], ['Today, 2:06 pm', '1 order received'], ['Today, 1:51 pm', '40 stock levels sent']];
+let saved, draft, mode, paused, showRuns, just, run = 0;
+const copy = (x) => JSON.parse(JSON.stringify(x));
+
+/* The rows are built once. After that only what changed is written, so a field keeps its focus. */
+function build() {
+  $('recs').innerHTML = RECS.map((r) => `<li data-rec="${r.id}">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-f="on"><span class="ui-choice__text"><span>${r.name}</span></span></label>
+    ${r.dirs.length > 1 ? `<div><span class="lab" aria-hidden="true">Direction</span><span class="ui-select"><select data-f="dir" aria-label="Direction of ${r.name.toLowerCase()}">${r.dirs.map((d) => `<option value="${d}">${DIR[d]}</option>`).join('')}</select></span></div>` : `<div class="fix"><span class="lab">Direction</span><span class="ui-row">${ui.icon(ARROW[r.dirs[0]], 'sm')}${DIR[r.dirs[0]]}</span></div>`}
+    <div><span class="lab" aria-hidden="true">Which ones</span><span class="ui-select"><select data-f="which" aria-label="Which ${r.name.toLowerCase()}">${r.which.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></span></div>
+    <span class="res"></span><div class="note" hidden></div></li>`).join('');
+}
+function note(r) {
+  const a = saved[r.id], b = draft[r.id], low = r.name.toLowerCase();
+  if (a.on && !b.on) return ['', `<p>No new ${low} after you save. What is already on both sides stays.</p>`];
+  if (r.id === 'stock' && b.on && b.dir === 'in' && a.dir !== 'in') return ['warn', `<p>${ui.icon('alert', 'sm')}<span>The numbers in Shelfright will replace yours. 214 of 1,209 products have another number there.</span></p>`];
+  if (r.id === 'orders' && b.on && b.which === 'all' && a.which !== 'all') return ['', `<label class="ui-choice"><input class="ui-check" type="checkbox" data-f="old" ${b.old ? 'checked' : ''}><span>Also bring in the 38 unpaid orders that are in Shelfright now</span></label>`];
+  if (r.id === 'products' && b.on && !a.on) return ['', `<p>The first run ${b.dir === 'out' ? `sends ${b.which === 'all' ? '1,209' : '864'} products to Shelfright` : 'brings in 864 products'} and takes about 4 minutes.</p>`];
+  return ['', ''];
+}
+const changes = () => [...RECS.filter((r) => JSON.stringify(saved[r.id]) !== JSON.stringify(draft[r.id])).map((r) => r.name), ...(saved.often !== draft.often ? ['How often'] : []), ...(saved.tell !== draft.tell ? ['Who gets an email'] : []), ...(saved.wins !== draft.wins ? ['Which change wins'] : [])];
+const NEXT = { now: 'When something changes', 15: 'Next run at 2:51 pm', 60: 'Next run at 3:36 pm', day: 'Next run tonight at 1:00 am' };
+function write() {
+  for (const r of RECS) {
+    const li = $('recs').querySelector(`[data-rec="${r.id}"]`), v = draft[r.id];
+    for (const f of li.querySelectorAll('[data-f="on"], [data-f="dir"], [data-f="which"]')) if (f.type === 'checkbox') f.checked = v.on; else f.value = v[f.dataset.f];
+    li.classList.toggle('is-off', !v.on);
+    const res = li.querySelector('.res'), left = mode === 'failed' && r.id === 'orders'; res.textContent = !saved[r.id].on ? 'Has not run yet' : left ? '1 received, 1 left out' : just ? 'Nothing new' : r.last; res.classList.toggle('is-bad', left);
+    const [kind, html] = note(r), box = li.querySelector('.note'); if (box.dataset.now !== html) { box.dataset.now = html; box.innerHTML = html; } box.hidden = !html; box.classList.toggle('is-warn', kind === 'warn');
+  }
+  $('often').value = draft.often; $('tell').value = draft.tell; document.querySelector(`[name=wins][value=${draft.wins}]`).checked = true;
+  $('often-h').textContent = { now: 'New orders arrive within a minute.', 15: 'A new order arrives after 15 minutes at the latest.', 60: 'Between two runs the shop can sell what you no longer have.', day: 'During the day the shop shows the stock of last night.' }[draft.often];
+  $('wins').hidden = !(draft.customers.on && draft.customers.dir === 'both');
+  const list = changes(); $('bar').hidden = !list.length; $('msg').innerHTML = list.length > 2 ? `${list.length} changes not saved` : `Not saved: <b>${list.map(esc).join(' and ')}</b>`;
+}
+function strip() {
+  const bad = mode === 'failed'; $('last').className = `last${bad ? ' is-bad' : ''}`;
+  $('state').textContent = paused ? 'Paused' : mode === 'running' ? 'Running' : bad ? 'Working, with 1 problem' : 'Working';
+  const first = just ? ['Just now', 'Nothing new'] : RUNS[0];
+  $('last').innerHTML = mode === 'running' ? `<span class="ui-spinner" role="img" aria-label="Running"></span><div role="status"><p><b>Running now.</b> 3 of 5 kinds of records are done.</p></div>`
+    : paused ? `${ui.icon('pause')}<div><p><b>Paused by you just now.</b> New orders wait in Shelfright and come in when you resume.</p></div><button class="ui-btn ui-btn--sm" id="resume">Resume</button>`
+    : `${ui.icon(bad ? 'alert' : 'check-circle')}<div><p>${bad ? '<b>1 order was left out today at 2:36 pm.</b> Order 4311 from Harbour Café has no postcode. It is tried again at every run.' : `<b>Last run ${just ? 'just now' : 'today at 2:36 pm'}.</b> ${first[1]}.`} <span class="ui-muted">${NEXT[saved.often]}.</span></p>${showRuns ? `<ul class="runs">${[...(just ? [first] : []), ...RUNS].map(([t, x], i) => `<li><span>${t}</span><span>${bad && !i ? '1 order received, 1 left out' : x}</span></li>`).join('')}</ul>` : ''}</div>${bad ? '<button class="ui-btn ui-btn--sm" data-go="Order 4311">Open order 4311</button>' : `<button class="ui-btn ui-btn--sm" id="runs" aria-expanded="${showRuns}">${showRuns ? 'Hide' : 'Earlier runs'}</button>`}`;
+  $('run').disabled = paused; $('pause').disabled = paused;
+}
+function commit() {
+  const was = copy(saved), stock = saved.stock; saved = copy(draft); saved.orders.old = draft.orders.old = false; write(); strip(); $('run').focus({ preventScroll: true });
+  ui.toast(`Saved. ${saved.often === 'now' ? 'Used from now on' : `Used from the next run, ${NEXT[saved.often].replace(/^Next run (at )?/, '')}`}`, { action: 'Undo', ms: 10000, onAction() { saved = was; draft = copy(was); write(); strip(); ui.say('Undone'); } });
+}
+$('form').addEventListener('submit', (e) => e.preventDefault());
+$('form').addEventListener('change', (e) => {
+  const f = e.target, rec = f.closest('[data-rec]')?.dataset.rec;
+  if (rec) draft[rec][f.dataset.f] = f.type === 'checkbox' ? f.checked : f.value; else if (f.name === 'wins') draft.wins = f.value; else draft[f.id] = f.value;
+  if (rec === 'orders' && draft.orders.which !== 'all') draft.orders.old = false;
+  write();
+});
+$('undo').onclick = () => { draft = copy(saved); write(); $('run').focus({ preventScroll: true }); ui.say('Changes discarded'); };
+$('save').onclick = () => saved.stock.dir !== 'in' && draft.stock.on && draft.stock.dir === 'in' ? ui.open('sure', $('save')) : commit();
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') commit(); });
+$('cut').addEventListener('close', () => { if ($('cut').returnValue === 'yes') ui.toast('Shelfright is disconnected. The demo keeps the page open'); });
+$('run').onclick = async () => { const b = $('run'), mine = run; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(1200); if (mine !== run) return; b.removeAttribute('aria-busy'); if (mode !== 'failed') just = true; mode = mode === 'running' ? '' : mode; write(); strip(); ui.say(mode === 'failed' ? 'Order 4311 was left out again' : 'Run finished. Nothing new'); if (mode === 'failed') ui.toast('Order 4311 was left out again. It still has no postcode'); };
+$('pause').onclick = () => { ui.hide($('more')); paused = true; strip(); $('resume').focus(); };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.id === 'resume') { paused = false; strip(); $('run').focus(); ui.say('Running again'); }
+  if (t.id === 'runs') { showRuns = !showRuns; strip(); $('runs').focus(); }
+  if (t.dataset.go) { if (t.closest('.ui-menu')) ui.hide($('more')); ui.toast(`This opens ${t.dataset.go}`); }
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This goes back to all connections'); }
+});
+document.addEventListener('ui:state', (e) => {
+  const s = e.detail.state; run++; for (const d of ['cut', 'sure']) if ($(d).open) ui.close(d);
+  saved = copy(START); draft = copy(START); mode = { 'record-left-out': 'failed', running: 'running' }[s] || ''; paused = s === 'paused'; showRuns = just = false; $('run').removeAttribute('aria-busy');
+  if (s === 'changed') { draft.orders.which = 'all'; draft.often = '60'; } if (s === 'would-replace') draft.stock.dir = 'in';
+  const no = s === 'no-permission'; $('all').disabled = no; $('acts').hidden = no; $('locked').hidden = !no;
+  if (!$('recs').children.length) build(); write(); strip();
+});
+</script>
+</body>
+</html>

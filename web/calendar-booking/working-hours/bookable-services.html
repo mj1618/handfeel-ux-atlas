@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookable services</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; } .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+
+  /* ---- This option: the list of services, and the same list as a patient meets it ---- */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 40px; align-items: start; } #flip { display: none; }
+  .list { padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .svc { border-bottom: 1px solid var(--line); }
+  .svc__row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 72px 96px 40px; gap: 2px 16px; align-items: center; min-height: 68px; padding: 10px 0; }
+  .svc__name { min-width: 0; } .svc__name button { display: block; max-width: 100%; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .svc__name button:hover { text-decoration: underline; text-underline-offset: 3px; } .svc__name p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .svc__name .bad { color: var(--warn); }
+  .svc__row .n { text-align: right; font-variant-numeric: tabular-nums; } .svc.is-off :is(.n, .svc__name button) { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .form { display: grid; gap: 20px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .form .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .form .price .ui-control[hidden] { display: none; } .form .price:has(.ui-control[hidden]) { grid-template-columns: minmax(0, 1fr); } .form legend { font-weight: var(--fw-medium); } .form .people { display: flex; flex-wrap: wrap; gap: 0 24px; } .form .keep { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .form__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .see { position: sticky; top: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .see__head { padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .see__head h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .see__head p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .see__in { padding: 16px 16px 8px; } .see__in h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .see ol { padding: 0; margin-top: 8px; list-style: none; } .see li { padding: 12px 0; border-top: 1px solid var(--line); } .see li:first-child { border-top: 0; } .see li.is-now { margin-inline: -16px; padding-inline: 16px; background: var(--wash-accent); border-color: transparent; }
+  .see li > div { display: flex; justify-content: space-between; gap: 12px; } .see li b { font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; } .see li .ui-num { font-weight: var(--fw-medium); } .see li p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } #flip { display: flex; } #flip button { flex: 1; } .two[data-side="list"] .see, .two[data-side="see"] .left { display: none; } .see { position: static; }
+  }
+  @media (max-width: 640px) {
+    .top h1 { font-size: 22px; line-height: 28px; } .top .ui-btn { width: 100%; } .svc__row { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 12px; } .svc__row .n { grid-column: 2; grid-row: 2; justify-self: start; text-align: left; font-size: var(--fs-13); line-height: 20px; } .svc__row .n + .n { padding-left: 72px; } .svc__more { grid-column: 3; grid-row: 1 / span 2; } .svc__name button { min-height: 32px; } .form { padding: 16px; } .form__acts .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><div><h1>Services</h1><p>What patients can book online at Lodge Lane Physio. They see it in this order.</p></div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a service</button></header>
+  <span class="ui-segment" id="flip" role="group" aria-label="View"><button type="button" aria-pressed="true" data-value="list">Services</button><button type="button" aria-pressed="false" data-value="see">What patients see</button></span>
+  <!-- handfeel:component:start -->
+  <div class="two" id="two" data-side="list">
+    <div class="left"><ul class="list" id="list"></ul><div id="none"></div></div>
+    <section class="see" aria-labelledby="see-h"><div class="see__head"><h2 id="see-h">What patients see</h2><p id="see-n"></p></div><div class="see__in"><h3>What do you need?</h3><ol id="see"></ol></div></section>
+  </div>
+  <!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+  const STAFF = { h: 'Hannah Reid', t: 'Tom Achterberg' }, PLACES = { clinic: 'At the clinic', gym: 'Gym room', home: 'At the patient’s home', video: 'Video call' };
+  const KINDS = { fixed: 'Fixed price', from: 'From', free: 'Free', ask: 'Price on request' };
+  /* booked: visits still to come. They keep the length and price they were booked with. */
+  let list = [
+    { id: 'first', on: true, name: 'First visit', len: 45, kind: 'fixed', price: 120, place: 'clinic', who: ['h', 't'], text: 'We look at what hurts and make a plan', booked: 9 },
+    { id: 'follow', on: true, name: 'Follow-up visit', len: 30, kind: 'fixed', price: 85, place: 'clinic', who: ['h', 't'], text: 'For anyone we have seen in the last year', booked: 31 },
+    { id: 'gym', on: true, name: 'Exercise session', len: 60, kind: 'fixed', price: 95, place: 'gym', who: ['h', 't'], text: 'One to one, with the machines', booked: 6 },
+    { id: 'video', on: true, name: 'Video check-in', len: 20, kind: 'fixed', price: 60, place: 'video', who: ['h'], text: 'Go through your exercises from home', booked: 2 },
+    { id: 'home', on: false, name: 'Home visit', len: 60, kind: 'from', price: 160, place: 'home', who: ['t'], text: 'Within 10 km of Lodge Lane', booked: 1 },
+    { id: 'desk', on: false, name: 'Workplace assessment for teams of up to twelve people', len: 90, kind: 'ask', price: null, place: 'home', who: [], text: 'We come to your office', booked: 0 },
+  ];
+  let open = null, draft = null, made = 0;
+  const get = (id) => list.find((s) => s.id === id), one = (n, a) => `${n} ${n === 1 ? a : `${a}s`}`, money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  const length = (m) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+  const cost = (s) => (s.kind === 'free' ? 'Free' : s.kind === 'ask' ? 'On request' : s.price == null ? '' : `${s.kind === 'from' ? 'From ' : ''}${money(s.price)}`);
+  const who = (s) => (s.who.length === 2 ? 'Everybody' : s.who.map((k) => STAFF[k]).join(''));
+
+  function row(s) {
+    return `<li class="svc${s.on ? '' : ' is-off'}" data-id="${s.id}"><div class="svc__row"><input class="ui-switch" type="checkbox" role="switch" ${s.on ? 'checked' : ''} aria-label="${esc(s.name)} can be booked online">
+      <div class="svc__name"><button type="button" data-edit aria-expanded="${open === s.id}">${esc(s.name)}</button><p>${s.who.length ? `${who(s)}, ${PLACES[s.place].replace(/^At/, 'at').replace(/^(Gym|Video)/, (x) => x.toLowerCase())}` : '<span class="bad">Nobody does this yet</span>'}</p></div>
+      <span class="n">${length(s.len)}</span><span class="n">${cost(s)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon svc__more" type="button" data-ui-menu="more" data-ui-align="end" data-for="${s.id}" aria-label="More for ${esc(s.name)}">${ic('more')}</button></div>${open === s.id ? form(s) : ''}</li>`;
+  }
+  const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${String(v) === k ? 'selected' : ''}>${t}</option>`).join('');
+  const err = (k) => `<p class="ui-error" id="e-${k}" hidden>${ic('alert', 'sm')}<span></span></p>`;
+  function form(s) {
+    const lens = Object.fromEntries([10, 15, 20, 30, 45, 60, 75, 90, 120].map((m) => [m, length(m)]));
+    return `<form class="form" id="form" novalidate aria-label="${s.name ? `Edit ${esc(s.name)}` : 'New service'}"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="f-name">Name</label><input class="ui-input" id="f-name" name="name" maxlength="80" value="${esc(s.name)}" aria-describedby="e-name">${err('name')}</div>
+      <div class="ui-field"><label class="ui-label" for="f-text">What it is for <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-text" name="text" maxlength="90" value="${esc(s.text)}"></div>
+      <div class="ui-field is-half"><label class="ui-label" for="f-len">Length</label><span class="ui-select"><select id="f-len" name="len">${opt(lens, s.len)}</select></span></div>
+      <div class="ui-field is-half"><label class="ui-label" for="f-kind">Price</label><div class="price"><span class="ui-select"><select id="f-kind" name="kind">${opt(KINDS, s.kind)}</select></span><div class="ui-control" id="amount" ${/free|ask/.test(s.kind) ? 'hidden' : ''}><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-price" name="price" inputmode="decimal" aria-label="Amount" aria-describedby="e-price" value="${s.price ?? ''}"></div></div>${err('price')}</div>
+      <div class="ui-field is-half"><label class="ui-label" for="f-place">Where</label><span class="ui-select"><select id="f-place" name="place">${opt(PLACES, s.place)}</select></span></div>
+      <fieldset class="ui-field is-half ui-choices"><legend>Who does it</legend><div class="people">${Object.entries(STAFF).map(([k, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="who" value="${k}" aria-describedby="e-who" ${s.who.includes(k) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>${err('who')}</fieldset></div>
+      <p class="keep" id="keep" role="status"></p><div class="form__acts"><button class="ui-btn ui-btn--primary">Save service</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  }
+  function draw() {
+    $('#list').innerHTML = list.map(row).join(''); $('#list').hidden = !list.length;
+    $('#none').innerHTML = list.length ? '' : `<div class="ui-empty"><i data-ui-art="calendar"></i><h3>No services yet</h3><p>Add what people can book, such as a first visit of 45 minutes. Until then the booking page shows your phone number.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-new>Add the first service</button></div></div>`;
+    $('#add').hidden = !list.length; see();
+  }
+  /* The patient's list: what is on, in the same order, with the unsaved changes of the form that is open */
+  function see() {
+    const shown = list.map((s) => (s.id === open && draft ? { ...draft, on: s.on || s.fresh } : s)).filter((s) => s.on && (s.name.trim() || s.id === open));
+    const changed = open && draft && JSON.stringify(draft) !== JSON.stringify(get(open));
+    $('#see-n').textContent = changed ? 'With your changes, not saved yet' : shown.length ? `${one(shown.length, 'service')} on the booking page` : 'Nothing to book online';
+    $('#see').innerHTML = shown.length ? shown.map((s) => `<li class="${s.id === open ? 'is-now' : ''}"><div><b>${esc(s.name.trim() || 'New service')}</b><span class="ui-num">${s.kind === 'ask' ? 'Ask us' : cost(s)}</span></div>${s.text.trim() ? `<p>${esc(s.text)}</p>` : ''}<p>${length(s.len)}, ${PLACES[s.place].replace('At the patient’s home', 'at your home').replace(/^At/, 'at').replace(/^(Gym|Video)/, (x) => x.toLowerCase())}${s.who.length === 1 ? `, with ${STAFF[s.who[0]].split(' ')[0]}` : ''}</p></li>`).join('') : '<li><p>Online booking is closed for now. Please call 5550 0136.</p></li>';
+  }
+  function edit(id, focus = '#f-name') { if (open && open !== id) drop(false); open = id; draft = { ...get(id), who: [...get(id).who] }; draw(); const f = $(focus); f?.focus(); $('#form').scrollIntoView({ block: 'nearest' }); }
+  function drop(paint = true) { const s = get(open), id = open; if (s?.fresh) list = list.filter((x) => x !== s); open = draft = null; if (paint) { draw(); ($(`[data-id="${id}"] [data-edit]`) ?? $('#add')).focus(); } }
+  function add(from) { const s = from ? { ...from, id: `n${++made}`, name: `${from.name}, copy`, booked: 0, on: false, who: [...from.who] } : { id: `n${++made}`, on: false, fresh: true, name: '', len: 30, kind: 'fixed', price: null, place: 'clinic', who: ['h', 't'], text: '', booked: 0 }; if (from) list.splice(list.indexOf(from) + 1, 0, s); else { if (open) drop(false); list.push(s); } edit(s.id); }
+  const bad = (k, text) => { const e = $(`#e-${k}`); e.hidden = !text; $('span', e).textContent = text; $$(k === 'who' ? '[name=who]' : `#f-${k}`).forEach((i) => (text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); return text ? (k === 'who' ? $('[name=who]') : $(`#f-${k}`)) : null; };
+  const pay = () => /free|ask/.test(draft.kind), wrong = () => [bad('name', draft.name.trim() ? '' : 'Give it a name that patients know'), bad('price', pay() || draft.price > 0 ? '' : 'Add an amount, or choose Free'), bad('who', draft.who.length ? '' : 'Tick at least one person')].filter(Boolean)[0];
+
+  $('#list').addEventListener('input', (e) => {
+    if (!e.target.closest('#form')) return; const f = $('#form'), was = get(open), raw = f.price.value.replace(/[$,\s]/g, '');
+    Object.assign(draft, { name: f.name.value === undefined ? '' : $('#f-name').value, text: $('#f-text').value, len: +f.len.value, kind: f.kind.value, price: raw && !Number.isNaN(+raw) ? +raw : null, place: f.place.value, who: $$('[name=who]:checked', f).map((i) => i.value) });
+    $('#amount').hidden = pay(); if (e.target.getAttribute('aria-invalid')) { const k = e.target.name; if (k !== 'name' || draft.name.trim()) bad(k, ''); } if (e.target.name === 'kind') bad('price', '');
+    const moved = was.booked && (was.len !== draft.len || was.price !== draft.price || was.kind !== draft.kind); $('#keep').textContent = moved ? `${one(was.booked, 'visit')} booked already ${was.booked === 1 ? 'keeps its' : 'keep their'} ${length(was.len)} and ${cost(was)}.` : ''; see();
+  });
+  $('#list').addEventListener('submit', (e) => { e.preventDefault(); const stop = wrong(); if (stop) return stop.focus(); const s = get(open), fresh = s.fresh || s.asked; Object.assign(s, draft, { name: draft.name.trim(), price: pay() ? null : draft.price }); delete s.fresh; delete s.asked; if (fresh) s.on = true; const id = open; open = draft = null; draw(); $(`[data-id="${id}"] [data-edit]`).focus(); ui.toast(`${s.name} is saved${s.on ? '' : '. It is off, so patients do not see it'}`, { kind: 'good' }); });
+  $('#list').addEventListener('change', (e) => {
+    const sw = e.target.closest('.ui-switch'); if (!sw) return; const s = get(sw.closest('[data-id]').dataset.id);
+    if (sw.checked && (!s.who.length || s.fresh)) { sw.checked = false; if (open !== s.id) edit(s.id, '[name=who]'); get(s.id).asked = true; bad('who', 'Tick who does it, then it can go on'); return; }
+    s.on = sw.checked; if (open === s.id) { draft.on = s.on; } sw.closest('.svc').classList.toggle('is-off', !s.on); see();
+    ui.toast(s.on ? `${s.name} can be booked` : `${s.name} is off${s.booked ? `. ${one(s.booked, 'booked visit')} ${s.booked === 1 ? 'stays' : 'stay'}` : ''}`, { action: 'Undo', onAction() { s.on = !s.on; draw(); } });
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const id = b.closest('[data-id]')?.dataset.id;
+    if (b.matches('[data-edit]')) return open === id ? drop() : edit(id); if (b.matches('[data-cancel]')) return drop(); if (b.id === 'add' || b.matches('[data-new]')) return add();
+    if (!b.dataset.do) return; const s = get(b.dataset.on), i = list.indexOf(s), to = b.dataset.do; ui.hide($('#more'));
+    if (to === 'edit') return edit(s.id); if (to === 'copy') return add(s); if (to === 'link') { navigator.clipboard?.writeText(`https://lodgelane.example/book/${s.id}`).catch(() => {}); return ui.toast('Link copied. It opens the times of this service'); }
+    if (to === 'up' || to === 'down') { const j = i + (to === 'up' ? -1 : 1); [list[i], list[j]] = [list[j], list[i]]; draw(); $(`[data-for="${s.id}"]`).focus(); return ui.say(`${s.name} is number ${j + 1}`); }
+    if (to === 'del') { if (open === s.id) open = draft = null; list.splice(i, 1); draw(); ui.toast(`${s.name} is deleted`, { action: 'Undo', onAction() { list.splice(i, 0, s); draw(); } }); }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && e.target.closest('#form') && e.target.tagName !== 'SELECT') { e.preventDefault(); drop(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-for]'); if (!b) return; const s = get(b.dataset.for), i = list.indexOf(s), item = (to, icon, text, more = '') => `<button class="ui-menu__item" type="button" data-do="${to}" data-on="${s.id}" ${more}>${ic(icon)}<span>${text}</span></button>`;
+    $('#more').innerHTML = item('edit', 'edit', 'Edit') + item('copy', 'copy', 'Duplicate') + (s.on ? item('link', 'link', 'Copy booking link') : '') + '<div class="ui-menu__sep" role="separator"></div>' + (i ? item('up', 'arrow-up', 'Move up') : '') + (i < list.length - 1 ? item('down', 'arrow-down', 'Move down') : '') + '<div class="ui-menu__sep" role="separator"></div>' + (s.booked ? `<p class="ui-menu__label">${one(s.booked, 'visit')} booked: turn it off instead of deleting</p>` : `<button class="ui-menu__item ui-menu__item--danger" type="button" data-do="del" data-on="${s.id}">${ic('trash')}<span>Delete</span></button>`);
+  }, true);
+  $('#flip').addEventListener('ui:change', (e) => { $('#two').dataset.side = e.detail.value; });
+  addEventListener('DOMContentLoaded', () => {
+    if (ui.state === 'none') list = []; if (ui.state === 'all-off') list.forEach((s) => { s.on = false; });
+    draw(); if (ui.state === 'editing') { edit('follow', '#f-len'); $('#f-len').value = '45'; $('#f-len').dispatchEvent(new Event('input', { bubbles: true })); }
+    if (ui.state === 'nobody') { edit('desk', '[name=who]'); get('desk').asked = true; bad('who', 'Tick who does it, then it can go on'); }
+  });
+})();
+</script>
+</body>
+</html>

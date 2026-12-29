@@ -78,4 +78,5 @@ The same sentence. It wraps, and the icon stays with the first words.
 - [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/days-hours-countdown.md): Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
 - [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Trial bar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
 - Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/time-left-in-a-list.md): Each row says how long is left or how late it is, and the most urgent one is on top.

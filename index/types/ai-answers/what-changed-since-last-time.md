@@ -3,7 +3,7 @@
 
 Ask the same question again and see then, now and the difference.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Chats answer a repeated question from scratch in new words, so people compare two texts by eye. Closest: scheduled prompts that keep a list of runs, and metric digests that compare periods, not answers. This keeps the figures behind each answer and shows the difference and any correction. It fails if a different question is matched to the old one, so it names the match and can be told “Not the same”.

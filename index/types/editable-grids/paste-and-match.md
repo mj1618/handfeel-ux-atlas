@@ -3,7 +3,7 @@
 
 Paste codes and new values in any order, and each value finds its own row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Tables put pasted values down by position; updating by code needs a file import or a separate tool. Closest: Adobe’s campaign view takes pasted rows into an input box and finds items by numeric ID, and Google Ads Editor imports pasted text as proposed changes. New: an ordinary paste is recognised by code or name and laid over the same table as old and new, with doubts asked on the spot. It fails when codes are reused or names are vague, so only exact matches go through by themselves.

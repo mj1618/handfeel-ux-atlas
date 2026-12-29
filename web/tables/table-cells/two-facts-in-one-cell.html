@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lines in one cell</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-table { table-layout: fixed; } .c1 { width: 34%; } .c2 { width: 25%; }
+  .ui-table td.is-num .ui-two { justify-items: end; }
+  .bad { color: var(--bad); }
+  .demo .ui-table .ui-two > :first-child { font-weight: var(--fw-medium); } .demo .ui-table td .ui-two > :first-child { font-weight: var(--fw-regular); }
+  .head { display: inline-flex; align-items: center; gap: 2px; margin: 0 -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; cursor: pointer; text-align: inherit; }
+  .head:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
+  [aria-sort]:not([aria-sort="none"]) .head { color: var(--text); }
+  .sorter { display: none; }
+  .ui-table .ui-person { display: flex; } .ui-person > .ui-two { min-width: 0; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .sorter { display: flex; justify-content: flex-end; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, two facts in each cell</h1>
+  <div class="sorter"><button class="ui-btn" data-ui-menu="m-all" data-ui-align="end"><i data-ui-icon="sort"></i><span id="now">Sort</span></button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow" id="t">
+    <thead><tr id="heads"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div id="menus"></div>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  /* Each column holds two facts, and its menu sorts by either of them. */
+  const FACTS = {
+    name: ['Project name', (p) => p.name.toLowerCase(), 'A to Z', 'Z to A'], client: ['Client', (p) => p.client.toLowerCase(), 'A to Z', 'Z to A'],
+    lead: ['Lead', (p) => PEOPLE[p.lead][0], 'A to Z', 'Z to A'], role: ['Role', (p) => PEOPLE[p.lead][2], 'A to Z', 'Z to A'],
+    due: ['Due date', (p) => p.due, 'soonest first', 'latest first'],
+    budget: ['Budget', (p) => p.budget, 'lowest first', 'highest first'], used: ['Share used', (p) => p.used, 'lowest first', 'highest first'],
+  };
+  const COLS = [['Project', 'and client', ['name', 'client'], 'c1'], ['Lead', 'and role', ['lead', 'role'], 'c2'], ['Due', 'and days left', ['due'], ''], ['Budget', 'and share used', ['budget', 'used'], 'is-num']];
+  let sort = { by: 'due', down: false };
+  const items = (keys) => keys.flatMap((k) => [false, true].map((d) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-by="${k}" data-down="${d}">${ui.icon('check')}<span>${FACTS[k][0]}, ${FACTS[k][d ? 3 : 2]}</span></button>`)).join('');
+  $('heads').innerHTML = COLS.map(([a, b, keys, c], i) => `<th scope="col" class="${c}" aria-sort="none"><button class="head" data-ui-menu="m-${i}"${c === 'is-num' ? ' data-ui-align="end"' : ''}>${a}${ui.icon('chevron-down', 'sm')}</button><span class="kind">${b}</span></th>`).join('');
+  $('menus').innerHTML = COLS.map(([, , keys], i) => `<div class="ui-menu" id="m-${i}" popover><div class="ui-menu__label">Sort by</div>${items(keys)}</div>`).join('') + `<div class="ui-menu ui-menu--sheet" id="m-all" popover><div class="ui-menu__label">Sort by</div>${items(['name', 'client', 'lead', 'due', 'budget', 'used'])}</div>`;
+  const left = (p) => { const n = days(p.due); return p.status === 'Done' ? 'Done' : n < 0 ? `<span class="bad">${-n} days late</span>` : n === 0 ? 'Today' : `In ${n} days`; };
+  const two = (a, b) => `<span class="ui-two"><span>${a}</span><small>${b}</small></span>`;
+  const share = (p) => !p.budget ? 'No budget set' : p.used > 100 ? `<span class="bad">${p.used}% used</span>` : `${p.used}% used`;
+  function draw() {
+    const f = FACTS[sort.by][1], list = [...PROJECTS].sort((a, b) => (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) * (sort.down ? -1 : 1));
+    $('rows').innerHTML = list.map((p) => `<tr>
+      <th scope="row" data-m="title">${two(e(p.name), e(p.client))}</th>
+      <td data-m="status"><span class="ui-person">${face(p.lead, 'md')}${two(e(PEOPLE[p.lead][0]), e(PEOPLE[p.lead][2]))}</span></td>
+      <td data-m="status-end">${two(`<span class="date">${date(p.due)}</span>`, left(p))}</td>
+      <td data-m="end" class="is-num">${two(p.budget ? ui.money(p.budget) : '–', share(p))}</td></tr>`).join('');
+    document.querySelectorAll('#heads th').forEach((th, i) => th.setAttribute('aria-sort', COLS[i][2].includes(sort.by) ? (sort.down ? 'descending' : 'ascending') : 'none'));
+    document.querySelectorAll('[data-by]').forEach((b) => b.setAttribute('aria-checked', b.dataset.by === sort.by && b.dataset.down === String(sort.down)));
+    COLS.forEach(([, b, keys], i) => { document.querySelectorAll('#heads .kind')[i].textContent = keys.includes(sort.by) ? FACTS[sort.by][sort.down ? 3 : 2].replace(/^/, FACTS[sort.by][0] + ', ') : b; });
+    $('now').textContent = `${FACTS[sort.by][0]}, ${FACTS[sort.by][sort.down ? 3 : 2]}`;
+  }
+  draw();
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-by]'); if (!b) return; sort = { by: b.dataset.by, down: b.dataset.down === 'true' }; draw(); ui.say(`Sorted by ${$('now').textContent}`); });
+</script>
+</body>
+</html>

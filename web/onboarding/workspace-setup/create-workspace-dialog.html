@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create workspace from the switcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.quiet { color: var(--text-muted); }
+.state { min-height: 20px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); font-size: var(--fs-13); } .facts li { display: flex; gap: var(--sp-2); } .facts .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+.ui-topbar .ui-switcher { min-width: 0; flex: 1; }
+@media (min-width: 641px) { #ws { width: 296px; } }
+.ui-page { max-width: 1000px; }
+</style>
+</head>
+<body>
+<div class="ui-app" id="app">
+  <aside class="ui-sidebar"><button class="ui-switcher" data-ui-menu="ws" id="sw"></button>
+    <nav aria-label="Main"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#invoices" aria-current="page"><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#settings"><i data-ui-icon="settings"></i><span>Settings</span></a></li></ul></nav></aside>
+  <main class="ui-main"><div class="ui-topbar"><button class="ui-switcher" data-ui-menu="ws" id="sw2"></button></div><div class="ui-page" id="page"></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="ws" popover aria-label="Workspaces"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" data-ui-strict aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><form id="form" novalidate style="display:contents">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Create a workspace</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" maxlength="80" autocomplete="off" autofocus aria-describedby="where"><p class="ui-error" id="name-e" hidden></p><p class="state" id="where" role="status"></p></div>
+    <ul class="facts"><li><i data-ui-icon="lock sm"></i><span>It starts empty. Nobody in Marlowe Office Supplies sees it until you invite them.</span></li><li><i data-ui-icon="card sm"></i><span>It has its own plan. The first 30 days are free, then $24 a month.</span></li></ul>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Create and open</button></div></form>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+let list, now, may, busy;
+const INV = [['INV-2046', 'Bellbird Primary School', 'Due 27 Jan', '$4,290.00'], ['INV-2045', 'Okafor and Daughters', 'Due 22 Jan', '$812.40'], ['INV-2044', 'Harbour Street Bakery', 'Paid', '$318.40'], ['INV-2043', 'Newcastle and Hunter Valley Community Health Service', 'Paid', '$9,120.00'], ['INV-2042', 'Lindqvist Architects', 'Paid', '$1,204.00']];
+const tile = (w) => `<span class="ui-avatar ui-avatar--square ui-avatar--${w.c}">${esc(initials(w.name))}</span>`;
+function draw() {
+  const w = list[now];
+  for (const id of ['sw', 'sw2']) { el(id).innerHTML = `${tile(w)}<span class="ui-switcher__text"><b>${esc(w.name)}</b><small class="ui-muted">${w.n === 1 ? 'Only you' : `${w.n} members`}</small></span>${ui.icon('up-down', 'sm')}`; el(id).setAttribute('aria-label', `Workspace: ${w.name}. Change or create`); }
+  el('ws').innerHTML = `<div class="ui-menu__label">Workspaces</div>${list.map((x, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === now}" data-ws="${i}">${tile(x)}<span class="ui-two"><span>${esc(x.name)}</span><small>${x.n === 1 ? 'Only you' : `${x.n} members`}</small></span>${i === now ? ui.icon('check') : ''}</button>`).join('')}<div class="ui-menu__sep"></div>${may ? `<button class="ui-menu__item" id="make">${ui.icon('plus')}<span>Create workspace</span></button>` : `<button class="ui-menu__item" aria-disabled="true">${ui.icon('lock')}<span class="ui-two ui-two--wrap"><span>Create workspace</span><small>Only owners can. Ask Tom Okafor.</small></span></button>`}`;
+  el('page').innerHTML = w.full ? `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Invoices</h1></div></header><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody>${INV.map((r) => `<tr><td data-m="title"><span class="ui-two"><span>${r[1]}</span><small>${r[0]}</small></span></td><td data-m="status">${r[2]}</td><td class="is-num" data-m="end">${r[3]}</td></tr>`).join('')}</tbody></table></div>`
+    : `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" style="outline:0" id="h">Invoices</h1></div></header><div class="ui-empty"><i data-ui-art="money"></i><h3>No invoices in ${esc(w.name)} yet</h3><p>Everything you add here belongs to this workspace only.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary">New invoice</button><button class="ui-btn">Invite people</button></div></div>`;
+}
+function where() { const s = slug(el('name').value); el('where').textContent = s ? `Address: ${s}${free(s) ? '' : '-2'}${HOST}` : 'The web address is made from the name.'; }
+function err(t) { el('name-e').hidden = !t; el('name-e').innerHTML = t ? errText(t) : ''; t ? el('name').setAttribute('aria-invalid', 'true') : el('name').removeAttribute('aria-invalid'); }
+const same = () => list.find((x) => x.name.toLowerCase() === el('name').value.trim().toLowerCase());
+function start() { el('name').value = ''; err(''); where(); ui.open('new', el(innerWidth < 860 ? 'sw2' : 'sw')); el('name').focus(); }
+el('name').addEventListener('input', () => { where(); if (el('name').value.trim()) err(''); });
+el('ws').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return; if (b.id === 'make') { ui.hide(el('ws')); setTimeout(start, 0); } else { ui.hide(el('ws')); now = +b.dataset.ws; draw(); } });
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (busy) return; const n = el('name').value.trim(); if (!n) { err('Give it a name.'); el('name').focus(); return; } if (same()) { err(`You already have a workspace called ${esc(same().name)}. Choose another name.`); el('name').focus(); return; }
+  busy = true; el('go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { busy = false; el('go').removeAttribute('aria-busy'); if (!el('new').open) return; ui.close('new'); made(n); }, 800);
+});
+function made(n) { const was = now; list.push({ name: n, n: 1, c: list.length % 6 + 1 }); now = list.length - 1; draw(); el('h').focus(); ui.settle(el('page')); ui.toast(`You are now in ${n}.`, { action: `Back to ${list[was].name.split(' ')[0]}`, ms: 10000, onAction() { now = was; draw(); } }); }
+el('page').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ui.toast(`This would open “${b.textContent}”`); });
+document.addEventListener('click', (e) => { if (e.target.closest('.ui-nav a')) e.preventDefault(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; list = [{ name: 'Marlowe Office Supplies', n: 14, c: 1, full: true }, { name: 'Marlowe Family Trust', n: 2, c: 3, full: true }]; now = 0; may = s !== 'not-allowed'; busy = false; if (el('new').open) ui.close('new'); draw();
+  const by = el(innerWidth < 860 ? 'sw2' : 'sw');
+  if (s === 'menu' || s === 'not-allowed') ui.show(el('ws'), by); if (s === 'dialog' || (s === 'default' && hf.preview)) { start(); if (hf.preview) { el('name').value = 'Marlowe Interiors'; where(); } }
+  if (s === 'name-used') { start(); el('name').value = 'Marlowe Family Trust'; where(); err('You already have a workspace called Marlowe Family Trust. Choose another name.'); } if (s === 'created') made('Marlowe Interiors');
+}));
+</script>
+</body>
+</html>

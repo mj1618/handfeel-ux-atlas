@@ -3,7 +3,7 @@
 
 Tick the bills to pay and see what is left in the account before you send.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: The weekly or monthly payment run of a business, with a second person who releases it.
@@ -87,11 +87,11 @@ Account and what is left on top, then the bills as cards, then the settings. The
 
 ## Also consider
 
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- Alternative to [Aged payables](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/owed-by-age.md): The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
 - Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
-- Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
 
 ## Tested by agents, not by people
 

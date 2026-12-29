@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services with prices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .svc { max-width: 640px; } .svc dl { margin-block: var(--sp-6); } .svc h2 { margin-top: var(--sp-8); } .svc .ticks { margin-top: var(--sp-3); } .svc form { max-width: 400px; margin-top: var(--sp-4); }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 16px; border-block: 1px solid var(--line); } .facts dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts dd { font-weight: var(--fw-medium); }
+  /* This option */
+  .kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; } .kind > span { font-weight: var(--fw-medium); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; margin-top: 32px; align-items: start; } .side { position: sticky; top: 24px; }
+  .group + .group { margin-top: 36px; } .group h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line-press); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; gap: 4px 20px; align-items: start; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .line h3 { font-size: 15px; } .line p { line-height: 20px; color: var(--text-muted); } .line .in { color: var(--text); } .line .amt { text-align: end; font-variant-numeric: tabular-nums; } .line .amt b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; } .line .amt small { font-size: var(--fs-13); color: var(--text-muted); } .line .ui-btn { width: 100%; } .line .txt { display: grid; gap: 2px; }
+  .box { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .box h2 { font-size: var(--fs-16); line-height: 24px; } .box > * + * { margin-top: 12px; }
+  .mine li { display: flex; gap: 8px; align-items: center; padding-block: 2px; } .mine li span:first-child { flex: 1; min-width: 0; } .mine .ui-btn { flex: none; }
+  .sums { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line-press); } .sums div { display: flex; justify-content: space-between; gap: 16px; } .sums dd { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .bar { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .bar[hidden] { display: none; } .bar p { flex: 1; min-width: 0; line-height: 18px; } .bar small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .box .form { margin-top: 20px; }
+  .rules { margin-top: 40px; } .rules .ticks { margin-top: 12px; }
+  dialog .box { border: 0; padding: 0; } dialog .box h2 { display: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); margin-top: 24px; } .kind .ui-segment { width: 100%; } .kind .ui-segment button { flex: 1; } .line { grid-template-columns: minmax(0, 1fr) auto; } .line .txt { grid-column: 1 / -1; } .line .amt { grid-column: 1; text-align: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; } .line .ui-btn { min-width: 92px; } .page { padding-bottom: 110px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Ashby Lane Accounting</b><a class="tel" href="tel:+61370105590"><i data-ui-icon="phone sm"></i>(03) 7010 5590</a></div></header>
+<main class="wrap page" id="prices">
+  <h1>Services and prices</h1><p class="lead">What each service costs, what is in it and what is not. Add what you need and see the total before you ask.</p>
+  <div class="kind"><span id="k-l">Prices for a</span><span class="ui-segment" role="group" aria-labelledby="k-l" id="kind"><button aria-pressed="true" data-value="0">Sole trader</button><button aria-pressed="false" data-value="1">Company</button><button aria-pressed="false" data-value="2">With staff</button></span></div>
+  <div class="cols"><div><div id="groups"></div>
+    <section class="rules"><h2>What else you may pay</h2><ul class="ticks"><li><i data-ui-icon="info sm"></i><span>More than we agreed: we ask first and tell you the price. $85 an hour.</span></li><li><i data-ui-icon="info sm"></i><span>Government fees, such as $611 to register a company, are passed on without a margin.</span></li><li><i data-ui-icon="info sm"></i><span>All prices include GST. Stop with one month’s notice.</span></li></ul></section></div>
+    <div class="side"><section class="box" id="side" aria-labelledby="s-h"><h2 id="s-h">Your services</h2><div id="mine"></div></section></div></div>
+</main>
+<div class="bar" id="bar" hidden><p><b id="bar-sum"></b><small id="bar-n"></small></p><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="sheet">See your list</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Your services"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your services</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The firm: 18 services in five groups. [id, name, one line, price, unit, other words people use] */
+const GROUPS = [
+  ['tax', 'Tax', [
+    ['tax-return', 'Personal tax return', 'Lodged for you, with every deduction checked', 190, 'each year', 'income tax individual sole trader refund'],
+    ['company-tax', 'Company tax return', 'Return, tax estimate and dates to pay', 980, 'each year', 'corporate income tax'],
+    ['bas', 'BAS and GST', 'Worked out, checked and lodged on time', 165, 'each quarter', 'activity statement sales tax vat'],
+    ['tax-planning', 'Tax planning', 'What to do before 30 June, in plain words', 420, 'each year', 'save tax advice minimise'],
+    ['tax-letters', 'Letters from the tax office', 'We read it, answer it and speak for you', 110, 'an hour', 'ato audit review debt payment plan']]],
+  ['books', 'Bookkeeping', [
+    ['bookkeeping', 'Monthly bookkeeping', 'Your books up to date by the 10th', 260, 'a month', 'accounts receipts bank reconciliation'],
+    ['catch-up', 'Catch-up bookkeeping', 'Months or years behind, sorted out once', 85, 'an hour', 'behind late overdue backlog messy'],
+    ['paying-bills', 'Paying suppliers', 'Bills entered and ready for you to approve', 140, 'a month', 'accounts payable invoices'],
+    ['software', 'Accounting software set-up', 'Set up, connected to your bank and explained', 480, 'once', 'xero myob quickbooks move switch']]],
+  ['staff', 'Staff and pay', [
+    ['payroll', 'Payroll', 'Pay, tax and super done every pay day', 12, 'a person, each month', 'wages salaries payslips super'],
+    ['first-employee', 'First employee set-up', 'Registrations, contract list and first pay run', 350, 'once', 'hiring staff employer'],
+    ['contractors', 'Contractor reports', 'Who you paid and how much, for the tax office', 130, 'each year', 'subcontractors tpar']]],
+  ['start', 'Starting and changing', [
+    ['company-setup', 'Company set-up', 'Registered, with ABN, GST and bank papers', 890, 'once', 'start new business register pty ltd abn'],
+    ['structure', 'Sole trader or company', 'One meeting to choose, with the sums for both', 240, 'once', 'trust partnership structure'],
+    ['closing', 'Selling or closing a business', 'Final returns, staff and tax in the right order', 1200, 'once', 'exit deregister sale']]],
+  ['advice', 'Looking ahead', [
+    ['year-end', 'Year-end accounts', 'Profit, what you own and what you owe', 1450, 'each year', 'financial statements annual report'],
+    ['cash-flow', 'Cash flow forecast', 'See the tight months before they come', 620, 'once', 'budget plan money'],
+    ['loan', 'Papers for a bank loan', 'What the bank asks for, in the form it wants', 540, 'once', 'finance lending mortgage']]],
+];
+const ALL = Object.fromEntries(GROUPS.flatMap(([g, n, list]) => list.map(([id, name, line, price, unit, aka]) => [id, { id, name, line, price, unit, aka, group: n }])));
+const from = (s) => 'From ' + cash(s.price) + ' ' + s.unit;
+/* Where a service leads: a short page of its own, with an enquiry that already names the service. Back returns to the same place */
+(() => {
+  const list = $('#list'); if (!list) return;
+  const page = document.createElement('main'); page.id = 'detail'; page.className = 'wrap page'; page.hidden = true; list.after(page);
+  let y = 0, last = null;
+  const show = () => {
+    const id = location.hash.slice(2), s = ALL[id];
+    if (!s && id !== 'all') { if (!page.hidden) { page.hidden = true; list.hidden = false; scrollTo(0, y); const again = last && $(`#list a[href="${last}"]`); again?.focus({ preventScroll: true }); } return; }
+    if (page.hidden) y = scrollY; last = location.hash; list.hidden = true; page.hidden = false;
+    page.innerHTML = '<a class="back" href="#">' + ui.icon('arrow-left', 'sm') + 'Back</a>' + (s ? `<article class="svc"><h1 tabindex="-1">${s.name}</h1><p class="lead">${s.line}.</p>
+      <dl class="facts"><div><dt>Costs from</dt><dd>${cash(s.price)} ${s.unit}</dd></div><div><dt>Answer</dt><dd>One working day</dd></div><div><dt>First talk</dt><dd>Free, 15 minutes</dd></div></dl>
+      <div id="ask"><h2>Ask about this service</h2><form class="form"><div class="ui-field"><label class="ui-label" for="d-name">Your name</label><input class="ui-input" id="d-name" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="d-reach">Phone or email</label><input class="ui-input" id="d-reach"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Ask us</button></form></div></article>`
+      : '<h1 tabindex="-1">All 18 services</h1>' + GROUPS.map(([, n, l]) => `<h2 style="margin-top:32px">${n}</h2><ul class="ui-cols" style="--min:240px;--gap:4px 32px;margin-top:8px">${l.map((x) => `<li><a class="ui-link" style="display:inline-flex;align-items:center;min-height:36px" href="#/${x[0]}">${x[1]}</a></li>`).join('')}</ul>`).join(''));
+    scrollTo(0, 0); $('h1', page).focus({ preventScroll: true }); ui.settle(page);
+    if (s) guard($('form', page), { 'd-name': rule.name, 'd-reach': rule.reach }, () => { const who = $('#d-name').value.trim(), at = $('#d-reach').value.trim(); $('#ask').innerHTML = `<div class="receipt" style="margin-top:32px"><span class="receipt__mark">${ui.icon('check')}</span><h2 tabindex="-1">We have it, ${esc(who)}</h2><p>Priya answers at ${esc(at)} by ${say(day(1))}, 5 pm.</p></div>`; $('#ask h2').focus(); });
+  };
+  addEventListener('hashchange', show); if (location.hash.length > 2) show();
+})();
+
+/* This option */
+/* id, prices for sole trader / company / with staff (null: not for them), rhythm, in, not in */
+const P = [['Every month', [
+    ['bookkeeping', [260, 390, 460], 'month', 'Up to 100 entries, bank matched, books ready by the 10th', 'Sending invoices to your customers'],
+    ['payroll', [null, null, 48], 'month', 'Up to 4 people, payslips, tax and super', 'Contracts and advice on dismissal'],
+    ['paying-bills', [140, 140, 140], 'month', 'Up to 40 bills, ready for you to approve', 'Paying from your account: you always do that']]],
+  ['Every quarter or year', [
+    ['bas', [165, 220, 260], 'quarter', 'Worked out from your books, checked, lodged', 'Sorting out books that are not up to date'],
+    ['tax-return', [190, 190, 190], 'year', 'One person, business income and one rental property', 'Shares and property sold that year: $120 more'],
+    ['company-tax', [null, 980, 980], 'year', 'Company return, estimate and dates to pay', 'Year-end accounts'],
+    ['year-end', [null, 1450, 1650], 'year', 'Accounts, one meeting to go through them', 'An audit']]],
+  ['Once', [
+    ['software', [480, 480, 620], 'once', 'Set-up, bank connection, two hours of training', 'The subscription, from $35 a month'],
+    ['company-setup', [890, null, null], 'once', 'Name check, registration, ABN, GST, bank papers', 'The government fee of $611']]]];
+const LINE = Object.fromEntries(P.flatMap((g) => g[1].map((l) => [l[0], l])));
+let kind = 0, mine = new Set(), sent = false;
+const each = { month: 'a month', quarter: 'a quarter', year: 'a year', once: 'once' }, sums = () => { const t = {}; for (const id of mine) { const l = LINE[id]; t[l[2]] = (t[l[2]] ?? 0) + l[1][kind]; } return t; };
+function lines() {
+  $('#groups').innerHTML = P.map(([n, l]) => [n, l.filter((x) => x[1][kind] != null)]).filter((g) => g[1].length).map(([n, l]) => `<section class="group"><h2>${n}</h2>${l.map(([id, p, r, yes, no]) => `<div class="line"><div class="txt"><h3 id="n-${id}">${ALL[id].name}</h3><p class="in">${yes}</p><p>Not in it: ${no.charAt(0).toLowerCase() + no.slice(1)}</p></div><p class="amt"><b>${cash(p[kind])}</b><small>${each[r]}</small></p><button class="ui-btn ui-btn--toggle" type="button" data-id="${id}" aria-pressed="${mine.has(id)}" aria-label="Add ${ALL[id].name}">${mine.has(id) ? ui.icon('check', 'sm') + 'Added' : 'Add'}</button></div>`).join('')}</section>`).join('');
+}
+const totals = (t) => ['month', 'quarter', 'year', 'once'].filter((k) => t[k]).map((k) => `<div><dt>${{ month: 'Every month', quarter: 'Every quarter', year: 'Every year', once: 'Once' }[k]}</dt><dd>${cash(t[k])}</dd></div>`).join('');
+function side() {
+  const t = sums(), n = mine.size;
+  $('#mine').innerHTML = sent ? `<div class="receipt"><span class="receipt__mark">${ui.icon('check')}</span><h2 style="display:block" tabindex="-1">Priya has your list</h2><p>She answers by ${say(day(1))}, 5 pm, with a start date and the same prices. Nothing starts until you say yes.</p><dl class="sums">${totals(t)}</dl><button class="ui-btn" type="button" id="again">Change the list</button></div>`
+    : !n ? '<p class="ui-muted">Nothing yet. Press Add beside a service and the total shows here.</p>'
+    : `<ul class="mine">${[...mine].map((id) => `<li><span>${ALL[id].name}</span><span class="ui-num">${cash(LINE[id][1][kind])}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${id}" aria-label="Take off ${ALL[id].name}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul><dl class="sums">${totals(t)}</dl>${mine.has('company-setup') ? '<p class="fine">Plus the government fee of $611, once.</p>' : ''}
+      <form class="form" id="ask"><div class="ui-field"><label class="ui-label" for="p-name">Your name</label><input class="ui-input" id="p-name" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="p-reach">Phone or email</label><input class="ui-input" id="p-reach"></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Ask to start with ${n === 1 ? 'this' : 'these ' + n}</button><p class="fine">You are not signing up yet. Priya answers in one working day.</p></form>`;
+  $('#bar-n').textContent = n ? n + (n === 1 ? ' service' : ' services') : 'Press Add beside a service'; $('#bar-sum').textContent = n ? Object.entries(t).slice(0, 2).map(([k, v]) => cash(v) + ' ' + each[k]).join(', ') + (Object.keys(t).length > 2 ? ' and more' : '') : 'Nothing added yet';
+  if ($('#ask')) guard($('#ask'), { 'p-name': rule.name, 'p-reach': rule.reach }, () => { sent = true; side(); $('#mine h2').focus(); });
+}
+/* What was typed stays when the list changes */
+function redraw() { const keep = ['p-name', 'p-reach'].map((i) => document.getElementById(i)?.value ?? ''); side(); ['p-name', 'p-reach'].forEach((i, x) => { const f = document.getElementById(i); if (f) f.value = keep[x]; }); }
+$('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id, on = !mine.has(id); on ? mine.add(id) : mine.delete(id); sent = false; b.setAttribute('aria-pressed', on); b.innerHTML = on ? ui.icon('check', 'sm') + 'Added' : 'Add'; redraw(); ui.say(ALL[id].name + (on ? ' added' : ' taken off')); });
+$('#mine').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { const all = $$('[data-off]'), i = all.indexOf(b); mine.delete(b.dataset.off); lines(); redraw(); ($$('[data-off]')[Math.min(i, mine.size - 1)] ?? $('#side').closest('dialog')?.querySelector('[data-ui-close]') ?? $(`[data-id="${b.dataset.off}"]`))?.focus(); } if (e.target.closest('#again')) { sent = false; side(); $('#p-name').focus(); } });
+$('#kind').addEventListener('ui:change', (e) => { kind = +e.detail.value; const gone = [...mine].filter((id) => LINE[id][1][kind] == null); gone.forEach((id) => mine.delete(id)); lines(); redraw(); if (gone.length) ui.toast(`${gone.map((id) => ALL[id].name).join(' and ')} taken off: not needed here`); });
+const start = () => { const s = ui.state; kind = s === 'with-staff' ? 2 : 0; mine = new Set(s === 'default' ? ['bookkeeping', 'bas'] : s === 'with-staff' ? ['bookkeeping', 'payroll', 'bas', 'year-end', 'company-tax'] : s === 'sent' ? ['bookkeeping', 'bas', 'tax-return'] : []); sent = s === 'sent'; $$('#kind button').forEach((b, i) => b.setAttribute('aria-pressed', i === kind)); lines(); side(); };
+document.addEventListener('ui:state', start); start(); sideSheet($('#side'), $('#bar'), $('#sheet'));
+</script>
+</body>
+</html>

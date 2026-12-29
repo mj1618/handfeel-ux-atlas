@@ -3,7 +3,7 @@
 
 Share one link, or let anybody with your company email join, within limits you set.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, communities and whole companies, where you do not know every address.
@@ -80,6 +80,7 @@ The link gets the full width with two buttons below. The role gets a full line, 
 
 - phone: The link opens the share sheet of the phone, or fills the screen as a QR code to scan.
 - tv: A QR code and a short code on a shared screen, for people in the room.
+- Equivalent to [Join your team or create new](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
 
 ## Also consider
 

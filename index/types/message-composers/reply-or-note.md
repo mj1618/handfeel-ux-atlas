@@ -3,7 +3,7 @@
 
 One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks and shared inboxes, where the team and the customer meet in one conversation
@@ -95,6 +95,7 @@ The switch takes the full width with two equal halves, the address line goes und
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
 - [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 - Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
 - Alternative to [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
 
 ## Tested by agents, not by people

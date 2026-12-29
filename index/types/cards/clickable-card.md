@@ -3,7 +3,7 @@
 
 The whole card is one link; buttons and menus on it still work by themselves.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, articles, products and people that have their own page
@@ -84,3 +84,6 @@ One column. Button and menu are at least 44 px, so a thumb does not open the car
 - [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
 - [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- Alternative to [Article card](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
+- Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
+- Alternative to [Text over an image](https://mj1618.github.io/handfeel-ui-library/index/types/images/text-over-image.md) in Images and captions: A few words stand on the photo, with a dark fade or a box behind them.

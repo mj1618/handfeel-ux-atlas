@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantity discount</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: stretch; } .top > section { display: grid; grid-template-rows: auto 1fr; }
+  .buybox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding: 20px; align-items: start; } .buybox .pic { height: 100%; min-height: 220px; } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .right .tell { min-height: 18px; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; } .price b, .price strong { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .price s, .price .was { color: var(--text-muted); font-size: var(--fs-16); } .price .ui-badge { align-self: center; } .price small { font-size: var(--fs-14); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .card { padding: 14px; display: grid; gap: 10px; align-content: start; } .card .pic { aspect-ratio: 4 / 3; } .card h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card p { margin: 0; } .card .price b, .cell .price b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .card .price s, .cell .price s, .cell .price .was { font-size: var(--fs-14); } .card .price, .cell .price { gap: 2px 8px; }
+  .cell .tell { margin-top: 6px; } .buybox .ui-field { gap: 6px; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .top > section + section { max-width: 260px; } }
+  @media (max-width: 640px) { .buybox { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .buybox .pic { min-height: 0; height: auto; aspect-ratio: 16 / 9; } }
+  .steps { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .steps th, .steps td { padding: 0; text-align: right; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); } .steps :is(th, td):first-child { text-align: left; } .steps thead th { color: var(--text-muted); font-size: var(--fs-13); padding: 0 10px 6px; } .steps td { height: 40px; padding: 0 10px; } .steps tbody tr { position: relative; } .steps tr.is-on td { background: var(--wash-accent); font-weight: var(--fw-strong); } .steps button { all: unset; cursor: pointer; } .steps button::after { content: ""; position: absolute; inset: 0; } .steps tr:has(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .steps tr:not(.is-on):hover td { background: var(--wash-1); }
+  .sumup { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; } .sumup > p { margin: 0; text-align: right; } .sumup b { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .next { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 36px; margin: 0; } .next .ui-btn { margin-left: auto; } @media (pointer: coarse) { .steps td { height: 46px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-pens" viewBox="0 0 64 64"><g transform="rotate(-9 24 30)"><rect class="a" x="21" y="11" width="5" height="30" rx="2"/><rect class="k" x="21" y="11" width="5" height="9" rx="2"/></g><rect class="a" x="30" y="8" width="5" height="32" rx="2"/><rect class="k" x="30" y="8" width="5" height="9" rx="2"/><g transform="rotate(10 41 30)"><rect class="a" x="38" y="11" width="5" height="30" rx="2"/><rect class="k" x="38" y="11" width="5" height="9" rx="2"/></g><path class="m" d="M18 31h28l-2.5 23h-23z"/><path class="l" d="M23 37h18l-.7 7H23.700z"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Quantity discount</h1>
+<div class="top"><section aria-label="Beside the buy button"><h2 class="cap">Beside the buy button</h2><div class="ui-card buybox"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-pens"/></svg><div class="right"><h3>Gel pens, pack of 12</h3><table class="steps"><thead><tr><th scope="col">Packs</th><th scope="col">Each</th><th scope="col">You save</th></tr></thead><tbody id="rows"></tbody></table><div class="sumup"><div class="ui-field"><label class="ui-label" for="qty">Quantity</label><div class="ui-stepper" style="justify-self:start"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="500" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><p><span class="ui-small ui-muted" id="each"></span><br><b class="ui-num" id="all"></b></p></div><p class="next" role="status"><span id="next"></span><button type="button" class="ui-btn ui-btn--sm" id="up"></button></p><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add">Add to cart</button></div></div></section><section aria-label="On a product card"><h2 class="cap">On a product card</h2><article class="ui-card card"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-pens"/></svg><h3>Gel pens, pack of 12</h3><p class="price"><b>$18.50</b></p><p class="tell">$14.80 each if you buy 25 or more</p></article></section></div>
+<div class="row">
+<section class="cell"><h2 class="cap">One step only</h2><p class="price"><b>$24.00</b></p><p class="tell">3 for $60.00</p></section>
+<section class="cell"><h2 class="cap">Only in full boxes</h2><p class="price"><b>$4.20</b><small>each</small></p><p class="tell">Sold in boxes of 24</p></section>
+<section class="cell"><h2 class="cap">A smallest order</h2><p class="price"><b>$14.80</b><small>each</small></p><p class="tell">From 25 packs</p></section>
+<section class="cell"><h2 class="cap">More than the table</h2><p class="price"><b>Ask for a price</b></p><p class="tell">For more than 500 packs</p></section>
+</div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $('#add').addEventListener('click', () => { if ($('#add').getAttribute('aria-disabled') !== 'true') ui.toast('Added to your cart', { kind: 'good' }); });
+  const B = [[1, 18.5], [5, 17.2], [10, 16], [25, 14.8]], q = $('#qty'), step = (n) => B.reduce((a, b, i) => n >= b[0] ? i : a, 0);
+  $('#rows').innerHTML = B.map(([n, p], i) => '<tr data-i="' + i + '"><td><button type="button" aria-label="Buy ' + n + ', ' + ui.money(p) + ' each">' + n + (B[i + 1] ? ' to ' + (B[i + 1][0] - 1) : ' or more') + '</button></td><td>' + ui.money(p) + '</td><td>' + (i ? Math.round((1 - p / B[0][1]) * 100) + '%' : '') + '</td></tr>').join('');
+  const show = () => {
+    const n = Math.max(1, Math.min(500, Math.floor(+q.value) || 1)), i = step(n), nx = B[i + 1], sum = n * B[i][1];
+    $$('#rows tr').forEach((r, k) => { r.classList.toggle('is-on', k === i); const b = $('button', r); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    $('#each').textContent = n + ' × ' + ui.money(B[i][1]); $('#all').textContent = ui.money(sum);
+    const up = $('#up'); up.hidden = !nx;
+    if (nx) { const more = nx[0] * nx[1] - sum; $('#next').textContent = more <= 0 ? nx[0] + ' packs cost ' + (more ? ui.money(-more) + ' less' : 'the same') + ' than ' + n + '.' : (nx[0] - n) + ' more: every pack is ' + ui.money(nx[1]) + '.'; up.textContent = 'Make it ' + nx[0]; } else $('#next').textContent = 'You have the lowest price.';
+  };
+  const set = (n) => { q.value = n; q.dispatchEvent(new Event('input', { bubbles: true })); };
+  $('#up').onclick = () => { set(B[step(+q.value || 1) + 1][0]); if ($('#up').hidden) q.focus(); };
+  $('#rows').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r) set(B[+r.dataset.i][0]); });
+  q.addEventListener('input', show); q.addEventListener('change', () => { q.value = Math.max(1, Math.min(500, Math.floor(+q.value) || 1)); show(); });
+  if (ui.state === 'more-costs-less') q.value = 24; if (ui.state === 'lowest-price') q.value = 30; show();
+})();
+</script>
+</body>
+</html>

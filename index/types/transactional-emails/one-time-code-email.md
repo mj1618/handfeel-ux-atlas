@@ -3,7 +3,7 @@
 
 Shows a six-digit code to type in the window you came from. There is no link.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Signing in, confirming an address or approving a payment, above all when the email is read on another device.

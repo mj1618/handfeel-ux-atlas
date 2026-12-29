@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counts in a menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .app { display: grid; grid-template-columns: 300px minmax(0, 1fr); padding: 0; overflow: hidden; min-height: 560px; } .side { padding: var(--sp-3); border-right: 1px solid var(--line); background: var(--bg); min-width: 0; }
+  .side .ui-nav__item { width: 100%; min-height: 40px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .side .ui-nav__item:hover { background: var(--wash-1); } .side .ui-nav__item[aria-current] { background: var(--wash-2); font-weight: var(--fw-medium); }
+  .c { flex: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; padding-right: 7px; white-space: nowrap; }
+  .c.you { min-width: 22px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); line-height: 20px; text-align: center; }
+  .c.wait { width: 26px; height: 8px; padding: 0; margin-right: 7px; border-radius: 4px; background: var(--surface-2); }
+  .side p { margin: var(--sp-4) var(--sp-2) 6px; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-medium); } .side p:first-child { margin-top: var(--sp-1); }
+  .list { min-width: 0; padding: var(--sp-4) var(--sp-5); } .list h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .list h2 span { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular); } .list .ui-list { margin-top: var(--sp-2); } .list .ui-list__row { min-height: 60px; }
+  .none { padding: var(--sp-12) 0; text-align: center; color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: var(--sp-2); } .key .c { padding-right: 0; } .key .c.you { padding: 0 7px; }
+  .narrow { grid-template-columns: 64px minmax(0, 1fr); } .narrow .side p, .narrow .side .ui-nav__item > span:not(.c) { display: none; } .narrow .side ul + ul { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .narrow .side .ui-nav__item { position: relative; justify-content: center; padding: 0; } .narrow .c:not(.you) { display: none; } .narrow .c.you { position: absolute; top: 0; left: 22px; min-width: 18px; height: 18px; padding: 0 5px; line-height: 18px; box-shadow: 0 0 0 2px var(--bg); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .app { grid-template-columns: minmax(0, 1fr); } .side { border: 0; border-bottom: 1px solid var(--line); } .side .ui-nav__item { min-height: 44px; } .list { padding: var(--sp-4); } .narrow { grid-template-columns: 64px minmax(0, 1fr); } .narrow .side { border-right: 1px solid var(--line); border-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Counts in a menu</h1>
+  <ul class="key"><li><span class="c you">3</span>Filled: waits for you</li><li><span class="c">1,284</span>Grey: only says how many there are</li><li>No number: nothing there, or nobody needs to know</li></ul>
+  <div class="ui-card app" id="app"><nav class="side" aria-label="Conversations" id="nav"></nav><section class="list" aria-live="off" id="list"></section></div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('en-AU');
+  const V = [
+    ['Yours', [['me', 'Assigned to me', 'user', 'waiting for you'], ['at', 'Mentions', 'at', 'waiting for you']]],
+    ['Everyone', [['un', 'Unassigned', 'inbox', 'conversations'], ['all', 'All open', 'users', 'conversations'], ['late', 'Waiting on customer', 'clock', 'conversations']]],
+    ['More', [['draft', 'Drafts', 'edit', 'drafts'], ['sent', 'Sent', 'send'], ['spam', 'Spam', 'alert']]]];
+  const NAME = Object.fromEntries(V.flatMap(v => v[1]).map(v => [v[0], v])), YOU = ['me', 'at'];
+  const T = [['Priya Raghunathan', 'Can you send invoice INV-2046 again?'], ['Bartholomew Fitzgerald-Nakamura', 'New address for the Newcastle office from 4 January'], ['Ailsa McKinnon', 'Parcel arrived with one box open'], ['Tomas Lindqvist', 'Question about the March price list'], ['Joanna Whitlam', 'Please change our order to 40 shelves'], ['Harbour Bakery', 'We were charged twice for order #1031'], ['Dev Anand Pillai', 'Is the blue version coming back?'], ['Mei-Ling Tran', 'Need a quote for two offices']];
+  const take = (...i) => i.map(n => ({ who: T[n][0], text: T[n][1] }));
+  let cur, rows, count, off = {}, loading;
+  function reset(s) {
+    loading = s === 'loading'; cur = 'me'; const z = s === 'all-done';
+    rows = { me: z ? [] : take(0, 5, 2), at: z ? [] : take(4), un: take(1, 3, 6, 7), all: take(1, 3, 0, 5, 6), late: take(2, 7), draft: take(4, 6), sent: take(3, 1, 0), spam: [] };
+    count = { me: rows.me.length, at: rows.at.length, un: 18, all: 1284, late: 46, draft: 2, sent: 0, spam: 0 };
+    $('app').classList.toggle('narrow', s === 'narrow'); nav(); list();
+  }
+  function nav() {
+    $('nav').innerHTML = V.map(([t, items]) => `<p>${t}</p><ul class="ui-nav" aria-label="${t}">${items.map(([id, n, ic]) => `<li><button class="ui-nav__item" type="button" data-v="${id}" data-ui-tip-side="right"><i data-ui-icon="${ic}"></i><span>${n}</span><span class="c" aria-hidden="true"></span></button></li>`).join('')}</ul>`).join(''); marks();
+  }
+  function marks() { // the numbers change in place, so the focus and the row stay where they are
+    for (const b of $('nav').querySelectorAll('[data-v]')) {
+      const id = b.dataset.v, n = count[id], c = b.querySelector('.c'), [, name, , word] = NAME[id], shown = !loading && n > 0 && word;
+      c.className = 'c' + (loading && word ? ' wait' : shown && YOU.includes(id) ? ' you' : ''); c.textContent = shown ? (YOU.includes(id) && n > 99 ? '99+' : fmt(n)) : '';
+      b.setAttribute('aria-label', shown ? `${name}, ${fmt(n)} ${word}` : name); if ($('app').classList.contains('narrow')) b.dataset.uiTip = shown ? `${name}, ${fmt(n)}` : name;
+      id === cur ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+    }
+  }
+  const ACT = { me: ['Done', 'check'], at: ['Seen', 'check'], un: ['Take', 'user-plus'] };
+  function list() {
+    const [, name, , word] = NAME[cur], a = ACT[cur], n = count[cur];
+    $('list').innerHTML = `<h2 tabindex="-1">${name}${word && n && !loading ? `<span class="ui-num">${fmt(n)}</span>` : ''}</h2>` + (loading ? '<p class="none" role="status">Loading conversations</p>' : !rows[cur].length ? `<p class="none">${cur === 'me' ? 'Nothing is waiting for you.' : 'Nothing here.'}</p>` :
+      `<ul class="ui-list ui-list--flush">${rows[cur].map((r, i) => `<li class="ui-list__row"><span class="ui-two"><span>${ui.escape(r.who)}</span><small>${ui.escape(r.text)}</small></span>${a ? `<button class="ui-btn ui-btn--sm" data-i="${i}" aria-label="${a[0]}: ${ui.escape(r.who)}">${a[0]}</button>` : ''}</li>`).join('')}</ul>`);
+  }
+  const keep = () => ({ rows: Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, [...v]])), count: { ...count } });
+  $('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { cur = b.dataset.v; marks(); list(); } });
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return; const was = keep(), i = +b.dataset.i, view = cur, [r] = rows[cur].splice(i, 1); count[cur]--;
+    if (view === 'un') { rows.me.push(r); count.me++; } if (view === 'me') count.all--;
+    marks(); list(); const next = $('list').querySelectorAll('[data-i]'); (next[Math.min(i, next.length - 1)] || $('list').querySelector('h2')).focus(); ui.settle($('list'));
+    ui.toast(view === 'un' ? `Assigned to you: ${r.who}` : view === 'me' ? `Closed: ${r.who}` : `Seen: ${r.who}`, { action: 'Undo', onAction() { rows = was.rows; count = was.count; marks(); list(); } });
+  });
+  document.addEventListener('ui:state', () => reset(ui.state));
+</script>
+</body>
+</html>

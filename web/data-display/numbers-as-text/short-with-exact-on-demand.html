@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short number, exact on demand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 88px; }
+  .figs dt { font-size: var(--fs-13); color: var(--text-muted); } .figs dd { margin: 0; }
+  .short { min-height: 24px; padding: 0 4px; margin: 0 -4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--line-field); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .short:hover, .short[aria-expanded="true"] { background: var(--wash-2); }
+  .figs .short { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); text-underline-offset: 7px; }
+  #exact { padding: 8px 8px 8px 12px; width: auto; min-width: 0; }
+  #exact > div { display: flex; gap: 12px; align-items: center; } #exact b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .figs.is-exact { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 24px; } .figs.is-exact .big { font-size: var(--fs-20); }
+  .rule td:last-child { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .figs { gap: 12px; margin-bottom: 80px; } .figs .short { font-size: 24px; line-height: 44px; } td .short { min-height: 44px; min-width: 44px; text-align: right; } .ui-table :is(th, td) { padding-inline: 4px; } }
+  @media (max-width: 380px) { .figs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="December in short">
+    <div class="head"><h2>December</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="all"><span>Show exact numbers</span></label></div>
+    <dl class="figs" id="figs"></dl>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num">Orders</th><th scope="col" class="is-num">Sales, AUD</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  <section aria-label="How it shortens"><h3 class="cap">How it shortens</h3>
+    <table class="ui-table ui-table--compact rule"><thead><tr><th scope="col" class="is-num">Exact</th><th scope="col" class="is-num">Short</th></tr></thead><tbody id="rule"></tbody></table>
+    <p class="note">In full below 10,000. Above that, three digits and K, M or B.</p></section>
+</div>
+<div class="ui-popover" id="exact" popover="manual" role="group" aria-label="Exact number"><div><b id="ex"></b><button class="ui-btn ui-btn--sm" id="copy"><i data-ui-icon="copy sm"></i>Copy</button></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+const full = (n, cash) => (n < 0 ? '−' : '') + (cash === '$' ? '$' : '') + Math.abs(n).toLocaleString('en-AU', cash ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 2 });
+// Three digits that count, then K, M or B. 999,950 becomes 1.00M, not 1000K.
+function short(n, cash) {
+  const a = Math.abs(n), s = (n < 0 ? '−' : '') + (cash === '$' ? '$' : '');
+  if (a < 1e4) return s + Math.round(a).toLocaleString('en-AU');
+  let i = Math.min(3, Math.floor(Math.log10(a) / 3)), v = +(a / 1000 ** i).toPrecision(3);
+  if (v >= 1000 && i < 3) { v = 1; i++; }
+  return s + v.toLocaleString('en-AU', { minimumSignificantDigits: 3, maximumSignificantDigits: 3 }) + ['', 'K', 'M', 'B'][i];
+}
+const WORD = { K: ' thousand', M: ' million', B: ' billion' };
+let all = ui.state === 'exact-numbers', pinned = null, over = null, wait;
+function fig(n, cash) {
+  const s = short(n, cash), f = full(n, cash);
+  if (all || s.replace(/[$−]/g, '') === Math.abs(n).toLocaleString('en-AU')) return '<span class="num">' + (all ? f : s) + '</span>';
+  return '<button type="button" class="short" aria-expanded="false" data-n="' + n + '" data-f="' + f + '" aria-label="About ' + s.replace(/[KMB]$/, (x) => WORD[x]) + ', show the exact number">' + s + '</button>';
+}
+function draw() {
+  hide(); $('all').checked = all; $('figs').classList.toggle('is-exact', all);
+  $('figs').innerHTML = [['Sales', sum('sales'), '$'], ['Orders', sum('orders')], ['Page views', 2418306]].map(([t, n, c]) => '<div><dt>' + t + '</dt><dd class="big">' + fig(n, c) + '</dd></div>').join('');
+  $('tb').innerHTML = ROWS.map((r) => '<tr><td>' + r.name + '</td><td class="is-num">' + fig(r.orders) + '</td><td class="is-num">' + fig(r.sales, 'cents') + '</td></tr>').join('');
+}
+function show(b, pin) { clearTimeout(wait); document.querySelectorAll('.short[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', false)); $('ex').textContent = b.dataset.f; $('exact').dataset.n = b.dataset.n; ui.hide($('exact')); ui.show($('exact'), b, { manual: true, align: b.closest('td') ? 'end' : 'start' }); b.setAttribute('aria-expanded', true); over = b; pinned = pin ? b : null; if (pin === 'say') ui.say(b.dataset.f); }
+function hide() { clearTimeout(wait); over?.setAttribute('aria-expanded', false); over = pinned = null; ui.hide($('exact')); }
+const later = () => { clearTimeout(wait); wait = setTimeout(() => { if (!pinned) hide(); }, 200); };
+document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.short'); if (b && b !== over && !pinned) { clearTimeout(wait); wait = setTimeout(() => show(b), 250); } else if (e.target.closest?.('#exact') && !pinned) clearTimeout(wait); else if (!b && !pinned) later(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('.short'); if (b) { if (pinned === b) hide(); else show(b, 'say'); } else if (!e.target.closest('#exact')) hide(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && over) { const b = over; hide(); if (!document.activeElement.matches('.short')) b.focus(); } if (e.key === 'Tab' && !e.shiftKey && pinned && document.activeElement === pinned) { e.preventDefault(); $('copy').focus(); } else if (e.key === 'Tab' && document.activeElement === $('copy')) { const b = over; e.preventDefault(); hide(); const l = [...document.querySelectorAll('.short')]; (e.shiftKey ? b : l[l.indexOf(b) + 1] ?? $('all')).focus(); } });
+$('copy').addEventListener('click', async () => { const n = $('exact').dataset.n; try { await navigator.clipboard.writeText(n); ui.toast('Copied ' + n); } catch { ui.toast('Could not copy. The number is ' + n); } });
+$('all').addEventListener('change', () => { all = $('all').checked; draw(); });
+$('rule').innerHTML = [842, 8412, 96480, 868015, 999950, 1204330, 2418306, 3150000000, -38902].map((n) => '<tr><td class="is-num">' + full(n) + '</td><td class="is-num">' + short(n) + '</td></tr>').join('');
+draw();
+// The first figure starts open, so that both forms are in view
+if (!all) requestAnimationFrame(() => show(document.querySelector('.short'), true));
+</script>
+</body>
+</html>

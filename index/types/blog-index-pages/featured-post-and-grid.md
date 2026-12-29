@@ -97,6 +97,7 @@ One column. The featured picture goes across the page with topic, title and summ
 - [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
 - [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
 - Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
 

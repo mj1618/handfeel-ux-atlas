@@ -93,6 +93,7 @@ The button keeps its word and stays in the top bar. The menu comes up as a sheet
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/recent-with-pins.md) in Favourites and pins: A list of what you opened last. Press the pin and it stays on top.
 
 ## Tested by agents, not by people
 

@@ -84,6 +84,7 @@ The list alone, with Show the map above it. The map opens in place, square, with
 - car: The nearest open place as one suggestion with Start and Call.
 - watch: The nearest open place with distance, opening time and a call button.
 - voice: "Kelderby is open until 4, twelve miles away. Shall I call them?".
+- Equivalent to [Branch list with map](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
 
 ## Also consider
 
@@ -92,8 +93,7 @@ The list alone, with Show the map above it. The map opens in place, square, with
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
 - Alternative to [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
-- Alternative to [Contact and opening hours footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
-- Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md) in Small business website pages: Shows the wait at each branch now, and lets you join the queue from home.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

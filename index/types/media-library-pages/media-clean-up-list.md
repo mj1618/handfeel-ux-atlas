@@ -93,7 +93,7 @@ The four numbers scroll sideways. Licences: picture and name, then what is wrong
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 
 ## Tested by agents, not by people

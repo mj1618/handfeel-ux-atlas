@@ -88,6 +88,7 @@ The headings become rows of 52 px with their count and an arrow. Starred is open
 
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
 - [Pinned and recent reports](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/pinned-and-recent-reports.md): The few you use are tiles with their latest figure. The rest is behind search.
+- Alternative to [Links with one line each](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
 - Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md) in Analytics report pages: A list of named reports at the side. Each one has the same chart and table.
 - Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 

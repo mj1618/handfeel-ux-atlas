@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job application form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); height: 64px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 28px; height: 28px; } .brand rect { fill: var(--text); } .brand path { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .brand span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  h1, h2, p, dl, dd, ol { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) 96px; }
+  .back { margin-left: -12px; margin-bottom: var(--sp-3); }
+  h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  .wrap > header p { margin-top: 4px; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); min-width: 0; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); min-width: 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); } .part:first-of-type { padding-top: 0; border: 0; }
+  .part > header h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part > header p { color: var(--text-muted); text-wrap: pretty; }
+  .or { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-3); }
+  .cv { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .cv > .ui-icon { flex: none; color: var(--text-muted); } .cv > .ui-two { flex: 1 1 180px; min-width: 0; } .cv .is-good { color: var(--good); } .cv__do { display: flex; gap: var(--sp-1); }
+  .cv .ui-spinner { flex: none; }
+  .from { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); display: inline-flex; align-items: center; gap: 4px; } .from[hidden] { display: none; } .from.is-check { color: var(--warn); font-weight: var(--fw-medium); }
+  .ui-field:has(.from.is-check:not([hidden])) .ui-input { border-color: var(--warn); }
+  .doubt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); } .doubt[hidden] { display: none; } .doubt span { min-width: 0; }
+  .q { border: 0; margin: 0; padding: 0; min-width: 0; } .q legend { padding: 0; font-weight: var(--fw-medium); text-wrap: pretty; } .q .ui-help { margin: 2px 0 0; } .q .ui-field { margin-top: var(--sp-3); }
+  .yn { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .pick { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 88px; min-height: var(--h-lg); padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); text-align: center; }
+  .pick:hover { background: var(--wash-1); } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .q .ui-error { margin-top: 6px; }
+  .q.is-bad .pick { border-color: var(--bad); }
+  .send { display: grid; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .send > .ui-btn { justify-self: start; } .send ul { margin: 0; padding-left: 18px; } .send li .ui-link { padding: 3px 0; display: inline-block; text-align: left; }
+  .job { position: sticky; top: 88px; display: grid; gap: var(--sp-5); } .job summary { display: none; } .job > details, .job__in { display: grid; gap: var(--sp-5); }
+  .facts { display: grid; } .facts > div { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .facts > div:first-child { border-top: 1px solid var(--line); } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-weight: var(--fw-medium); } .facts small { display: block; font-size: var(--fs-13); line-height: 19px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .job h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: var(--sp-1); } .next { padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .next b { display: block; font-weight: var(--fw-medium); } .next span { color: var(--text-muted); }
+  .done { max-width: 620px; display: grid; gap: var(--sp-6); margin-top: var(--sp-4); } .done__t { display: grid; gap: var(--sp-2); } .done__t > .ui-icon { width: 28px; height: 28px; color: var(--good); } .done h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-2); } .done .ui-dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .done dd { text-align: left; overflow-wrap: anywhere; }
+  @media (max-width: 860px) {
+    .top { height: 56px; padding: 0 var(--sp-4); } .wrap { padding: var(--sp-3) var(--sp-4) 72px; } h1 { font-size: 24px; line-height: 30px; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-4); } .job { position: static; order: -1; }
+    .job summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: var(--fw-medium); cursor: pointer; border-block: 1px solid var(--line); list-style: none; } .job summary::-webkit-details-marker { display: none; } .job summary .ui-icon { margin-left: auto; transition: rotate var(--dur-2); } .job details[open] summary .ui-icon { rotate: 180deg; } .job__in { padding-top: var(--sp-2); } .job > details { gap: 0; }
+    .pick { flex: 1; min-height: 44px; } .send > .ui-btn { justify-self: stretch; } .cv__do { flex: 1 1 100%; } .cv__do .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><a class="brand" href="#jobs" data-demo><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6"/><path d="M14 6v3M9 16l2.500-7h6l2.500 7zM14 16v5M11 21h6"/></svg>Tillworth Home <span>Careers</span></a></header>
+<main class="wrap" id="page">
+  <button type="button" class="ui-btn ui-btn--ghost back" data-demo><i data-ui-icon="arrow-left"></i>Customer care team leader</button>
+  <header><h1 tabindex="-1" id="title">Apply: Customer care team leader</h1><p>Your CV, four questions and you are done. About 4 minutes, and no account needed.</p></header>
+  <div class="cols">
+    <form id="form" novalidate aria-labelledby="title">
+      <section class="part" aria-labelledby="cv-t"><header><h2 id="cv-t">Your CV</h2><p id="cv-p">Start here: we fill in your details from it, and you check them.</p></header>
+        <div id="cv-none"><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop your CV here</b><span>or choose a file: PDF or Word, up to 10 MB</span><input type="file" id="file" accept=".pdf,.doc,.docx" aria-label="Your CV" aria-describedby="cv-e"></label><p class="ui-error" id="cv-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+          <div class="or"><button type="button" class="ui-btn" id="old"><i data-ui-icon="file"></i>Use leah-novak-cv.pdf from 14 Dec</button><button type="button" class="ui-btn ui-btn--ghost" id="without">Apply without a CV</button></div></div>
+        <div id="cv-has" hidden><div class="cv"><span id="cv-i"></span><span class="ui-two ui-two--wrap"><span id="cv-n"></span><small id="cv-s" role="status"></small></span><span class="cv__do"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="swap">Replace</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="drop-it">Remove</button></span></div></div>
+        <div id="cv-skip" class="cv" hidden><i data-ui-icon="info"></i><span class="ui-two ui-two--wrap"><span>You apply without a CV</span><small>We call you and ask instead</small></span><span class="cv__do"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="with">Add a CV</button></span></div>
+      </section>
+      <section class="part" aria-labelledby="me-t"><header><h2 id="me-t" tabindex="-1">Your details</h2><p id="me-p" hidden></p></header>
+        <div class="ui-fields" id="me"></div></section>
+      <section class="part" aria-labelledby="q-t"><header><h2 id="q-t">Four questions for this job</h2><p>A no does not end your application. A person reads every one.</p></header>
+        <fieldset class="q" id="q-permit"><legend>May you work in Australia?</legend><div class="yn"><label class="pick"><input type="radio" name="permit" value="Yes">Yes</label><label class="pick"><input type="radio" name="permit" value="Yes, with a visa">Yes, with a visa</label><label class="pick"><input type="radio" name="permit" value="Not yet">Not yet</label></div><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose an answer</span></p></fieldset>
+        <fieldset class="q" id="q-lead"><legend>Have you led a team for a year or more?</legend><p class="ui-help" id="hint" hidden>Your CV says: shift leader, team of 8, since March 2024.</p><div class="yn"><label class="pick"><input type="radio" name="lead" value="Yes">Yes</label><label class="pick"><input type="radio" name="lead" value="Not yet">Not yet</label></div><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose an answer</span></p>
+          <div class="ui-field" id="lead-more" hidden><label class="ui-label" for="led">What comes closest? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="led" placeholder="Such as training new colleagues"></div></fieldset>
+        <fieldset class="q" id="q-hours"><legend>Can you work Monday to Friday, 9:30 am to 6 pm, in Carrow at least two days?</legend><div class="yn"><label class="pick"><input type="radio" name="hours" value="Yes">Yes</label><label class="pick"><input type="radio" name="hours" value="Not all of it">Not all of it</label></div><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose an answer</span></p>
+          <div class="ui-field" id="hours-more" hidden><label class="ui-label" for="cannot">What can you not do? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="cannot" placeholder="Such as Wednesdays after 3 pm"></div></fieldset>
+        <div class="ui-field" id="q-start"><label class="ui-label" for="start">When could you start?</label><span class="ui-select"><select id="start" aria-describedby="start-e"><option value="">Choose</option><option>Right away</option><option>In 2 weeks</option><option>In 4 weeks</option><option>In 2 months or later</option></select></span><p class="ui-error" id="start-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the nearest one</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="why" maxlength="400"></textarea></div>
+      </section>
+      <div class="send"><div class="ui-alert ui-alert--bad" id="miss" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="miss-t"></p><ul id="miss-l"></ul></div></div>
+        <button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Send application</button><p class="ui-small ui-muted"><span id="kept">What you fill in stays on this device until you send it.</span> We keep applications for 6 months, then delete them. <a class="ui-link" href="#" data-demo>How we use your details</a></p></div>
+    </form>
+    <aside class="job" aria-label="The job"><details id="about"><summary>38 hours, Carrow, $74,000 to $79,000<i data-ui-icon="chevron-down sm"></i></summary><div class="job__in">
+      <dl class="facts"><div><dt>Pay</dt><dd>$74,000 to $79,000 a year</dd></div><div><dt>Hours</dt><dd>38 a week<small>Mon to Fri, 9:30 am to 6 pm</small></dd></div><div><dt>Where</dt><dd>Carrow<small>Two days a week in the office</small></dd></div><div><dt>Closes</dt><dd>Mon 11 January</dd></div></dl>
+      <section><h2>After you apply</h2><ol class="next"><li><b>Same day</b><span>An email says we have it</span></li><li><b>By Mon 18 January</b><span>A person has read it, and you get a yes or a no</span></li><li><b>Then</b><span>Two talks of an hour, by video if you prefer</span></li></ol></section></div></details></aside>
+  </div>
+</main>
+<main class="wrap" id="sent" hidden></main>
+<!-- handfeel:component:end -->
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+
+const FIELDS = [
+  ['name', 'Name', 'is-half', 'autocomplete="name"', 'Leah Novak', 'Write your name'],
+  ['mail', 'Email', 'is-half', 'type="email" autocomplete="email"', 'leah@novak.example', 'Write an email address, such as name@mail.example'],
+  ['tel', 'Phone', 'is-half', 'type="tel" autocomplete="tel"', '0491 570 156', 'Write a number we can call'],
+  ['town', 'Town you live in', 'is-half', 'autocomplete="address-level2"', 'Millbrook', 'Write your town'],
+  ['job', 'Last or present job', '', 'autocomplete="organization-title"', 'Shift leader, Wren and Fig Café', '']];
+el('me').innerHTML = FIELDS.map(([id, label, w, more, , err]) => `<div class="ui-field ${w}"><label class="ui-label" for="${id}">${label} <span class="from" id="${id}-f" hidden></span>${err ? '' : `<span class="ui-label__hint" id="${id}-o">Optional</span>`}</label><input class="ui-input" id="${id}" ${more} aria-describedby="${id}-e">${id === 'tel' ? '<p class="ui-help doubt" id="doubt" hidden><span>Your CV has two numbers. The other is 0491 570 158.</span><button type="button" class="ui-btn ui-btn--sm" id="other">Use the other</button><button type="button" class="ui-btn ui-btn--sm" id="right">This one is right</button></p>' : ''}<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>${err}</span></p></div>`).join('');
+const fromCv = new Set(), touched = new Set();
+let cv = null, timer = 0;
+
+const small = matchMedia('(max-width: 860px)'), wide = () => { el('about').open = !small.matches; };
+
+/* one of three: no file yet, a file, or none wanted */
+function show(what) { el('cv-none').hidden = what !== 'none'; el('cv-has').hidden = what !== 'has'; el('cv-skip').hidden = what !== 'skip'; el('cv-p').hidden = what !== 'none'; }
+function mark(id, check) { const f = el(id + '-f'); f.hidden = !fromCv.has(id); f.className = `from${check ? ' is-check' : ''}`; f.textContent = check ? 'Please check' : 'From your CV'; if (el(id + '-o')) el(id + '-o').hidden = fromCv.has(id); }
+function cvRow(icon, name, status, good) { el('cv-i').outerHTML = `<span id="cv-i" style="display:grid">${icon}</span>`; el('cv-n').textContent = name; el('cv-s').textContent = status; el('cv-s').className = good ? 'is-good' : ''; }
+function readCv(name, { fail = false, fast = false, focus = true } = {}) {
+  clearTimeout(timer); cv = name; show('has'); el('cv-e').hidden = true;
+  const end = () => {
+    if (fail) { cvRow(ui.icon('file'), name, 'Attached. It is a picture, so we could not read it. Please fill in the details below.'); el('me-p').hidden = true; if (focus && !document.activeElement?.matches('.ui-input, .ui-textarea')) el('me-t').focus({ preventScroll: true }); return; }
+    let n = 0; for (const [id, , , , v] of FIELDS) if (!touched.has(id)) { el(id).value = v; if (document.activeElement === el(id)) el(id).select(); fromCv.add(id); n++; clear(id); mark(id, id === 'tel'); }
+    el('doubt').hidden = !fromCv.has('tel'); el('hint').hidden = false;
+    cvRow(ui.icon('file'), name, `Attached and read. ${n} details filled in below.`, true); el('me-t').textContent = 'Check your details'; el('me-p').hidden = false; el('me-p').textContent = n ? `${n} come from your CV. Change what is wrong or old.` : 'We kept what you wrote yourself.'; keep();
+    if (focus && !document.activeElement?.closest('input:not([type=file]), textarea, select')) el('me-t').focus({ preventScroll: true });
+  };
+  if (fast) return end();
+  cvRow('<span class="ui-spinner" aria-hidden="true"></span>', name, 'Attached. Reading it. You can go on in the meantime.'); timer = setTimeout(end, 1300);
+}
+function noCv() { clearTimeout(timer); cv = null; el('file').value = ''; el('hint').hidden = true; for (const [id] of FIELDS) { fromCv.delete(id); mark(id); } el('doubt').hidden = true; el('me-t').textContent = 'Your details'; el('me-p').hidden = true; }
+el('old').addEventListener('click', () => readCv('leah-novak-cv.pdf'));
+el('file').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; const bad = !/\.(pdf|docx?)$/i.test(f.name) ? `${f.name} is not a PDF or Word file. Save it as a PDF and try again.` : f.size > 1e7 ? `${f.name} is over 10 MB. Save a smaller copy and try again.` : ''; el('drop').classList.toggle('is-bad', !!bad); if (bad) { $('span', el('cv-e')).textContent = bad; el('cv-e').hidden = false; e.target.value = ''; if (cv) show('has'); else show('none'); return; } readCv(f.name, { fail: /scan/i.test(f.name) }); });
+el('swap').addEventListener('click', () => el('file').click());
+el('drop-it').addEventListener('click', () => { const was = cv, marks = [...fromCv]; noCv(); show('none'); el('file').focus(); ui.toast('CV removed. Your details stay.', { action: 'Undo', onAction() { for (const id of FIELDS.map((f) => f[0])) if (!marks.includes(id)) touched.add(id); readCv(was, { fast: true }); } }); });
+el('without').addEventListener('click', () => { noCv(); show('skip'); el('miss').hidden = true; el('name').focus(); });
+el('with').addEventListener('click', () => { show('none'); el('file').focus(); });
+el('other').addEventListener('click', () => { ui.write(el('tel'), '0491 570 158'); sure(); });
+el('right').addEventListener('click', sure);
+function sure() { el('doubt').hidden = true; mark('tel'); el('tel').focus(); ui.say(`Phone ${el('tel').value}`); keep(); }
+
+/* checking: on leaving a field, and all of it on Send */
+const okay = (id) => { const v = el(id).value.trim(); return id === 'job' || (id === 'mail' ? /^\S+@\S+\.\S+$/.test(v) : id === 'tel' ? v.replace(/\D/g, '').length >= 8 : !!v); };
+function clear(id) { el(id).removeAttribute('aria-invalid'); el(id + '-e').hidden = true; }
+function flag(id) { const bad = !okay(id); bad ? el(id).setAttribute('aria-invalid', 'true') : el(id).removeAttribute('aria-invalid'); el(id + '-e').hidden = !bad; return bad; }
+let keeping = 0; function keep() { clearTimeout(keeping); keeping = setTimeout(() => { el('kept').textContent = 'Kept on this device a moment ago.'; }, 600); }
+el('me').addEventListener('input', (e) => { const id = e.target.id; touched.add(id); if (fromCv.delete(id)) mark(id); if (id === 'tel') el('doubt').hidden = true; if (okay(id)) clear(id); keep(); again(); });
+el('me').addEventListener('focusout', (e) => { if (e.target.value?.trim()) flag(e.target.id); });
+const QS = [['permit', 'May you work in Australia?'], ['lead', 'Have you led a team?'], ['hours', 'Can you work these hours?']];
+const ans = (n) => $(`[name="${n}"]:checked`)?.value || '';
+function flagQ(n) { const bad = !ans(n), q = el('q-' + n); q.classList.toggle('is-bad', bad); $('.ui-error', q).hidden = !bad; return bad; }
+el('form').addEventListener('change', (e) => { const n = e.target.name; if (n) { flagQ(n); if (n === 'lead') el('lead-more').hidden = e.target.value === 'Yes'; if (n === 'hours') el('hours-more').hidden = e.target.value === 'Yes'; } if (e.target.id === 'start') { el('start').removeAttribute('aria-invalid'); el('start-e').hidden = true; } keep(); again(); });
+function missing() { const a = []; if (!cv && el('cv-skip').hidden) a.push(['file', 'Your CV, or choose to apply without one']); for (const [id, l] of FIELDS) if (!okay(id)) a.push([id, l]); for (const [n, l] of QS) if (!ans(n)) a.push([n, l]); if (!el('start').value) a.push(['start', 'When could you start?']); return a; }
+function drawMissing(a) { el('miss').hidden = !a.length; el('miss-t').textContent = a.length === 1 ? 'One thing is missing' : `${a.length} things are missing`; el('miss-l').innerHTML = a.map(([id, l]) => `<li><button type="button" class="ui-link" data-go="${id}">${esc(l)}</button></li>`).join(''); }
+function again() { if (!el('miss').hidden) drawMissing(missing()); }
+const target = (id) => el(id) || $(`[name="${id}"]`);
+el('miss-l').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { const t = target(b.dataset.go); (t.closest('.q, .ui-field') || t).scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); } });
+function check() { const a = missing(); FIELDS.forEach(([id]) => flag(id)); QS.forEach(([n]) => flagQ(n)); const s = !el('start').value; el('start-e').hidden = !s; s ? el('start').setAttribute('aria-invalid', 'true') : el('start').removeAttribute('aria-invalid'); const c = a[0]?.[0] === 'file'; if (c) $('span', el('cv-e')).textContent = 'Choose your CV, or press Apply without a CV'; el('cv-e').hidden = !c; drawMissing(a); return a; }
+el('form').addEventListener('submit', (e) => { e.preventDefault(); const b = el('go'); if (b.getAttribute('aria-busy') === 'true') return; const a = check(); if (a.length) { el('miss').tabIndex = -1; $('[data-go]').focus(); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); sent(); }, 700); });
+
+function sent(focus = true) {
+  const extra = (n, id) => ans(n) !== 'Yes' && el(id).value.trim() ? `. ${el(id).value.trim()}` : '';
+  const rows = [['CV', cv || 'None. We call you and ask'], ...FIELDS.map(([id, l]) => [l, el(id).value.trim() || 'Not given']), ['May work in Australia', ans('permit')], ['Led a team for a year', ans('lead') + extra('lead', 'led')], ['Mon to Fri, 9:30 am to 6 pm', ans('hours') + extra('hours', 'cannot')], ['Can start', el('start').value], ...(el('why').value.trim() ? [['Why this job', el('why').value.trim()]] : [])];
+  el('sent').innerHTML = `<div class="done"><div class="done__t">${ui.icon('check-circle')}<h1 tabindex="-1">Application sent</h1><p>Customer care team leader, Carrow. A confirmation is on its way to <b>${esc(el('mail').value)}</b>.</p></div>
+    <section><h2>What happens now</h2><ol class="next"><li><b>By Mon 18 January</b><span>A person has read it, and you get a yes or a no</span></li><li><b>Then</b><span>Two talks of an hour, by video if you prefer</span></li></ol></section>
+    <section><h2>What you sent</h2><dl class="ui-dl ui-dl--rows">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" id="edit">Change something</button><button class="ui-btn ui-btn--danger-quiet" id="take">Take it back</button></div><p class="ui-small ui-muted">You can do both until somebody opens it.</p></div>`;
+  el('page').hidden = true; el('sent').hidden = false; scrollTo(0, 0); if (focus) $('h1', el('sent')).focus({ preventScroll: true });
+  const reopen = (words, text) => { el('sent').hidden = true; el('page').hidden = false; el('go').textContent = words; scrollTo(0, 0); el('title').focus({ preventScroll: true }); if (text) ui.toast(text); };
+  el('edit').onclick = () => reopen('Send changes'); el('take').onclick = () => reopen('Send application', 'Taken back. Your answers are still here.');
+}
+function reset() {
+  noCv(); touched.clear(); el('form').reset(); show('none'); for (const [id] of FIELDS) clear(id); $$('.q').forEach((q) => { q.classList.remove('is-bad'); $('.ui-error', q).hidden = true; }); el('lead-more').hidden = el('hours-more').hidden = el('miss').hidden = el('start-e').hidden = el('cv-e').hidden = true; el('start').removeAttribute('aria-invalid'); el('page').hidden = false; el('sent').hidden = true; el('go').textContent = 'Send application';
+}
+const put = (n, v) => { $(`[name="${n}"][value="${v}"]`).checked = true; };
+document.addEventListener('ui:state', () => {
+  reset(); const s = ui.state, quick = { fast: true, focus: false }; wide();
+  if (s === 'cv-read' || s === 'missing' || s === 'sent' || hf.preview) readCv('leah-novak-cv.pdf', quick);
+  if (s === 'cv-not-readable') readCv('leah-cv-scan.pdf', { ...quick, fail: true });
+  if (s === 'missing') { ui.write(el('mail'), 'leah@novak'); touched.add('mail'); fromCv.delete('mail'); mark('mail'); put('permit', 'Yes'); check(); }
+  if (s === 'sent') { put('permit', 'Yes'); put('lead', 'Yes'); put('hours', 'Not all of it'); el('cannot').value = 'Wednesdays after 3 pm'; el('start').value = 'In 4 weeks'; sent(false); }
+});
+small.addEventListener('change', wide); addEventListener('load', wide);
+</script>
+</body>
+</html>

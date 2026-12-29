@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pending invitations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.page { max-width: 1104px; margin-inline: auto; width: 100%; }
+.tb { table-layout: fixed; } .tb .c-role { width: 96px; } .tb .c-sent { width: 150px; } .tb .c-ends { width: 164px; } .tb .c-act { width: 272px; }
+.tb tbody td { height: 60px; } .tb .is-check { width: 40px; }
+.tb td.c-act { text-align: right; padding-right: 0; } .acts { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.tb .mail { font-weight: var(--fw-medium); }
+.lab { display: none; }
+.when { display: inline-block; }
+@container ui-table (max-width: 860px) { .tb .c-role { width: 80px; } .tb .c-sent { width: 120px; } .tb .c-ends { width: 130px; } .tb .c-act { width: 256px; } }
+@container ui-table (max-width: 640px) {
+  .tb tbody tr { grid-template-columns: auto minmax(0, 1fr) !important; padding: 12px 0 !important; row-gap: 2px; }
+  .tb tbody td { width: auto !important; height: auto; }
+  .tb tbody td.is-check { grid-column: 1; grid-row: 1; align-self: start; }
+  .tb tbody td[data-m="title"] { grid-column: 2; grid-row: 1; } .tb tbody td.c-role[data-m], .tb tbody td.c-sent[data-m], .tb tbody td.c-ends[data-m] { grid-column: 2; grid-row: auto; text-align: left; padding: 0; }
+  .tb tbody td.c-act[data-m] { grid-column: 1 / -1; grid-row: auto; text-align: left; padding: 8px 0 0; }
+  .tb .ui-two > span, .tb .ui-two > small { white-space: normal; overflow-wrap: anywhere; }
+  .when { text-transform: lowercase; } .tb .c-sent .ui-two { display: block; } .tb .c-sent small { font-size: inherit; text-transform: lowercase; }
+  .acts { display: flex; } .acts .ui-btn { flex: 1; min-height: 44px; } .lab { display: inline; }
+}
+@media (max-width: 640px) { .ui-toolbar .ui-segment { width: 100%; overflow-x: auto; } .ui-toolbar .ui-segment button { flex: 1; min-height: 40px; padding-inline: 6px; } .ui-toolbar .ui-control { width: 100%; } .ui-bulk { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#members">Members</a></li><li aria-current="page">Pending invitations</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Pending invitations</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="invite"><i data-ui-icon="user-plus"></i>Invite people</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can send again or cancel. Ask Isobel Tan or Marcus Webb.</p></div></div>
+  <div class="ui-toolbar" id="tools">
+    <span class="ui-segment" role="group" aria-label="Show" id="seg"></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find an invitation" placeholder="Email or who invited" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  </div>
+  <div id="box">
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="b-again"><i data-ui-icon="send sm"></i>Send again</button><button class="ui-btn ui-btn--sm" id="b-cancel">Cancel invitations</button></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb" id="table" data-ui-select="bulk">
+      <caption class="ui-sr">Invitations nobody has accepted yet</caption>
+      <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th scope="col">Invited</th><th scope="col" class="c-role">Role</th><th scope="col" class="c-sent">Sent</th><th scope="col" class="c-ends">Link works until</th><th scope="col" class="c-act"><span class="ui-sr">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all</button></div></div>
+  </div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="done"></i><h3>Nobody is waiting</h3><p>Everybody you invited has joined. New invitations stand here until they are accepted.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="invite2">Invite people</button></div></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-mail" data-ui-strict aria-labelledby="d-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <p class="ui-muted" id="d-why" hidden></p>
+      <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="mail-e" autofocus><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="mrole">Role</label><span class="ui-select"><select id="mrole"><option value="admin">Admin</option><option value="member">Member</option><option value="viewer">Viewer, free</option></select></span></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button><button class="ui-btn ui-btn--primary">Send invitation</button></div>
+  </form>
+</dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+const LIFE = 7, PAID = PEOPLE.filter((p) => p.role !== 'viewer').length;
+let list, show, canEdit, fixing = null, opening;
+const FIRST = [
+  ['olivia.grant@larkfeild.example', 'member', -1, 'Priya Raghunathan', { bounced: true }],
+  [`nina.kowalski@${DOMAIN}`, 'member', -16, 'Dylan Foster', {}],
+  [`jonas.weber@${DOMAIN}`, 'viewer', -11, 'Marcus Webb', {}],
+  [`emma.larkin@${DOMAIN}`, 'member', -6, 'Dylan Foster', { opened: true }],
+  ['accounts-receivable@whitaker-accounts.example', 'viewer', -4, 'Amira Haddad', {}],
+  [`kiera.walsh@${DOMAIN}`, 'member', -2, 'you', {}],
+  [`rafael.ortega@${DOMAIN}`, 'viewer', -2, 'you', { opened: true }],
+  [`holly.marsh@${DOMAIN}`, 'member', 0, 'you', {}],
+];
+const ago = (n) => (n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${-n} days ago`);
+const left = (i) => i.sent + LIFE, late = (i) => !i.bounced && left(i) < 0;
+const kind = (i) => (i.bounced ? 'bounced' : late(i) ? 'expired' : 'waiting');
+const holds = (i) => i.role !== 'viewer' && !late(i);
+const seats = () => PAID + list.filter(holds).length;
+/* What needs a hand comes first: not delivered, then expired, then by the day the link ends. Sorted when the page opens; a row that was just answered stays where it is. */
+const order = (a, b) => (kind(a) === 'bounced' ? 0 : late(a) ? 1 : 2) - (kind(b) === 'bounced' ? 0 : late(b) ? 1 : 2) || a.sent - b.sent;
+
+function start() {
+  const st = ui.state; show = 'all'; canEdit = st !== 'no-permission'; $('q').value = '';
+  list = st === 'empty' ? [] : FIRST.map(([email, role, sent, by, x], i) => ({ id: i + 1, email, role, sent, by, ...x }));
+  if (st === 'many') { const a = ['aaron', 'bella', 'carlos', 'dina', 'ethan', 'farah', 'george', 'holly', 'ivan', 'jasmine', 'kofi', 'lena'], b = ['adams', 'bianchi', 'costa', 'dutta', 'evans', 'fischer', 'gupta', 'hughes', 'ibrahim', 'jensen', 'khan']; for (let i = 0; i < 112; i++) list.push({ id: 100 + i, email: `${a[i % 12]}.${b[i % 11]}@${DOMAIN}`, role: 'viewer', sent: -9 + (i % 9), by: 'Marcus Webb', opened: i % 5 === 0 }); }
+  list.sort(order);
+  draw();
+  const later = () => { if (ui.state === 'selected') [...document.querySelectorAll('#rows .ui-check')].slice(1, 4).forEach((c) => c.click()); if (ui.state === 'fix-address') openMail(list.find((i) => i.bounced)); };
+  if (st === 'selected' || st === 'fix-address') { const soon = () => { clearTimeout(opening); opening = setTimeout(later, 60); }; document.readyState === 'complete' ? soon() : addEventListener('load', soon, { once: true }); }
+}
+function draw() {
+  const q = $('q').value.trim(), n = (k) => list.filter((i) => kind(i) === k).length, bad = n('bounced') + n('expired');
+  const some = list.filter((i) => (show === 'all' || (show === 'bad' ? kind(i) !== 'waiting' : kind(i) === 'waiting')) && ui.matches(`${i.email} ${i.by}`, q));
+  const over = seats() - SEATS, now = list.length === 0;
+  $('lead').textContent = `Links work for ${LIFE} days. ${over > 0 ? `${seats()} seats in use, ${over} more than your plan: $${over * SEAT_PRICE} a month from the day they join.` : `Open invitations hold a seat: ${seats()} of ${SEATS} in use.`} Viewers are free.`;
+  $('empty').hidden = !now; $('box').hidden = $('tools').hidden = now; $('invite').hidden = now || !canEdit; $('locked').hidden = canEdit;
+  const seg = [['all', 'All', list.length], ['bad', 'Need a hand', bad], ['waiting', 'Waiting', n('waiting')]];
+  if (!$('seg').children.length) $('seg').innerHTML = seg.map(([k]) => `<button data-value="${k}"></button>`).join('');
+  seg.forEach(([k, t, c], i) => { const b = $('seg').children[i]; b.textContent = `${t} ${c}`; b.setAttribute('aria-pressed', k === show); });
+  $('rows').innerHTML = some.map((i) => row(i, q)).join(''); $('table').parentElement.hidden = !some.length;
+  $('table').querySelectorAll('.is-check').forEach((c) => { c.hidden = !canEdit; });
+  $('none').hidden = some.length > 0; $('none-t').textContent = q ? `No invitation matches “${q}”` : show === 'bad' ? 'Every invitation arrived and still works' : 'Nobody is waiting with a working link';
+  const all = $('table').querySelector('thead [data-ui-all]'); all.checked = all.indeterminate = false; $('bulk').hidden = true;
+}
+function row(i, q) {
+  const k = kind(i), d = left(i), who = esc(i.email);
+  const ends = k === 'bounced' ? '<span class="ui-status ui-status--stopped ui-status--bad">Not delivered</span>' : k === 'expired' ? `<span class="ui-status ui-status--stopped">Expired ${day(d)}</span>` : d <= 1 ? `<span class="ui-status ui-status--warn">${d ? 'Tomorrow' : 'Today'}, ${day(d)}</span>` : `${day(d)}`;
+  const acts = !canEdit ? '' : `<span class="acts">${k === 'bounced' ? `<button class="ui-btn ui-btn--sm" data-act="fix" aria-label="Fix address: ${who}">Fix address</button>` : i.again ? '<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true"><i data-ui-icon="check sm"></i>Sent</button>' : `<button class="ui-btn ui-btn--sm" data-act="again" aria-label="Send again to ${who}">Send again</button>`}${k === 'bounced' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="copy" aria-label="${late(i) ? 'Copy new link' : 'Copy link'} for ${who}">${late(i) ? 'New link' : 'Copy link'}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="cancel" aria-label="Cancel invitation to ${who}">Cancel</button></span>`;
+  return `<tr data-id="${i.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${who}"></td>
+    <td data-m="title"><span class="ui-two"><span class="mail" title="${who}">${ui.mark(i.email, q)}</span><small>Invited by ${ui.mark(i.by, q)}</small></span></td>
+    <td class="c-role" data-m="meta">${ROLES[i.role].name}</td>
+    <td class="c-sent" data-m="meta"><span class="ui-two"><span><span class="lab">Sent </span><span class="when">${i.again ? 'Again just now' : i.sent === 0 && i.fresh ? 'Just now' : ago(i.sent)}</span><span class="lab">,&nbsp;</span></span>${k === 'bounced' ? '<small>No such address</small>' : i.opened ? '<small>Link opened</small>' : '<small>Not opened yet</small>'}</span></td>
+    <td class="c-ends" data-m="meta">${k === 'waiting' && d > 1 ? '<span class="lab">Link works until </span>' : ''}${ends}</td><td class="c-act" data-m="status">${acts}</td></tr>`;
+}
+const at = (id) => list.find((i) => i.id === +id);
+const focusRow = (id, act) => (document.querySelector(`tr[data-id="${id}"] [data-act="${act}"]`) ?? document.querySelector(`tr[data-id="${id}"] [data-act]`) ?? $('q')).focus({ preventScroll: true });
+const renew = (i) => { i.sent = 0; i.again = true; };
+const picked = () => [...document.querySelectorAll('#rows tr')].filter((r) => r.querySelector('.ui-check').checked).map((r) => at(r.dataset.id));
+function cancel(gone) {
+  const rows = [...document.querySelectorAll('#rows tr')].map((r) => +r.dataset.id), ids = gone.map((i) => i.id), n = rows.findIndex((r) => ids.includes(r)), rest = rows.filter((r) => !ids.includes(r)), was = list;
+  list = list.filter((i) => !gone.includes(i)); draw(); if (list.length) focusRow(rest[Math.min(n, rest.length - 1)], 'cancel'); else $('invite2').focus(); ui.settle($('rows'));
+  ui.toast(gone.length > 1 ? `${gone.length} invitations cancelled. Their links no longer work.` : `Invitation to ${gone[0].email} cancelled. The link no longer works.`, { action: 'Undo', ms: 10000, onAction() { list = [...list.filter((x) => !was.includes(x)), ...was.filter((x) => gone.includes(x) || list.includes(x))]; draw(); focusRow(gone[0].id, 'cancel'); } });
+}
+$('rows').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const i = at(b.closest('tr').dataset.id), act = b.dataset.act;
+  if (act === 'again') { renew(i); draw(); focusRow(i.id, 'copy'); ui.toast(`Sent again to ${i.email}. The link works until ${day(LIFE)}.`); }
+  if (act === 'copy') { const old = late(i); if (old) i.sent = 0; navigator.clipboard?.writeText(`https://app.larkfield.example/join/i-${i.id}7k2`).catch(() => {}); if (old) { draw(); focusRow(i.id, 'copy'); } ui.toast(old ? `New link copied. It works until ${day(LIFE)}, only for ${i.email}.` : `Link copied. It works only for ${i.email}.`); }
+  if (act === 'cancel') cancel([i]);
+  if (act === 'fix') openMail(i);
+});
+$('b-again').onclick = () => { const all = picked(), ok = all.filter((i) => !i.bounced), no = all.length - ok.length; ok.forEach(renew); draw(); $('q').focus({ preventScroll: true }); ui.toast(ok.length ? `Sent again to ${many(ok.length, 'person', 'people')}.${no ? ` ${no} left out: the address does not exist.` : ''}` : 'Nothing sent. Fix the address first.'); };
+$('b-cancel').onclick = () => cancel(picked());
+$('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+$('q').addEventListener('input', draw); $('clear').onclick = () => { show = 'all'; $('q').value = ''; draw(); $('q').focus(); };
+
+const wrong = (t) => { $('mail-e').hidden = !t; $('mail-e').querySelector('span').textContent = t ?? ''; t ? $('mail').setAttribute('aria-invalid', 'true') : $('mail').removeAttribute('aria-invalid'); if (t) $('mail').focus(); };
+function openMail(i) {
+  fixing = i ?? null; wrong(); $('d-t').textContent = i ? 'Fix the address' : 'Invite somebody'; $('d-why').hidden = !i; $('d-why').textContent = i ? `${i.email} does not exist. Did you mean larkfield?` : '';
+  $('mail').value = i ? i.email.replace('larkfeild', 'larkfield') : ''; $('mrole').value = i ? i.role : 'member'; ui.open('d-mail');
+}
+$('invite').onclick = $('invite2').onclick = () => openMail(); $('mail').addEventListener('input', () => wrong());
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const m = $('mail').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m)) return wrong(m ? `That is not complete. It should look like name@${DOMAIN}` : 'Type an email address');
+  if (m.endsWith('@larkfeild.example')) return wrong('This address does not exist: check the part after the @');
+  const p = PEOPLE.find((x) => x.email === m); if (p) return wrong(`${p.name} is already a member`);
+  const twin = list.find((x) => x !== fixing && x.email === m); if (twin) return wrong('This person already has an invitation. Use Send again in the list.');
+  const id = fixing?.id ?? Date.now(); const it = { id, email: m, role: $('mrole').value, sent: 0, by: 'you', fresh: true };
+  if (fixing) list = list.map((x) => (x === fixing ? it : x)); else list.unshift(it); show = 'all'; $('q').value = ''; ui.close('d-mail'); draw(); focusRow(id, 'again'); ui.toast(`Invitation sent to ${m}`);
+});
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast('This opens the members page', { kind: 'info' }); } });
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

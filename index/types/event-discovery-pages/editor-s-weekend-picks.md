@@ -3,7 +3,7 @@
 
 Ten events chosen by a named person, each with a reason to go, new every week.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: City magazines, tourist offices, newsletters, venues with a wide programme and somebody who knows it

@@ -80,3 +80,4 @@ Rows become cards: customer and amount, reason, then days left. The panel fills 
 
 - [Accept or challenge page](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
 - [Automatic dispute responses](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/automatic-dispute-rules.md): Rules answer the clear disputes for you; you see what goes out next and can step in.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.

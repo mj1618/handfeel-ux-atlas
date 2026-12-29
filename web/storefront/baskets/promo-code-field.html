@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo code field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h2, h3, p, ul, dl, dd { margin: 0; text-wrap: pretty; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; align-items: start; }
+  .forms.is-one { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .cap { margin-bottom: 10px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .sum { display: grid; gap: 16px; padding: 20px 24px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .sum h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .line { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .line > span { flex: 1; min-width: 0; } .line .ui-stepper .ui-input.ui-input { width: 40px; }
+  .rows { display: grid; gap: 8px; } .rows > div { display: flex; justify-content: space-between; gap: 16px; } .rows dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .total { padding-top: 14px; border-top: 1px solid var(--line-press); font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .total small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .total s { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); margin-right: 8px; }
+  /* the field */
+  .link { min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; text-align: left; } .link:hover { text-decoration-thickness: 2px; }
+  .code { display: grid; gap: 12px; }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; } .ask > :is(.ui-label, .ui-error, .ask__top) { grid-column: 1 / -1; } .ask .ui-error { margin: 0; overflow-wrap: anywhere; } .ask .ui-error span { min-width: 0; } .ask .ui-input { text-transform: uppercase; } .ask .ui-input::placeholder { text-transform: none; }
+  .ask__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .has { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; } .has b { font-weight: var(--fw-strong); } .has .ui-num { font-weight: var(--fw-medium); } .has .fine { grid-column: 1; } .has .link { margin-block: -2px; grid-column: 2; justify-self: end; font-size: var(--fs-13); line-height: 20px; } .has--off .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .has .warn { color: var(--warn); }
+  .swap { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .swap div { display: flex; flex-wrap: wrap; gap: 8px; } .swap:focus { outline: 0; }
+  .mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .mine li:last-child { border-bottom: 1px solid var(--line); } .mine .fine { display: block; }
+  .try { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); } .try h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .try ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .is-one + .try { max-width: 440px; margin-inline: auto; }
+  @media (max-width: 1000px) { .forms:not(.is-one) { grid-template-columns: minmax(0, 480px); justify-content: center; } .try { max-width: 480px; margin-inline: auto; } }
+  @media (max-width: 640px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .sum { padding: 16px; } .link { display: inline-flex; align-items: center; min-height: 44px; } .has .link { margin-block: -12px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="forms" id="forms"></div>
+  <section class="try" aria-labelledby="try-h"><h3 id="try-h">Codes to try in this example</h3><p class="fine">Not part of the field. A press types the code into the first box and applies it.</p><ul id="try"></ul></section>
+</main>
+<script>
+const money = ui.money, esc = ui.escape, icon = ui.icon, FREE = 150, SHIP = 9.5;
+const GOODS = [{ id: 'stand', name: 'Laptop stand', price: 59, q: 1 }, { id: 'mouse', name: 'Wireless mouse', price: 39, q: 1 }, { id: 'books', name: 'A5 notebooks, pack of 3', price: 24, q: 2 }];
+/* off: what the code takes away now. alone: only one of these in an order. need: the least the goods must come to. */
+const CODES = {
+  DESK10: { what: '10% off everything', off: (g) => g * .1, alone: true },
+  TEAM15: { what: '15% off from $120', off: (g) => g * .15, alone: true, need: 120 },
+  FREESHIP: { what: 'Free delivery from $50', off: (g, ship) => ship, need: 50 },
+  PAPER20: { what: '$20 off from $200', off: () => 20, alone: true, need: 200 },
+  SCREEN50: { no: 'SCREEN50 is for the 27-inch monitor, which is not in your cart.' },
+  DESK20: { no: 'DESK20 ended on 30 November. Your prices are unchanged.' },
+  HELLO5: { no: 'You used HELLO5 on 3 November. It works once for each customer.' },
+};
+const MINE = ['TEAM15', 'FREESHIP', 'PAPER20'];
+const clean = (t) => t.toUpperCase().replace(/[\s-]+/g, '');
+let made = 0;
+function mount(host, o = {}) {
+  const k = `c${made++}`, goods = GOODS.map((g) => ({ ...g })), my = { has: [...(o.has || [])], open: !!o.open, text: o.text || '', bad: o.bad || '', mine: !!o.mine, swap: o.swap || '', offline: !!o.offline, from: o.from || '' };
+  if (o.few) goods.forEach((g) => { if (g.id !== 'stand') g.q = 0; });
+  host.innerHTML = `${o.cap ? `<p class="cap">${o.cap}</p>` : ''}<section class="sum" aria-label="Order summary"><h2>Order summary</h2><div data-lines></div><dl class="rows" data-rows></dl><div class="code" data-code></div><dl class="rows"><div class="total"><dt>Total<small data-gst></small></dt><dd data-total></dd></div></dl></section>`;
+  const $ = (s) => host.querySelector(s);
+  const sum = () => goods.reduce((n, g) => n + g.price * g.q, 0);
+  function sums(has = my.has) {
+    const g = sum(); let cut = 0, rest = g >= FREE || !g ? 0 : SHIP; const each = {};
+    for (const c of has) { const x = CODES[c], short = x.need && g < x.need; if (short) { each[c] = { short: x.need - g }; continue; } if (c === 'FREESHIP') continue; each[c] = { off: x.off(g) }; cut += each[c].off; }
+    if (has.includes('FREESHIP') && !each.FREESHIP) { each.FREESHIP = { off: rest }; }
+    const ship = rest, back = each.FREESHIP?.off || 0;
+    return { g, ship, each, total: g - cut + ship - back, plain: g + rest };
+  }
+  const saves = (c) => { const s = sums([c]); return s.plain - s.total; };
+  function lines() {
+    if (!o.lines) { $('[data-lines]').remove(); return; }
+    $('[data-lines]').innerHTML = goods.map((g) => `<div class="line"><span>${g.name}<br><span class="fine">${money(g.price)} each</span></span><div class="ui-stepper" role="group" aria-label="Quantity, ${g.name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="20" value="${g.q}" data-g="${g.id}" aria-label="${g.name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div></div>`).join('');
+  }
+  function figures() {
+    const s = sums(), n = goods.reduce((a, g) => a + g.q, 0);
+    $('[data-rows]').innerHTML = `<div><dt>${n} ${n === 1 ? 'item' : 'items'}</dt><dd>${money(s.g)}</dd></div><div><dt>Delivery to 3065</dt><dd>${s.ship ? money(s.ship) : 'Free'}</dd></div>`;
+    $('[data-total]').innerHTML = `${s.total < s.plain - .004 ? `<s><span class="ui-sr">Before: </span>${money(s.plain)}</s>` : ''}${money(s.total)}`; $('[data-gst]').textContent = `Includes GST of ${money(s.total / 11)}`;
+    return s;
+  }
+  function row(c, s) {
+    const x = CODES[c], e = s.each[c];
+    if (e.short) return `<div class="has has--off"><b>${c}</b><span class="ui-num">${money(0)}</span><span class="fine warn">Does not count yet. Add ${money(e.short)} more.</span><button class="link" type="button" data-off="${c}">Remove<span class="ui-sr"> ${c}</span></button></div>`;
+    return `<div class="has"><b>${c}</b><span class="ui-num">${money(-e.off)}</span><span class="fine">${x.what}${my.from === c ? ', from the link in your email' : ''}${c === 'FREESHIP' && !e.off ? '. Delivery is free already' : ''}</span><button class="link" type="button" data-off="${c}">Remove<span class="ui-sr"> ${c}</span></button></div>`;
+  }
+  /* Only the code part is drawn again, never while somebody types. */
+  function draw(focus) {
+    const s = figures(), left = MINE.filter((c) => !my.has.includes(c)); let h = my.has.map((c) => row(c, s)).join('');
+    if (my.swap) { const old = my.has.find((c) => CODES[c].alone), a = saves(my.swap), b = saves(old); h += `<div class="swap" tabindex="-1" data-swap><p><b>${my.swap} and ${old} do not work together.</b> ${my.swap} saves ${money(a)}, ${old} saves ${money(b)}.</p><div><button class="ui-btn ui-btn--sm" type="button" data-take="${my.swap}">Use ${my.swap}</button><button class="ui-btn ui-btn--sm" type="button" data-keep>Keep ${old}</button></div></div>`; }
+    else if (my.open) h += `<form class="ask" novalidate><label class="ui-label" for="${k}">Discount code</label><input class="ui-input" id="${k}" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" value="${esc(my.text)}" aria-describedby="${k}e"${my.bad ? ' aria-invalid="true"' : ''}><button class="ui-btn ui-btn--lg">Apply</button><p class="ui-error" id="${k}e"${my.bad ? '' : ' hidden'}>${icon('alert', 'sm')}<span>${esc(my.bad)}</span></p></form>`;
+    else if (!(o.signed && !my.has.length)) h += `<div><button class="link" type="button" data-open>${my.has.length ? 'Add another code' : 'Add a discount code'}</button></div>`;
+    if (o.signed && left.length && !my.swap) {
+      if (!my.mine) h += `<div class="ui-row ui-row--wrap" style="gap:4px 20px"><button class="link" type="button" data-mine aria-expanded="false">Your codes (${left.length})</button>${my.has.length || my.open ? '' : '<button class="link" type="button" data-open>Type a code</button>'}</div>`;
+      else { const best = left.filter((c) => !CODES[c].need || s.g >= CODES[c].need).sort((a, b) => saves(b) - saves(a))[0]; h += `<div><div class="ask__top"><b>Your codes</b><button class="link" type="button" data-mine aria-expanded="true">Hide<span class="ui-sr"> your codes</span></button></div><ul class="mine" style="margin-top:8px">${left.map((c) => { const x = CODES[c], short = x.need - s.g; return `<li><span><b>${c}</b>${c === best && left.length > 1 && !my.has.length ? ' <span class="ui-badge">Saves most</span>' : ''}<span class="fine">${x.what}. ${short > 0 ? `Add ${money(short)} more to use it.` : `Saves ${money(saves(c))} now.`}</span></span>${short > 0 ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-use="${c}">Use<span class="ui-sr"> ${c}</span></button>`}</li>`; }).join('')}</ul></div>`; }
+    }
+    $('[data-code]').innerHTML = h; if (focus) $(focus)?.focus();
+  }
+  function add(c, how) {
+    const x = CODES[c]; my.bad = ''; my.text = '';
+    if (x.alone && my.has.some((h) => CODES[h].alone)) { my.swap = c; my.open = false; draw('[data-swap]'); return; }
+    my.has.push(c); my.open = false; draw(`[data-off="${c}"]`); const s = sums(); ui.say(`${c} counts. ${x.what}. You save ${money(s.each[c].off)}. The total is now ${money(s.total)}`);
+  }
+  function wrong(c) {
+    const x = CODES[c], g = sum();
+    if (my.has.includes(c)) return `${c} is already in this order.`;
+    if (/^\d{16}$/.test(c)) return 'This is a gift card number. Use it on the payment page.';
+    if (!x) return `We have no code ${c}. Check it letter by letter: O and 0 look alike.`;
+    if (x.no) return x.no;
+    if (x.need && g < x.need) return `${c} starts at ${money(x.need)}. Your items come to ${money(g)}, so add ${money(x.need - g)} more.`;
+    return '';
+  }
+  function apply() {
+    const f = $('.ask'), i = $('.ask input'), b = $('.ask .ui-btn'), c = clean(i.value); if (b.getAttribute('aria-busy')) return;
+    const fail = (t) => { my.bad = t; my.text = i.value; const e = $('.ask .ui-error'); e.hidden = false; e.querySelector('span').textContent = t; i.setAttribute('aria-invalid', 'true'); i.focus(); i.select(); ui.say(t); };
+    if (!c) return fail('Type the code from your email or card.');
+    b.setAttribute('aria-busy', 'true'); i.readOnly = true;
+    setTimeout(() => { if (!f.isConnected) return; b.removeAttribute('aria-busy'); i.readOnly = false; if (my.offline) { my.offline = false; return fail('We could not check the code, because the connection dropped. Your cart is unchanged. Press Apply again.'); } const t = wrong(c); t ? fail(t) : add(c); }, 500);
+  }
+  host.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+  host.addEventListener('input', (e) => { if (e.target.closest('.ask') && my.bad) { my.bad = ''; e.target.removeAttribute('aria-invalid'); $('.ask .ui-error').hidden = true; } });
+  host.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.ask')) { my.open = false; my.bad = ''; my.text = ''; draw('[data-open]'); } });
+  host.addEventListener('change', (e) => { const g = goods.find((x) => x.id === e.target.dataset.g); if (!g) return; g.q = Math.max(0, Math.min(20, +e.target.value || 0)); draw(); });
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if ('open' in d) { my.open = true; draw('.ask input'); }
+    else if ('mine' in d) { my.mine = !my.mine; draw('[data-mine]'); }
+    else if (d.use) { add(d.use); }
+    else if (d.off) { my.has = my.has.filter((c) => c !== d.off); draw('[data-open]') ; ui.say(`${d.off} removed. The total is ${money(sums().total)}`); }
+    else if (d.take) { my.has = my.has.filter((c) => !CODES[c].alone); my.swap = ''; add(d.take); }
+    else if ('keep' in d) { my.swap = ''; draw('[data-off]'); }
+  });
+  lines(); draw(); ui.enhance(host);
+  return { type(c) { my.swap = ''; my.open = true; my.bad = ''; my.text = c; draw('.ask input'); apply(); } };
+}
+const forms = document.getElementById('forms'), one = { lines: true }, ONE = {
+  applied: { has: ['DESK10'] }, refused: { open: true, text: 'DESK20', bad: CODES.DESK20.no }, 'your-codes': { signed: true, mine: true }, 'two-codes': { has: ['DESK10'], swap: 'TEAM15' },
+  'from-a-link': { has: ['TEAM15'], from: 'TEAM15' }, 'below-minimum': { has: ['TEAM15'], few: true }, 'no-connection': { open: true, text: 'DESK10', offline: true } };
+const list = ONE[ui.state] ? [{ ...one, ...ONE[ui.state] }] : [{ cap: '<b>Closed.</b> Only a link, so nobody goes looking for a code' }, { cap: '<b>A code counts.</b> What it takes off, and how to remove it', has: ['DESK10'] }, { cap: '<b>Refused.</b> The reason, and the text stays', open: true, text: 'PAPER20', bad: 'PAPER20 starts at $200.00. Your items come to $146.00, so add $54.00 more.' }];
+forms.classList.toggle('is-one', list.length === 1); const live = list.map((o) => { const d = document.createElement('div'); forms.append(d); return mount(d, o); });
+document.getElementById('try').innerHTML = [['DESK10', 'works'], ['TEAM15', 'works from $120'], ['FREESHIP', 'goes with another'], ['PAPER20', 'needs $200'], ['SCREEN50', 'other product'], ['DESK20', 'ended'], ['HELLO5', 'used'], ['DESK1O', 'typing slip']].map(([c, t]) => `<li><button class="ui-btn ui-btn--sm" type="button" data-c="${c}"><span class="ui-mono">${c}</span><span class="ui-muted">${t}</span></button></li>`).join('');
+document.getElementById('try').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { live[0].type(b.dataset.c); forms.firstElementChild.scrollIntoView({ block: 'nearest' }); } });
+</script>
+</body>
+</html>

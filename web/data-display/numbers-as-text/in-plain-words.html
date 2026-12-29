@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers in plain words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .says { list-style: none; margin: 0; padding: 0; }
+  .says li { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 4px 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .says li:first-child { border-top: 1px solid var(--line); }
+  .says b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .says .d { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .says .x { text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .is-short .x { display: none; } .is-short li { grid-template-columns: minmax(0, 1fr); }
+  .try .big { display: block; min-height: 72px; text-wrap: balance; } .try .ui-field { margin-top: 4px; }
+  .dots { display: flex; gap: 6px; margin: 4px 0 16px; } .dots i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-field); overflow: hidden; } .dots i::before { content: ''; display: block; height: 100%; width: var(--f, 0%); background: var(--text); }
+  @media (max-width: 480px) { .says li { grid-template-columns: minmax(0, 1fr); } .says .x { text-align: left; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="December in words">
+    <div class="head"><h2>December in words</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ex" checked><span>Exact figures</span></label></div>
+    <ul class="says" id="says"></ul>
+  </section>
+  <section class="try" aria-label="Try a share"><h3 class="cap">Try it: a share in words</h3>
+    <p class="big" id="say" style="margin:0"></p><div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="ui-field"><label class="ui-label" for="r">Orders sent back <span id="rv" class="ui-label__hint"></span></label><input class="ui-range" type="range" id="r" min="0" max="100" step="0.5" value="29.5"></div>
+    <h3 class="cap" style="margin-top:28px">Stock in words</h3><p class="big" id="stock" style="font-size:20px;line-height:28px;margin:0;min-height:28px"></p>
+    <div class="ui-field"><label class="ui-label" for="s">Cups left, 310 sold a day <span id="sv" class="ui-label__hint"></span></label><input class="ui-range" type="range" id="s" min="0" max="12000" step="20" value="4400"></div>
+  </section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+// A share as people say it. Ten parts first, halves and thirds by name, and small shares as 1 in so many
+function share(p) {
+  if (p === 0) return ['None', 0]; if (p === 100) return ['All', 10];
+  if (p < 1) return ['Fewer than 1 in 100', p / 10]; if (p > 95) return ['Almost all', p / 10];
+  if (p < 7.5) return ['About 1 in ' + [100, 50, 40, 30, 25, 20, 15].reduce((a, b) => Math.abs(100 / p - b) < Math.abs(100 / p - a) ? b : a), p / 10];
+  if (Math.abs(p - 25) < 2) return ['About a quarter', 2.5]; if (Math.abs(p - 33.3) < 1.7) return ['About a third', 3.33];
+  if (Math.abs(p - 50) < 2) return ['About half', 5]; if (Math.abs(p - 66.7) < 1.7) return ['About two thirds', 6.67]; if (Math.abs(p - 75) < 2) return ['About three quarters', 7.5];
+  const n = Math.max(1, Math.min(9, Math.round(p / 10))); return ['About ' + n + ' in 10', n];
+}
+function lasts(days) {
+  if (!days) return 'Sold out'; if (days < 1) return 'Gone before tonight'; if (days < 1.75) return 'About one day left'; if (days < 6.5) return 'About ' + Math.round(days) + ' days left'; if (days < 10) return 'About a week left';
+  const NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six']; return days < 45 ? 'About ' + NUM[Math.round(days / 7)] + ' weeks left' : 'More than six weeks left';
+}
+const LIST = [['Nearly 3 in 10 online orders are sent back', 'Most often: wrong size', '29.4%'], ['You keep about 41 cents of every dollar sold online', 'After buying, packing and fees', '41.2% margin'], ['About two weeks of cups left', 'At the speed of the last 30 days', '4,400 cups, 14.2 days'], ['About 1 in 50 card payments fails', 'Usually an old card', '1.9%'], ['Someone orders every five minutes', 'Online, day and night', '8,412 in 31 days']];
+$('says').innerHTML = LIST.map(([b, d, x]) => '<li><span><b>' + b + '</b><span class="d">' + d + '</span></span><span class="x">' + x + '</span></li>').join('');
+const drawShare = () => { const p = +$('r').value, [w, n] = share(p); $('say').textContent = (w === 'None' ? 'No orders are' : w === 'All' ? 'All orders are' : w + (/ in \d/.test(w) ? ' orders ' : ' of all orders ') + (/^About 1 in /.test(w) ? 'is' : 'are')).replace('Almost all of all orders', 'Almost all orders') + ' sent back'; $('rv').textContent = p + '%'; $('r').setAttribute('aria-valuetext', p + '%, ' + w); $('dots').innerHTML = Array.from({ length: 10 }, (_, i) => '<i style="--f:' + Math.max(0, Math.min(1, n - i)) * 100 + '%"></i>').join(''); };
+const drawStock = () => { const n = +$('s').value; $('stock').textContent = lasts(n / 310); $('sv').textContent = n.toLocaleString('en-AU'); $('s').setAttribute('aria-valuetext', n + ' cups, ' + lasts(n / 310)); };
+$('r').addEventListener('input', drawShare); $('s').addEventListener('input', drawStock);
+if (ui.state === 'words-only') $('ex').checked = false; if (ui.state === 'very-small') { $('r').value = 0.5; $('s').value = 140; }
+const ex = () => $('says').classList.toggle('is-short', !$('ex').checked); $('ex').addEventListener('change', ex);
+ex(); drawShare(); drawStock();
+</script>
+</body>
+</html>

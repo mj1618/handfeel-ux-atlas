@@ -3,8 +3,8 @@
 
 Get someone through a long form in parts, without losing answers or giving up.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form, delegate a question, ask someone else to answer, collaborative form, assign a question.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: multi-step-forms/save-and-come-back.
+7 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form, delegate a question, ask someone else to answer, collaborative form, assign a question, save and return, save and resume, save and continue later, resume form, return code, save progress, save for later form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the answers are binding, cost money or are hard to take back: **Review and submit step** (`check-then-send`). People see everything once more and fix one answer in place. Put it at the end of any of the others.
 - If people do it once, are unsure, and many questions only apply to some of them: **One question per page** (`one-question-at-a-time`). Nobody sees a question that is not for them, and there is room to say why you ask.
 - If it takes days: papers to find, or whole parts that other people do: **Task list form** (`any-order`). One missing paper does not hold up the rest, and the list says what is left on every return.
+- If people stop halfway: a paper is missing, or they start on a phone and finish at a desk: **Save and come back later** (`save-and-come-back`). A link or a code brings them back on any device, to a page that says what is left. Add it to any of the others.
 - If one person fills it in, but an accountant, partner or colleague knows one or two of the answers: **Delegate a question** (`delegate-a-question`). They answer one question from a link, and the rest of the form goes on. Nobody sees the whole form or copies a number out of an email.
 - If staff fill in the same form many times a day: **Single-column form** (`form-layouts/one-column`). Do not split it. Every step costs a press, and experts want all fields in reach of Tab.
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Review and submit step | Every answer, no fields | The end: only gaps are listed | In its row, 2 presses | A good place to stop | A tick and Send | Label above answer, Change beside it |
 | One question per page | One question | “Question 3 of up to 14” | Your answers, Change: 4 presses | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
 | Accordion form | Open part and all earlier answers | Four titles on one page | Change opens it in place, 3 | Back at the same part | One per part, 4 | Same page, narrower |
+| Save and come back later | What is done and left | “2 of 6 parts done”, minutes left | In the form as before | Made for it, on any device | Two to leave, one to return | Good: one column, one button |
 | Task list form | The whole job as a list | “3 of 8 done”, task states | Open the task again, 3 | Made for it | Two per task: in, back | Same list, state under name |
 | Delegate a question | One part, and who you wait for | “Part 3 of 6”, “1 waiting” | Press its part, 3 to 5 presses | Same part; others answer meanwhile | One per part, 5 or 6 | Part on top, Ask under question |
 
@@ -50,12 +52,17 @@ Each page asks one question, and your answer decides the next one. Best for: Thi
 All steps on one page; a finished one folds to a summary and the next one opens. Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups. Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days. Take checkouts/accordion-checkout when people pay for a basket; this one for every other form, such as a booking, a set-up or an application. In the test: Light and quick. What you did stays in sight as a line or two, so you never wonder what you wrote.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html)
 
-### 5. Task list form (`any-order`)
+### 5. Save and come back later (`save-and-come-back`)
+
+Leave with a link by email or a code, and return on any device to a page of what is left. Best for: Forms of more than ten minutes for people without an account: applications, claims, registrations, quotes. Avoid when: It takes five minutes, or people are signed in. Then save by itself and show the draft at the next visit.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/save-and-come-back.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/save-and-come-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/save-and-come-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/save-and-come-back.html)
+
+### 6. Task list form (`any-order`)
 
 A list of tasks with a status each; do them in any order and come back later. Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants. Avoid when: It can be finished in ten minutes, or the parts depend on each other so much that only one is ever open. In the test: Like a good to-do list: a press in and a press out each time, but what is left and who you wait for is clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/any-order.html)
 
-### 6. Delegate a question (`delegate-a-question`)
+### 7. Delegate a question (`delegate-a-question`)
 
 Ask somebody else for one answer. They reply from a link, and it lands in your form. Best for: Applications, onboarding and questionnaires that one person fills in, where one or two answers sit with an accountant, partner or colleague. Avoid when: One person knows everything, others have to do whole parts or sign, or the answer must be given by the applicant in person. In the test: A relief: the one thing you do not know leaves your desk, and the rest of the form just goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/delegate-a-question.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/delegate-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/delegate-a-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/delegate-a-question.html)
@@ -75,6 +82,7 @@ Ask somebody else for one answer. They reply from a link, and it lands in your f
 - A double press that goes through two steps, or sends the form unread: Next and Send sit in the same place on a phone. Count one press
 - A message that comes or goes when a field is left moves Next away, and the first press is lost
 - Sending a colleague the whole form for one number: it shows them private answers, and two people then edit the same page
+- A return page that opens in the middle of the form without saying what is done and what is left
 
 ## Test results
 
@@ -106,6 +114,6 @@ Goals:
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ui-library/index/types/hiring.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md)
+[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ui-library/index/types/hiring.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=multi-step-forms. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.json

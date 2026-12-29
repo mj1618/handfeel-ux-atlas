@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My feedback, with status and replies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; } .ui-page { gap: 16px; }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 520px; } .two[hidden], .one[hidden], .items[hidden] { display: none; }
+  .items { border-right: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+  .item { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 16px 12px 12px; cursor: pointer; } .item:hover { background: var(--wash-1); } .item[aria-current="true"] { background: var(--wash-accent); } li:first-child .item { border-top-left-radius: var(--r-lg); }
+  .item__t { overflow-wrap: anywhere; } .item.is-new .item__t { font-weight: var(--fw-strong); } .dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; } .is-new .dot { background: var(--accent); } .item__s { grid-column: 2; } .item time { white-space: nowrap; }
+  .one { padding: 20px 24px; display: grid; gap: 20px; align-content: start; min-width: 0; } .one h2, .one p { margin: 0; } .one h2 { font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; } .back { display: none; }
+  .say { display: grid; gap: 4px; } .say p { overflow-wrap: anywhere; } .answer { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); }
+  .path { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; } .path li { color: var(--text-muted); } .path li[aria-current] { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); border: 0; min-height: 0; } .items { border: 0; margin: 0 -16px; } .item { padding-right: 16px; } .one { padding: 0; } .back { display: inline-flex; justify-self: start; margin-left: -8px; } .two.is-open .items, .two:not(.is-open) .one { display: none; } .ui-page.is-deep > :not(.two) { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Books</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Invoices</a><a class="ui-tab" href="#x">Customers</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Books</span></div>
+<main class="ui-page" id="page">
+  <div class="ui-spread"><h1 class="ui-title">My feedback</h1><button class="ui-btn" type="button" id="new">Send feedback</button></div>
+  <div class="ui-tabs" role="tablist" aria-label="Show" id="tabs"><button class="ui-tab" role="tab" data-value="all" aria-controls="two">All <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="open" aria-controls="two">Open <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="done" aria-controls="two">Done <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="no" aria-controls="two">Not now <span class="ui-tab__n"></span></button></div>
+  <div class="two" id="two"><ul class="items" id="items" aria-label="What you sent"></ul><article class="one" id="one"></article></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="chat"></i><h3>You have not sent anything yet</h3><p>What you send with the Feedback button is kept here, with our answer and what we did with it.</p></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  /* newest change first. st: 0 received, 1 planned, 2 being built, 3 done, 9 not now */
+  const FB = [
+    { id: 7, t: 'Remind all late customers at once', at: '24 Dec', sent: '3 November', st: 3, isNew: true, me: 'I would like to send one reminder to every customer who is late, and not open each invoice.', who: 'Malik, product team', on: '24 December', re: 'This is in Harrow Books from today. On Invoices, choose Late, tick the ones you want and press Send reminder.', act: true },
+    { id: 6, t: 'Second currency on an invoice', at: '22 Dec', sent: '12 December', st: 9, isNew: true, me: 'Some of our customers pay in New Zealand dollars. I need both amounts on the invoice.', who: 'Rosa, product team', on: '22 December', re: 'Not in the next six months: bank feeds in a second currency have to come first, and few customers have asked. Until then you can write the second amount in the note under the total. We look at it again in July.' },
+    { id: 5, t: 'Invoice sent twice when the page is slow', at: '21 Dec', sent: '20 December', st: 2, me: 'I pressed Send, the page stayed grey, and the customer got two emails.', who: 'Malik, product team', on: '21 December', re: 'We found the cause and are fixing it. You will get a message when it is done. No customer was charged twice.' },
+    { id: 4, t: 'Sort customers by what they owe', at: '9 Dec', sent: '30 November', st: 1, me: 'The list of customers can only be sorted by name.', who: 'Rosa, product team', on: '9 December', re: 'Planned for the first quarter of 2027. We tell you here if that moves.' },
+    { id: 3, t: 'Show the purchase order number of a customer in the list of invoices, because their accounts team always asks for it', at: '28 Nov', sent: '28 November', st: 0, me: 'Their accounts team always asks for the purchase order number, and I have to open each invoice to find it.' },
+    { id: 2, t: 'The new editor is much faster', at: '14 Nov', sent: '13 November', st: 3, me: 'Adding lines with the keyboard saves me ten minutes a day.', who: 'Malik, product team', on: '14 November', re: 'Thank you, I read this out to the team.' }];
+  const WORD = { 0: 'Received', 1: 'Planned', 2: 'Being built', 3: 'Done', 9: 'Not now' }, CLS = { 0: '', 1: '', 2: 'ui-status--part', 3: 'ui-status--done', 9: 'ui-status--stopped' };
+  const inTab = { all: () => true, open: (f) => f.st < 3, done: (f) => f.st === 3, no: (f) => f.st === 9 };
+  let tab = 'all', now = null;
+  const badge = (f) => `<span class="ui-status ${CLS[f.st]}">${WORD[f.st]}</span>`;
+  function items() { $('items').innerHTML = FB.filter(inTab[tab]).map((f) => `<li><button class="item ${f.isNew ? 'is-new' : ''}" type="button" data-id="${f.id}" aria-current="${now === f}"><span class="dot"></span><span class="item__t">${ui.escape(f.t)}${f.isNew ? '<span class="ui-sr">, new answer</span>' : ''}</span><time class="ui-small ui-muted">${f.at}</time><span class="item__s ui-small">${badge(f)}</span></button></li>`).join(''); document.querySelectorAll('#tabs .ui-tab').forEach((b) => { b.querySelector('.ui-tab__n').textContent = FB.filter(inTab[b.dataset.value]).length; }); }
+  function one() {
+    const f = now; if (!f) { $('one').innerHTML = ''; return; }
+    const path = f.st === 9 ? [0, 9] : [0, 1, 2, 3], when = f.st === 0 ? '<p>Nobody has answered yet. We read everything within a week, and you get an email when something changes.</p>' : '';
+    $('one').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" data-back>${ui.icon('arrow-left')}My feedback</button><h2 id="one-t" tabindex="-1">${ui.escape(f.t)}</h2>
+      <ol class="path ui-small" aria-label="Status">${path.map((p) => `<li ${p === f.st ? 'aria-current="step"' : ''}><span class="ui-status ${p === f.st ? CLS[p] || 'ui-status--part' : p < f.st ? 'ui-status--done' : ''}">${WORD[p]}</span></li>`).join('')}</ol>
+      ${f.re ? `<div class="answer"><p class="ui-small"><b>${f.who}</b> <span class="ui-muted">${f.on}</span></p><p>${f.re}</p>${f.act ? '<div class="ui-row ui-row--wrap" id="act"><button class="ui-btn" type="button" data-yes>This solves it</button><button class="ui-btn ui-btn--ghost" type="button" data-not>Not quite</button></div>' : ''}</div>` : when}
+      ${(f.more || []).map((m) => `<div class="say"><p class="ui-small"><b>You</b> <span class="ui-muted">Today</span></p><p>${ui.escape(m)}</p></div>`).join('')}
+      <div class="say"><p class="ui-small"><b>You</b> <span class="ui-muted">${f.sent}</span></p><p>${ui.escape(f.me)}</p></div>
+      <form class="ui-field" id="re"><label class="ui-label" for="add">${f.re ? 'Write back' : 'Add something'}</label><textarea class="ui-textarea" id="add" style="min-height:72px"></textarea><div style="margin-top:8px"><button class="ui-btn">Send</button></div></form>`;
+  }
+  function open(f, focus) { now = f; if (f) f.isNew = false; items(); one(); $('two').classList.toggle('is-open', !!f && focus); $('page').classList.toggle('is-deep', !!f && focus); if (focus && matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('one-t').focus(); } else if (focus) $('items').querySelector(`[data-id="${f.id}"]`)?.focus(); }
+  $('items').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(FB.find((f) => f.id === +b.dataset.id), true); });
+  $('items').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = [...$('items').querySelectorAll('.item')]; all[all.indexOf(document.activeElement) + d]?.focus(); });
+  $('one').addEventListener('click', (e) => {
+    if (e.target.closest('[data-back]')) { const id = now.id; $('two').classList.remove('is-open'); $('page').classList.remove('is-deep'); $('items').querySelector(`[data-id="${id}"]`)?.focus(); }
+    if (e.target.closest('[data-yes]')) { now.act = false; $('act').innerHTML = `<span class="ui-small" tabindex="-1">${ui.icon('check', 'sm')} You said this solves it</span>`; $('act').firstChild.focus(); ui.say('Thank you'); }
+    if (e.target.closest('[data-not]')) { $('add').focus(); $('re').querySelector('label').textContent = 'What is still missing?'; }
+  });
+  $('one').addEventListener('submit', (e) => { e.preventDefault(); const t = $('add').value.trim(); if (!t) { $('add').focus(); return; } (now.more ||= []).unshift(t); if (now.st === 3 && now.act) { now.st = 0; now.act = false; now.re = ''; ui.toast('Sent. We opened it again'); } else ui.toast('Sent. The answer comes here and by email'); items(); one(); $('one-t').focus({ preventScroll: true }); });
+  document.addEventListener('ui:change', (e) => { if (!e.target.closest('#tabs')) return; tab = e.detail.value; const first = FB.filter(inTab[tab]); if (!first.includes(now)) now = matchMedia('(max-width: 860px)').matches ? null : first[0]; items(); one(); });
+  $('new').addEventListener('click', () => ui.toast('Opens the feedback form')); document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+  const s = ui.state;
+  if (s === 'empty') { $('two').remove(); $('tabs').remove(); $('none').hidden = false; }
+  else if (s === 'not-now') open(FB[1], true); else if (s === 'no-answer-yet') open(FB[4], true); else { const wide = matchMedia('(min-width: 861px)').matches; if (wide) open(FB[0]); else items(); }
+  document.activeElement?.blur();
+</script>
+</body>
+</html>

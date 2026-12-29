@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing details form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+.ui-page { max-width: 1104px; margin-inline: auto; width: 100%; gap: var(--sp-6); padding-bottom: 0; min-height: calc(100dvh - 56px); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; padding-bottom: 40px; }
+.form { display: grid; gap: 32px; max-width: 560px; } .form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; } .form legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 16px; }
+.found { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .found > .ui-icon, .found > .ui-spinner { flex: none; margin-top: 2px; } .found.good > .ui-icon { color: var(--good); } .found.warn > .ui-icon { color: var(--warn); } .found b { color: var(--text); font-weight: var(--fw-medium); } .found .ui-btn { margin-top: 6px; }
+.found:empty { display: none; }
+.mails { display: grid; gap: 8px; } .mails > div { display: flex; gap: 4px; } .mails .ui-input { flex: 1; min-width: 0; }
+.next { position: sticky; top: 24px; display: grid; gap: 12px; } .next > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .next > p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.paper { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 24px; display: grid; gap: 20px; background: var(--surface); overflow-wrap: anywhere; }
+.paper header { display: flex; justify-content: space-between; gap: 16px; } .paper h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .paper .who { text-align: right; } .paper small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); display: block; }
+.paper .to { display: grid; gap: 2px; } .paper .to b { font-weight: var(--fw-strong); } .paper .new { color: var(--accent); } .paper .none { color: var(--text-muted); }
+.paper dl.meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; } .paper dl.meta dt { color: var(--text-muted); } .paper .line { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; } .paper .ui-totals { justify-self: stretch; }
+.bar { position: sticky; bottom: 0; margin: auto calc(-1 * var(--sp-8)) 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar .ui-savebar { position: static; border: 0; padding: 10px var(--sp-8); }
+.see { display: none; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .next { position: static; border-top: 1px solid var(--line-press); padding-top: 24px; scroll-margin-top: 0; } .bar { margin-inline: calc(-1 * var(--sp-4)); } .bar .ui-savebar { padding-inline: var(--sp-4); } .see { display: inline-flex; justify-self: start; } .form { max-width: none; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .paper { padding: 16px; } .bar .ui-savebar { flex-wrap: wrap; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></header>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing">Billing</a></li><li aria-current="page">Billing details</li></ol></nav><div class="ui-pagehead__title"><h1>Billing details</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only the billing owners can change this. Ask Imogen Kaur or Malik Osei.</p></div></div>
+  <button class="ui-btn ui-btn--sm see" id="see" type="button"><i data-ui-icon="receipt sm"></i>See the next invoice</button>
+  <div class="split">
+    <form class="form" id="form" novalidate>
+      <fieldset id="made"><legend>Made out to</legend>
+        <div class="ui-field"><label class="ui-label" for="country">Country</label><span class="ui-select"><select id="country" autocomplete="country-name"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="company">Company or person</label><input class="ui-input" id="company" autocomplete="organization" aria-describedby="company-e"><p class="ui-error" id="company-e" hidden><i data-ui-icon="alert sm"></i><span>Enter who pays: a company or a person</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="tax"><span id="tax-l"></span> <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="tax" autocomplete="off" aria-describedby="tax-h tax-e found"><p class="ui-help" id="tax-h"></p><p class="ui-error" id="tax-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="found" id="found" role="status"></div></div>
+        <div class="ui-field"><label class="ui-label" for="street">Street address</label><input class="ui-input" id="street" autocomplete="street-address"></div>
+        <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="city" id="city-l"></label><input class="ui-input" id="city" autocomplete="address-level2"></div><div class="ui-field is-half is-keep" id="state-f"><label class="ui-label" for="state">State</label><input class="ui-input" id="state" autocomplete="address-level1"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="post" id="post-l"></label><input class="ui-input" id="post" autocomplete="postal-code"></div></div>
+        <label class="ui-choice" id="fix-f" hidden><input class="ui-check" type="checkbox" id="fix"><span class="ui-choice__text"><span>Also correct the last invoice</span><span class="ui-small ui-muted">INV-1187 of 9 December is replaced by one with these details. Older ones stay as they were sent.</span></span></label>
+      </fieldset>
+      <fieldset id="sent"><legend>Sent to</legend>
+        <div class="ui-field" role="group" aria-labelledby="mail-l"><span class="ui-label" id="mail-l">Email</span><div class="mails" id="mails"></div><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help">The PDF comes on the day it is paid. They need no account.</p></div>
+        <button class="ui-btn ui-btn--sm" type="button" id="more" style="justify-self:start"><i data-ui-icon="plus sm"></i>Add another email</button>
+        <div class="ui-field"><label class="ui-label" for="po">Purchase order number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="po" autocomplete="off" aria-describedby="po-h"><p class="ui-help" id="po-h">Printed on every invoice until you change it.</p></div>
+      </fieldset>
+    </form>
+    <section class="next" id="next" aria-labelledby="next-t" tabindex="-1"><h2 id="next-t">Your next invoice</h2><p>This is how it will look on 9 January.</p><article class="paper" id="paper"></article></section>
+  </div>
+  <div class="bar" id="bar" hidden><div class="ui-savebar"><p id="bar-t">You have changes that are not saved</p><button class="ui-btn" id="drop" type="button">Discard</button><button class="ui-btn ui-btn--primary" id="save" form="form">Save details</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, digits = (s) => s.replace(/\D/g, '');
+/* The tax number and the tax itself follow the country. Only some countries have a register that can be asked. */
+const LAND = {
+  Australia: { tax: 'ABN', help: '11 digits. We look it up in the business register.', len: 11, put: (d) => d.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), city: 'Suburb', state: true, post: 'Postcode', ask: true, gst: true },
+  Germany: { tax: 'VAT number', help: 'DE and 9 digits. We look it up in the EU register.', len: 9, put: (d) => `DE${d}`, city: 'City', post: 'Postcode', ask: true },
+  'New Zealand': { tax: 'GST number', help: '9 digits.', len: 9, put: (d) => d.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1-$2-$3'), city: 'City', post: 'Postcode' },
+  'United Kingdom': { tax: 'VAT number', help: 'GB and 9 digits. We look it up in the VAT register.', len: 9, put: (d) => `GB${d}`, city: 'Town or city', post: 'Postcode', ask: true },
+  'United States': { tax: 'EIN', help: '9 digits.', len: 9, put: (d) => d.replace(/^(\d{2})(\d{7})$/, '$1-$2'), city: 'City', state: true, post: 'ZIP code' },
+};
+const REG = { 45600123987: 'Harrow and Finch Pty Ltd' };
+const FULL = { country: 'Australia', company: 'Harrow and Finch Pty Ltd', tax: '45 600 123 987', street: '14 Harrow Street', city: 'Fitzroy', state: 'VIC', post: '3065', mails: ['accounts@harrowfinch.example'], po: '' };
+const F = ['country', 'company', 'tax', 'street', 'city', 'state', 'post', 'po'], MADE = F.slice(0, 7);
+let saved, mails, check, asked = 0, first;
+$('country').innerHTML = Object.keys(LAND).map((c) => `<option>${c}</option>`).join('');
+const now = () => ({ ...Object.fromEntries(F.map((k) => [k, $(k).value.trim()])), mails: mails.map((m) => m.trim()).filter(Boolean) });
+const same = (a, b) => F.every((k) => a[k] === b[k]) && a.mails.join() === b.mails.join();
+const plain = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\b(pty|ltd|limited|gmbh|inc)\b|[^a-z0-9]/g, '');
+
+function start() {
+  const st = ui.state; first = st === 'first-time'; saved = { ...FULL, mails: [...FULL.mails] };
+  if (first) saved = { country: 'Australia', company: '', tax: '', street: '', city: '', state: '', post: '', mails: ['imogen@harrowfinch.example'], po: '' };
+  if (st === 'abroad') saved = { country: 'New Zealand', company: 'Harrow and Finch NZ Limited', tax: '123-456-789', street: '8 Vogel Lane', city: 'Wellington', state: '', post: '6011', mails: ['accounts@harrowfinch.example', 'office@pohutukawa-bookkeeping.example'], po: 'PO-2207' };
+  put(saved); if (st === 'name-differs') $('company').value = 'Finch Studio'; if (st === 'not-found') $('tax').value = '45 600 123 978';
+  const no = st === 'no-permission'; $('locked').hidden = !no; $('made').disabled = $('sent').disabled = no; $('more').hidden = no;
+  $('lead').textContent = first ? 'Your first invoice comes on 9 January. Fill this in before then and it is right from the start.' : 'Who your invoices are made out to, and who gets them.';
+  fresh(); look(true); 
+}
+function put(v) { F.forEach((k) => { $(k).value = v[k]; }); mails = v.mails.length ? [...v.mails] : ['']; $('fix').checked = false; ['company', 'tax', 'mail'].forEach((k) => err(k)); land(); drawMails(); }
+function land() { const c = LAND[$('country').value]; $('tax-l').textContent = c.tax; $('tax-h').textContent = c.help; $('city-l').textContent = c.city; $('post-l').textContent = c.post; $('state-f').hidden = !c.state; }
+function drawMails() { $('mails').innerHTML = mails.map((m, i) => `<div><input class="ui-input" type="email" data-mail="${i}" value="${esc(m)}" aria-label="Email ${i + 1}" aria-describedby="mail-e" autocomplete="${i ? 'off' : 'email'}">${mails.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-off="${i}" aria-label="Remove email ${i + 1}"><i data-ui-icon="x"></i></button>` : ''}</div>`).join(''); }
+function err(k, t) { const p = $(`${k}-e`); p.hidden = !t; if (t && k !== 'company') p.querySelector('span').textContent = t; const f = k === 'mail' ? null : $(k); if (f) t ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); else document.querySelectorAll('[data-mail]').forEach((m) => m.removeAttribute('aria-invalid')); }
+/* The number is asked for once it is complete, or when the field is left. */
+function look(quick) {
+  const c = LAND[$('country').value], raw = $('tax').value.trim(), d = digits(raw), n = ++asked; err('tax');
+  if (!raw) { check = null; return tell(''); }
+  if (d.length !== c.len) { check = null; tell(''); return quick ? undefined : err('tax', d.length < c.len ? `${c.tax === 'EIN' ? 'An' : c.tax === 'ABN' ? 'An' : 'A'} ${c.tax} has ${c.len} digits, this has ${d.length}` : `That is ${d.length - c.len} too many: ${c.len} digits`); }
+  if ($('tax').value !== c.put(d)) ui.write ? ui.write($('tax'), c.put(d)) : ($('tax').value = c.put(d));
+  if (!c.ask) { check = 'form'; return tell('', 'info', `The number has the right form. There is no register we can ask in ${$('country').value === 'United States' ? 'the United States' : $('country').value}.`); }
+  const answer = () => { if (n !== asked) return; const name = c.gst ? REG[d] : $('company').value.trim();
+    if (!name) { check = 'none'; return tell('warn', 'alert', `The register does not know this number. Compare it with your ${c.gst ? 'registration' : 'VAT certificate'}. You can save it: we print it, and look again tomorrow.`); }
+    check = name; names(); };
+  if (quick) answer(); else { tell('', '', '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>Looking it up</span>', true); setTimeout(answer, 700); }
+}
+function names() { if (!check || check === 'none' || check === 'form') return; const c = LAND[$('country').value], typed = $('company').value.trim();
+  if (typed && plain(typed) !== plain(check)) tell('warn', 'alert', `This number belongs to <b>${esc(check)}</b>. The tax office may refuse an invoice with another name.<br><button class="ui-btn ui-btn--sm" type="button" id="use">Use that name</button>`);
+  else tell('good', 'check-circle', c.gst ? `<b>${esc(check)}</b>, active and registered for GST` : 'In the register, active'); }
+function tell(kind, icon, html, raw) { const h = !icon && !raw ? '' : raw ? html : `${ui.icon(icon, 'sm')}<span>${html}</span>`; $('found').className = `found ${kind}`; if ($('found').innerHTML !== h) $('found').innerHTML = h; }
+function fresh() {
+  const v = now(), c = LAND[v.country], ch = (k) => (v[k] !== saved[k] ? ' class="new"' : ''), dirty = !same(v, saved), made = MADE.some((k) => v[k] !== saved[k]);
+  $('bar').hidden = !dirty; $('fix-f').hidden = first || !made; $('bar-t').textContent = made && !first ? 'Counts from the invoice of 9 January' : 'You have changes that are not saved';
+  const place = [[v.city, 'city'], [c.state ? v.state : '', 'state'], [v.post, 'post']].filter(([x]) => x).map(([x, k]) => `<span${ch(k)}>${esc(x)}</span>`).join(' ');
+  $('paper').innerHTML = `<header><div><h3>${c.gst ? 'Tax invoice' : 'Invoice'}</h3><small>9 January 2027</small></div><div class="who">Worklist<small>12 Quay Lane, Hobart</small></div></header>
+  <div class="to"><small>Made out to</small><b${ch('company')}>${v.company ? esc(v.company) : '<span class="none">Company or person</span>'}</b>${v.tax ? `<span${ch('tax')}>${c.tax} ${esc(v.tax)}</span>` : ''}${v.street ? `<span${ch('street')}>${esc(v.street)}</span>` : '<span class="none">Address</span>'}${place ? `<span>${place}</span>` : ''}${v.country !== 'Australia' ? `<span${ch('country')}>${v.country}</span>` : ''}</div>
+  ${v.po ? `<dl class="meta"><dt>Purchase order</dt><dd${ch('po')}>${esc(v.po)}</dd></dl>` : ''}
+  <div class="line"><span>Pro, 12 members<small>9 January to 8 February</small></span><span class="ui-num">$43.64</span></div>
+  <dl class="ui-totals"><dt>${c.gst ? 'GST 10%' : 'GST'}</dt><dd>${c.gst ? '4.36' : '0.00'}</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${c.gst ? '48.00' : '43.64'}</dd></div></dl>
+  ${c.gst ? '' : '<small>No Australian GST: the service is used outside Australia.</small>'}<small>Sent to ${v.mails.length ? v.mails.map((m) => `<span${saved.mails.includes(m) ? '' : ' class="new"'}>${esc(m)}</span>`).join(', ') : 'nobody yet'}</small>`;
+}
+$('form').addEventListener('input', (e) => {
+  const t = e.target; if (t.dataset.mail) { mails[+t.dataset.mail] = t.value; err('mail'); }
+  if (t.id === 'company') { err('company'); names(); }
+  if (t.id === 'tax') { err('tax'); asked++; check = null; tell(''); if (digits(t.value).length === LAND[$('country').value].len && !e.inputType?.startsWith('history') && !e.inputType?.startsWith('delete')) look(); }
+  fresh();
+});
+$('country').addEventListener('change', () => { const was = $('tax').value; land(); if (was) { $('tax').value = ''; ui.say?.('The tax number was emptied, because each country has its own'); } look(true); fresh(); });
+$('tax').addEventListener('change', () => { if (!check) look(); fresh(); });
+$('found').addEventListener('click', (e) => { if (!e.target.closest('#use')) return; ui.write($('company'), check); names(); fresh(); $('company').focus(); });
+$('mails').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; mails.splice(+b.dataset.off, 1); err('mail'); drawMails(); fresh(); document.querySelector('[data-mail]').focus(); });
+const okMail = (m) => /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m);
+const badMail = () => { const i = mails.findIndex((m, n) => (m.trim() ? !okMail(m.trim()) : n === 0 && !mails.some((x) => x.trim()))); if (i < 0) return -1; err('mail', mails[i].trim() ? `${mails[i].trim()} is not complete. It should look like name@company.example` : 'Enter where the invoices go'); document.querySelector(`[data-mail="${i}"]`).setAttribute('aria-invalid', 'true'); return i; };
+$('mails').addEventListener('change', (e) => { if (e.target.value.trim()) badMail(); });
+$('more').onclick = () => { mails.push(''); drawMails(); [...document.querySelectorAll('[data-mail]')].at(-1).focus(); };
+$('drop').onclick = () => { put(saved); look(true); fresh(); $('country').focus({ preventScroll: true }); };
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = now(), c = LAND[v.country]; let to = null;
+  if (badMail() >= 0) to = document.querySelector('[data-mail][aria-invalid]');
+  if (v.tax && digits(v.tax).length !== c.len) { look(); to = $('tax'); }
+  if (!v.company) { err('company', 1); to = $('company'); }
+  if (to) { to.scrollIntoView({ block: 'center' }); return to.focus({ preventScroll: true }); }
+  const was = saved, fix = $('fix').checked && !$('fix-f').hidden; saved = v; mails = [...v.mails]; first = false; $('fix').checked = false; drawMails(); fresh(); $('next').focus({ preventScroll: true });
+  ui.toast(fix ? 'Saved. A corrected INV-1187 is on its way to you.' : 'Saved. It counts from the invoice of 9 January.', fix ? {} : { action: 'Undo', onAction() { saved = was; put(was); look(true); fresh(); } });
+});
+$('see').onclick = () => { $('next').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('next').focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast(`This opens ${a.textContent.toLowerCase()}`, { kind: 'info' }); } });
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

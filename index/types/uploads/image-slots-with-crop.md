@@ -3,7 +3,7 @@
 
 Named places show which photos you need; crop, swap or replace each in place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape.

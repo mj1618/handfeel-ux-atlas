@@ -86,6 +86,7 @@ The row takes the full width. The arrows are 48 px wide at both edges, under the
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
 - [Title as view switcher](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md) in Page headers: Press the title to change the view, press the month to change the period.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
 ## Tested by agents, not by people
 

@@ -72,3 +72,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Line divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/line-divider.md): A thin line between two groups, across or upright.
 - [Heading and space, no card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.

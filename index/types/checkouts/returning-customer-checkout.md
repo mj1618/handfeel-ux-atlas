@@ -88,6 +88,7 @@ Fits one screen without scrolling, Pay included. Change stands beside the name o
 - [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
 
 ## Tested by agents, not by people

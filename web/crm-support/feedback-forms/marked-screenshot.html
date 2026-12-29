@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback with a marked screenshot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface-2); }
+  .edit { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; } .edit[hidden] { display: none; }
+  .left { padding: 20px 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .tools .ui-small { margin-left: auto; }
+  .shot { position: relative; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; }
+  .pic { pointer-events: none; user-select: none; padding: 20px 24px 28px; display: grid; gap: 18px; }
+  .pic h2 { margin: 0; font-size: var(--fs-20); } .pic__bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; } .pic__who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pic__who > div { min-width: 0; } .pic__who b, .pic__who small { display: block; } .pic [data-part] { width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+  .pic small { color: var(--text-muted); font-size: var(--fs-13); } .pic__fake { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 6px 12px; font-weight: var(--fw-medium); }
+  .pic table { width: 100%; border-collapse: collapse; } .pic th { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); text-align: left; } .pic td, .pic th { padding: 9px 4px; border-bottom: 1px solid var(--line); } .pic .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pic__sum { justify-self: end; width: min(260px, 100%) !important; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-variant-numeric: tabular-nums; } .pic__sum > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; width: 100% !important; }
+  .over { position: absolute; inset: 0; cursor: crosshair; touch-action: pan-y; }
+  .mark { position: absolute; box-sizing: border-box; border-radius: 4px; pointer-events: none; } .mark--show { border: 3px solid var(--bad); } .mark--hide { background: var(--strong); } .mark--ghost { border: 2px dashed var(--accent); }
+  .mark b { position: absolute; left: -3px; top: -3px; translate: -100% 0; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px 0 0 4px; background: var(--bad); color: var(--surface); font-size: var(--fs-12); } .mark.is-in b { translate: 0 0; border-radius: 4px 0 4px 0; }
+  .side { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 18px; align-content: start; min-width: 0; } .side__head { display: flex; align-items: center; } .side__head h1 { flex: 1; margin: 0; font-size: var(--fs-16); } .side p { margin: 0; }
+  .marks { list-style: none; margin: 0; padding: 0; } .marks li { display: flex; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid var(--line); } .marks li > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .marks b { font-variant-numeric: tabular-nums; }
+  fieldset { border: 0; margin: 0; padding: 0; } .start { padding: 24px; display: grid; gap: 16px; max-width: 560px; } .start[hidden] { display: none; } .start h1, .start p { margin: 0; }
+  @media (max-width: 860px) { .edit { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); } .left { padding: 12px 16px 16px; } .side__head { display: none; } .tools .ui-small { margin: 0; width: 100%; } .pic { padding: 16px; } .send .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<div class="edit" id="edit">
+  <section class="left" aria-label="Picture of the page">
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Tool" id="tool"><button type="button" aria-pressed="true" data-value="show">Highlight</button><button type="button" aria-pressed="false" data-value="hide">Cover</button></span><button class="ui-btn ui-btn--ghost" type="button" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button><span class="ui-small ui-muted" id="tip"></span></div>
+    <div class="shot" id="shot"><div class="pic" id="pic" aria-hidden="true">
+      <div class="pic__bar"><h2 data-part="Invoice number">Invoice INV-2044</h2><span class="pic__fake" data-part="Send button">Send invoice</span></div>
+      <div class="pic__who"><div><small>Customer</small><b data-part="Customer name" data-private="who">Northcote Health Centre</b><small data-part="Customer email" data-private="who">accounts@northcote.example</small></div><div><small>Due</small><b data-part="Due date">20 January 2027</b></div></div>
+      <table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead><tbody><tr data-part="First line"><td>Reception desk, oak</td><td class="n">1</td><td class="n">$4,200.00</td></tr><tr data-part="Second line"><td>Waiting room chairs</td><td class="n">12</td><td class="n">$3,480.00</td></tr><tr data-part="Third line"><td>Delivery and fitting</td><td class="n">1</td><td class="n">$650.00</td></tr></tbody></table>
+      <div class="pic__sum" data-part="All totals"><div data-part="Subtotal" data-private="sum"><span>Subtotal</span><span>$8,330.00</span></div><div data-part="Tax" data-private="sum"><span>GST 10%</span><span>$0.00</span></div><div data-part="Total" data-private="sum"><b>Total</b><b>$8,330.00</b></div></div>
+    </div><div id="marks-on" aria-hidden="true"></div><div class="over" id="over" aria-hidden="true"></div></div>
+  </section>
+  <form class="side" id="form" novalidate>
+    <div class="side__head"><h1>Show us what is wrong</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-field"><label class="ui-label" for="words">What is wrong here?</label><textarea class="ui-textarea" id="words" maxlength="1000" aria-describedby="words-e"></textarea><p class="ui-error" id="words-e" hidden><i data-ui-icon="alert sm"></i><span>Highlight something or write a few words</span></p></div>
+    <div><p class="ui-label" id="ml">Marked in the picture</p><ul class="marks" id="list" aria-labelledby="ml"></ul>
+      <div class="ui-field" style="margin-top:12px"><label class="ui-label" for="part">Mark a part by name</label><span class="ui-select"><select id="part"></select></span></div></div>
+    <fieldset class="ui-choices"><legend>Covered for you</legend><label class="ui-choice"><input class="ui-check" type="checkbox" data-cover="who" checked><span>Names and emails of customers</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-cover="sum"><span>Totals</span></label></fieldset>
+    <p class="ui-small ui-muted">We get the picture as you see it here, with nothing behind the covers. We reply to imogen@pellrowe.example by Wednesday 30 December.</p>
+    <div class="ui-row send"><button class="ui-btn ui-btn--primary" id="send">Send with picture</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div>
+  </form>
+</div>
+<div class="start" id="start" hidden><h1 class="ui-title" id="start-t" tabindex="-1">Invoice INV-2044</h1><p id="start-p"></p><div><button class="ui-btn" type="button" id="open"><i data-ui-icon="chat"></i>Show us what is wrong</button></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s), pic = $('pic'), over = $('over');
+  const PARTS = [...pic.querySelectorAll('[data-part]')], byName = (n) => PARTS.find((p) => p.dataset.part === n);
+  let tool = 'show', marks = [], past = [], draft = null, hint = null;
+  const size = () => over.getBoundingClientRect();
+  /* a mark on a part follows that part; a drawn one is kept as shares of the picture */
+  const boxOf = (m) => { const s = size(); if (m.part) { const r = byName(m.part).getBoundingClientRect(), g = 4; return { x: r.left - s.left - g, y: r.top - s.top - g, w: r.width + 2 * g, h: r.height + 2 * g }; } return { x: m.x * s.width, y: m.y * s.height, w: m.w * s.width, h: m.h * s.height }; };
+  const all = () => [...PARTS.filter((p) => document.querySelector(`[data-cover="${p.dataset.private}"]`)?.checked).map((p) => ({ kind: 'hide', part: p.dataset.part, auto: true })), ...marks];
+  function paint() {
+    let n = 0; const one = (m, cls) => { const b = boxOf(m); return `<div class="mark mark--${cls} ${b.x < 26 ? 'is-in' : ''}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${cls === 'show' ? `<b>${++n}</b>` : ''}</div>`; };
+    $('marks-on').innerHTML = [...all().filter((m) => m.kind === 'show'), ...all().filter((m) => m.kind === 'hide')].map((m) => one(m, m.kind)).join('') + (hint ? one(hint, 'ghost') : '') + (draft ? one(draft, 'ghost') : '');
+  }
+  function list() {
+    let n = 0; $('list').innerHTML = marks.map((m, i) => { const t = m.part || 'An area you drew'; return `<li><span>${m.kind === 'show' ? `<b>${++n}</b> ` : 'Covered: '}${t}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-off="${i}" aria-label="Remove ${t}">Remove</button></li>`; }).join('') || '<li class="ui-muted"><span>Nothing yet</span></li>';
+    $('undo').disabled = !past.length; paint();
+  }
+  const words = () => { const touch = matchMedia('(pointer: coarse), (max-width: 860px)').matches; $('tip').textContent = tool === 'show' ? (touch ? 'Tap the part that is wrong' : 'Press the part that is wrong, or drag a box') : (touch ? 'Tap what we should not see' : 'Press or drag over what we should not see'); $('part').innerHTML = `<option value="">Choose a part to ${tool === 'show' ? 'highlight' : 'cover'}</option>` + PARTS.map((p) => `<option>${p.dataset.part}</option>`).join(''); };
+  const keep = () => { past.push(JSON.stringify(marks)); };
+  function toggle(name) { keep(); const at = marks.findIndex((m) => m.part === name && m.kind === tool); if (at >= 0) marks.splice(at, 1); else { marks = marks.filter((m) => m.part !== name); marks.push({ kind: tool, part: name }); } $('words-e').hidden = true; list(); ui.say(at >= 0 ? `${name}: mark removed` : `${name}: ${tool === 'show' ? 'highlighted' : 'covered'}`); }
+  function partAt(x, y) { return PARTS.map((p) => [p, p.getBoundingClientRect()]).filter(([, r]) => x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6).sort((a, b) => a[1].width * a[1].height - b[1].width * b[1].height)[0]?.[0].dataset.part; }
+  let from = null;
+  over.addEventListener('pointerdown', (e) => { if (e.button) return; from = { x: e.clientX, y: e.clientY }; if (e.pointerType !== 'touch') over.setPointerCapture(e.pointerId); });
+  over.addEventListener('pointermove', (e) => {
+    const s = size(), cx = Math.min(Math.max(e.clientX, s.left), s.right), cy = Math.min(Math.max(e.clientY, s.top), s.bottom);
+    if (from && e.pointerType !== 'touch' && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) { hint = null; draft = { x: (Math.min(cx, from.x) - s.left) / s.width, y: (Math.min(cy, from.y) - s.top) / s.height, w: Math.abs(cx - from.x) / s.width, h: Math.abs(cy - from.y) / s.height }; paint(); }
+    else if (!from && e.pointerType === 'mouse') { const p = partAt(e.clientX, e.clientY); if (p !== hint?.part) { hint = p ? { part: p } : null; paint(); } }
+  });
+  over.addEventListener('pointerup', (e) => { if (!from) return; from = null; hint = null; if (draft) { keep(); marks.push({ kind: tool, ...draft }); draft = null; $('words-e').hidden = true; list(); return; } const p = partAt(e.clientX, e.clientY); if (p) toggle(p); });
+  over.addEventListener('pointercancel', () => { from = draft = null; paint(); }); over.addEventListener('pointerleave', () => { hint = null; if (!from) paint(); });
+  $('tool').addEventListener('ui:change', (e) => { tool = e.detail.value; words(); });
+  $('part').addEventListener('change', () => { if ($('part').value) toggle($('part').value); $('part').value = ''; });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; keep(); marks.splice(+b.dataset.off, 1); list(); ($('list').querySelector('button') || $('part')).focus(); });
+  const undo = () => { if (!past.length) return; marks = JSON.parse(past.pop()); list(); };
+  $('undo').addEventListener('click', undo);
+  document.addEventListener('keydown', (e) => { if ($('edit').hidden) return; if (ui.isKey(e, 'mod+z') && !e.target.closest('textarea')) { e.preventDefault(); undo(); } if (e.key === 'Escape' && draft) { from = draft = null; paint(); } });
+  document.querySelectorAll('[data-cover]').forEach((c) => c.addEventListener('change', paint));
+  $('words').addEventListener('input', () => { $('words-e').hidden = true; });
+  function leave(sent) { $('edit').hidden = true; $('start').hidden = false; $('start-t').textContent = sent ? 'Thank you, we have your picture' : 'Invoice INV-2044'; $('start-p').textContent = sent ? 'Number FB-2094. A person looks at it and replies to imogen@pellrowe.example by Wednesday 30 December.' : 'Something not right on this page? Press the button and we take a picture you can mark.'; $('open').lastChild.textContent = sent ? 'Show us something else' : 'Show us what is wrong'; if (sent) { marks = []; past = []; $('words').value = ''; } }
+  $('open').addEventListener('click', () => { $('edit').hidden = false; $('start').hidden = true; list(); $('words').focus({ preventScroll: true }); });
+  ['shut', 'cancel'].forEach((b) => $(b).addEventListener('click', () => { leave(false); $('open').focus(); }));
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (!$('words').value.trim() && !marks.some((m) => m.kind === 'show')) { $('words-e').hidden = false; $('words').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); leave(true); ui.settle($('start')); $('start-t').focus(); }, 600); });
+  new ResizeObserver(paint).observe($('shot')); matchMedia('(max-width: 860px)').addEventListener('change', words);
+  const s = ui.state; words();
+  if (s === 'default' || s === 'covering') { marks = [{ kind: 'show', part: 'Tax' }]; $('words').value = 'The tax is zero on this invoice, but the customer is not exempt.'; }
+  if (s === 'covering') { marks.push({ kind: 'hide', part: 'Second line' }, { kind: 'hide', part: 'Due date' }); tool = 'hide'; document.querySelectorAll('#tool button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'hide')); words(); }
+  list(); if (s === 'closed') leave(false); if (s === 'sent') leave(true);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Labels under a question, one line each. Click a line to select it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to seven options with labels that need no explaining
@@ -94,7 +94,7 @@ The same list in one column. Rows grow from 34 to 44 px and marks from 16 to 20 
 - [Checkbox group with None of these](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/none-of-these.md) in Checkboxes and switches: A separate last box says no to all of them, and unticks the rest.
 - Alternative to [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
 - Alternative to [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
-- Alternative to [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md) in Ratings and reviews: Five stars in a row. Press one to give your score, press another to change it.
+- Alternative to [Yes or no question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
 
 ## Tested by agents, not by people
 

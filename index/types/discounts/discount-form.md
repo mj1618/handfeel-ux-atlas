@@ -96,9 +96,9 @@ One column, the summary after the form. A bar at the bottom always shows the off
 - [Discount check on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
 - Alternative to [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
 - Alternative to [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md): All promotions as bars on a time line; days where two add up are marked.
-- Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/program-setup.md) in Loyalty points and referrals: Set points and rewards; beside them, what last month's orders would have cost you.
 
 ## Tested by agents, not by people
 

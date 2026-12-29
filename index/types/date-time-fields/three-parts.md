@@ -3,7 +3,7 @@
 
 Three small boxes for day, month and year, with no calendar.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates of birth, issue and expiry dates, anything read off a document.
@@ -84,6 +84,7 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 - [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
 ## Tested by agents, not by people
 

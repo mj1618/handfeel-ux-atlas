@@ -90,8 +90,8 @@ Each line is a small block, with the names "Code or name" and "Qty" inside the e
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- Alternative to [Quantity discount](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.
 - Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
-- Alternative to [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md) in Storefront: finding and buying: Paste a list in your own words. Each line becomes a product; correct what is wrong.
 
 ## Tested by agents, not by people
 

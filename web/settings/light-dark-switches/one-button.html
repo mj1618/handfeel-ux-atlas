@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark mode button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<script>
+  /* Before the first paint: which two looks there are, and which one this page opens in. */
+  const opened = hf.theme, openedDark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  const LOOKS = { light: openedDark ? 'plain' : opened, dark: openedDark ? opened : 'plain-dark' };
+  let byUs = false; const setLook = (look) => { byUs = true; hf.setTheme(LOOKS[look]); byUs = false; };
+  const lookNow = () => getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light';
+  if (/[?&]state=dark/.test(location.search)) setLook('dark');
+</script>
+<style>
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1000px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+  .win { border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 2px); background: var(--surface); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+  .bar b { margin-right: 20px; font-weight: var(--fw-strong); } .bar .link { padding: 6px 10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; font-weight: var(--fw-medium); } .bar .link:hover { background: var(--wash-1); color: var(--text); } .bar .link[aria-current] { color: var(--text); } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .inside { padding: 20px 24px 8px; } .inside h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .inv { display: grid; grid-template-columns: minmax(0, 1fr) 96px 112px; gap: 4px 16px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .inv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .inv > .ui-num { text-align: right; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .bar { padding: 8px 12px 8px 16px; } .bar .link { display: none; } .inside { padding: 16px 16px 4px; } .inv { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; } }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .form { display: grid; gap: 14px; justify-items: center; align-content: center; min-height: 132px; padding: 20px 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); text-align: center; }
+  .form p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .big { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; } .big .ui-icon { width: 26px; height: 26px; }
+  .is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sun-moon { position: relative; width: 72px; height: 38px; padding: 0; border: 1px solid var(--line-field); border-radius: 19px; background: var(--surface-2); cursor: pointer; color: var(--text-muted); } .sun-moon .ui-icon { position: absolute; top: 9px; width: 18px; height: 18px; z-index: 1; } .sun-moon .ui-icon:nth-child(1) { left: 9px; } .sun-moon .ui-icon:nth-child(2) { right: 9px; }
+  .sun-moon::before { content: ''; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-press); transition: transform var(--dur-2) var(--ease-out); } .sun-moon[aria-checked="true"]::before { transform: translateX(34px); } .sun-moon[aria-checked="false"] .ui-icon:nth-child(1), .sun-moon[aria-checked="true"] .ui-icon:nth-child(2) { color: var(--text); } .sun-moon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .loads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .load h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); margin-bottom: 8px; } .screen { height: 150px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 12px; align-content: start; } .screen b { font-size: var(--fs-16); } .screen .ui-spread { border-top: 1px solid var(--line); padding-top: 10px; } .load p { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .loads { grid-template-columns: minmax(0, 1fr); } .sun-moon { width: 84px; height: 44px; border-radius: 22px; } .sun-moon::before { width: 36px; height: 36px; } .sun-moon[aria-checked="true"]::before { transform: translateX(40px); } .sun-moon .ui-icon { top: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Dark mode button</h1>
+  <section class="win" aria-label="The button in the bar of a product"><div class="bar"><b>Harrow Street</b><a class="link" href="#x" aria-current="page">Invoices</a><a class="link" href="#x">Customers</a><a class="link" href="#x">Reports</a><div class="end"><button class="ui-btn ui-btn--icon ui-btn--lg" data-swap id="swap"></button><span class="ui-avatar ui-avatar--5">PR</span></div></div><div class="inside" data-invoices="3"></div></section>
+  <div data-ui-when="default dark" class="forms">
+    <div class="form as-light"><button class="ui-btn big" data-to="dark" aria-label="Switch to dark"><i data-ui-icon="moon"></i></button><p>Light now: a moon</p></div>
+    <div class="form as-dark"><button class="ui-btn big" data-to="light" aria-label="Switch to light"><i data-ui-icon="sun"></i></button><p>Dark now: a sun</p></div>
+    <div class="form"><button class="ui-btn big is-focus" data-swap></button><p>With keyboard focus</p></div>
+    <div class="form"><button class="ui-btn ui-btn--lg" data-swap="words"></button><p>With words</p></div>
+    <div class="form"><button class="sun-moon" role="switch" aria-checked="false" aria-label="Dark mode" id="slide"><i data-ui-icon="sun"></i><i data-ui-icon="moon"></i></button><p>As a switch</p></div>
+    <div class="form"><button class="ui-btn ui-btn--ghost ui-btn--lg" data-swap="icon-words"></button><p>As a row in a phone menu</p></div>
+  </div>
+  <div data-ui-when="first-load" hidden>
+    <div class="loads"><section class="load"><h2>Right: the look is set before the page is drawn</h2><div class="screen as-dark" id="good"><b>Invoices</b><span class="ui-spread"><span>Bellbird Primary School</span><span class="ui-num">$4,290.00</span></span><span class="ui-spread"><span>Okafor and Daughters</span><span class="ui-num">$1,860.50</span></span></div><p>Dark from the first moment.</p></section>
+    <section class="load"><h2>Wrong: the look is set after the page is drawn</h2><div class="screen as-dark" id="flash"><b>Invoices</b><span class="ui-spread"><span>Bellbird Primary School</span><span class="ui-num">$4,290.00</span></span><span class="ui-spread"><span>Okafor and Daughters</span><span class="ui-num">$1,860.50</span></span></div><p>A white flash each time a page opens.</p></section></div>
+    <p style="margin-top:16px"><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Load both again</button></p>
+  </div>
+  <div class="try"><span id="dev-l">Try it: your device is set to</span><span class="ui-segment" role="group" aria-labelledby="dev-l" id="device"><button aria-pressed="true" data-value="light">Light</button><button aria-pressed="false" data-value="dark">Dark</button></span></div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], I = ui.icon;
+  const INV = [['Bellbird Primary School', 'Sent', '$4,290.00'], ['Okafor and Daughters', 'Late', '$1,860.50'], ['Marlow Street Dental', 'Sent', '$742.00'], ['Fernhill Property Management', 'Paid', '$12,480.00'], ['Castellano Catering', 'Paid', '$318.40']];
+  $$('[data-invoices]').forEach((el) => { el.innerHTML = '<h2>Invoices</h2>' + INV.slice(0, +el.dataset.invoices).map(([n, s, m]) => `<div class="inv"><span>${n}</span><span>${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : `<span class="ui-muted">${s}</span>`}</span><span class="ui-num">${m}</span></div>`).join(''); });
+  /* Lets one part of the page wear a look that the page itself does not have now. */
+  const rules = [...document.styleSheets].flatMap((s) => [...s.cssRules]), decl = (sel) => rules.filter((r) => r.selectorText?.replaceAll("'", '"') === sel).map((r) => r.style.cssText).join(';');
+  document.head.append(Object.assign(document.createElement('style'), { textContent: ['light', 'dark'].map((l) => `.as-${l} { ${decl(':root')}; ${decl(`html[data-theme="${LOOKS[l]}"]`)}; color: var(--text); }`).join('\n') }));
+
+  /* The device is played by the two buttons at the bottom, so you can see what happens when it changes. */
+  let device = openedDark ? 'dark' : 'light', choice = ui.state === 'dark' ? 'dark' : null;
+  const showDevice = () => $$('#device button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === device));
+  $('#device').addEventListener('ui:change', (e) => { device = e.detail.value; draw(); });
+  hf.on('theme', () => { if (byUs) return; device = lookNow(); choice = null; draw(true); });
+
+  function draw(quiet) {
+    const look = choice ?? device, next = look === 'dark' ? 'light' : 'dark'; if (!quiet) setLook(look); showDevice();
+    $$('[data-swap]').forEach((b) => { const words = b.dataset.swap; b.innerHTML = (words === 'words' ? '' : I(next === 'dark' ? 'moon' : 'sun')) + (words ? `<span>${next === 'dark' ? 'Dark mode' : 'Light mode'}</span>` : ''); if (!words) { b.setAttribute('aria-label', `Switch to ${next}`); if (b.id) b.dataset.uiTip = `Switch to ${next}`; } });
+    $('#slide').setAttribute('aria-checked', look === 'dark');
+  }
+  /* Choosing what the device already has means: follow the device again. */
+  function choose(look) { choice = look === device ? null : look; draw(); ui.say(`${look === 'dark' ? 'Dark' : 'Light'} look`); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-swap], [data-to], #slide'); if (b) choose(b.dataset.to ?? (lookNow() === 'dark' ? 'light' : 'dark')); });
+  $('#again').onclick = () => { const f = $('#flash'), g = $('#good'); [f, g].forEach((x) => { x.style.visibility = 'hidden'; }); setTimeout(() => { f.className = 'screen as-light'; f.style.visibility = g.style.visibility = ''; setTimeout(() => { f.className = 'screen as-dark'; }, 260); }, 220); };
+  draw();
+})();
+</script>
+</body>
+</html>

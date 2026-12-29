@@ -81,6 +81,7 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - terminal: A list of themes that recolours the screen as you move through it, Enter keeps it.
 - car: Follows day and night by itself. No choice while driving.
 - tv: Only text size and high contrast, shown on the real screen.
+- Equivalent to [Light, dark or system](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/light-dark-or-system.md) in Light and dark mode switch: Three buttons in a row: light, dark, or the same as your device.
 
 ## Also consider
 
@@ -88,9 +89,8 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Theme in the account menu](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/item-in-the-account-menu.md) in Light and dark mode switch: Press your picture and choose light, dark or same as device in the menu.
 - Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Density for the whole product](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-for-the-whole-product.md) in Row density and display settings: Choose it once in the account menu, and every page, form and list follows.
-- Alternative to [Display settings with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-settings-with-preview.md) in Row density and display settings: A settings page where a sample list shows each change before you save.
 
 ## Tested by agents, not by people
 

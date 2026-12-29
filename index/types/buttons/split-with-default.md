@@ -3,7 +3,7 @@
 
 Press the button for the usual action, or the arrow for other versions of it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: One action with two to five versions, where one is chosen most of the time
@@ -82,6 +82,8 @@ The main part takes the full width and the arrow is 56 px wide. The list comes u
 - [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
+- Alternative to [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Tested by agents, not by people
 

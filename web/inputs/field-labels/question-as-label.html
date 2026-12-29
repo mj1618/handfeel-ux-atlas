@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question as the label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+  .ask { max-width: 560px; margin: 0 auto; gap: 32px; } .ask .ui-label, .ask legend { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; padding: 0; } .ask .ui-help { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; }
+  .ask .ui-input { height: var(--h-xl); font-size: var(--fs-16); } .ask fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .ask fieldset .ui-help { margin: 6px 0 10px; } .yn { display: flex; flex-wrap: wrap; gap: 8px 28px; } .yn .ui-choice { min-height: 32px; } .ask .sub { margin-top: 14px; max-width: 280px; } .ask .sub[hidden] { display: none; } .ask .sub .ui-label { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .yn .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<form class="form ask" novalidate aria-label="About your business">
+    <div class="ui-field"><label class="ui-label" for="kname"><span>What is your business called?</span></label><p class="ui-help" id="kname-h">As registered. The bank checks this name before it pays money out.</p><input class="ui-input" id="kname" autocomplete="organization" spellcheck="false" data-check="name" required aria-describedby="kname-h kname-e"><p class="ui-error" id="kname-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="kmail"><span>Where can customers reach you?</span></label><p class="ui-help" id="kmail-h">An email address. We print it on receipts.</p><input class="ui-input" id="kmail" type="email" autocomplete="email" spellcheck="false" data-check="mail" required aria-describedby="kmail-h kmail-e"><p class="ui-error" id="kmail-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="kst"><span>What name should show on card statements?</span></label><p class="ui-help" id="kst-h">Use the name customers know, so nobody disputes a payment. 5 to 22 letters and numbers.</p><input class="ui-input" id="kst" autocomplete="off" spellcheck="false" autocapitalize="characters" data-check="st" required aria-describedby="kst-h kst-e"><p class="ui-error" id="kst-e" hidden></p></div>
+    <fieldset aria-describedby="kyn-h kyn-e"><legend>May customers call you?</legend><p class="ui-help" id="kyn-h">If yes, the number is printed on receipts.</p><div class="yn"><label class="ui-choice"><input class="ui-radio" type="radio" name="call" value="yes"><span>Yes</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="call" value="no"><span>No, email only</span></label></div><p class="ui-error" id="kyn-e" hidden></p><div class="ui-field sub" hidden><label class="ui-label" for="ktel"><span>Phone number</span></label><input class="ui-input" id="ktel" type="tel" autocomplete="tel" data-check="tel" aria-describedby="ktel-e"><p class="ui-error" id="ktel-e" hidden></p></div></fieldset>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><p class="done"></p>
+  </form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const RULES = {
+  name: (v) => (v ? '' : 'Enter the name of your business.'),
+  mail: (v) => (!v ? 'Enter a support email.' : !v.includes('@') ? 'Add the @ and what comes after it.' : /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? '' : 'Add the ending, such as .com'),
+  st: (v) => (!v ? 'Enter the name customers know you by.' : /[^\p{L}\p{N} .&-]/u.test(v) ? 'Use only letters, numbers, spaces, dots, & and -.' : v.length < 5 ? 'Use at least 5 characters.' : v.length > 22 ? `Take out ${v.length - 22} characters. The limit is 22.` : ''),
+  tel: (v) => { if (!v) return 'Enter the number customers may call.'; const n = v.replace(/\D/g, '').length; return !v || n >= 8 ? '' : 'Some digits are missing.'; },
+};
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const test = (el) => wrong(el, el.closest('[hidden]') ? '' : RULES[el.dataset.check](el.value.trim()));
+for (const el of document.querySelectorAll('[data-check]')) {
+  el.addEventListener('blur', () => landed(() => { if (document.activeElement === el || !el.value.trim()) return; const had = el.hasAttribute('aria-invalid'), e = test(el); if (e && !had) ui.say(el.labels[0].textContent + ': ' + e); }));
+  el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) test(el); }); // once it is wrong, every key checks again
+  if ('start' in el.dataset) test(el);
+}
+for (const form of document.querySelectorAll('form')) {
+  const done = form.querySelector('.done');
+  form.addEventListener('input', () => { done.textContent = ''; });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = [...form.querySelectorAll('[data-check]')].filter(test); const pick = noPick(); if (pick) bad.push(document.querySelector('[name="call"]')); done.textContent = ''; if (bad.length) return bad[0].focus(); done.innerHTML = ui.icon('check-circle') + '<span>Saved.</span>'; ui.say('Saved.'); });
+}
+const fill = (o) => { for (const k in o) { const el = document.getElementById(k); el.value = o[k]; } };
+
+/* A yes or no takes the place of "(optional)": the number is asked for only after a yes */
+const radios = document.querySelectorAll('[name="call"]'), sub = document.querySelector('.sub'), ynErr = document.getElementById('kyn-e');
+function noPick() { const none = ![...radios].some((r) => r.checked); ynErr.hidden = !none; ynErr.innerHTML = none ? ui.icon('alert', 'sm') + '<span>Choose yes or no.</span>' : ''; radios.forEach((r) => (none ? r.setAttribute('aria-invalid', 'true') : r.removeAttribute('aria-invalid'))); return none; }
+const picked = () => { sub.hidden = document.querySelector('[name="call"]:checked')?.value !== 'yes'; };
+radios.forEach((r) => r.addEventListener('change', () => { picked(); if (!ynErr.hidden) noPick(); }));
+
+const setUp = () => { const s = ui.state === 'not-filled-in' ? 'default' : ui.state; fill({ kname: s === 'default' ? '' : 'Bellbird Trading', kmail: s === 'default' ? '' : s === 'with-errors' ? 'help@bellbird' : 'help@bellbird.example', kst: s === 'yes-asks-more' ? 'Bellbird' : '', ktel: '' }); radios.forEach((r) => { r.checked = s === 'yes-asks-more' && r.value === 'yes'; }); picked();
+  document.querySelectorAll('[data-check]').forEach((el) => (s === 'with-errors' ? test(el) : wrong(el, ''))); if (s === 'with-errors') noPick(); else { ynErr.hidden = true; radios.forEach((r) => r.removeAttribute('aria-invalid')); } };
+document.addEventListener('ui:state', setUp);
+</script>
+</body>
+</html>

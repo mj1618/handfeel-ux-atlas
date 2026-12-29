@@ -3,7 +3,7 @@
 
 Change one price and the table offers the same change for similar rows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Variants, categories and repeated entries, where one change is rarely alone.
@@ -92,7 +92,7 @@ Name and price only. Offered prices show in the rows, and the bar sits at the bo
 - [Fill from examples](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- Alternative to [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
 

@@ -3,7 +3,7 @@
 
 Questions down the side, the same answers across the top, one mark per row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Surveys, reviews, health and intake forms: four to eight short statements on one scale of words
@@ -90,7 +90,8 @@ Under 760 px there is no grid and nothing scrolls sideways. Each statement is a 
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
 - [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md): Click answers in the order you like them, or drag them. A number shows the place.
 - [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md): One statement and a row of points from Strongly disagree to Strongly agree. Press one.
 
 ## Tested by agents, not by people
 

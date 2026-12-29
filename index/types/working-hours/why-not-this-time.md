@@ -3,7 +3,7 @@
 
 Press a time and see every rule that closes it, each with a control to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many rules, people and rooms, and their support team.

@@ -70,6 +70,7 @@ This is the phone form. When reach matters, repeat the action at the end of the 
 - tablet: The same.
 - desktop: The same place, with room for a second and third button. See [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
 - watch: A plus or a tick at the top right.
+- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Also consider
 

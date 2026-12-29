@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback button with a small panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; } .ui-page { padding-bottom: 96px; }
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 4; box-shadow: var(--shadow); background: var(--surface-float); }
+  .fab__draft { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .panel { position: fixed; right: 24px; bottom: 24px; z-index: 5; width: min(420px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; box-sizing: border-box; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); animation: up var(--dur-2) var(--ease-out); }
+  .panel[hidden], .fab[hidden] { display: none; } @keyframes up { from { transform: translateY(12px); opacity: 0; } }
+  .panel__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; } .panel__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .panel__head .ui-btn { margin: -6px -8px -6px 0; }
+  .panel form, .thanks { display: grid; gap: 16px; } .panel p { margin: 0; } .panel .ui-textarea { min-height: 112px; }
+  .along summary { cursor: pointer; padding: 4px 0; } .along dl { margin: 8px 0 0; }
+  .foot { display: flex; gap: 8px; align-items: center; } .foot .ui-small { margin-left: auto; }
+  .thanks .ui-row { align-items: flex-start; } .thanks .ui-icon { flex: none; color: var(--good); }
+  @media (max-width: 640px) { .fab { right: 16px; bottom: 16px; } .panel { right: 0; bottom: 0; width: 100%; max-height: 92dvh; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); } .foot .ui-btn--primary { flex: 1; } .foot .ui-small { display: none; } .along summary { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Books</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x" aria-current="page">Invoices</a><a class="ui-tab" href="#x">Customers</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Books</span></div>
+<main class="ui-page"><h1 class="ui-title">Invoices</h1>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Number</th><th>Customer</th><th>Sent</th><th class="is-num">Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<button class="ui-btn ui-btn--lg fab" id="open" type="button" aria-haspopup="dialog" hidden><i data-ui-icon="chat"></i><span>Feedback <span class="fab__draft" id="draft" hidden>Not sent yet</span></span></button>
+<section class="panel" id="panel" role="dialog" aria-labelledby="t" hidden>
+  <div class="panel__head"><h2 id="t" tabindex="-1">Send feedback</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="form" novalidate>
+    <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Not sent: no connection</p><p>Your text is still here. Send it again when you are back online.</p></div></div>
+    <div class="ui-field"><label class="ui-label" for="words">What is good, wrong or missing?</label><textarea class="ui-textarea" id="words" maxlength="1000" aria-describedby="words-e"></textarea><p class="ui-error" id="words-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words first</span></p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="reply" checked><span class="ui-choice__text"><span>You may email me about this</span><span class="ui-small ui-muted">imogen@pellrowe.example</span></span></label>
+    <details class="along ui-small"><summary>Sent along: this page and your browser</summary><dl class="ui-dl ui-dl--start"><dt>Page</dt><dd>Invoices</dd><dt>Browser</dt><dd>Firefox 146, Windows</dd><dt>Company</dt><dd>Pell and Rowe</dd><dt>Not sent</dt><dd>Your customers, amounts or files</dd></dl></details>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="send">Send feedback</button><span class="ui-small ui-muted"><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd> to send</span></div>
+  </form>
+  <div class="thanks" id="thanks" hidden><p id="what"></p><p class="ui-small ui-muted">Something urgent? <a class="ui-link" href="#support">Contact support</a>. They answer within the hour on weekdays.</p><div class="ui-row"><button class="ui-btn" type="button" id="done">Close</button><button class="ui-btn ui-btn--ghost" type="button" id="again">Send another</button></div></div>
+</section>
+<!-- handfeel:component:end -->
+<script>
+const INVOICES = [['INV-2046', 'Bellbird Primary School', '24 Dec', 4290, 'Due 23 Jan'], ['INV-2045', 'Okafor and Daughters', '22 Dec', 1318.4, 'Paid'], ['INV-2044', 'Northcote Community Health Centre', '21 Dec', 13777.61, 'Paid'], ['INV-2043', 'Harbour Bakery', '18 Dec', 420, 'Late'], ['INV-2042', 'Studio Lindqvist', '16 Dec', 2850, 'Paid'], ['INV-2041', 'Marchetti Plumbing', '15 Dec', 936.5, 'Paid'], ['INV-2040', 'Bellbird Primary School', '11 Dec', 1204, 'Paid']];
+  const $ = (s) => document.getElementById(s);
+  $('rows').innerHTML = INVOICES.map(([n, c, d, m, s]) => `<tr><td data-m="meta">${n}</td><td data-m="title">${c}</td><td>${d}</td><td class="is-num" data-m="end">${ui.money(m)}</td><td data-m="status">${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : s}</td></tr>`).join('');
+  let failOnce = false, sent = false;
+  const show = (part) => { $('form').hidden = part !== 'form'; $('thanks').hidden = part !== 'thanks'; $('t').textContent = part === 'form' ? 'Send feedback' : 'Thank you, it has arrived'; };
+  function open(focus = true) { if (sent) { sent = false; $('form').reset(); } show('form'); $('panel').hidden = false; $('open').hidden = true; if (focus) $('words').focus({ preventScroll: true }); }
+  function shut() { $('panel').hidden = true; $('open').hidden = false; $('draft').hidden = sent || !$('words').value.trim(); $('open').focus({ preventScroll: true }); }
+  const missing = (on) => { $('words-e').hidden = !on; on ? $('words').setAttribute('aria-invalid', 'true') : $('words').removeAttribute('aria-invalid'); };
+  function thanks() {
+    sent = true; show('thanks');
+    $('what').textContent = $('reply').checked ? 'A person in the product team reads it. If we have an answer or a question, you hear from us by Wednesday 30 December at imogen@pellrowe.example.' : 'A person in the product team reads it. You will not get an answer, because you did not tick the box for email.';
+  }
+  function send(e) {
+    e?.preventDefault(); if ($('send').getAttribute('aria-busy')) return;
+    if (!$('words').value.trim()) { missing(true); $('words').focus(); return; }
+    $('fail').hidden = true; $('send').setAttribute('aria-busy', 'true');
+    setTimeout(() => { $('send').removeAttribute('aria-busy'); if (failOnce) { failOnce = false; $('fail').hidden = false; return; } thanks(); ui.settle($('thanks')); $('t').focus({ preventScroll: true }); ui.say('Thank you, it has arrived'); }, 600);
+  }
+  $('open').addEventListener('click', () => open()); $('shut').addEventListener('click', shut); $('done').addEventListener('click', shut); $('again').addEventListener('click', () => open());
+  $('form').addEventListener('submit', send); $('words').addEventListener('input', () => missing(false));
+  $('panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); if (ui.isKey(e, 'mod+enter') && !$('form').hidden) send(e); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (a.hash === '#support') ui.toast('Opens the support form', { at: 'top center' }); });
+  const s = ui.state, text = 'I would like to send one reminder to every customer who is late, and not open each invoice.';
+  if (s === 'closed') $('open').hidden = false; else open(false);
+  if (s === 'filled') $('words').value = text;
+  if (s === 'not-sent') { $('words').value = text; $('fail').hidden = false; }
+  if (s === 'nothing-written') missing(true);
+  if (s === 'sent') { $('words').value = text; thanks(); }
+  addEventListener('offline', () => { failOnce = true; });
+</script>
+</body>
+</html>

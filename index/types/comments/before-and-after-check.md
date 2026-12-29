@@ -3,7 +3,7 @@
 
 A new version comes back: each comment shows its spot before and after. Say right or not yet.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Elsewhere the person who did the work marks a comment as resolved, and whoever asked must believe it or compare whole versions by eye. Here the comments are the checklist: each shows its own cut-out from both versions, those where nothing changed come first, and changes nobody asked for get their own group. Closest: proofing tools that compare whole versions, apart from the comments. It fails when a comment has no place or a new layout changes everything: then use pins.

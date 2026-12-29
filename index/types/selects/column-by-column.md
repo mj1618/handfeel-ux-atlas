@@ -3,7 +3,7 @@
 
 Pick a level and the next one opens in a column beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five levels where only the last one counts and people know their way around

@@ -1,9 +1,9 @@
 {
   "id": "status-labels",
-  "name": "Status badges",
+  "name": "Status badges and tags",
   "section": "foundations-elements",
-  "job": "Show what state something is in, and whether somebody must act.",
-  "summary": "Badges and dots that show a status, explain it, change it, or sum up several.",
+  "job": "Show what state something is in, or which tags it has, and whether somebody must act.",
+  "summary": "Badges that show, explain, change or sum up a status, and tags you can remove or fold into “+3 more”.",
   "usefulness": 93,
   "aka": [
     "badge",
@@ -16,13 +16,24 @@
     "status label",
     "status dot",
     "count badge",
-    "notification badge"
+    "notification badge",
+    "removable chip",
+    "closable tag",
+    "dismissible tag",
+    "label",
+    "tag list",
+    "tag group",
+    "overflow tags",
+    "+3 more"
   ],
   "tags": [
     "status",
     "state",
     "overdue",
-    "count"
+    "count",
+    "tags",
+    "chips",
+    "labels"
   ],
   "decide": [
     {
@@ -41,9 +52,19 @@
       "because": "Two presses in place. Leave it out for people who may only look."
     },
     {
+      "if": "People take tags, people, files or filters off one thing, one at a time",
+      "use": "removable-chips",
+      "because": "One press and Undo. Use it on the record itself, and plain tags without a cross in lists."
+    },
+    {
       "if": "One row stands for many things, such as an order with 12 items",
       "use": "worst-one-speaks",
       "because": "One problem cannot hide behind eleven items that are fine."
+    },
+    {
+      "if": "Things in a list have many tags and the rows must stay one line high",
+      "use": "tags-that-overflow",
+      "because": "It shows what fits and counts the rest, instead of cutting it off. Put the tag that matters first."
     },
     {
       "if": "Payment and delivery move separately",
@@ -72,6 +93,13 @@
         "Best",
         "Too many colours at once"
       ],
+      "removable-chips": [
+        "Which tags are on",
+        "One chip each, wraps",
+        "1, with Undo",
+        "Poor, keep it on the record",
+        "A slip takes one off"
+      ],
       "state-with-reason": [
         "State, reason and since when",
         "Two lines",
@@ -85,6 +113,13 @@
         "2",
         "Good, but many tab stops",
         "A slip changes real data"
+      ],
+      "tags-that-overflow": [
+        "First tags, and how many more",
+        "One line, always",
+        "None, it only shows",
+        "Good, rows stay even",
+        "Important tag behind the count"
       ],
       "worst-one-speaks": [
         "The worst state, and how many",
@@ -125,7 +160,9 @@
     "A plain badge that looks like a button, or a pressable one without an arrow",
     "Verbs in a badge: Pay or Review reads like a button",
     "Fixed widths that cut translated words",
-    "A red badge that nobody can do anything about"
+    "A red badge that nobody can do anything about",
+    "A tag cut off at the edge of its column, with nothing that says there are more",
+    "A cross on a tag that comes back by itself, because a rule sets it"
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -141,7 +178,8 @@
     "stacked-lists",
     "status-trackers",
     "table-filters",
-    "menus"
+    "menus",
+    "multi-selects"
   ],
   "sources": [
     {
@@ -214,6 +252,46 @@
       "publisher": "Preline",
       "howUsed": "Read in the survey for this index: public listing titles only, to see which kinds exist",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Chip",
+      "url": "https://raw.githubusercontent.com/mui/material-ui/master/docs/data/material/components/chips/chips.md",
+      "publisher": "Material UI",
+      "howUsed": "A chip with a delete icon can be removed with Backspace or Delete, and the focus then goes to the next chip, or to the one before.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "TagGroup",
+      "url": "https://react-aria.adobe.com/TagGroup.md",
+      "publisher": "Adobe",
+      "howUsed": "Tags in a named group that can be removed one by one.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Tag: usage",
+      "url": "https://carbondesignsystem.com/components/tag/usage/",
+      "publisher": "IBM Carbon",
+      "howUsed": "Read-only, dismissible, selectable and operational tags are four different things; an overflow of tags is shown in a popover.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Label group",
+      "url": "https://raw.githubusercontent.com/patternfly/patternfly-react/main/packages/react-core/src/components/Label/LabelGroup.tsx",
+      "publisher": "PatternFly",
+      "howUsed": "Three labels are shown by default, then a button that says how many more there are.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Select: responsive maxTagCount",
+      "url": "https://ant.design/components/select.md",
+      "publisher": "Ant Design",
+      "howUsed": "Showing as many tags as fit is possible, but measuring costs time in large forms.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -337,6 +415,130 @@
       "apps": [
         "any"
       ]
+    },
+    {
+      "id": "removable-chips",
+      "name": "Removable chips",
+      "usefulness": 82,
+      "idea": "Each tag has a small cross; press it and the tag is gone, with Undo.",
+      "bestFor": "Tags on one record, people on an invitation, files on a message and filters above a list",
+      "avoidWhen": "The labels only say what state something is in, or stand in every row of a long list: a cross beside each invites slips",
+      "tradeoffs": {
+        "gains": [
+          "One press takes one off, without opening an editor",
+          "What is on and what you can do about it are the same thing",
+          "No question to answer first: Undo brings it back"
+        ],
+        "costs": [
+          "The cross is a small target next to other small targets",
+          "Takes several lines from about five chips on",
+          "Adding needs its own button or field"
+        ]
+      },
+      "seenIn": [
+        "Material UI",
+        "Carbon Design System",
+        "React Aria",
+        "PatternFly"
+      ],
+      "spec": {
+        "anatomy": [
+          "The chips in one group that wraps on to more lines, 8 px apart. The group has a name, such as Customer tags",
+          "A chip, 32 px high, from left to right: a picture or icon if it helps, the name, the cross",
+          "The cross has its own target, 30 by 32 px, and its own hover colour. The rest of the chip does nothing when pressed",
+          "A chip with a name and a value: the name in grey, the value in black, one cross for both",
+          "After the last chip: Add tag, or Clear all when at least two chips can be removed"
+        ],
+        "flow": [
+          "Press the cross: the chip goes at once and the others close up",
+          "A message says \"Invoice only removed\" with Undo, for 6 seconds",
+          "Take off another one while the message is there: it says \"2 tags removed\", and Undo brings both back to their old places",
+          "Press Add tag: a short menu with the tags that are not on yet. Choose one, and it stands last"
+        ],
+        "behaviour": [
+          "No question before removing. Undo is enough, because nothing else is lost",
+          "The second half of a double press does nothing, or it would take off the chip that has just moved under the pointer",
+          "The order stays as it was added. Removing never sorts the rest again",
+          "A chip somebody may not remove has a lock in place of the cross and says why: \"Set by the price list. Change it there.\"",
+          "A long name goes on to a second line and is never cut",
+          "If saving fails, the chip is back in its place, and one line under the group says so, with Try again",
+          "Clear all takes only the chips that have a cross, and can be undone as one step"
+        ],
+        "states": [
+          "All kinds: tags on a customer, then people, files, filters, outline, a fixed one and a long name",
+          "Removed: one chip has just gone, with Undo",
+          "None: \"No tags\" and Add tag",
+          "Saving: a small spinner in place of the cross, shown only when a save is tried again",
+          "Not saved: the chip is still there, with the reason under the group",
+          "Read only: the same chips without crosses, and no Add tag"
+        ],
+        "keyboard": [
+          "Tab: to each cross in turn, then to Add tag",
+          "Left, Right, Home, End: from cross to cross",
+          "Enter, Space, Delete or Backspace: removes the chip. A key that is held down removes only one",
+          "After removing, the focus goes to the chip that took its place, else to the one before, else to Add tag",
+          "Undo puts the focus on the chip that came back"
+        ],
+        "phone": "Chips are 40 px high and the cross is 40 px wide, with a little more target above and below. They wrap; the group never scrolls sideways, because a chip out of sight is forgotten.",
+        "a11y": [
+          "A list with a name, and one button in each item: \"Remove Invoice only\", never just \"Remove\" or \"Close\"",
+          "The message with Undo is read out, and so is what came back",
+          "A lock is an icon with words for screen readers",
+          "The cross has 4.5:1 contrast, not a pale grey"
+        ],
+        "copy": [
+          "Button names: Remove and the name of the chip",
+          "\"Invoice only removed\", then \"2 tags removed\"",
+          "\"Invoice only is still on. We could not save the change.\" It says what is true now"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "multi-selects/chips-in-the-field",
+          "how": "While picking, the chips stand in the field and the keyboard is open. Afterwards they are the same chips, 40 px high."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same chips, 40 px high. No long press: the cross is always there."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "No crosses. A list of the tags; press one, then Remove fills the screen."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A row of chips. OK on a chip removes it, and Undo gets the focus next to it."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Take Wholesale off Thornbury School.\" It repeats what is left and offers to undo."
+        }
+      ],
+      "alternatives": [
+        "multi-selects/chips-in-the-field",
+        "multi-selects/shared-tags",
+        "tags-that-overflow",
+        "table-filters",
+        "quiet-dot-and-word"
+      ],
+      "states": [
+        "all-kinds",
+        "removed",
+        "none",
+        "not-saved",
+        "read-only"
+      ],
+      "height": 640,
+      "width": "small",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced"
     },
     {
       "id": "state-with-reason",
@@ -559,6 +761,125 @@
       "apps": [
         "any"
       ]
+    },
+    {
+      "id": "tags-that-overflow",
+      "name": "Tag list with +3 more",
+      "usefulness": 71,
+      "idea": "Tags stay on one line; those that do not fit are counted, and +3 more lists them all.",
+      "bestFor": "Tables, lists and cards where things have anything from no tag to twenty",
+      "avoidWhen": "There are never more than two or three short tags, or people must see every tag to do the job",
+      "tradeoffs": {
+        "gains": [
+          "Every row keeps the same height, whatever hangs on it",
+          "The count is honest: nothing is cut off without a word",
+          "Uses the room there is: a wider column shows more"
+        ],
+        "costs": [
+          "What sits behind the count is not seen, and not found with the eye",
+          "Two rows with the same tags can show different ones, if their order differs",
+          "Widths have to be measured, again on every change of size"
+        ]
+      },
+      "seenIn": [
+        "PatternFly",
+        "Ant Design",
+        "Carbon Design System"
+      ],
+      "spec": {
+        "anatomy": [
+          "One line per row, 32 px high: tags, 6 px apart, then a button such as \"+3 more\"",
+          "The button has an outline and no fill, so that it does not look like one more tag",
+          "The list it opens, 264 px wide: the name of the row, \"8 tags\", then every tag, one per line"
+        ],
+        "flow": [
+          "The line shows as many whole tags as fit, then the count of the others",
+          "Press +3 more: the list opens under it with every tag, also those already in the row",
+          "Press outside, Escape or the button again: it closes"
+        ],
+        "behaviour": [
+          "Room for the button is taken off first. Then tags are added until the next one would not fit",
+          "If all tags fit without the button, there is no button. So \"+1 more\" only appears when that one really has no room",
+          "A tag is shown whole or not at all. Only the first may be cut with dots, when not even it fits",
+          "A single long tag, with nothing behind it, wraps on to a second line, because no list would show it in full",
+          "The order is fixed and the same in every row: what somebody must know first (Pays late, Invoice only), then the rest by name. Otherwise the important one hides in the count",
+          "Measured again when the column gets wider or narrower, and once the fonts are there. Not on every scroll",
+          "In a table of thousands of rows, measure only the rows on screen, or show a fixed number, such as 3",
+          "The list shows all tags, not only the hidden ones, so nobody has to add two halves together"
+        ],
+        "states": [
+          "Open: the list of the row with most tags",
+          "Closed",
+          "No tags: the words \"No tags\" in grey, no empty cell",
+          "Narrow: fewer tags, higher counts",
+          "One long tag: alone it wraps; with others it is cut and stands in full in the list",
+          "Forty tags: the list scrolls inside, at 280 px"
+        ],
+        "keyboard": [
+          "Tab: from one +3 more to the next. The tags themselves are no stops",
+          "Enter or Space: opens the list",
+          "Up and Down: scroll a long list, after Tab into it",
+          "Escape: closes it, focus back on the button"
+        ],
+        "phone": "The tags go under the name, on a line of their own over the full width. The list slides up from the bottom, with a cross.",
+        "a11y": [
+          "Each row of tags is a list with a name: \"Tags of Thornbury School\"",
+          "The button says it in full: \"+5 more tags of Thornbury School\", and whether it is open",
+          "Tags that do not fit are hidden from screen readers too, so the count is true for everybody",
+          "It opens on a press, not on hover alone"
+        ],
+        "copy": [
+          "\"+5 more\". On very narrow columns \"+5\"",
+          "\"No tags\", not a dash"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "stacked-lists/two-line-rows",
+          "how": "Tags go on the second line of the row, with the count at the end."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One tag, the first in the order, and a number. Press the row for the rest."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "One line; the focused row unfolds to show all its tags."
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "A fixed number of tags and \"+5\". There is nothing to press, so put all tags on the detail page."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "All tags, wrapped on to more lines: a message cannot measure or open anything."
+        }
+      ],
+      "alternatives": [
+        "removable-chips",
+        "avatars/stack-that-opens",
+        "quiet-dot-and-word",
+        "data-tables/read-and-open",
+        "multi-selects/ticks-with-a-count"
+      ],
+      "states": [
+        "open",
+        "closed",
+        "narrow",
+        "long-tag",
+        "forty"
+      ],
+      "height": 560,
+      "width": "small",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced"
     },
     {
       "id": "worst-one-speaks",

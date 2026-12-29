@@ -2,8 +2,8 @@
   "id": "billing-pages",
   "name": "Billing, payment methods and cancelling",
   "section": "billing",
-  "job": "See what you pay, fix a failed payment, get an invoice, or leave.",
-  "summary": "Billing overview, saved cards, failed payment, cancelling, usage bill and account statement.",
+  "job": "See what you pay, fix a failed payment, get the invoice right, or leave.",
+  "summary": "Billing overview, billing details, saved cards, failed payment, cancelling, usage bill and account statement.",
   "usefulness": 74,
   "aka": [
     "subscription management",
@@ -20,7 +20,16 @@
     "statement of account",
     "update payment method",
     "invoice history",
-    "usage-based billing"
+    "usage-based billing",
+    "billing details",
+    "billing address",
+    "billing information",
+    "tax ID",
+    "VAT number",
+    "ABN",
+    "billing email",
+    "billing contact",
+    "company details on invoice"
   ],
   "tags": [
     "subscription",
@@ -29,13 +38,20 @@
     "refund",
     "pause",
     "credit",
-    "receipts"
+    "receipts",
+    "tax number",
+    "address"
   ],
   "decide": [
     {
       "if": "Your product charges a card every month or year",
       "use": "next-charge-on-top",
       "because": "It answers what, when and with which card, and holds the invoices. Build it first."
+    },
+    {
+      "if": "Your customers are companies that claim back tax or pay by purchase order",
+      "use": "billing-details",
+      "because": "The tax number is looked up, and the next invoice beside the form shows any mistake before it is printed."
     },
     {
       "if": "Customers keep more than one card, or a card and a bank account",
@@ -80,6 +96,14 @@
         "Yes",
         "Good: invoices become cards",
         "Low"
+      ],
+      "billing-details": [
+        "Is my invoice right?",
+        "Once, and after a move",
+        "Save details",
+        "No",
+        "Good: invoice below the form",
+        "Medium: registers, tax by country"
       ],
       "cards-on-file": [
         "Which card is charged?",
@@ -147,7 +171,9 @@
     "Half a month compared with a whole one, so every bill looks as if it went down",
     "Billing problems shown to members who can do nothing about them",
     "Ticks and amounts that can still be changed while the payment runs, so another sum is taken than the button said",
-    "A second card typed after a refusal that silently keeps the old expiry date and code"
+    "A second card typed after a refusal that silently keeps the old expiry date and code",
+    "Refusing to save a tax number because the register does not answer. Save it, print it and look again later",
+    "A tax number that belongs to another company name, found by the tax office and not by the form"
   ],
   "usedIn": [
     "settings-pages",
@@ -160,7 +186,8 @@
     "banners",
     "confirmations",
     "data-tables",
-    "inline-messages"
+    "inline-messages",
+    "address-fields"
   ],
   "sources": [
     {
@@ -256,6 +283,22 @@
       "url": "https://blocks.tremor.so/blocks/billing-usage",
       "publisher": "Tremor Labs",
       "howUsed": "Opened in the survey. Shows usage, plan and seats, payment history, a cost breakdown and saved cards as blocks.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Customer tax IDs",
+      "url": "https://docs.stripe.com/invoicing/customer/tax-ids",
+      "publisher": "Stripe",
+      "howUsed": "Tax numbers per country, which of them are looked up in a public register, the states pending, verified and unverified, and that the invoice prints the number either way. Basis for billing-details.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Billing and plans",
+      "url": "https://linear.app/docs/billing-and-plans",
+      "publisher": "Linear",
+      "howUsed": "Billing details with a VAT number and address edited after buying, a billing email of its own, and tax that follows the address. Informed billing-details.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -376,6 +419,116 @@
         "all-invoices"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "billing-details",
+      "name": "Billing details form",
+      "usefulness": 64,
+      "idea": "Company, tax number, address and billing emails, with the next invoice beside them.",
+      "bestFor": "Products that companies buy: they need the right name, tax number and order number on every invoice.",
+      "avoidWhen": "You sell to private people. Then a name and an email in the billing overview are enough.",
+      "tradeoffs": {
+        "gains": [
+          "A mistake shows on the invoice before it is printed",
+          "The tax number is checked while the person still has the paper in hand",
+          "Bookkeepers get the invoices without an account"
+        ],
+        "costs": [
+          "A page to keep right for every country you sell to",
+          "Registers are slow or closed at times, so it needs a state for \"not known yet\"",
+          "Too much for a change of one email address"
+        ]
+      },
+      "seenIn": [
+        "Stripe customer portal",
+        "Linear"
+      ],
+      "spec": {
+        "anatomy": [
+          "Breadcrumb Settings, Billing, and the title \"Billing details\"",
+          "Left, \"Made out to\": country, company or person, tax number, street, suburb or city, state where there is one, postcode",
+          "Under the tax number: what the register says",
+          "Left, \"Sent to\": one or more emails, \"Add another email\", purchase order number",
+          "Right: \"Your next invoice\", as it will be printed on its date: title, made out to, order number, line, tax, total, sent to",
+          "Bar at the bottom while something is not saved: from when it counts, Discard, Save details"
+        ],
+        "flow": [
+          "Choose the country first: it decides the name of the tax number, its length, the address fields and the tax",
+          "Fill in the company and the tax number. The number is looked up as soon as it has all its digits",
+          "Read the answer: the registered name, a different name with \"Use that name\", or not known",
+          "Every change shows on the invoice at the right at once, in the accent colour until it is saved",
+          "For a change of name, number or address: tick \"Also correct the last invoice\" if that one is wrong too",
+          "Save details. It counts from the next invoice, with Undo"
+        ],
+        "behaviour": [
+          "Tax number by country: ABN in Australia, GST number in New Zealand, VAT number in the United Kingdom and Germany, EIN in the United States. Another country empties the number",
+          "It is optional. With too few or too many digits it cannot be saved, and the message counts them",
+          "Check the digits on the page first, then ask the register. Spaces, dashes and country letters are put in for the person",
+          "Not known by the register, or no answer: a warning, not an error. It can be saved, is printed, and is looked up again the next day",
+          "A registered name that differs from the company is a warning with a button that takes the registered one over. Endings such as Pty Ltd and \"&\" for \"and\" do not count as different",
+          "The tax on the invoice follows the country, and the invoice says why when there is none",
+          "Old invoices stay as they were sent. The last one is replaced only when the box is ticked. The box shows only when name, number or address changed",
+          "At least one email is needed. Each is checked when its field is left",
+          "Nothing is saved before Save details"
+        ],
+        "states": [
+          "Filled in: the number is confirmed, no bar",
+          "First time: empty, during a trial, with the date of the first invoice",
+          "Name differs: the number belongs to another company",
+          "Not found: the register does not know the number",
+          "Abroad: New Zealand, no register, no Australian GST, two emails, an order number",
+          "No permission: everything can be read, and who can change it",
+          "Looking it up: a small spinner under the field"
+        ],
+        "keyboard": [
+          "Tab: through the fields in order, then Discard and Save",
+          "Enter in a field: save",
+          "After saving the focus is on the invoice"
+        ],
+        "phone": "One column: the form, then the invoice below. \"See the next invoice\" on top jumps to it. The bar stays at the bottom with two wide buttons.",
+        "a11y": [
+          "Two groups with a legend each",
+          "The answer of the register is a status message and describes the field",
+          "Errors are linked to their field, and Save goes to the first one",
+          "The invoice is real text with a heading"
+        ],
+        "copy": [
+          "\"Made out to\" and \"Sent to\", not \"Billing entity\" and \"Billing contact\"",
+          "\"This number belongs to Harrow and Finch Pty Ltd.\"",
+          "\"An ABN has 11 digits, this has 10\"",
+          "\"Counts from the invoice of 9 January\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same form with the number keyboard for the tax number. The invoice opens from a button at the bottom."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "\"Your details have changed\", to the old and the new address, so that nobody redirects invoices unseen."
+        }
+      ],
+      "alternatives": [
+        "next-charge-on-top",
+        "address-fields/address-form",
+        "address-fields/suggested-correction"
+      ],
+      "states": [
+        "filled",
+        "first-time",
+        "name-differs",
+        "not-found",
+        "abroad",
+        "no-permission"
+      ],
+      "height": 880,
       "width": "full",
       "apps": [
         "any"

@@ -3,7 +3,7 @@
 
 Say which field goes where, and see a real record change as you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Connections where every company uses its fields differently, such as orders to invoices.
@@ -88,6 +88,8 @@ The receiving field comes first as a label, with the select and the value below 
 - [Sample record mapping](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md) in Imports and exports: Check three finished records and fix what is wrong; all rows follow.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
 
 ## Tested by agents, not by people
 

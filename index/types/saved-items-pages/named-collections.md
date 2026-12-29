@@ -90,6 +90,7 @@ Cards two in a row, New list full width under the title. The panel opens at the 
 - [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
+- Alternative to [Favourites menu with folders](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/favourite-folders.md) in Favourites and pins: The star saves the page in a folder you choose. A menu shows your folders.
 
 ## Tested by agents, not by people
 

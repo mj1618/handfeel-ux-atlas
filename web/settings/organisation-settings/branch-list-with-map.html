@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch list with map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-6); align-items: start; }
+.map { position: sticky; top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); height: 480px; }
+.map svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land path { fill: var(--surface); stroke: var(--line-press); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.land .inner { fill: none; stroke: var(--line); }
+.pin { position: absolute; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0; border-radius: 12px; border: 2px solid var(--surface); background: var(--text); color: var(--surface); font: 600 var(--fs-12)/20px var(--font-ui); cursor: pointer; display: grid; place-items: center; }
+.pin::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
+.pin--group { min-width: 32px; height: 32px; border-radius: 16px; font-size: var(--fs-14); }
+.pin--soon { background: var(--surface); color: var(--text); border-color: var(--text); }
+.pin.is-on { background: var(--primary); color: var(--on-primary); z-index: 3; }
+.pin.is-on::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--primary); }
+.pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tag { position: absolute; transform: translate(-50%, 18px); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 16px; padding: 4px 8px; border-radius: var(--r-sm); z-index: 4; pointer-events: none; max-width: 180px; text-align: center; }
+.zoom { position: absolute; top: var(--sp-3); right: var(--sp-3); display: flex; gap: var(--sp-1); }
+.rows tr { cursor: pointer; } .rows tr.is-on td { background: var(--wash-1); }
+.rows .name { font: inherit; font-weight: 500; color: inherit; background: none; border: 0; padding: 2px 0; margin: -2px 0; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.rows .name:hover { text-decoration: underline; } .rows .name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.rows td { vertical-align: top; padding-block: 10px; }
+.view { display: none; }
+.hours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); }
+.stay { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+@media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } .view { display: inline-flex; } [data-side=list] .map { display: none; } [data-side=map] .left { display: none; } .map { position: relative; height: 440px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page" data-side="list">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Branches</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Branches</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add branch</button></div>
+  </header>
+  <div class="ui-toolbar" id="tools">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a branch" placeholder="Name, suburb or manager" data-ui-key="/"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="filter"><button aria-pressed="true" data-value="open">In use <span class="ui-num" id="n-open"></span></button><button aria-pressed="false" data-value="closed">Closed <span class="ui-num" id="n-closed"></span></button></span>
+    <div class="ui-toolbar__end view"><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="list">List</button><button aria-pressed="false" data-value="map">Map</button></span></div>
+  </div>
+  <div class="split" id="split">
+    <div class="left ui-tablewrap"><table class="ui-table ui-table--reflow rows"><thead><tr><th>Branch</th><th>Open today</th><th>Manager</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table><div id="none" hidden></div><p class="stay" id="single" style="margin-top:var(--sp-4)" hidden>With one branch, every order and invoice uses it. Add another when you open a second place.</p></div>
+    <section class="map" aria-label="Map of branches"><svg class="land" id="land" aria-hidden="true" preserveAspectRatio="none"><path id="coast"/><path id="tas"/><path class="inner" id="inner"/></svg><div id="pins"></div>
+      <div class="zoom"><button class="ui-btn ui-btn--sm" id="all" hidden>Show all</button><button class="ui-btn ui-btn--sm ui-btn--icon" id="in" aria-label="Zoom in"><i data-ui-icon="plus sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--icon" id="out" aria-label="Zoom out"><i data-ui-icon="minus sm"></i></button></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="edit" data-ui-strict aria-labelledby="edit-t"><form id="form" novalidate style="display:contents">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="fields"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="shut">Close branch</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="keep"></button></div></form>
+</dialog>
+<dialog class="ui-dialog" id="closing" aria-labelledby="closing-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="closing-t"></h2></div>
+  <div class="ui-dialog__body ui-stack" id="closing-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it open</button><button class="ui-btn ui-btn--danger" id="closing-go">Close branch</button></div>
+</dialog>
+<script>
+const BRANCHES = [
+  { id: 'mel', name: 'Port Melbourne', main: true, street: '120 Wharf Road', suburb: 'Port Melbourne', state: 'VIC', post: '3207', phone: '(03) 5550 0140', mgr: 'Priya Nair', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-37.8, 144.9], orders: 38 },
+  { id: 'gee', name: 'Geelong', street: '14 Foundry Lane', suburb: 'North Geelong', state: 'VIC', post: '3215', phone: '(03) 5550 0162', mgr: 'Tom Okafor', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-38.1, 144.35], orders: 14 },
+  { id: 'bal', name: 'Ballarat', street: '7 Tannery Street', suburb: 'Ballarat Central', state: 'VIC', post: '3350', phone: '(03) 5550 0175', mgr: 'Mei Lindqvist', open: '8:30 am', shut: '5:00 pm', sat: 'Closed', at: [-37.55, 143.85], orders: 9 },
+  { id: 'par', name: 'Parramatta', street: 'Unit 3, 61 Mill Street', suburb: 'Parramatta', state: 'NSW', post: '2150', phone: '(02) 5550 0118', mgr: 'Daniel Haddad', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-33.8, 151], orders: 27 },
+  { id: 'new', name: 'Newcastle and Hunter Valley Trade Counter', street: '205 Industrial Drive', suburb: 'Mayfield West', state: 'NSW', post: '2304', phone: '(02) 5550 0131', mgr: 'Alexandra Papadopoulos', open: '7:00 am', shut: '4:00 pm', sat: 'Closed', at: [-32.9, 151.75], orders: 11 },
+  { id: 'can', name: 'Canberra', street: '33 Printers Way', suburb: 'Fyshwick', state: 'ACT', post: '2609', phone: '(02) 5550 0149', mgr: 'Ruth Callaghan', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-35.3, 149.15], orders: 16 },
+  { id: 'bri', name: 'Brisbane', street: '88 Ferry Road', suburb: 'West End', state: 'QLD', post: '4101', phone: '(07) 5550 0126', mgr: 'Jack Tauiliili', open: '7:30 am', shut: '5:00 pm', sat: '9:00 am to 1:00 pm', at: [-27.5, 153], orders: 22 },
+  { id: 'ade', name: 'Adelaide', street: '19 Chandler Street', suburb: 'Thebarton', state: 'SA', post: '5031', phone: '(08) 5550 0153', mgr: 'Sofia Marchetti', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-34.9, 138.6], orders: 13 },
+  { id: 'per', name: 'Perth', street: '5 Railway Parade', suburb: 'Welshpool', state: 'WA', post: '6106', phone: '(08) 5550 0187', mgr: '', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-32, 115.95], opens: '18 Jan', orders: 0 },
+  { id: 'hob', name: 'Hobart', street: '2 Cooper Street', suburb: 'Moonah', state: 'TAS', post: '7009', phone: '(03) 5550 0191', mgr: 'Tom Okafor', open: '8:30 am', shut: '4:30 pm', sat: 'Closed', at: [-42.85, 147.3], closed: '30 Sep 2026', orders: 0 },
+];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const PEOPLE = ['Priya Nair', 'Tom Okafor', 'Mei Lindqvist', 'Daniel Haddad', 'Alexandra Papadopoulos', 'Ruth Callaghan', 'Jack Tauiliili', 'Sofia Marchetti', 'Hannah Brandt'];
+const TIMES = ['7:00 am', '7:30 am', '8:00 am', '8:30 am', '9:00 am', '4:00 pm', '4:30 pm', '5:00 pm', '5:30 pm', '6:00 pm'];
+const CENTRE = { VIC: [-36.8, 145.3], NSW: [-32.5, 148], ACT: [-35.3, 149.1], QLD: [-23, 146], SA: [-32.5, 137], WA: [-29, 120], TAS: [-42, 146.8], NT: [-20, 133.5] };
+let data, filter = 'open', q = '', on = null, cur = null, side = 'list';
+
+/* map: longitude and latitude drawn flat, a hand-made outline */
+const COAST = '142.5,-10.7 143.5,-12.8 143.8,-14.4 145.3,-15 145.4,-16.4 146.1,-17.8 146.3,-18.9 147.5,-19.5 148.7,-20.4 149.6,-22.3 150.8,-23.3 151.8,-24.2 153.1,-25.3 153.2,-27.2 153.6,-28.7 153,-30.9 152.5,-32.3 151.4,-33.5 150.8,-34.9 150,-36.9 149.9,-37.5 147.9,-37.9 146.4,-39 145.5,-38.4 145,-37.9 144.5,-38.3 143.5,-38.8 141.6,-38.4 140.5,-38 139.7,-36.9 138.9,-35.6 138.1,-35.6 138.5,-34.8 138.1,-34.2 137.8,-35.2 136.9,-35.2 137.5,-34.2 137.8,-32.6 137,-33.6 135.9,-34.9 135.2,-34.5 134.2,-33 133,-32.1 131.1,-31.5 129,-31.7 126,-32.3 124,-33.1 123.5,-33.9 120,-33.9 118,-35 116,-35 115,-34.3 115.7,-33.3 115.7,-31.7 114.9,-29.5 114.1,-27.5 113.4,-26 114.2,-26.2 113.4,-24.4 113.8,-22.6 114.3,-21.9 116.8,-20.6 119,-20 121.2,-19.5 122.2,-18 122.9,-16.5 123.6,-17.2 124.4,-16.3 125.2,-14.8 126.8,-13.9 128.2,-14.8 129.6,-14.9 130.2,-13 130.9,-12.4 132.5,-11.4 135,-12.2 136.8,-12.2 136,-13.6 135.5,-14.9 137,-15.8 139.3,-17.4 140.9,-17.5 141.4,-16 141.7,-14 141.6,-12.6 142.1,-11';
+const TAS = '144.7,-40.7 146.5,-41.1 148.3,-40.9 148.3,-42.2 147.9,-43.2 146.8,-43.6 145.9,-43.3 145.2,-42.2';
+const LINES = ['129,-14.9 129,-31.7', '129,-26 141,-26', '138,-26 138,-16.5', '141,-26 141,-38', '141,-29 149,-29 151,-28.7 152.3,-28.4 153.5,-28.2', '141,-34 142.5,-34.7 144.5,-36.1 147,-36.1 148.2,-36.8 150,-37.5'];
+const path = (s) => 'M' + s.split(' ').map((p) => { const [x, y] = p.split(','); return `${x} ${-y}`; }).join('L');
+el('coast').setAttribute('d', path(COAST) + 'Z'); el('tas').setAttribute('d', path(TAS) + 'Z'); el('inner').setAttribute('d', LINES.map(path).join(''));
+let box = null;
+function fit(list) {
+  const m = $('.map'), w = m.clientWidth || 420, h = m.clientHeight || 480, pts = list.length ? list : data;
+  let x1 = Math.min(...pts.map((b) => b.at[1])), x2 = Math.max(...pts.map((b) => b.at[1])), y1 = Math.min(...pts.map((b) => -b.at[0])), y2 = Math.max(...pts.map((b) => -b.at[0]));
+  const s = Math.max((x2 - x1) / (w - 96), (y2 - y1) / (h - 130), pts.length > 1 ? .004 : .03), cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+  box = { s, cx, cy };
+}
+function shown() { return data.filter((b) => (filter === 'closed' ? b.closed : !b.closed) && ui.matches(`${b.name} ${b.street} ${b.suburb} ${b.state} ${b.mgr || 'no manager'}`, q)); }
+function map() {
+  const m = $('.map'), w = m.clientWidth, h = m.clientHeight; if (!w) return;
+  if (!box) fit(shown());
+  el('land').setAttribute('viewBox', `${box.cx - box.s * w / 2} ${box.cy - box.s * h / 2} ${box.s * w} ${box.s * h}`);
+  const groups = [];
+  for (const b of shown()) { const x = (b.at[1] - box.cx) / box.s + w / 2, y = (-b.at[0] - box.cy) / box.s + h / 2, g = groups.find((g) => Math.hypot(g.x - x, g.y - y) < 32); if (g) { g.all.push(b); } else groups.push({ x, y, all: [b] }); }
+  const had = document.activeElement?.dataset?.pin;
+  el('pins').innerHTML = groups.filter((g) => g.x > -20 && g.x < w + 20 && g.y > -20 && g.y < h + 20).map((g) => { const b = g.all[0], sel = g.all.some((x) => x.id === on), many = g.all.length > 1;
+    return `<button class="pin ${many ? 'pin--group' : b.opens ? 'pin--soon' : ''} ${sel ? 'is-on' : ''}" style="left:${g.x}px;top:${g.y}px" data-pin="${g.all.map((x) => x.id)}" aria-label="${many ? `${g.all.length} branches: ${esc(g.all.map((x) => x.name).join(', '))}. Zoom in` : esc(b.name)}">${many ? g.all.length : ''}</button>${sel || (zoomed && !many) ? `<span class="tag" style="left:${Math.min(Math.max(g.x, 90), w - 90)}px;top:${g.y}px">${esc((g.all.find((x) => x.id === on) || b).name)}</span>` : ''}`; }).join('');
+  if (had) $(`[data-pin="${had}"]`)?.focus({ preventScroll: true });
+  el('all').hidden = !zoomed;
+}
+let zoomed = false;
+const status = (b) => b.closed ? `<span class="ui-status ui-status--stopped">Closed ${b.closed}</span>` : b.opens ? `<span class="ui-status">Opens ${b.opens}</span>` : `<span class="ui-status ui-status--done">Open</span>`;
+function list() {
+  const l = shown(); el('n-open').textContent = data.filter((b) => !b.closed).length; el('n-closed').textContent = data.filter((b) => b.closed).length;
+  el('rows').innerHTML = l.map((b) => `<tr data-id="${b.id}" class="${b.id === on ? 'is-on' : ''}"><td data-m="title"><button class="name" data-id="${b.id}">${ui.mark(b.name, q)}</button>${b.main ? ' <span class="ui-badge">Main branch</span>' : ''}<small>${ui.mark(`${b.street}, ${b.suburb} ${b.state} ${b.post}`, q)}</small></td><td data-m="status-end" class="ui-num">${b.closed || b.opens ? '<span class="ui-muted">Not open</span>' : `${b.open.replace(' ', '\u00a0')} to ${b.shut.replace(' ', '\u00a0')}`}</td><td data-m="meta">${b.mgr ? ui.mark(b.mgr, q) : b.closed ? '' : '<span class="ui-badge ui-badge--warn">No manager</span>'}</td><td data-m="status">${status(b)}</td></tr>`).join('');
+  el('single').hidden = data.length > 1;
+  const none = el('none'); none.hidden = !!l.length; $('.rows').hidden = !l.length;
+  none.innerHTML = l.length ? '' : `<div class="ui-empty"><h3>${q ? `No ${filter === 'closed' ? 'closed ' : ''}branch matches “${esc(q)}”` : 'No closed branches'}</h3><p>${q ? 'Names, addresses and managers were searched.' : 'A branch you close moves here, with its history.'}</p>${q ? '<div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div>' : ''}</div>`;
+}
+function draw(refit) { list(); if (refit) { box = null; zoomed = false; } map(); }
+function mark(id) { if (on === id) return; on = id; $$('#rows tr').forEach((r) => r.classList.toggle('is-on', r.dataset.id === id)); map(); }
+
+const F = (id, label, v, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="f-${id}">${label}${o.hint ? ` <span class="ui-label__hint">${o.hint}</span>` : ''}</label>${o.opts ? `<span class="ui-select"><select id="f-${id}">${o.opts.map((x) => { const [a, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(t)}</option>`; }).join('')}</select></span>` : `<input class="ui-input" id="f-${id}" value="${esc(v || '')}" ${o.attr || ''}>`}<p class="ui-error" id="f-${id}-e" hidden></p></div>`;
+function openEdit(b) {
+  cur = b; const n = b || { name: '', street: '', suburb: '', state: 'VIC', post: '', phone: '', mgr: '', open: '8:00 am', shut: '5:00 pm', sat: 'Closed' };
+  el('edit-t').textContent = b ? b.name : 'Add branch';
+  el('fields').innerHTML = `${b?.closed ? `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>Closed on ${b.closed}. Its invoices and reports are still here.</p></div></div>` : ''}${F('name', 'Branch name', n.name, { attr: 'autocomplete="off"' })}<div class="ui-fields">${F('street', 'Street', n.street)}${F('suburb', 'Suburb or town', n.suburb)}${F('state', 'State', n.state, { opts: Object.keys(CENTRE).sort(), cls: 'is-half is-keep' })}${F('post', 'Postcode', n.post, { cls: 'is-half is-keep', attr: 'inputmode="numeric" maxlength="4"' })}</div>${F('phone', 'Phone', n.phone, { hint: 'Optional', attr: 'type="tel"' })}${F('mgr', 'Manager', n.mgr, { opts: [['', 'Nobody yet'], ...PEOPLE] })}
+    <div class="ui-field"><span class="ui-label" id="hl">Monday to Friday</span><div class="hours" role="group" aria-labelledby="hl"><span class="ui-select"><select id="f-open" aria-label="Opens">${TIMES.slice(0, 5).map((t) => `<option${t === n.open ? ' selected' : ''}>${t}</option>`).join('')}</select></span><span class="ui-select"><select id="f-shut" aria-label="Closes">${TIMES.slice(5).map((t) => `<option${t === n.shut ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div></div>${F('sat', 'Saturday', n.sat, { opts: ['Closed', '9:00 am to 1:00 pm', '9:00 am to 4:00 pm'] })}
+    ${b && b.main ? '<p class="stay">This is the main branch: its address is on the letterhead. To close it, make another branch the main one first.</p>' : b && !b.closed && !b.opens ? '<button class="ui-btn" type="button" id="main" style="justify-self:start">Make this the main branch</button>' : ''}`;
+  el('keep').textContent = b ? (b.closed ? 'Reopen branch' : 'Save branch') : 'Add branch'; el('shut').hidden = !b || b.main || !!b.closed;
+  ui.open('edit'); if (b) el('edit').querySelector('[data-ui-close]').focus(); else el('f-name').focus();
+}
+function err(id, t) { const e = el(`f-${id}-e`), i = el('f-' + id); e.hidden = !t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id); } else i.removeAttribute('aria-invalid'); }
+function test(id) {
+  const v = el('f-' + id).value.trim(); let t = '';
+  if (id === 'name') { const o = data.find((b) => b !== cur && b.name.toLowerCase() === v.toLowerCase()); t = !v ? 'Give the branch a name, such as its suburb.' : o ? `There is already a branch called ${o.name}${o.closed ? ', closed. Open it to use it again' : ''}.` : ''; }
+  if (id === 'street' && !v) t = 'Enter the street and number.'; if (id === 'suburb' && !v) t = 'Enter the suburb or town.'; if (id === 'post' && !/^\d{4}$/.test(v)) t = 'A postcode has 4 digits.';
+  err(id, t); return !t;
+}
+el('fields').addEventListener('input', (e) => { const id = e.target.id.slice(2); if (e.target.getAttribute('aria-invalid')) test(id); });
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const bad = ['name', 'street', 'suburb', 'post'].filter((k) => !test(k)); if (bad.length) { el('f-' + bad[0]).focus(); return; }
+  const v = Object.fromEntries(['name', 'street', 'suburb', 'state', 'post', 'phone', 'mgr', 'open', 'shut', 'sat'].map((k) => [k, el('f-' + k).value.trim()])), before = structuredClone(data); let b = cur, text;
+  if (b) { const back = b.closed; if (v.state !== b.state) b.at = CENTRE[v.state]; Object.assign(b, v); delete b.closed; text = back ? `${b.name} is open again.` : `${b.name} saved.`; if (back) { filter = 'open'; press('filter', 'open'); } }
+  else { b = { id: 'n' + data.length, ...v, at: CENTRE[v.state], orders: 0 }; data.push(b); filter = 'open'; press('filter', 'open'); q = ''; el('q').value = ''; text = `${b.name} added.`; }
+  ui.close('edit'); on = b.id; draw(true); tell(text, before); $(`#rows .name[data-id="${b.id}"]`)?.focus();
+});
+function tell(text, before) { ui.toast(text, { kind: 'good', action: 'Undo', onAction() { data = before; on = null; draw(true); } }); }
+const press = (g, v) => $$(`#${g} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+function askClose(b) {
+  cur = b; const others = data.filter((x) => x !== b && !x.closed && !x.opens);
+  el('closing-t').textContent = `Close ${b.name}?`;
+  el('closing-b').innerHTML = `<p>It can no longer be chosen for orders or staff. Its invoices and reports stay, and you can open it again.</p>${b.orders ? `<div class="ui-field"><label class="ui-label" for="move">Move its ${b.orders} open orders and stock to</label><span class="ui-select"><select id="move"><option value="">Choose a branch</option>${others.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></span><p class="ui-error" id="move-e" hidden>${ui.icon('alert', 'sm')}<span>Choose where the ${b.orders} orders go.</span></p></div>` : '<p>It has no open orders.</p>'}`;
+  ui.open('closing');
+}
+el('shut').onclick = () => { const b = cur; ui.close('edit'); setTimeout(() => askClose(b), 0); };
+el('closing-go').onclick = () => {
+  const b = cur, m = el('move'); if (m && !m.value) { el('move-e').hidden = false; m.setAttribute('aria-invalid', 'true'); m.focus(); return; }
+  const before = structuredClone(data), to = m && data.find((x) => x.id === m.value); if (to) to.orders += b.orders; b.closed = '28 Dec 2026'; const n = b.orders; b.orders = 0; delete b.opens; on = null; ui.close('closing'); draw(true); ui.settle(el('rows'));
+  tell(`${b.name} closed.${to ? ` ${n} orders moved to ${to.name}.` : ''}`, before);
+};
+el('fields').addEventListener('click', (e) => { if (e.target.id !== 'main') return; const before = structuredClone(data); data.forEach((b) => { b.main = b === cur; }); const b = cur; ui.close('edit'); draw(); tell(`${b.name} is now the main branch.`, before); });
+el('add').onclick = () => openEdit(null);
+el('q').addEventListener('input', () => { q = el('q').value.trim(); on = null; draw(true); });
+el('filter').addEventListener('ui:change', (e) => { filter = e.detail.value; on = null; draw(true); });
+el('view').addEventListener('ui:change', (e) => { side = e.detail.value; el('page').dataset.side = side; draw(true); });
+el('none').addEventListener('click', (e) => { if (e.target.id === 'clear') { q = ''; el('q').value = ''; draw(true); el('q').focus(); } });
+el('rows').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r) { mark(r.dataset.id); openEdit(data.find((b) => b.id === r.dataset.id)); } });
+el('rows').addEventListener('pointerover', (e) => { const r = e.target.closest('tr'); if (r && e.pointerType === 'mouse') mark(r.dataset.id); });
+el('rows').addEventListener('focusin', (e) => mark(e.target.closest('tr').dataset.id));
+el('pins').addEventListener('click', (e) => {
+  const p = e.target.closest('.pin'); if (!p) return; const ids = p.dataset.pin.split(',');
+  if (ids.length > 1) { fit(data.filter((b) => ids.includes(b.id))); zoomed = true; on = null; map(); $('.pin')?.focus({ preventScroll: true }); ui.say(`${ids.length} branches`); return; }
+  mark(ids[0]); $(`#rows tr[data-id="${ids[0]}"]`)?.scrollIntoView({ block: 'nearest' }); openEdit(data.find((b) => b.id === ids[0]));
+});
+el('in').onclick = () => { const b = data.find((x) => x.id === on); if (b) { box.cx = b.at[1]; box.cy = -b.at[0]; } box.s = Math.max(box.s / 1.8, .004); zoomed = true; map(); };
+el('out').onclick = () => { box.s = Math.min(box.s * 1.8, .14); zoomed = true; map(); };
+el('all').onclick = () => { draw(true); el('in').focus(); };
+addEventListener('resize', () => { box = null; map(); });
+document.addEventListener('click', (e) => { if (e.target.closest('[href="#settings"]')) e.preventDefault(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; data = structuredClone(BRANCHES); filter = 'open'; q = ''; on = null;
+  if (s === 'one-branch') data = data.slice(0, 1);
+  if (s === 'closed') filter = 'closed'; if (s === 'no-results') { q = 'darwin'; }
+  el('q').value = q; press('filter', filter); draw(true);
+  if (s === 'default' && hf.preview) mark('bri');
+  if (s === 'edit') { mark('gee'); openEdit(data[1]); } if (s === 'add') openEdit(null); if (s === 'closing') { mark('gee'); askClose(data[1]); }
+}));
+</script>
+</body>
+</html>

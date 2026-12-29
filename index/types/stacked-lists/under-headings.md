@@ -3,7 +3,7 @@
 
 Rows sit under day or letter headings that stay in view, with a list to jump by.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Agendas, contacts and histories that people enter by date or by name
@@ -91,7 +91,7 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- Alternative to [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
 
 ## Tested by agents, not by people
 

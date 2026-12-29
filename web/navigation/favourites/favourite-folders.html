@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favourites menu with folders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .ff { width: 380px; display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 90px)); } .ff:not(:popover-open) { display: none; } .ff:focus { outline: 0; }
+  .ff__find { padding: 12px 12px 8px; } .ff__list { overflow: auto; padding: 0 8px 8px; min-height: 60px; } .ff__foot { padding: 8px; border-top: 1px solid var(--line); }
+  .ff ul { margin: 0; padding: 0; list-style: none; } .ff li { position: relative; } .ln { display: flex; align-items: center; border-radius: var(--r-md); } .ln:hover, .ln:has([aria-expanded="true"][data-of]) { background: var(--wash-1); }
+  .ln > :first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; } .ln > :first-child > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ln .ui-icon { flex: none; }
+  .ln .chev { transition: rotate var(--dur-1); } .ln [aria-expanded="true"] > .chev { rotate: 90deg; } .fold { font-weight: var(--fw-medium) !important; } .fold small { font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } .in .ln > :first-child { padding-left: 34px; }
+  .ff .none { margin: 0; padding: 12px 8px; color: var(--text-muted); font-size: var(--fs-13); } .ff .in .none { padding: 6px 8px 8px 34px; }
+  .kept { width: 320px; } .kept h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); } .kept__do { display: flex; justify-content: space-between; gap: 8px; }
+  @media (min-width: 768px) { .frame { height: 600px; } }
+  @media (max-width: 767px) { .ff, .kept { width: 100%; max-height: 84dvh; } .ln > :first-child { min-height: 48px; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#reports" data-go="reports">Reports</a></nav>
+      <div class="bar__end"><button class="ui-btn" id="favs" type="button" data-ui-popover="ff" data-ui-align="end"><i data-ui-icon="star"></i>Favourites</button><span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span></div></header>
+  <div class="body"><main class="pg" id="pg"></main></div>
+</div></div>
+<div class="ui-popover ui-popover--flush ui-popover--sheet ff" id="ff" popover aria-label="Favourites" autofocus tabindex="-1"><div class="ff__find"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="ffq" type="search" aria-label="Find a favourite" placeholder="Find a favourite" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div class="ff__list" id="ffl"></div><div class="ff__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="nf"><i data-ui-icon="folder-plus"></i>New folder</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="kept" popover aria-labelledby="kt"><form class="ui-stack kept" id="kf"><h2 id="kt">Added to favourites</h2><div class="ui-field"><label class="ui-label" for="kn">Name</label><input class="ui-input" id="kn" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="kd">Folder</label><span class="ui-select"><select id="kd"></select></span></div><div class="ui-field" id="knew" hidden><label class="ui-label" for="kw">Name of the new folder</label><input class="ui-input" id="kw" autocomplete="off"></div><div class="kept__do"><button class="ui-btn ui-btn--danger-quiet" type="button" id="kr">Remove</button><button class="ui-btn ui-btn--primary">Done</button></div></form></div>
+<div class="ui-menu ui-menu--sheet" id="om" popover aria-label="Change"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="nm" aria-labelledby="nmt"><form id="nmf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nmt">New folder</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nmi">Name</label><input class="ui-input" id="nmi" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="nmo">Save</button></div></form></dialog>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+/* Folder "" is the top of the list, for what has no folder. Order: loose ones first, then the folders. */
+let folders = ['Harbour Bakery', 'Month end', 'School jobs'], keep = [['hours', ''], ['harbour', 'Harbour Bakery'], ['rebrand', 'Harbour Bakery'], ['labels', 'Harbour Bakery'], ['site', 'Harbour Bakery'], ['overdue', 'Month end'], ['sales', 'Month end'], ['margin', 'Month end'], ['wattle', 'School jobs'], ['openday', 'School jobs']].map(([id, f]) => ({ id, f }));
+const open = new Set(['Harbour Bakery', 'Month end']); let last = 'Harbour Bakery', target = null, naming = null;
+const of = (id) => keep.find((k) => k.id === id), inF = (f) => keep.filter((k) => k.f === f);
+mark = (id, row) => (row ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-star="${id}" aria-pressed="${!!of(id)}" aria-label="Favourite: ${esc(T[id].name)}" data-ui-tip="${of(id) ? 'Change folder or remove' : 'Add to favourites'}">${icon('star')}</button>`);
+const line = (k, q, where) => `<li><div class="ln"><a href="#${k.id}" data-go="${k.id}" draggable="false">${iconOf(k.id)}<span>${q ? ui.mark(nameOf(k.id), q) : esc(nameOf(k.id))}${where && k.f ? ` <span class="ui-muted">in ${esc(k.f)}</span>` : ''}</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="om" data-ui-align="end" data-of="${k.id}" aria-label="Change ${esc(nameOf(k.id))}">${icon('more', 'sm')}</button></div></li>`;
+function draw() {
+  const q = $('#ffq').value.trim(), hits = keep.filter((k) => ui.matches(`${nameOf(k.id)} ${T[k.id].name} ${k.f}`, q));
+  $('#ffl').innerHTML = !keep.length && !folders.length ? '<p class="none">Press the star beside a title. What you mark stands here, in folders if you like.</p>' : q ? (hits.length ? `<ul>${hits.map((k) => line(k, q, true)).join('')}</ul>` : `<p class="none">No favourite with “${esc(q)}”.</p>`)
+    : `<ul>${inF('').map((k) => line(k)).join('')}${folders.map((f, i) => `<li><div class="ln"><button type="button" class="fold" data-fold="${esc(f)}" aria-expanded="${open.has(f)}">${icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon chev')}<span>${esc(f)} <small>${inF(f).length}</small></span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="om" data-ui-align="end" data-of="f:${i}" aria-label="Change folder ${esc(f)}">${icon('more', 'sm')}</button></div>${open.has(f) ? `<ul class="in">${inF(f).map((k) => line(k)).join('') || '<li><p class="none">Empty. Put something in with its ... menu.</p></li>'}</ul>` : ''}</li>`).join('')}</ul>`;
+  $$('[data-star]').forEach((b) => { const on = !!of(b.dataset.star); b.setAttribute('aria-pressed', on); b.dataset.uiTip = on ? 'Change folder or remove' : 'Add to favourites'; });
+}
+$('#ffq').addEventListener('input', draw); $('#ff').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { $('#ffq').value = ''; draw(); } });
+/* The star saves at once, in the folder used last. The box that opens is only for changing that. */
+function star(b) {
+  const id = b.dataset.star, had = of(id); if (!had) { keep.push({ id, f: folders.includes(last) ? last : '' }); draw(); ui.say('Added to favourites'); }
+  const k = of(id); $('#kt').textContent = had ? 'Favourite' : 'Added to favourites'; $('#kn').value = nameOf(id); $('#knew').hidden = true;
+  $('#kd').innerHTML = `<option value="">No folder</option>${folders.map((f) => `<option${f === k.f ? ' selected' : ''}>${esc(f)}</option>`).join('')}<option value="+">New folder…</option>`; $('#kept').of = id; ui.show($('#kept'), b, { align: 'start' });
+}
+$('#kd').onchange = () => { const n = $('#kd').value === '+'; $('#knew').hidden = !n; if (n) $('#kw').focus(); else { of($('#kept').of).f = last = $('#kd').value; draw(); } };
+const rename = (id, v) => { v = v.trim(); if (v && v !== T[id].name) names[id] = v; else delete names[id]; };
+$('#kf').onsubmit = (e) => { e.preventDefault(); const id = $('#kept').of; if ($('#kd').value === '+') { const w = $('#kw').value.trim(); if (!w) { $('#kw').focus(); return; } if (!folders.includes(w)) folders.push(w); of(id).f = last = w; open.add(w); $('#kw').value = ''; } rename(id, $('#kn').value); draw(); ui.hide($('#kept')); };
+function drop(id) { const i = keep.findIndex((k) => k.id === id), k = keep[i]; keep.splice(i, 1); draw(); ui.toast(`${nameOf(id)} is no longer a favourite`, { action: 'Undo', onAction: () => { keep.splice(i, 0, k); draw(); } }); }
+$('#kr').onclick = () => { ui.hide($('#kept')); drop($('#kept').of); };
+/* Menu of a line or of a folder */
+const row = (d, ic, w, x = '') => `<button class="ui-menu__item" type="button" data-do="${d}"${x}>${icon(ic)}<span>${esc(w)}</span></button>`;
+function menuOf(o) {
+  target = o; const f = o.startsWith('f:') && +o.slice(2);
+  $('#om').innerHTML = f !== false ? `${row('name', 'edit', 'Rename folder')}${row('up', 'arrow-up', 'Move up', f === 0 ? ' aria-disabled="true"' : '')}${row('down', 'arrow-down', 'Move down', f === folders.length - 1 ? ' aria-disabled="true"' : '')}<div class="ui-menu__sep"></div>${row('unfold', 'folder', 'Remove folder, keep what is in it')}`
+    : `<div class="ui-menu__label">Move to</div>${['', ...folders].filter((x) => x !== of(o).f).map((x) => row(`to:${x}`, x ? 'folder' : 'list', x || 'No folder')).join('')}<div class="ui-menu__sep"></div>${row('name', 'edit', 'Rename for me')}${row('up', 'arrow-up', 'Move up')}${row('down', 'arrow-down', 'Move down')}${row('off', 'star', 'Remove from favourites')}`;
+}
+function ask(what) { naming = what; const f = what.startsWith('f:') && +what.slice(2); $('#nmt').textContent = what === 'new' ? 'New folder' : f !== false ? 'Rename folder' : 'Rename for me'; $('#nmi').value = what === 'new' ? '' : f !== false ? folders[f] : nameOf(what); ui.open('nm'); $('#nmi').select(); }
+$('#nmf').onsubmit = (e) => { e.preventDefault(); const v = $('#nmi').value.trim(); if (!v) { $('#nmi').focus(); return; } if (naming === 'new') { if (!folders.includes(v)) folders.push(v); open.add(v); } else if (naming.startsWith('f:')) { const i = +naming.slice(2), old = folders[i]; folders[i] = v; inF(old).forEach((k) => { k.f = v; }); if (open.delete(old)) open.add(v); if (last === old) last = v; } else rename(naming, v); ui.close('nm'); draw(); };
+$('#nm').addEventListener('close', () => { if (!$('#ff').matches(':popover-open')) ui.show($('#ff'), $('#favs'), { align: 'end' }); draw(); });
+document.addEventListener('pointerdown', (e) => { const o = e.target.closest('[data-of]'); if (o) menuOf(o.dataset.of); }, true);
+document.addEventListener('focusin', (e) => { const o = e.target.closest?.('[data-of]'); if (o) menuOf(o.dataset.of); });
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-star]'), f = e.target.closest('[data-fold]'), d = e.target.closest('[data-do]'); if (s) star(s);
+  if (f) { const n = f.dataset.fold; if (!open.delete(n)) open.add(n); draw(); $(`[data-fold="${CSS.escape(n)}"]`)?.focus(); }
+  if (e.target.closest('#nf')) ask('new'); if (!d || d.getAttribute('aria-disabled') === 'true') return; const w = d.dataset.do, o = target, i = o.startsWith('f:') && +o.slice(2); ui.hide($('#om'));
+  if (w === 'name') { ask(o); return; }
+  if (w === 'off') drop(o);
+  if (w.startsWith('to:')) { const k = of(o), was = k.f; k.f = last = w.slice(3); if (k.f) open.add(k.f); keep.push(keep.splice(keep.indexOf(k), 1)[0]); ui.toast(`Moved to ${k.f || 'the top'}`, { action: 'Undo', onAction: () => { k.f = was; draw(); } }); }
+  if (w === 'unfold') { const n = folders[i], out = inF(n); folders.splice(i, 1); out.forEach((k) => { k.f = ''; }); ui.toast(`Folder ${n} removed`, { action: 'Undo', onAction: () => { folders.splice(i, 0, n); out.forEach((k) => { k.f = n; }); draw(); } }); }
+  if (w === 'up' || w === 'down') { const by = w === 'up' ? -1 : 1; if (i !== false) shift(folders, folders[i], by); else { const g = inF(of(o).f), k = of(o), n = g[g.indexOf(k) + by]; if (n) { const a = keep.indexOf(k), b = keep.indexOf(n); [keep[a], keep[b]] = [keep[b], keep[a]]; } } }
+  draw(); const back = i !== false ? $(`[data-of="f:${Math.max(0, Math.min(folders.length - 1, i + (w === 'up' ? -1 : w === 'down' ? 1 : 0)))}"]`) : $(`[data-of="${o}"]`); setTimeout(() => (back || $('#ff')).focus(), 30);
+});
+document.addEventListener('went', draw);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') { keep = []; folders = []; } go('i2045', false);
+  setTimeout(() => (s === 'just-starred' ? $('#pg [data-star]') : $('#favs')).click(), 80); if (s === 'search') setTimeout(() => { $('#ffq').value = 'la'; draw(); }, 160);
+});
+</script>
+</body>
+</html>

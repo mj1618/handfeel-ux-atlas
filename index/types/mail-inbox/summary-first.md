@@ -3,7 +3,7 @@
 
 A page of things to do and to know, each linked to its message.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: People who get far more than they can read and open the inbox to find out what to do.

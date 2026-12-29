@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .is-meet { --k: var(--c1); } .is-job { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .wrap { display: grid; grid-template-columns: 388px minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; max-width: 1120px; margin: 0 auto; padding: var(--sp-10) var(--sp-8); }
+  .mc { padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .mc__hd { display: flex; align-items: center; gap: var(--sp-1); margin-bottom: var(--sp-2); } .mc__hd > button:first-child { flex: 1; min-width: 0; justify-content: flex-start; margin-left: -4px; padding-inline: 8px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .mc table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 2px; } .mc th { height: 28px; padding: 0; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-medium); } .mc td { padding: 0; }
+  .mc tr.is-shown td { background: var(--wash-2); } .mc tr.is-shown td:nth-last-child(7) { border-radius: var(--r-md) 0 0 var(--r-md); } .mc tr.is-shown td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .d { position: relative; display: grid; grid-template-rows: 28px 8px; place-items: center; align-content: center; width: 100%; height: 46px; padding: 0; border: 0; border-radius: var(--r-md); background: none; font-variant-numeric: tabular-nums; cursor: pointer; } .d:hover { background: var(--wash-3); }
+  .d b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 14px; font-weight: var(--fw-regular); } .d.is-out { color: var(--text-muted); } .d.is-shut b { text-decoration: line-through; color: var(--text-muted); }
+  .d.is-today b { font-weight: var(--fw-strong); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); } .d.is-sel b { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); box-shadow: none; }
+  .dots { display: flex; gap: 2px; height: 5px; } .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--k); }
+  .wk { width: 36px; } .wk button { width: 100%; height: 46px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font-size: var(--fs-12); cursor: pointer; } .wk button:hover { background: var(--wash-1); }
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); min-height: 316px; } .months button { border: 0; border-radius: var(--r-md); background: none; cursor: pointer; } .months button:hover { background: var(--wash-2); } .months [aria-pressed="true"] { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .months [aria-current] { color: var(--accent); font-weight: var(--fw-strong); } .months [aria-pressed="true"][aria-current] { color: var(--on-primary); }
+  .side { display: grid; gap: var(--sp-6); min-width: 0; } .side h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--sp-2) var(--sp-4); margin: 0; } .key > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: var(--sp-3); } .key dt .d { pointer-events: none; } .key dd { margin: 0; font-size: var(--fs-13); line-height: 18px; }
+  .wkgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .wkgrid > div { min-width: 0; min-height: 168px; padding: 8px 6px; border-left: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; } .wkgrid > div:first-child { border-left: 0; } .wkgrid > .is-sel { background: var(--wash-accent); } .wkgrid small { display: block; color: var(--text-muted); font-size: var(--fs-12); } .wkgrid b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); }
+  .wkgrid p { margin: 4px 0 0; padding: 3px 5px; border-radius: 5px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); overflow-wrap: anywhere; }
+  .opt { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); }
+  @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .mc { padding: var(--sp-3); } .mc__hd > button:first-child { margin-left: 0; } .wkgrid > div { min-height: 96px; padding: 6px 3px; text-align: center; } .wkgrid p { height: 8px; padding: 0; font-size: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="mc" id="mc" aria-label="Go to a day"></section>
+  <div class="side">
+    <section><h2 id="wt" aria-live="polite"></h2><div class="wkgrid" id="week"></div></section>
+    <section><h2>What each day can show</h2><dl class="key" id="key"></dl></section>
+    <div class="opt"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="nums"><span>Week numbers</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="dots" checked><span>Dots for events</span></label></div>
+  </div>
+</main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today(), T = D.iso(TODAY), mc = $('#mc');
+  const monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7)), first = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
+  const weekNo = (d) => { const t = D.addDays(monday(d), 3), j = monday(new Date(t.getFullYear(), 0, 4)); return Math.round((monday(d) - j) / 6048e5) + 1; };
+  const SHUT = ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-26'], NAMES = [['Team meeting', 'meet'], ['Site visit', 'job'], ['Invoice review', 'meet'], ['Project review', 'job'], ['Dele on leave', 'away'], ['Design review', 'job'], ['Lunch with Rosa', 'meet']];
+  const on = (d) => { const w = (d.getDay() + 6) % 7; if (w > 4 || SHUT.includes(D.iso(d))) return []; const s = d.getDate() + d.getMonth() * 5; return NAMES.filter((_, i) => (i === 0 ? w === 0 : w === 4 ? i === 2 && s % 2 : (s * (i + 2)) % 11 < 2)).slice(0, 4); };
+  let sel = TODAY, at = TODAY, mode = 'days', nums = false, dots = true, ready = true;
+  const nice = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const cell = (d, cls, marks) => `<b>${d}</b><span class="dots">${marks.map((k) => `<i class="is-${k}"></i>`).join('')}</span>`;
+  function head() {
+    mc.innerHTML = `<div class="mc__hd"><button class="ui-btn ui-btn--ghost ui-btn--fold" id="ym" aria-expanded="false"><span></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="-1" data-ui-tip="Previous month"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="1" data-ui-tip="Next month"><i data-ui-icon="chevron-right"></i></button></div><div id="body"></div>`;
+  }
+  function body(focus) {
+    const ym = $('#ym'), y = at.getFullYear(); ym.setAttribute('aria-expanded', mode === 'months'); $('span', ym).textContent = mode === 'months' ? y : `${D.MONTHS[at.getMonth()]} ${y}`; ym.setAttribute('aria-label', mode === 'months' ? `${y}, back to the days` : `${D.MONTHS[at.getMonth()]} ${y}, choose a month`);
+    $$('[data-go]', mc).forEach((b) => { const n = `${b.dataset.go < 0 ? 'Previous' : 'Next'} ${mode === 'months' ? 'year' : 'month'}`; b.dataset.uiTip = n; b.setAttribute('aria-label', n); });
+    if (mode === 'months') { $('#body').innerHTML = `<div class="months" role="group" aria-label="Months of ${y}">${D.MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="${sel.getFullYear() === y && sel.getMonth() === i}"${TODAY.getFullYear() === y && TODAY.getMonth() === i ? ' aria-current="date"' : ''} aria-label="${m} ${y}">${m.slice(0, 3)}</button>`).join('')}</div>`; if (focus) $(`[data-m="${at.getMonth()}"]`, mc).focus(); return; }
+    const from = monday(first(at)), shown = D.iso(monday(sel));
+    $('#body').innerHTML = `<table role="grid" aria-label="${D.MONTHS[at.getMonth()]} ${y}"><thead><tr>${nums ? '<th class="wk" scope="col"><span class="ui-sr">Week</span></th>' : ''}${[1, 2, 3, 4, 5, 6, 0].map((n) => `<th scope="col" abbr="${D.DAYS[n]}">${D.DAYS[n].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 6 }, (_, r) => { const w = D.addDays(from, r * 7);
+      return `<tr class="${D.iso(w) === shown ? 'is-shown' : ''}">${nums ? `<td class="wk"><button type="button" data-w="${D.iso(w)}" tabindex="-1" aria-label="Week ${weekNo(w)}">${weekNo(w)}</button></td>` : ''}${Array.from({ length: 7 }, (_, c) => { const d = D.addDays(w, c), v = D.iso(d), l = on(d), shut = SHUT.includes(v);
+        return `<td role="gridcell" aria-selected="${v === D.iso(sel)}"><button type="button" class="d${d.getMonth() !== at.getMonth() ? ' is-out' : ''}${v === T ? ' is-today' : ''}${v === D.iso(sel) ? ' is-sel' : ''}${shut ? ' is-shut' : ''}" data-d="${v}" tabindex="${v === D.iso(at) ? 0 : -1}"${v === T ? ' aria-current="date"' : ''} aria-label="${nice(d)}, ${shut ? 'public holiday' : l.length ? `${l.length} event${l.length > 1 ? 's' : ''}` : 'nothing planned'}">${cell(d.getDate(), '', dots && ready ? l.slice(0, 3).map((e) => e[1]) : [])}</button></td>`; }).join('')}</tr>`; }).join('')}</tbody></table>`;
+    if (focus) $(`[data-d="${D.iso(at)}"]`, mc).focus();
+  }
+  function week() {
+    const a = monday(sel), b = D.addDays(a, 6), m = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+    $('#wt').textContent = `Main calendar: ${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${m(a)}`} – ${b.getDate()} ${m(b)} ${b.getFullYear()}`;
+    $('#week').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = D.addDays(a, i); return `<div class="${D.iso(d) === D.iso(sel) ? 'is-sel' : ''}"><small>${D.DAYS[d.getDay()].slice(0, 3)}</small><b>${d.getDate()}</b>${on(d).map((e) => `<p class="is-${e[1]}">${e[0]}</p>`).join('')}</div>`; }).join('');
+  }
+  const pick = (d, focus) => { sel = at = d; mode = 'days'; body(focus); week(); };
+  mc.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'ym') { mode = mode === 'months' ? 'days' : 'months'; body(mode === 'months'); }
+    else if (b.dataset.go) { at = D.addMonths(at, b.dataset.go * (mode === 'months' ? 12 : 1)); body(); }
+    else if (b.dataset.m) { at = new Date(at.getFullYear(), +b.dataset.m, 1); mode = 'days'; body(true); }
+    else if (b.dataset.w || b.dataset.d) pick(D.fromIso(b.dataset.w ?? b.dataset.d), true);
+  });
+  mc.addEventListener('keydown', (e) => {
+    const m = e.target.closest('[data-m]'), d = e.target.closest('[data-d]');
+    if (e.key === 'Escape' && mode === 'months') { mode = 'days'; body(); $('#ym').focus(); return; }
+    if (m) { const i = +m.dataset.m + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key] ?? NaN); if (i >= 0 && i < 12) { e.preventDefault(); $(`[data-m="${i}"]`, mc).focus(); } return; }
+    if (!d) return; const c = D.fromIso(d.dataset.d), w = (c.getDay() + 6) % 7;
+    const to = { ArrowLeft: () => D.addDays(c, -1), ArrowRight: () => D.addDays(c, 1), ArrowUp: () => D.addDays(c, -7), ArrowDown: () => D.addDays(c, 7), Home: () => D.addDays(c, -w), End: () => D.addDays(c, 6 - w), PageUp: () => D.addMonths(c, e.shiftKey ? -12 : -1), PageDown: () => D.addMonths(c, e.shiftKey ? 12 : 1), t: () => TODAY }[e.key];
+    if (to) { e.preventDefault(); at = to(); body(true); }
+  });
+  $('#nums').onchange = (e) => { nums = e.target.checked; body(); }; $('#dots').onchange = (e) => { dots = e.target.checked; body(); };
+  const ex = (n, cls, marks) => `<span class="d ${cls}">${cell(n, '', marks)}</span>`;
+  $('#key').innerHTML = [[ex(28, 'is-today', []), 'Today, when another day is chosen'], [ex(6, 'is-sel', []), 'The chosen day'], [ex(14, '', ['meet']), 'One event'], [ex(19, '', ['meet', 'job', 'away']), 'Three or more'], [ex(1, 'is-shut', []), 'Holiday or closed'], [ex(30, 'is-out', []), 'Belongs to the next month']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const s = ui.state; if (s === 'another-day') { sel = at = D.fromIso('2027-01-13'); } if (s === 'months') mode = 'months'; if (s === 'week-numbers') { nums = true; $('#nums').checked = true; } if (s === 'loading') ready = false;
+  head(); body(); week(); if (s === 'loading') setTimeout(() => { ready = true; body(mc.contains(document.activeElement) && document.activeElement.dataset.d); }, 6000);
+}
+</script>
+</body>
+</html>

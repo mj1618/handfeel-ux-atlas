@@ -3,7 +3,7 @@
 
 A chip in the box names the record you are looking at; remove it to ask about everything.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: An assistant beside records: customers, orders, tickets, documents

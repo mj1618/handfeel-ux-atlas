@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organisation details page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.org { max-width: 960px; margin-inline: auto; width: 100%; gap: 0; }
+.org .ui-pagehead { margin-bottom: var(--sp-6); }
+.org .ui-alert { margin-bottom: var(--sp-6); }
+.group { display: grid; gap: var(--sp-5); min-width: 0; max-width: 560px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: var(--h-lg); font-size: var(--fs-13); color: var(--text-muted); }
+.foot p { margin: 0; min-width: 0; }
+.logo { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
+.logo__pic { width: 72px; height: 72px; border: 1px solid var(--line); border-radius: var(--r-md); display: grid; place-items: center; overflow: hidden; background: var(--surface); flex: none; color: var(--text); }
+.logo__pic img { width: 100%; height: 100%; object-fit: contain; }
+.logo__pic svg { width: 44px; height: 44px; }
+.logo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.logo label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.day { display: grid; grid-template-columns: minmax(0, 88px) minmax(0, 1fr); gap: var(--sp-2); }
+.locked { display: flex; gap: var(--sp-2); align-items: flex-start; margin: 0; }
+.locked .ui-icon { margin-top: 2px; }
+.view .ui-dl { margin: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page org">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Organisation details</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Organisation details</h1></div>
+    <p class="ui-pagehead__lead">Used on invoices, emails and reports for every branch.</p>
+  </header>
+  <div id="top"></div>
+  <div id="edit"></div>
+  <div id="view" hidden></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const STATES = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'], MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MARK = '<svg viewBox="0 0 44 44" role="img" aria-label="Marlowe logo: a folded sheet" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M7 37V8l15 14L37 8v29"/><path d="M7 37h30"/></svg>';
+const FULL = { legal: 'Marlowe Office Supplies Pty Ltd', trading: 'Marlowe Office Supplies', logo: 'mark', street: '120 Wharf Road', suburb: 'Port Melbourne', state: 'VIC', post: '3207', same: true, pstreet: '', psuburb: '', pstate: 'VIC', ppost: '', phone: '(03) 5550 0140', email: 'accounts@marlowe.example', abn: '98 000 417 206', gst: true, basis: 'Cash', yday: '30', ymonth: 'June', zone: 'Melbourne (GMT+11)', terms: '30 days' };
+const NEW = { ...FULL, trading: '', logo: '', street: '', suburb: '', state: '', post: '', phone: '', email: 'priya@marlowe.example', abn: '', gst: false };
+const isNew = () => ui.state === 'new';
+let saved = { ...FULL };
+
+const field = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.hint ? ` <span class="ui-label__hint">${o.hint}</span>` : ''}</label>${
+  o.opts ? `<span class="ui-select"><select id="${id}" name="${id}">${saved[id] ? '' : '<option value="">Choose</option>'}${o.opts.map((x) => `<option${x === saved[id] ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`
+  : o.copy ? `<div class="ui-control"><input class="ui-input" id="${id}" name="${id}" value="${esc(saved[id])}" ${o.attr || ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-copy="${id}" aria-label="Copy ${label}"><i data-ui-icon="copy"></i></button></div>`
+  : `<input class="ui-input" id="${id}" name="${id}" value="${esc(saved[id])}" ${o.attr || ''}>`}${o.help ? `<p class="ui-help" id="${id}-h">${o.help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden></p></div>`;
+const address = (p, need) => `<div class="ui-fields">${field(p + 'street', 'Street', { attr: 'autocomplete="address-line1"', hint: need })}${field(p + 'suburb', 'Suburb or town', {})}${field(p + 'state', 'State', { opts: STATES, cls: 'is-half is-keep' })}${field(p + 'post', 'Postcode', { attr: 'inputmode="numeric" maxlength="4"', cls: 'is-half is-keep' })}</div>`;
+
+const GROUPS = [
+  { id: 'name', title: 'Name and logo', why: 'What customers see at the top of invoices and emails.', last: 'Last changed 14 Nov 2026 by Priya Nair', save: 'Save name and logo',
+    after: 'New invoices and emails use it. The 1,204 invoices already sent stay as they were.', body: () => `${field('legal', 'Registered name', { help: 'Exactly as in the business register.' })}${field('trading', 'Trading name', { hint: 'Optional', help: 'If customers know you by another name. It is shown first, in larger type.' })}
+      <div class="ui-field"><span class="ui-label" id="logo-l">Logo</span><div class="logo" role="group" aria-labelledby="logo-l"><span class="logo__pic" id="pic"></span><div class="ui-stack ui-stack--sm"><div class="ui-row ui-row--wrap"><label class="ui-btn"><span id="pick">Replace</span><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml" aria-label="Choose a logo file"></label><button class="ui-btn ui-btn--ghost" type="button" id="unlogo">Remove</button></div><p class="ui-help">PNG, JPG or SVG, up to 2 MB.</p></div></div><p class="ui-error" id="logo-e" hidden></p></div>` },
+  { id: 'address', title: 'Address and contact', why: 'The registered address is printed on invoices and used for tax forms.', last: 'Last changed 2 Feb 2025 by Tom Okafor', save: 'Save address and contact',
+    after: 'New invoices show it. Sent invoices keep the old address.', body: () => `${address('', isNew() ? 'Needed for invoices' : '')}<label class="ui-choice"><input class="ui-check" type="checkbox" id="same" name="same" ${saved.same ? 'checked' : ''}><span>Post goes to the same address</span></label><div id="postal" class="ui-stack" ${saved.same ? 'hidden' : ''}><b>Postal address</b>${address('p')}</div>
+      <div class="ui-fields">${field('phone', 'Phone', { attr: 'type="tel" autocomplete="tel"', cls: 'is-half' })}${field('email', 'Email for accounts', { attr: 'type="email" autocomplete="email"', cls: 'is-half' })}</div>` },
+  { id: 'tax', title: 'Tax', why: 'Printed on every tax invoice.', last: 'Last changed 3 Jul 2019 by Priya Nair', save: 'Save tax details',
+    after: 'Used from the next invoice on.', body: () => `${field('abn', 'ABN', { copy: true, attr: 'inputmode="numeric" autocomplete="off"', help: '11 digits.', hint: isNew() ? 'Needed for invoices' : '' })}<label class="ui-choice"><input class="ui-check" type="checkbox" id="gst" name="gst" ${saved.gst ? 'checked' : ''}><span class="ui-choice__text"><span>Registered for GST</span><span class="ui-small ui-muted">Adds 10% to new invoices</span></span></label><div id="basis-w" ${saved.gst ? '' : 'hidden'}>${field('basis', 'GST is counted', { opts: ['Cash', 'Accrual'], help: 'Cash: when money arrives. Accrual: on the invoice date.' })}</div>` },
+  { id: 'money', title: 'Currency and financial year', why: 'The basis of every report and due date.', last: 'Last changed 3 Jul 2019 by Priya Nair', save: 'Save year and terms',
+    after: 'Reports for past years are worked out again tonight.', body: () => `<div class="ui-field"><span class="ui-label">Currency</span><p class="locked"><i data-ui-icon="${isNew() ? 'info' : 'lock'} sm"></i><span>Australian dollar (AUD)<br><span class="ui-small ui-muted">${isNew() ? 'It can no longer be changed after the first invoice.' : 'Fixed since the first invoice on 3 July 2019. For another currency, set up a second organisation.'}</span></span></p></div>
+      <div class="ui-field"><span class="ui-label" id="y-l">Financial year ends on</span><div class="day" role="group" aria-labelledby="y-l"><span class="ui-select"><select id="yday" name="yday" aria-label="Day"></select></span><span class="ui-select"><select id="ymonth" name="ymonth" aria-label="Month">${MONTHS.map((m) => `<option${m === saved.ymonth ? ' selected' : ''}>${m}</option>`).join('')}</select></span></div></div>
+      ${field('zone', 'Time zone', { opts: ['Adelaide (GMT+10:30)', 'Brisbane (GMT+10)', 'Darwin (GMT+9:30)', 'Hobart (GMT+11)', 'Melbourne (GMT+11)', 'Perth (GMT+8)', 'Sydney (GMT+11)'] })}${field('terms', 'Payment terms for new customers', { opts: ['On receipt', '7 days', '14 days', '30 days', '60 days'] })}` },
+];
+
+function read(form) {
+  const v = {};
+  $$('[name]', form).forEach((el) => { v[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+  if (form.dataset.group === 'name') v.logo = logo;
+  return v;
+}
+let logo = '';
+const changed = (form) => Object.entries(read(form)).filter(([k, v]) => v !== saved[k]);
+
+function foot(form, mode, extra) {
+  const g = GROUPS.find((x) => x.id === form.dataset.group), f = $('.foot', form);
+  if (f.dataset.mode === mode && mode !== 'saved') return;
+  f.dataset.mode = mode;
+  f.innerHTML = mode === 'dirty' ? `<button class="ui-btn ui-btn--primary">${g.save}</button><button class="ui-btn" type="button" data-discard>Discard</button><span>Not saved yet</span>`
+    : mode === 'saved' ? `<p><b style="color:var(--text)">Saved.</b> ${extra} <button class="ui-link" type="button" data-undo>Undo</button></p>` : `<p>${isNew() ? '' : g.last}</p>`;
+}
+function showLogo() {
+  $('#pic').innerHTML = logo === 'mark' ? MARK : logo ? `<img src="${logo}" alt="Your logo">` : ui.icon('image');
+  $('#pick').textContent = logo ? 'Replace' : 'Choose a file'; $('#unlogo').hidden = !logo;
+}
+function days() {
+  const n = new Date(2027, MONTHS.indexOf($('#ymonth').value) + 1, 0).getDate(), now = Math.min(+($('#yday').value || saved.yday), n);
+  $('#yday').innerHTML = Array.from({ length: n }, (_, i) => `<option${i + 1 === now ? ' selected' : ''}>${i + 1}</option>`).join('');
+}
+function err(id, text) {
+  const e = $(`#${id}-e`), i = document.getElementById(id); e.hidden = !text;
+  e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : '';
+  if (i) { i.toggleAttribute('aria-invalid', !!text); if (text) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id + '-e'); } else if ($(`#${id}-h`)) i.setAttribute('aria-describedby', id + '-h'); }
+}
+const RULES = {
+  legal: (v) => v ? '' : 'Enter the registered name. Invoices are not valid without it.',
+  abn: (v) => { const n = v.replace(/\D/g, '').length; return !v && !isNew() ? 'Enter the ABN. It has to be on every tax invoice.' : v && n !== 11 ? `An ABN has 11 digits. This one has ${n}.` : ''; },
+  post: (v) => v && !/^\d{4}$/.test(v) ? 'A postcode has 4 digits.' : '', ppost: (v) => v && !/^\d{4}$/.test(v) ? 'A postcode has 4 digits.' : '',
+  email: (v) => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Write the whole address, such as accounts@company.com.au',
+};
+const test = (id) => { const el = document.getElementById(id); if (!RULES[id] || (id === 'ppost' && $('#same').checked)) return true; const t = RULES[id](el.value.trim()); err(id, t); return !t; };
+
+function draw() {
+  saved = isNew() ? { ...NEW } : { ...FULL }; logo = saved.logo;
+  const ro = ui.state === 'view-only';
+  $('#edit').hidden = ro; $('#view').hidden = !ro;
+  $('#top').innerHTML = ro ? `<div class="ui-alert"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>You can read and copy these. To change them, ask an owner: Priya Nair or Tom Okafor.</p></div></div>`
+    : isNew() ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Two things are missing before you can send an invoice</p><p>Your <a class="ui-link" href="#street" data-go="street">address</a> and your <a class="ui-link" href="#abn" data-go="abn">ABN</a>.</p></div></div>` : '';
+  if (ro) {
+    const a = `${saved.street}, ${saved.suburb} ${saved.state} ${saved.post}`;
+    const rows = [['Name and logo', [['Registered name', saved.legal, 1], ['Trading name', saved.trading, 1]]], ['Address and contact', [['Registered address', a, 1], ['Postal address', 'The same'], ['Phone', saved.phone, 1], ['Email for accounts', saved.email, 1]]], ['Tax', [['ABN', saved.abn, 1], ['GST', 'Registered, counted when money arrives']]], ['Currency and financial year', [['Currency', 'Australian dollar (AUD)'], ['Financial year ends on', '30 June'], ['Time zone', saved.zone], ['Payment terms', saved.terms]]]];
+    $('#view').innerHTML = rows.map(([t, r]) => `<section class="ui-section view"><div class="ui-section__intro"><h2>${t}</h2></div><dl class="ui-dl ui-dl--rows">${r.map(([k, v, c]) => `<div><dt>${k}</dt><dd>${v}</dd>${c ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${esc(v)}" aria-label="Copy ${k.toLowerCase()}"><i data-ui-icon="copy"></i></button>` : ''}</div>`).join('')}</dl></section>`).join('');
+    return;
+  }
+  $('#edit').innerHTML = GROUPS.map((g) => `<section class="ui-section" aria-labelledby="h-${g.id}"><div class="ui-section__intro"><h2 id="h-${g.id}">${g.title}</h2><p>${g.why}</p></div><form class="group" data-group="${g.id}" novalidate>${g.body()}<div class="foot" aria-live="polite"></div></form></section>`).join('');
+  days(); showLogo(); $$('form').forEach((f) => foot(f, 'rest'));
+  if (ui.state === 'changed') { $('#street').value = '44 Dock Street'; $('#suburb').value = 'South Melbourne'; $('#post').value = '3205'; foot($('[data-group=address]'), 'dirty'); $('[data-group=address]').scrollIntoView({ block: 'center' }); }
+  if (ui.state === 'error') { $('#abn').value = '98 000 417 20'; test('abn'); foot($('[data-group=tax]'), 'dirty'); $('#abn').scrollIntoView({ block: 'center' }); }
+  if (ui.state === 'saved') { $('#street').value = '44 Dock Street'; save($('[data-group=address]')); $('[data-group=address]').scrollIntoView({ block: 'center' }); }
+}
+let undo = null;
+function save(form) {
+  const g = GROUPS.find((x) => x.id === form.dataset.group), bad = $$('[name]', form).filter((el) => !test(el.name));
+  if (bad.length) { bad[0].focus(); return; }
+  if (!changed(form).length) return;
+  undo = { ...(undo || {}), [g.id]: Object.fromEntries(Object.keys(read(form)).map((k) => [k, saved[k]])) };
+  Object.assign(saved, read(form)); foot(form, 'saved', g.after);
+}
+function put(form, v) {
+  for (const [k, x] of Object.entries(v)) { const el = form.elements[k]; if (k === 'logo') { logo = x; showLogo(); } else if (el.type === 'checkbox') el.checked = x; else el.value = x; if (RULES[k]) err(k, ''); }
+  if (form.dataset.group === 'address') $('#postal').hidden = $('#same').checked;
+  if (form.dataset.group === 'tax') $('#basis-w').hidden = !$('#gst').checked;
+  if (form.dataset.group === 'money') { days(); $('#yday').value = v.yday; }
+}
+const touch = (form) => foot(form, changed(form).length ? 'dirty' : 'rest');
+$('#edit').addEventListener('input', (e) => {
+  const form = e.target.closest('form'); if (e.target.id === 'file') return;
+  if (e.target.id === 'same') $('#postal').hidden = e.target.checked;
+  if (e.target.id === 'gst') $('#basis-w').hidden = !e.target.checked;
+  if (e.target.id === 'ymonth') days();
+  if (e.target.getAttribute('aria-invalid')) test(e.target.id);
+  touch(form);
+});
+$('#edit').addEventListener('focusout', (e) => { if (e.target.name && e.target.value) test(e.target.id); });
+$('#edit').addEventListener('change', (e) => {
+  if (e.target.id === 'abn') { const d = e.target.value.replace(/\D/g, ''); if (d.length === 11) ui.write(e.target, d.replace(/(\d\d)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')); touch(e.target.form); }
+  if (e.target.id !== 'file') return;
+  const f = e.target.files[0]; if (!f) return;
+  const bad = !/png|jpeg|svg/.test(f.type) ? `${f.name} is not a picture we can use. Choose a PNG, JPG or SVG.` : f.size > 2e6 ? `${f.name} is ${(f.size / 1e6).toFixed(1)} MB. Choose one under 2 MB.` : '';
+  $('#logo-e').hidden = !bad; $('#logo-e').innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${esc(bad)}</span>` : '';
+  if (!bad) { logo = URL.createObjectURL(f); showLogo(); touch(e.target.form); } e.target.value = '';
+});
+$('#edit').addEventListener('submit', (e) => { e.preventDefault(); save(e.target); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const form = b.closest('form');
+  if (b.id === 'unlogo') { logo = ''; showLogo(); touch(form); $('#file').focus(); }
+  if (b.dataset.copy) { navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).value).catch(() => {}); b.innerHTML = ui.icon('check'); ui.say('Copied'); setTimeout(() => { b.innerHTML = ui.icon('copy'); }, 1500); }
+  if (b.dataset.go) { e.preventDefault(); document.getElementById(b.dataset.go).focus(); }
+  if ('discard' in b.dataset) { put(form, Object.fromEntries(Object.keys(read(form)).map((k) => [k, saved[k]]))); foot(form, 'rest'); $('[name]', form).focus(); }
+  if ('undo' in b.dataset) { const old = undo[form.dataset.group]; Object.assign(saved, old); put(form, old); foot(form, 'rest'); $('.foot', form).innerHTML = '<p>Undone. The details are as before.</p>'; $('[name]', form).focus({ preventScroll: true }); }
+  if (b.getAttribute('href') === '#settings') e.preventDefault();
+});
+addEventListener('beforeunload', (e) => { if ($$('.foot').some((f) => f.dataset.mode === 'dirty') && !hf.preview) e.preventDefault(); });
+document.addEventListener('ui:state', draw);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Type your postcode, press Find address, and choose your house from the list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: The United Kingdom, the Netherlands and other places where a postcode covers a few houses

@@ -83,6 +83,7 @@ The two equal buttons share one row, Choose is below them. With the choices open
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 
 ## Tested by agents, not by people
 

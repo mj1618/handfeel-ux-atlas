@@ -89,9 +89,9 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
 - [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
 - [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Need help line](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
+- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
 - Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
-- Alternative to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md): A list of branches with hours, phone and distance, next to a map.
-- Alternative to [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 
 ## Tested by agents, not by people
 

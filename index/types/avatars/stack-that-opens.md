@@ -3,7 +3,7 @@
 
 Overlapping avatars and “+9”; press them to see, add or remove everybody.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, projects, chats and shared files where a group belongs to one row or card
@@ -87,6 +87,7 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 - [Live presence avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md): Shows who has the page open right now; press an avatar to follow them.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
 
 ## Tested by agents, not by people
 

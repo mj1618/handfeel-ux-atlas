@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey with one question at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; } p { margin: 0; }
+  .full { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .top { display: flex; align-items: center; gap: 16px; padding: 14px 24px; } .top b { flex: none; } .top .ui-progress { flex: 1; } .top span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage { width: 100%; max-width: 688px; box-sizing: border-box; margin: 0 auto; padding: 24px; align-self: center; display: grid; gap: 24px; min-width: 0; } .stage.is-in { animation: in var(--dur-2) var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(var(--from, 16px)); } }
+  .stage h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .stage h1:focus { outline: none; }
+  .answers { display: grid; gap: 8px; } .ans { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px 6px 10px; text-align: left; font: inherit; font-size: var(--fs-16); color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .ans > span { flex: 1; min-width: 0; } .ans kbd { flex: none; } .ans:hover { background: var(--wash-1); } .ans[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .ans > .ui-icon { color: var(--accent); }
+  .answers--five { grid-template-columns: repeat(5, minmax(0, 1fr)); } .answers--five .ans { flex-direction: column; justify-content: center; gap: 4px; padding: 14px 4px; text-align: center; min-height: 96px; } .answers--five .ans b { font-size: var(--fs-24); line-height: var(--lh-24); } .answers--five .ans > span { flex: none; font-size: var(--fs-13); line-height: var(--lh-13); max-width: 100%; overflow-wrap: anywhere; }
+  .stage .ui-textarea { min-height: 120px; font-size: var(--fs-16); } .bot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); min-height: 40px; }
+  .look { list-style: none; margin: 0; padding: 0; } .look li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .look small { color: var(--text-muted); font-size: var(--fs-13); } .look div { min-width: 0; display: grid; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .top, .bot { padding-inline: 16px; } .stage { padding: 16px; align-self: start; gap: 20px; } .stage h1 { font-size: 22px; line-height: 28px; } .answers--five .ans { min-height: 64px; padding: 8px 2px; } .answers--five { gap: 4px; } .answers--five .ans > span { display: none; } .bot .hint, .ans kbd { display: none; } .ans { padding-left: 14px; } .go .ui-btn { flex: 1; } }
+  .ends { display: none; } @media (max-width: 640px) { .ends { display: flex; justify-content: space-between; gap: 12px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="full"><header class="top"><b>Harrow Office</b><progress class="ui-progress" id="bar" aria-label="Progress"></progress><span class="ui-small ui-muted" id="n"></span></header>
+  <section class="stage" id="stage" aria-labelledby="q"></section>
+  <footer class="bot"><button class="ui-btn" type="button" id="prev"><i data-ui-icon="arrow-left"></i>Back</button><span class="ui-small ui-muted hint" id="hint"></span><button class="ui-btn" type="button" id="next">Skip</button></footer></main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  /* the survey. A question with "if" is asked only when it returns true */
+  const YOU = 'imogen@pellrowe.example', PARTS = ['Your experience', 'How you order', 'Support', 'What comes next'];
+  const Q = [
+    { id: 'sat', part: 0, kind: 'scale', q: 'Overall, how satisfied are you with Harrow Office?', names: ['Very dissatisfied', 'Dissatisfied', 'Neither', 'Satisfied', 'Very satisfied'] },
+    { id: 'bad', part: 0, kind: 'many', q: 'What let you down?', opts: ['Late delivery', 'Wrong or damaged items', 'Prices', 'Hard to find things', 'Slow answers from support', 'Something else'], opt: true, if: (a) => a.sat && a.sat <= 3 },
+    { id: 'good', part: 0, kind: 'many', q: 'What works well for you?', opts: ['Fast delivery', 'The range of products', 'Prices', 'Easy to order again', 'Help from support', 'Something else'], opt: true, if: (a) => a.sat > 3 },
+    { id: 'often', part: 1, kind: 'one', q: 'How often do you order from us?', opts: ['Every week', 'Every month', 'A few times a year', 'I have ordered once'] },
+    { id: 'who', part: 1, kind: 'one', q: 'Who places the orders in your company?', opts: ['Only me', 'A few of us', 'Somebody else'] },
+    { id: 'people', part: 1, kind: 'one', q: 'How many people order?', opts: ['2 to 5', '6 to 20', 'More than 20'], if: (a) => a.who === 'A few of us' },
+    { id: 'help', part: 2, kind: 'one', q: 'Have you contacted our support in the last three months?', opts: ['Yes', 'No'] },
+    { id: 'solved', part: 2, kind: 'one', q: 'Was it solved?', opts: ['Yes', 'Partly', 'No'], if: (a) => a.help === 'Yes' },
+    { id: 'first', part: 3, kind: 'one', q: 'What should we improve first?', opts: ['Delivery times', 'Prices', 'Range of products', 'The website', 'Invoices and accounts', 'Nothing, it works for me'] },
+    { id: 'more', part: 3, kind: 'text', q: 'Is there anything else we should know?', opt: true }];
+  const asked = (a) => Q.filter((q) => !q.if || q.if(a)), has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const said = (q, a) => { const v = a[q.id]; return !has(v) ? 'No answer' : q.kind === 'scale' ? `${v}, ${q.names[v - 1]}` : Array.isArray(v) ? v.join(', ') : v; };
+  const DEMO = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month', who: 'A few of us', people: '2 to 5', help: 'Yes', solved: 'Partly', first: 'Delivery times', more: 'Please tell us the day before when a delivery comes in two parts.' };
+  let a = {}, at = 0, view = 'ask', fromReview = false, timer = 0; const path = () => asked(a), cur = () => path()[at], key = (i) => 'ABCDEFGH'[i];
+  function draw(dir = 1, focus = true) {
+    clearTimeout(timer); const st = $('stage'), all = path(), q = cur(); st.style.setProperty('--from', dir < 0 ? '-16px' : '16px'); st.classList.remove('is-in'); void st.offsetWidth; if (dir) st.classList.add('is-in');
+    $('bar').max = all.length; $('bar').value = view === 'ask' ? at : all.length; $('n').textContent = view === 'ask' ? `Question ${at + 1} of ${all.length}` : view === 'look' ? 'Check your answers' : 'Sent';
+    document.querySelector('.bot').hidden = view === 'sent'; document.querySelector('.bot').style.display = view === 'sent' ? 'none' : ''; $('prev').style.visibility = view === 'ask' && !at ? 'hidden' : ''; $('hint').textContent = ''; 
+    if (view === 'look') { st.innerHTML = `<h1 id="q" tabindex="-1">Is this right?</h1><ul class="look">${all.map((x, i) => `<li><div><small>${x.q}</small><span>${ui.escape(said(x, a))}</span></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="${i}" aria-label="Change: ${x.q}">Change</button></li>`).join('')}</ul><div class="ui-row go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send my answers</button></div>`; $('next').hidden = true; }
+    else if (view === 'sent') { st.innerHTML = '<h1 id="q" tabindex="-1">Thank you, your answers have arrived</h1><p>We publish what we change because of this survey on Monday 1 February, and email it to everybody who took part.</p><div class="ui-row"><button class="ui-btn" type="button" id="edit">Change my answers</button></div>'; }
+    else {
+      const v = a[q.id], many = q.kind === 'many', on = (o) => many ? (v || []).includes(o) : v === o;
+      const intro = at === 0 ? '<p class="ui-muted">How is Harrow Office working for you? About 2 minutes. We see your answers together with the name of your company.</p>' : '';
+      st.innerHTML = `${intro}<h1 id="q" tabindex="-1">${q.q}</h1>` + (q.kind === 'text' ? `<textarea class="ui-textarea" id="text" aria-labelledby="q" maxlength="1000"></textarea>`
+        : q.kind === 'scale' ? `<div><div class="answers answers--five" role="group" aria-labelledby="q">${q.names.map((n, i) => `<button class="ans" type="button" data-v="${i + 1}" aria-pressed="${v === i + 1}" aria-label="${i + 1}, ${n}"><b>${i + 1}</b><span>${n}</span></button>`).join('')}</div><p class="ends ui-small ui-muted" style="margin-top:6px"><span>${q.names[0]}</span><span>${q.names[4]}</span></p></div>`
+        : `<div class="answers" role="group" aria-labelledby="q">${q.opts.map((o, i) => `<button class="ans" type="button" data-v="${o}" aria-pressed="${on(o)}"><kbd class="ui-kbd" aria-hidden="true">${key(i)}</kbd><span>${o}</span>${on(o) ? ui.icon('check') : ''}</button>`).join('')}</div>`)
+        + (many || q.kind === 'text' ? `<div class="ui-row go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="ok">${q.kind === 'text' ? 'Continue' : 'Done choosing'}</button>${many ? '<span class="ui-small ui-muted">Choose all that fit</span>' : ''}</div>` : '');
+      if (q.kind === 'text') $('text').value = v || '';
+      $('hint').textContent = q.kind === 'scale' ? 'Press 1 to 5' : q.kind === 'text' ? `${ui.keyText('mod+enter')} to continue` : many ? 'Press the letters, then Enter' : 'Press a letter to answer'; $('next').hidden = false; label();
+    }
+    if (focus) ($('text') || $('q')).focus({ preventScroll: true }); if (dir && focus) { ui.settle(st, 350); scrollTo(0, 0); }
+  }
+  const label = () => { $('next').textContent = has(a[cur().id]) ? 'Next' : 'Skip'; };
+  function save() { if (view === 'ask' && cur().kind === 'text') a[cur().id] = $('text').value.trim(); }
+  function forward() { save(); const id = cur().id; if (fromReview && path().every((q) => has(a[q.id]) || q.seen)) { fromReview = false; view = 'look'; return draw(1); } cur().seen = true; const i = path().findIndex((q) => q.id === id) + 1; if (i >= path().length) { view = 'look'; fromReview = false; } else at = i; draw(1); }
+  function back() { save(); if (view === 'look') { view = 'ask'; at = path().length - 1; } else if (at) at--; else return; draw(-1); }
+  function answer(v) {
+    const q = cur(), many = q.kind === 'many'; if (timer) return;
+    if (many) { const l = a[q.id] || []; a[q.id] = l.includes(v) ? l.filter((x) => x !== v) : q.opts.filter((o) => l.includes(o) || o === v); } else a[q.id] = q.kind === 'scale' ? +v : v;
+    $('stage').querySelectorAll('.ans').forEach((b) => { const on = many ? a[q.id].includes(b.dataset.v) : b.dataset.v === String(v); b.setAttribute('aria-pressed', on); b.querySelector(':scope > .ui-icon')?.remove(); if (on && q.kind !== 'scale') b.insertAdjacentHTML('beforeend', ui.icon('check')); }); label();
+    /* long enough to see which one was taken */
+    if (!many) timer = setTimeout(() => { timer = 0; forward(); }, 350);
+  }
+  $('stage').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) answer(b.dataset.v); else if (b.dataset.to) { at = +b.dataset.to; view = 'ask'; fromReview = true; Q.forEach((q) => { q.seen = path().includes(q); }); draw(-1); } else if (b.id === 'ok') forward(); else if (b.id === 'send') { view = 'sent'; draw(1); } else if (b.id === 'edit') { view = 'look'; draw(-1); } });
+  $('prev').addEventListener('click', () => { if (timer) { clearTimeout(timer); timer = 0; } back(); }); $('next').addEventListener('click', () => { if (!timer) forward(); });
+  document.addEventListener('keydown', (e) => {
+    if (view !== 'ask' || e.altKey) return; const q = cur();
+    if (q.kind === 'text') { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); forward(); } return; } if (e.ctrlKey || e.metaKey || e.repeat) return;
+    const list = [...$('stage').querySelectorAll('.ans')], i = list.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); list[(i + d + list.length) % list.length === -1 ? 0 : i < 0 ? (d > 0 ? 0 : list.length - 1) : (i + d + list.length) % list.length].focus(); }
+    else if (e.key === 'Enter' && !e.target.closest('button') && q.kind === 'many') { e.preventDefault(); forward(); }
+    else if (e.key === 'Enter' && q.kind === 'many' && e.target.closest('.ans')) { e.preventDefault(); forward(); }
+    else if (e.key === 'Backspace') back();
+    else { const n = q.kind === 'scale' ? +e.key - 1 : 'abcdefgh'.indexOf(e.key.toLowerCase()); if (e.key.length === 1 && n >= 0 && list[n]) { list[n].focus(); answer(list[n].dataset.v); } }
+  });
+  const s = ui.state;
+  if (s === 'several-answers') { a = { sat: 2, bad: ['Late delivery', 'Slow answers from support'] }; at = 1; }
+  if (s === 'own-words') { a = { ...DEMO, more: '' }; at = path().length - 1; } if (s === 'check') { a = { ...DEMO }; view = 'look'; } if (s === 'sent') { a = { ...DEMO }; view = 'sent'; }
+  if (s === 'follow-up') { a = { sat: 4, good: ['Fast delivery'], often: 'Every month', who: 'A few of us' }; at = 4; }
+  draw(0, false);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Stays, travel, tables, classes and tickets: two to five kinds of people with one shared limit.

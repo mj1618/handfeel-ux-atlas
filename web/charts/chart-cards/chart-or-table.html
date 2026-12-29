@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart and table switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-8); }
+  .card { display: flex; flex-direction: column; min-width: 0; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .card__head { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .card__head > div:first-child { min-width: 0; } .card h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card__sub { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .plot { position: relative; height: 280px; margin-top: var(--sp-4); border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .is-now { fill: var(--text); font-weight: 600; } .band { fill: var(--wash-1); }
+  .ui-chart__tip { z-index: 3; } .ui-chart__tip p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .card { padding: var(--sp-4); } .plot { height: 240px; } }
+
+  /* this option */
+  .card__head { flex-wrap: wrap; } .plot { height: 220px; } .plot[hidden], .rows[hidden] { display: none; } .is-chart .plot, .is-table .rows { height: 420px; }
+  .rows { margin-top: var(--sp-4); height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); } .is-both .rows { height: 200px; } .rows th button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .rows th button svg { display: none; } .rows th[aria-sort] button svg { display: block; } .rows th.is-num button { flex-direction: row-reverse; }
+  .rows tbody th { font-weight: 400; white-space: nowrap; } .rows tr.is-on > * { background: var(--wash-accent); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); } .foot p { margin: 0; }
+  @media (max-width: 640px) { .rows .ui-table { font-size: var(--fs-13); } .rows th, .rows td { padding-inline: 8px; } .is-chart .plot, .is-table .rows { height: 380px; } .plot { height: 200px; } .card__head .ui-segment { width: 100%; } .card__head .ui-segment button { flex: 1; } }
+  @media (max-width: 420px) { .rows tr > :nth-child(4) { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" id="card" aria-labelledby="t">
+    <div class="card__head"><div><h2 id="t">Sales per week</h2><p class="card__sub">Last 12 weeks, in dollars</p></div>
+      <span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart">Chart</button><button type="button" data-value="table">Table</button><button type="button" data-value="both">Both</button></span></div>
+    <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+    <div class="rows" id="rows" tabindex="0" role="region" aria-label="Sales per week, table"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr id="head"></tr></thead><tbody></tbody></table></div>
+    <div class="foot"><p>12 weeks, <b>$289,280</b> together</p><button class="ui-btn ui-btn--sm" type="button" id="copy"><i data-ui-icon="copy sm"></i>Copy as rows</button></div>
+  </section>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, tick = (n) => (n >= 1000 ? `$${n / 1000}k` : `$${n}`);
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(hi, parts = 4) { const raw = Math.max(1, hi) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const path = (p) => `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+  /* An online shop. Net sales and orders in 12 full weeks, Monday to Sunday, 5 October to 27 December 2026. The same in every option of this type. */
+  const WEEKS = [18640, 19310, 17980, 20870, 20140, 21460, 22930, 39820, 28350, 30710, 32480, 16590], ORDERS = [214, 221, 208, 236, 229, 241, 258, 437, 318, 342, 361, 187], N = 12;
+  const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, monday = (i) => ui.date.addDays(ui.date.fromIso('2026-10-05'), i * 7), sunday = (i) => ui.date.addDays(monday(i), 6), weekOf = (i) => `${monday(i).getMonth() === sunday(i).getMonth() ? monday(i).getDate() : day(monday(i))} to ${day(sunday(i))}`, NAMES = WEEKS.map((_, i) => day(monday(i)));
+  const PERIOD = '12 weeks, 5 October to 27 December 2026';
+  /* Reading a value: mouse, finger and arrow keys all go through here. at(x, y) gives the index under the pointer. */
+  function reader(el, { at, read, keys, first }) {
+    let i = null; const go = (v, touch) => { if (v !== i) { i = v; read(i, touch); } };
+    const from = (e) => { const r = el.getBoundingClientRect(); go(at(e.clientX - r.left, e.clientY - r.top), e.pointerType !== 'mouse'); };
+    el.addEventListener('pointerdown', from); el.addEventListener('pointermove', from);
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? first()); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && i !== null) { e.preventDefault(); return go(null); }
+      const to = keys(i ?? first(), e.key); if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const along = (n, page = 3) => (k, key) => { const to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: n() - 1 }[key]; return to === undefined ? undefined : clamp(to, 0, n() - 1); };
+  /* One bar per week. o: value format, which bar stands out, a value written on it. */
+  function bars(plot, V, { on = null, strong = null, label = '', short = tick, T = 12 } = {}) {
+    const W = plot.clientWidth, H = plot.clientHeight, L = 44, B = 28, { step, top } = scale(Math.max(...V)), slot = (W - L) / V.length, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - v / top), w = Math.min(40, slot * .68), every = Math.max(1, Math.ceil(48 / slot)); if (!W) return null; let s = '';
+    for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${short(v)}</text>`;
+    if (on !== null) s += `<rect class="band" x="${x(on) - slot / 2}" width="${slot}" y="${T}" height="${H - T - B}"/>`;
+    s += V.map((v, i) => `<rect class="ui-chart__bar ui-s${strong === null || strong.includes(i) ? 1 : 0}" x="${x(i) - w / 2}" width="${w}" y="${y(v)}" height="${y(0) - y(v)}" rx="3"/>`).join('');
+    s += V.map((_, i) => (i === on || i % every === 0 && (on === null || Math.abs(on - i) >= every) ? `<text class="ui-chart__tick${i === on ? ' is-now' : ''}" x="${clamp(x(i), 0, W - 18)}" y="${H - 8}" text-anchor="middle">${NAMES[i]}</text>` : '')).join('');
+    if (label && on === null) s += `<text class="ui-chart__label" x="${x(strong[0])}" y="${y(V[strong[0]]) - 8}" text-anchor="middle">${label}</text>`;
+    const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = s;
+    return { W, H, x, y, slot, w, at: (px) => clamp(Math.floor((px - L) / slot), 0, V.length - 1) };
+  }
+  function tipAt(plot, g, i, v, html) { const t = $('.ui-chart__tip', plot); t.hidden = i === null; if (t.hidden) return; t.innerHTML = html; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = `${clamp(g.x(i) - w / 2, 0, Math.max(0, g.W - w))}px`; t.style.top = `${Math.max(-12, g.y(v) - h - 8)}px`; }
+  const slider = (el, label, n = N) => Object.entries({ role: 'slider', tabindex: 0, 'aria-label': label, 'aria-valuemin': 1, 'aria-valuemax': n }).forEach(([k, v]) => el.setAttribute(k, v));
+  const says = (el, i, text) => { el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+  /* A bar chart to read by mouse, finger or arrow keys. */
+  function live(plot, V, label, { what = 'Sales', fmt = dollars, extra = () => '', opts = () => ({}), seen: onSeen = () => {} } = {}) {
+    let on = null, g; const vals = () => (typeof V === 'function' ? V() : V);
+    const draw = () => { const v = vals(); g = bars(plot, v, { ...opts(), on }); if (!g) return; const i = on ?? v.length - 1; says(plot, i, `${weekOf(i)}: ${fmt(v[i])}`); tipAt(plot, g, on, v[i], `<b>${weekOf(i)}</b><div class="ui-s1">${typeof what === 'function' ? what() : what}<b>${fmt(v[i])}</b></div>${extra(i)}`); };
+    slider(plot, label); const point = reader(plot, { at: (px) => g.at(px), read: (i) => { on = i; draw(); onSeen(i); }, first: () => vals().length - 1, keys: along(() => vals().length) });
+    new ResizeObserver(draw).observe(plot); draw(); return { draw, go: point.go };
+  }
+  const pct = (i) => (i ? (WEEKS[i] / WEEKS[i - 1] - 1) * 100 : null), pctText = (p) => (p === null ? '' : `${p < 0 ? '−' : '+'}${Math.abs(p).toFixed(0)}%`);
+  /* The chart as a picture. The preview and the saved file are drawn by the same lines, so what is seen is what is saved. Light paper, whatever the theme. */
+  const FONT = getComputedStyle(document.documentElement).getPropertyValue('--font-ui') || 'sans-serif';
+  function inks() { // light paper and dark words from the theme; a dark theme is turned round
+    const p = document.body.appendChild(document.createElement('i')), get = (v) => { p.style.color = v; return getComputedStyle(p).color; }, c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = get('var(--surface)'); c.fillRect(0, 0, 1, 1);
+    const dark = c.getImageData(0, 0, 1, 1).data[1] < 128, ink = dark ? 'var(--bg)' : 'var(--text)', paper = dark ? 'var(--text)' : 'var(--surface)', mix = (n) => get(`color-mix(in srgb, ${ink} ${n}%, ${paper})`), out = { INK: get(ink), PAPER: get(paper), GREY: mix(72), RULE: mix(14), BAR: dark ? get(`color-mix(in srgb, var(--c1) 70%, ${ink})`) : get('var(--c1)') }; p.remove(); return out;
+  }
+  function picture(cv, { w = 1600, h = 900, title = true, source = true, clear = false } = {}) {
+    const { INK, PAPER, GREY, RULE, BAR } = inks(); cv.width = w; cv.height = h; const c = cv.getContext('2d'), u = Math.min(w, h) / 900, P = 64 * u, font = (px, k = 400) => { c.font = `${k} ${px * u}px ${FONT}`; };
+    if (!clear) { c.fillStyle = PAPER; c.fillRect(0, 0, w, h); }
+    let top = P; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    if (title) { font(54, 600); c.fillStyle = INK; c.fillText('Sales per week', P, top + 46 * u); font(33); c.fillStyle = GREY; c.fillText(PERIOD, P, top + 98 * u); top += 150 * u; }
+    let foot = h - P; if (source) { font(27); c.fillStyle = GREY; c.fillText('Source: shop orders, refunds taken off. Made 28 December 2026.', P, foot); foot -= 58 * u; }
+    const { step, top: hi } = scale(Math.max(...WEEKS)), L = P + 84 * u, R = w - P, B = foot - 44 * u, y = (v) => B - (B - top - 10 * u) * v / hi, slot = (R - L) / N; font(28);
+    for (let v = 0; v <= hi; v += step) { c.strokeStyle = v ? RULE : GREY; c.lineWidth = 2 * u; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(R, y(v)); c.stroke(); c.fillStyle = GREY; c.textAlign = 'right'; c.fillText(tick(v), L - 16 * u, y(v) + 8 * u); }
+    c.textAlign = 'center'; const every = slot < 104 * u ? 2 : 1; WEEKS.forEach((v, i) => { const x = L + slot * (i + .5), b = slot * .66; c.fillStyle = BAR; c.fillRect(x - b / 2, y(v), b, B - y(v)); if (i % every === 0) { c.fillStyle = GREY; c.fillText(NAMES[i], x, foot - 6 * u); } });
+    return cv;
+  }
+  const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  const rowsAs = (sep) => [['Week from', 'Orders', 'Sales'], ...WEEKS.map((v, i) => [ui.date.iso(monday(i)), ORDERS[i], v])].map((r) => r.join(sep)).join('\n');
+  const asBlob = (cv, type = 'image/png') => new Promise((done) => cv.toBlob(done, type, .94)), FILE = 'sales-per-week-2026-12-27';
+  async function copy(make, done) { try { await make(); ui.toast(done); return true; } catch { ui.toast('The browser did not allow copying. Download it instead.', { kind: 'warn' }); return false; } }
+  const plot = $('#plot'), body = $('#rows tbody'), COLS = [['Week', (i) => i], ['Orders', (i) => ORDERS[i]], ['Sales', (i) => WEEKS[i]], ['Change', (i) => pct(i) ?? -999]]; let sort = 0, down = true;
+  $('.foot b').textContent = dollars(WEEKS.reduce((t, v) => t + v, 0));
+  const mark = (i, bring) => { $$('tr', body).forEach((r) => { const on = +r.dataset.i === i; r.classList.toggle('is-on', on); if (on && bring) { const box = $('#rows'), top = r.offsetTop - 36; if (top < box.scrollTop || r.offsetTop + r.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top - 40; } }); };
+  const chart = live(plot, WEEKS, 'Sales per week', { seen: (i) => mark(i, true), opts: () => ({ strong: row === null ? null : [row] }) }); var row = null;
+  function rows() {
+    $('#head').innerHTML = COLS.map(([n], k) => `<th scope="col" class="${k ? 'is-num' : ''}"${k === sort ? ` aria-sort="${down ? 'descending' : 'ascending'}"` : ''}><button type="button" data-k="${k}">${n}${ui.icon(down ? 'arrow-down' : 'arrow-up', 'sm')}</button></th>`).join('');
+    body.innerHTML = [...WEEKS.keys()].sort((a, b) => (COLS[sort][1](a) - COLS[sort][1](b)) * (down ? -1 : 1)).map((i) => `<tr data-i="${i}"><th scope="row">${weekOf(i)}</th><td class="is-num">${ORDERS[i]}</td><td class="is-num">${dollars(WEEKS[i])}</td><td class="is-num ui-muted">${pctText(pct(i))}</td></tr>`).join('');
+  }
+  $('#head').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; if (k === sort) down = !down; else { sort = k; down = true; } rows(); $(`[data-k="${k}"]`).focus(); ui.say(`Sorted by ${COLS[k][0]}, ${down ? 'highest or newest first' : 'lowest or oldest first'}`); });
+  body.addEventListener('pointerover', (e) => { const r = e.target.closest('tr'), i = r ? +r.dataset.i : null; if (i !== row) { row = i; mark(i); chart.draw(); } }); body.addEventListener('pointerleave', () => { row = null; mark(null); chart.draw(); });
+  function view(v) { $('#card').className = `card is-${v}`; plot.hidden = v === 'table'; $('#rows').hidden = v === 'chart'; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); chart.draw(); }
+  $$('#view button').forEach((b) => b.addEventListener('click', () => view(b.dataset.value)));
+  $('#copy').addEventListener('click', async () => { const ok = await copy(() => navigator.clipboard.writeText(rowsAs('\t')), 'Copied 12 rows with headings. Paste them into a spreadsheet.'); if (!ok) save(new Blob([rowsAs(',')], { type: 'text/csv' }), `${FILE}.csv`); });
+  rows(); view({ chart: 'chart', table: 'table' }[ui.state] ?? 'both'); if (ui.state === 'largest-first') { sort = 2; rows(); }
+</script>
+</body>
+</html>

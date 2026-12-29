@@ -86,6 +86,7 @@ One column: words, field, button at full width, then the small print. The error 
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
 
 ## Tested by agents, not by people
 

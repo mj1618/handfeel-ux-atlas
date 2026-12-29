@@ -99,8 +99,8 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 - Alternative to [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
+- Alternative to [Event block](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
 - Alternative to [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
-- Alternative to [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
 ## Tested by agents, not by people
 

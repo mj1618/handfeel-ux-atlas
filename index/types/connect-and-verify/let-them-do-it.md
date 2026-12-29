@@ -3,7 +3,7 @@
 
 Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, mailboxes, shops and other services that let people allow access on their own page.
@@ -93,3 +93,4 @@ The two lists stand below each other and the buttons take the full width. The ba
 - [Import from another app](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
 - [Automatic DNS setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
 - Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connect-a-sales-channel.md) in Integrations, API keys and webhooks: Four steps on one page: sign in there, choose the page, choose the products, publish.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon-only button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* a ground that stays dark in light and dark themes, and what stands on it */
+  :root { --dark: light-dark(var(--text), var(--bg)); --on-dark: light-dark(var(--surface), var(--text)); --link-on-dark: light-dark(color-mix(in oklab, var(--accent) 48%, var(--surface)), var(--accent)); }
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > section { min-width: 0; } .forms > .wide { grid-column: 1 / -1; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card :is(p, h3) { margin: 0; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .dark { background: var(--dark); color: var(--on-dark); border-color: transparent; }
+  .dark .ui-link { color: var(--link-on-dark); }
+  .set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .big { display: grid; grid-template-columns: repeat(6, 48px); justify-content: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-5) 0 var(--sp-4); } .big .ui-btn { width: 48px; height: 48px; } .big .ui-icon { width: 24px; height: 24px; } .sep { width: 1px; height: 24px; background: var(--line-press); }
+  .on[aria-pressed="true"] { color: var(--accent); background: none; } .on[aria-pressed="true"] .ui-icon, .on[aria-pressed="true"] .ui-icon * { fill: currentColor; }
+  .states { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); justify-items: center; text-align: center; } .states .cap { margin: var(--sp-2) 0 0; font-size: var(--fs-12); line-height: 16px; } .is-focus { outline: 2px solid var(--accent); outline-offset: 2px; } .tipped { position: relative; } .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; padding: 4px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; } .room { padding-top: 40px; }
+  .line { display: flex; align-items: center; gap: var(--sp-1); } .line .ui-two { flex: 1; min-width: 0; } .line + .line { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .count { position: relative; } .count b { position: absolute; top: 0; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; border: 2px solid var(--surface); border-radius: 9px; background: var(--bad); color: var(--surface); font-size: 11px; line-height: 14px; box-sizing: border-box; } .count[data-n="0"] b { display: none; }
+  .riddle { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-5); align-items: center; }
+  @media (max-width: 760px) { .big { grid-template-columns: repeat(6, 44px); gap: 4px; } .big .ui-btn { width: 44px; } .big:has(.tip) { grid-template-columns: repeat(3, 48px); gap: 44px 32px; padding-top: 36px; } .states .ui-btn { margin: 0 auto; } }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Icon-only button</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Icons that nearly everybody knows. Point at one or tab to it for its name</h2><div class="ui-card"><div class="set big"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Search"><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Home"><i data-ui-icon="home"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Menu"><i data-ui-icon="menu"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Settings"><i data-ui-icon="settings"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="More actions"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Close"><i data-ui-icon="x"></i></button></div></div></section>
+    <section><h2 class="cap">Every state</h2><div class="ui-card"><div class="states room"><div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Favourite"><i data-ui-icon="star"></i></button><p class="cap">At rest</p></div><div><span class="tipped"><button class="ui-btn ui-btn--ghost ui-btn--icon is-hover" aria-label="Favourite"><i data-ui-icon="star"></i></button><span class="tip" aria-hidden="true">Favourite</span></span><p class="cap">Pointer on it</p></div><div><button class="ui-btn ui-btn--ghost ui-btn--icon is-focus" aria-label="Favourite"><i data-ui-icon="star"></i></button><p class="cap">Focus</p></div><div><button class="ui-btn ui-btn--ghost ui-btn--icon on" aria-pressed="true" data-ui-press aria-label="Favourite"><i data-ui-icon="star"></i></button><p class="cap">Chosen</p></div><div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Favourite: sign in first" aria-disabled="true"><i data-ui-icon="star"></i></button><p class="cap">Not now</p></div></div></div></section>
+    <section><h2 class="cap">On and off: an outline fills when it is on</h2><div class="ui-card"><div class="set"><button class="ui-btn ui-btn--ghost ui-btn--icon on" data-ui-tip="Favourite" aria-pressed="true" data-ui-press><i data-ui-icon="star"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon on" data-ui-tip="Save for later" aria-pressed="false" data-ui-press><i data-ui-icon="bookmark"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon on" data-ui-tip="Flag" aria-pressed="false" data-ui-press><i data-ui-icon="flag"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon on" data-ui-tip="Like" aria-pressed="true" data-ui-press><i data-ui-icon="heart"></i></button></div></div></section>
+    <section><h2 class="cap">On a row: the same actions in the same order</h2><div class="ui-card"><div class="line"><span class="ui-two"><span>INV-2051</span><small>Harbour Supplies, $2,090.00</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Edit INV-2051"><i data-ui-icon="edit"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Duplicate INV-2051"><i data-ui-icon="copy"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Delete INV-2051"><i data-ui-icon="trash"></i></button></div><div class="line"><span class="ui-two"><span>INV-2047</span><small>Bartholomew Fitzgerald-Nakamura Architects, $418.40</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Edit INV-2047"><i data-ui-icon="edit"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Duplicate INV-2047"><i data-ui-icon="copy"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Delete INV-2047"><i data-ui-icon="trash"></i></button></div></div></section>
+    <section><h2 class="cap">With a number: the name says it too</h2><div class="ui-card"><div class="set"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg count" id="bell" data-n="3" data-ui-tip="Notifications, 3 new"><i data-ui-icon="bell"></i><b aria-hidden="true">3</b></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-ui-tip="Messages, none new"><i data-ui-icon="mail"></i></button></div></div></section>
+    <section class="wide"><h2 class="cap">Not clear alone: write the word</h2><div class="ui-card riddle"><span class="ui-muted">Icon only</span><div class="set"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Reconcile"><i data-ui-icon="refresh"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Merge customers"><i data-ui-icon="layers"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-tip="Close the month"><i data-ui-icon="archive"></i></button></div><span class="ui-muted">Better</span><div class="set"><button class="ui-btn"><i data-ui-icon="refresh"></i>Reconcile</button><button class="ui-btn"><i data-ui-icon="layers"></i>Merge customers</button><button class="ui-btn"><i data-ui-icon="archive"></i>Close the month</button></div></div></section>
+  </div>
+</main>
+<script>
+  document.getElementById('bell').onclick = (e) => { const b = e.currentTarget; b.dataset.n = 0; b.dataset.uiTip = 'Notifications, none new'; b.setAttribute('aria-label', 'Notifications, none new'); ui.say('Notifications read'); };
+  // the state "names-shown": what a tap and hold, or the tooltip, tells about the first row
+  if (ui.state === 'names-shown') document.querySelectorAll('.big .ui-btn').forEach((b) => { const s = document.createElement('span'); s.className = 'tipped'; b.replaceWith(s); s.append(b); s.insertAdjacentHTML('beforeend', '<span class="tip" aria-hidden="true">' + b.dataset.uiTip.replace(' actions', '') + '</span>'); });
+</script>
+</body>
+</html>

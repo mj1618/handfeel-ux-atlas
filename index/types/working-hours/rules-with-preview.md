@@ -3,7 +3,7 @@
 
 Change notice, gaps or limits and see at once which times patients lose or gain.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Booking products with notice, buffers and limits that work on each other.
@@ -86,6 +86,7 @@ The rules come first. A bar at the bottom always has the number of times and a b
 - [Availability troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/why-not-this-time.md): Press a time and see every rule that closes it, each with a control to change it.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
 
 ## Tested by agents, not by people
 

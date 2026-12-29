@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your contact person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .demo { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+  .who { border: 1px solid var(--line); border-radius: var(--r-lg); } .who h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-5); align-items: center; padding: var(--sp-6); } .head p { color: var(--text-muted); } .head p b { color: var(--text); font-weight: var(--fw-medium); }
+  .pic { width: 88px; height: 88px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); display: block; }
+  .away { margin: 0 var(--sp-6) var(--sp-5); }
+  .facts { margin: 0; border-top: 1px solid var(--line); padding: var(--sp-2) var(--sp-6); } .facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-3) 0; } .facts > div + div { border-top: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .acts .ui-btn { flex: 1 1 180px; }
+  .do { border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-6) var(--sp-6); display: grid; gap: var(--sp-4); } .do h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: none; }
+  .slots { display: grid; gap: var(--sp-4); } .slots p { font-weight: var(--fw-medium); margin-bottom: var(--sp-2); } .slots div div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .urgent { margin-top: var(--sp-5); color: var(--text-muted); } .urgent.is-first { margin: 0; }
+  .cap { margin: var(--sp-10) 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .small { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-4); } .small p { flex: 1 1 220px; } .small small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .head { grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5) var(--sp-4); } .pic { width: 64px; height: 64px; } .facts, .acts, .do { padding-inline: var(--sp-4); } .away { margin-inline: var(--sp-4); } .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>
+</head>
+<body>
+<main class="demo"><h1 class="ui-sr">Your contact person</h1><section class="who" id="who" aria-labelledby="pn"></section><p class="urgent" id="urgent"></p><div id="foot"></div></main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  const DANA = { name: 'Dana Whitfield', first: 'Dana', tel: '02 5550 4814', mail: 'dana@northgate.example', hair: 'M22 46c-3-22 8-32 22-32s25 10 22 32c-1 9 0 16 2 20H20c2-4 3-11 2-20z' }, TOMAS = { name: 'Tomas Reyes', first: 'Tomas', tel: '02 5550 4826', mail: 'tomas@northgate.example', hair: 'M27 40c-2-16 6-25 17-25s19 9 17 25l-4-9c-8 1-18 0-24-4z' };
+  const away = ui.state === 'away', none = ui.state === 'not-chosen-yet', P = away ? TOMAS : DANA;
+  /* a drawn portrait stands in for the photo */
+  const pic = (p) => `<svg class="pic" viewBox="0 0 88 88" role="img" aria-label="${p.name}"><defs><clipPath id="c${p.first}"><circle cx="44" cy="44" r="44"/></clipPath></defs><g clip-path="url(#c${p.first})"><path d="M12 92c0-20 14-28 32-28s32 8 32 28z" fill="var(--accent)"/>${p === DANA ? `<path d="${p.hair}" fill="oklch(0.28 0.02 40)"/>` : ''}<path d="M37 54h14v12c-3 5-11 5-14 0z" fill="oklch(0.72 0.07 60)"/><ellipse cx="44" cy="42" rx="14.500" ry="17" fill="oklch(0.8 0.07 62)"/>${p === DANA ? '<path d="M29 42c0-14 8-20 17-20 8 0 13 6 13 17-9 0-17-3-20-9-2 6-5 10-10 12z" fill="oklch(0.28 0.02 40)"/>' : `<path d="${p.hair}" fill="oklch(0.28 0.02 40)"/>`}<path d="M38.500 49.500c3 3 8 3 11 0" fill="none" stroke="oklch(0.28 0.02 40)" stroke-width="1.600" stroke-linecap="round"/><circle cx="38.500" cy="42" r="1.500" fill="oklch(0.28 0.02 40)"/><circle cx="49.500" cy="42" r="1.500" fill="oklch(0.28 0.02 40)"/></g></svg>`;
+  const when = closed ? 'Back tomorrow at 9 am' : away ? 'In today until 5 pm' : 'In today until 5 pm', reply = closed ? 'You have an answer by 11 am tomorrow' : 'Usually answers within 2 hours';
+  const SLOTS = [['Today', closed ? [] : ['11:30 am', '2:00 pm', '4:15 pm']], ['Tomorrow, Tuesday', ['9:30 am', '1:00 pm']]].filter((d) => d[1].length);
+  let done = null;
+  function draw(part) {
+    if (none) { $('who').innerHTML = `<div class="head"><svg class="pic" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="36" r="13" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4 4"/><path d="M20 74c2-14 11-20 24-20s22 6 24 20" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4 4"/></svg><div><h2 id="pn">You get a contact person</h2><p>By Wednesday 30 December, with an email that says who it is.</p></div></div><dl class="facts"><div><dt>Until then</dt><dd>The support team answers<small>Weekdays, 8 am to 6 pm, in about 3 minutes</small></dd></div><div><dt>Phone</dt><dd><a class="ui-link" href="tel:1800975710">${TEL}</a></dd></div><div><dt>Email</dt><dd><a class="ui-link" href="mailto:${MAIL}">${MAIL}</a></dd></div></dl>`; return; }
+    $('who').innerHTML = `<div class="head">${pic(P)}<div><h2 id="pn">${P.name}</h2><p>${away ? 'Stands in for Dana Whitfield' : 'Looks after your account'}</p><p><b>${when}</b></p></div></div>
+      ${away ? `<div class="ui-alert ui-alert--info away"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Dana is away until Monday 4 January</p><p>Tomas has her notes. What you send to Dana reaches him too.</p></div></div>` : ''}
+      <dl class="facts"><div><dt>Phone</dt><dd><a class="ui-link" href="tel:${P.tel.replace(/ /g, '')}">${P.tel}</a><small>Weekdays, 9 am to 5 pm</small></dd></div><div><dt>Email</dt><dd><a class="ui-link" href="mailto:${P.mail}">${P.mail}</a><small>${reply}</small></dd></div><div><dt>Ask about</dt><dd>Your plan, prices, contracts and setting up new things</dd></div></dl>
+      ${done ? `<div class="do"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${e(done[0])}</p><p>${done[1]}</p></div></div><button class="ui-btn" type="button" data-undo style="justify-self:start">${done[2]}</button></div>`
+      : part === 'write' ? `<form class="do" id="f" novalidate><h3 tabindex="-1">Write to ${P.first}</h3><div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" aria-describedby="me"></textarea><p class="ui-error" id="me" role="alert" hidden>Write what it is about</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Send to ${P.first}</button><button class="ui-btn" type="button" data-cancel="write">Cancel</button></div></form>`
+      : part === 'book' ? `<div class="do"><h3 tabindex="-1">When should ${P.first} ring you?</h3><div class="slots">${SLOTS.map(([d, t]) => `<div><p>${d}</p><div>${t.map((x) => `<button class="ui-btn" type="button" data-slot="${d}, ${x}">${x}</button>`).join('')}</div></div>`).join('')}</div><div><button class="ui-btn ui-btn--ghost" type="button" data-cancel="book">Cancel</button></div></div>`
+      : `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-part="write"><i data-ui-icon="mail"></i>Write to ${P.first}</button><button class="ui-btn ui-btn--lg" type="button" data-part="book"><i data-ui-icon="calendar"></i>Book a call</button></div>`}`;
+    const f = document.getElementById('f'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); const bad = !$('msg').value.trim(); $('me').hidden = !bad; $('msg').setAttribute('aria-invalid', bad); if (bad) return $('msg').focus(); finish([`Sent to ${P.first}`, `${reply}.`, 'Write another']); };
+  }
+  function finish(d) { done = d; draw(); $('who').querySelector('[data-undo]').focus(); ui.settle($('who').querySelector('.do')); ui.say(d[0] + '. ' + d[1]); }
+  $('who').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.part) { draw(b.dataset.part); const t = $('who').querySelector(b.dataset.part === 'write' ? '#msg' : '[data-slot]'); t.focus(); ui.settle($('who').querySelector('.do')); }
+    if (b.dataset.cancel) { draw(); $('who').querySelector(`[data-part="${b.dataset.cancel}"]`).focus(); }
+    if (b.dataset.slot) finish([`${P.first} rings you ${b.dataset.slot.replace('Today', 'today').replace('Tomorrow', 'tomorrow')}`, 'On 0491 570 156. The invitation is in your mail.', 'Cancel the call']);
+    if ('undo' in b.dataset) { const again = done[2] === 'Write another' ? 'write' : 'book'; done = null; draw(); $('who').querySelector(`[data-part="${again}"]`).focus(); }
+  });
+  $('urgent').innerHTML = none ? '' : `Something does not work, or it cannot wait? The support team answers on <a class="ui-link" href="tel:1800975710">${TEL}</a>, ${closed ? 'again from 8 am tomorrow' : 'today until 6 pm'}.`;
+  draw();
+  if (!none) $('foot').innerHTML = `<p class="cap">The small form, for the foot of a page or a menu</p><div class="small"><span class="ui-avatar ui-avatar--${away ? 5 : 3} ui-avatar--lg">${away ? 'TR' : 'DW'}</span><p>${P.name}<small>${away ? 'Stands in for Dana until 4 January' : when}</small></p><a class="ui-btn" href="tel:${P.tel.replace(/ /g, '')}" aria-label="Call ${P.name}"><i data-ui-icon="phone"></i>${P.tel}</a></div>`;
+</script>
+</body>
+</html>

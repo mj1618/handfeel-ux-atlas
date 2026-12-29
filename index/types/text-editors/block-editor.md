@@ -3,7 +3,7 @@
 
 Every paragraph, list point and picture is a block you can add with /, move or change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged.
@@ -95,8 +95,8 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
 - Alternative to [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/add-a-block.md) in Page builders and publishing: Press the plus between two parts and pick a block by its picture. It lands right there.
 - Alternative to [Block email editor](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
-- Alternative to [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md) in Form and field builders: Write the form like a page of text; type / to turn a line into a question.
 
 ## Tested by agents, not by people
 

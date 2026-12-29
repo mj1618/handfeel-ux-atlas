@@ -2,8 +2,8 @@
  "id": "connect-and-verify",
  "name": "Connecting and verifying domains, banks and email",
  "section": "settings",
- "job": "Prove that a domain, bank account or email address is yours, and get it working.",
- "summary": "DNS records, OAuth, email code, automatic DNS, micro-deposit, and handing the steps to somebody.",
+ "job": "Prove that a domain, bank account, phone number or email address is yours, and get it working.",
+ "summary": "DNS records, OAuth, email and phone codes, automatic DNS, micro-deposit, SSO setup, steps for a colleague.",
  "usefulness": 60,
  "aka": [
   "domain setup",
@@ -23,7 +23,20 @@
   "micro-deposits",
   "penny test",
   "Domain Connect",
-  "link account"
+  "link account",
+  "verify phone number",
+  "phone verification",
+  "SMS verification",
+  "OTP verification",
+  "text message code",
+  "confirm mobile number",
+  "voice call code",
+  "SSO setup",
+  "SAML setup",
+  "OIDC setup",
+  "configure single sign-on",
+  "identity provider setup",
+  "enforce SSO"
  ],
  "tags": [
   "verification",
@@ -33,7 +46,11 @@
   "oauth",
   "email",
   "setup",
-  "ownership"
+  "ownership",
+  "phone",
+  "sms",
+  "sso",
+  "saml"
  ],
  "decide": [
   {
@@ -45,6 +62,11 @@
    "if": "You only need one email address, such as an invoice sender",
    "use": "email-code",
    "because": "It takes a minute, and anybody who reads the mailbox can do it."
+  },
+  {
+   "if": "You will text or call somebody, or the number protects the account",
+   "use": "verify-a-phone-number",
+   "because": "A typo is found at once. Always offer a call as well, because texts get lost."
   },
   {
    "if": "You need a whole domain, for email or a website",
@@ -60,6 +82,11 @@
    "if": "The customer has no login for the domain or the system",
    "use": "send-to-helper",
    "because": "The person who can do it gets the steps without getting your product."
+  },
+  {
+   "if": "A company wants its staff to sign in with their work account",
+   "use": "single-sign-on-setup",
+   "because": "A test with the admin’s own account comes before anybody else notices, so nobody is locked out."
   },
   {
    "if": "The bank cannot be connected, and money will leave the account",
@@ -124,6 +151,22 @@
     "People forget to come back",
     "Every bank account",
     "Medium, plus a payment provider"
+   ],
+   "verify-a-phone-number": [
+    "One phone number",
+    "Types 6 digits from the phone",
+    "Under a minute",
+    "The text does not arrive",
+    "Mobiles; landlines by call",
+    "Low, plus a price per text"
+   ],
+   "single-sign-on-setup": [
+    "A sign-in provider",
+    "Swaps values, tests, switches on",
+    "15 to 30 minutes",
+    "Email sent in another field",
+    "SAML and OIDC providers",
+    "High: test and way back"
    ]
   }
  },
@@ -132,10 +175,10 @@
   "Copy buttons with a word or an icon, and one button that copies everything as text",
   "Pictures or a short film of the host’s own screens. They go out of date quickly",
   "Other things to put in place for a website: a line in the page head or a small file. Same screen as DNS records, with one part to copy",
-  "A phone number instead of an email address, with a text or a call",
   "Two small amounts to type instead of a code. Allow fewer tries, because amounts can be guessed",
   "Banks with logos and the most used ones on top",
-  "A choice between ways at the start, with how long each takes"
+  "A choice between ways at the start, with how long each takes",
+  "Single sign-on: a list of known providers first, each with its own pictures and names for the same values"
  ],
  "pitfalls": [
   "Saying only “not verified”. Show what was found next to what is expected, and mark the part that differs.",
@@ -146,7 +189,8 @@
   "Treating the return from the other site as proof. Check what was allowed and what exists before you say connected.",
   "Connections that end in silence. Say the end date on the first day, remind people before it, and say what is missing after it.",
   "A dead end when the bank or host is not on the list. Always offer the slower way.",
-  "Checking once and never again. Records get deleted when somebody tidies up. Look daily and say what broke."
+  "Checking once and never again. Records get deleted when somebody tidies up. Look daily and say what broke.",
+  "Requiring single sign-on for everybody without a test, or without one owner who can still use a password. One wrong value then locks out the whole company."
  ],
  "usedIn": [
   "settings-pages",
@@ -161,7 +205,9 @@
   "imports-exports",
   "extra-checks",
   "status-labels",
-  "inline-messages"
+  "inline-messages",
+  "sign-in",
+  "permissions"
  ],
  "sources": [
   {
@@ -296,6 +342,54 @@
    "publisher": "Mailchimp",
    "howUsed": "The other form: a link in an email to the sender address, pressed once.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Confirm a phone number",
+   "url": "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/",
+   "publisher": "GOV.UK Design System",
+   "howUsed": "One text field for the code, how long it works, a way to a new code and to change the number, and the wording of errors. Basis for verify-a-phone-number.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Verify developer best practices",
+   "url": "https://www.twilio.com/docs/verify/developer-best-practices",
+   "publisher": "Twilio",
+   "howUsed": "Country apart from the number, the full number shown the first time, longer waits between codes, a call for landlines. Basis for verify-a-phone-number.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "How to verify your phone number",
+   "url": "https://faq.whatsapp.com/684051319521343",
+   "publisher": "WhatsApp",
+   "howUsed": "When no text comes, a wait and then a phone call with a new code. Basis for verify-a-phone-number.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "SAML single sign-on",
+   "url": "https://slack.com/help/articles/203772216-SAML-single-sign-on",
+   "publisher": "Slack",
+   "howUsed": "Test before switching on, required or optional, people who are signed in stay in, owners keep a password. Basis for single-sign-on-setup.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Enabling and testing SAML single sign-on",
+   "url": "https://docs.github.com/en/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization",
+   "publisher": "GitHub",
+   "howUsed": "A successful test is needed before saving, and requiring it for all is a separate, later choice. Basis for single-sign-on-setup.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "SAML SSO configuration",
+   "url": "https://www.notion.com/help/saml-sso-configuration",
+   "publisher": "Notion",
+   "howUsed": "Our reply URL goes to the provider, its metadata address or file comes back, and owners can still get in when the provider is down. Basis for single-sign-on-setup.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -433,6 +527,10 @@
     {
      "ref": "integrations/keys-shown-once",
      "as": "alternative"
+    },
+    {
+     "ref": "integrations/connect-a-sales-channel",
+     "as": "alternative"
     }
    ],
    "path": "web/settings/connect-and-verify/let-them-do-it.html",
@@ -442,6 +540,145 @@
     440
    ],
    "previewPhone": "web/settings/connect-and-verify/previews/let-them-do-it-phone.jpg"
+  },
+  {
+   "id": "verify-a-phone-number",
+   "name": "Verify a phone number",
+   "usefulness": 59,
+   "idea": "We text, call or message a 6-digit code to your number, and you type it here.",
+   "bestFor": "Numbers for alerts, deliveries and call-backs, a second step at sign-in, and marketplaces where people phone each other.",
+   "avoidWhen": "You only want to reach people: an email costs nothing and does not change with the contract. To check who signs in, with a number you know already, use extra-checks/one-code-field. Do not make a phone the only way into an account.",
+   "tradeoffs": {
+    "gains": [
+     "Done in under a minute, with a device most people have at hand",
+     "A mistyped number is found before the first message is lost",
+     "Three ways to get the code, also for landlines and abroad"
+    ],
+    "costs": [
+     "Every text and call costs money, and is a target for fraud",
+     "Texts arrive late or not at all in some countries",
+     "People give their number unwillingly: say what it is for",
+     "Numbers are passed on to new owners, so ask again after a year or two"
+    ]
+   },
+   "seenIn": [
+    "GOV.UK services",
+    "WhatsApp (a text first, then a call)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Number step: title, one line on what the number is used for, a country list with code (\"+61 Australia\") beside the number field, an example for that country",
+     "\"Send the code by\": Text message, Phone call, Message in a chat app, each with one line on when it helps. Text is chosen",
+     "Button: Send code, or Call me with a code",
+     "Code step: title, where the code went with the full number in stronger text and \"Change number\" right beside it",
+     "One wide field for six digits, Confirm number",
+     "Below a line: \"No code?\", how long to wait, and three buttons: Text again, Call me, Use a chat app",
+     "The message: the code first, then the name of the product, then \"We never ask for it by phone or email.\"",
+     "Done: the number, Confirmed just now, Change"
+    ],
+    "flow": [
+     "Pick the country, type the number, press Send code",
+     "The code field has the focus. On a phone the code is offered above the keys",
+     "The sixth digit checks it. Confirm number does the same",
+     "No code after 30 seconds: press Text again, or take a call or the chat app instead. Each sends a new code",
+     "Change number: back to the first step with the number selected",
+     "Right: the number is confirmed, and the page says what it is used for"
+    ],
+    "behaviour": [
+     "The country is guessed from the account. A pasted number that starts with + or 00 sets the country by itself",
+     "Spaces, brackets and a first 0 are accepted. The number is grouped the way that country writes it when the step is sent",
+     "A number that is too short or too long says by how many digits, or asks whether the country is right",
+     "A landline with Text chosen: \"This looks like a landline, which cannot get messages. Call it instead\". One press chooses the call",
+     "Six digits, valid for 10 minutes, five tries. After the fifth the code is off, and the page offers a new one",
+     "Waits between codes grow: 30 seconds, 1 minute, 2 minutes. After five codes an hour the number rests. All three ways share the wait",
+     "Only the newest code works. An older one gets its own message",
+     "The voice reads the digits one by one in two groups of three, twice, after a key is pressed or a hello",
+     "The full number is shown here because the person is checking it. Later, at sign-in, show only the last three digits",
+     "Limit countries to those you serve. It keeps the bill of invented numbers small",
+     "A number that belongs to another account is not said here, only sent to that person as a notice"
+    ],
+    "states": [
+     "enter-number: country, number and way",
+     "landline: the number cannot get a text",
+     "default: code sent, waiting",
+     "no-code: the wait is over, three ways to a new code",
+     "call: the code comes by a call",
+     "wrong-code: tries left, the digits stay and are selected",
+     "too-many-tries: the code is off",
+     "confirmed: the number and what it is for"
+    ],
+    "keyboard": [
+     "Digits: fill the field, the sixth one checks",
+     "Enter: sends the number or checks the code",
+     "Up and Down: change the way in the list",
+     "Tab: Confirm, Change number and the ways to a new code"
+    ],
+    "phone": "One column. The number pad opens for both fields, and the browser fills the code in from the message. Buttons for a new code wrap below each other. In the demo the phone stands below; in a product it is in the hand.",
+    "a11y": [
+     "Country and number have their own names, and the number field has autocomplete=\"tel-national\"",
+     "One code field with autocomplete=\"one-time-code\" and inputmode=\"numeric\", not six boxes",
+     "A call is offered from the start, for people who cannot read a text",
+     "Errors are tied to the field and announced. The countdown is plain text and not announced each second"
+    ],
+    "copy": [
+     "\"482 913 is your Bramble Books code.\" The code comes first, so that it can be read in the notification",
+     "The last line of the text holds the address and the code (@bramblebooks.example #482913), so that browsers fill it in on the right site only",
+     "\"Text again\", \"Call me\", \"Use a chat app\": say what will happen, not \"Resend\"",
+     "\"We text you when a payment fails. Nothing else.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "extra-checks/one-code-field",
+     "how": "The same single field. The code is offered above the keyboard, and Android can read it without typing"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The text shows the code large enough to read, for typing on the other device"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The call itself: digits one by one, in two groups, repeated on request"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Large keys for number and code. The number is cleared from the screen after a minute"
+    }
+   ],
+   "alternatives": [
+    "email-code",
+    "extra-checks/one-code-field",
+    "extra-checks/set-it-up",
+    "sign-up/one-short-form"
+   ],
+   "states": [
+    "default",
+    "enter-number",
+    "landline",
+    "no-code",
+    "call",
+    "wrong-code",
+    "too-many-tries",
+    "confirmed"
+   ],
+   "height": 520,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/connect-and-verify/verify-a-phone-number.html",
+   "preview": "web/settings/connect-and-verify/previews/verify-a-phone-number.jpg",
+   "previewSize": [
+    888,
+    403
+   ],
+   "previewPhone": "web/settings/connect-and-verify/previews/verify-a-phone-number-phone.jpg"
   },
   {
    "id": "email-code",
@@ -562,7 +799,7 @@
      "as": "alternative"
     },
     {
-     "ref": "connect-and-verify/small-deposit-proof",
+     "ref": "connect-and-verify/verify-a-phone-number",
      "as": "alternative"
     }
    ],
@@ -688,6 +925,10 @@
     "crm"
    ],
    "linkedFrom": [
+    {
+     "ref": "connect-and-verify/single-sign-on-setup",
+     "as": "alternative"
+    },
     {
      "ref": "payouts/failed-payout-fix",
      "as": "alternative"
@@ -825,6 +1066,145 @@
    "previewPhone": "web/settings/connect-and-verify/previews/automatic-dns-phone.jpg"
   },
   {
+   "id": "single-sign-on-setup",
+   "name": "Single sign-on setup",
+   "usefulness": 43,
+   "idea": "Swap values with your sign-in provider, test with your own account, then switch it on.",
+   "bestFor": "Business software sold to companies with an IT department. It is the admin side of sign-in/company-sign-in.",
+   "avoidWhen": "Customers are small teams: a \"Continue with\" button for the large providers needs no setup (sign-in/providers-first). If a provider offers an app that sets itself up, link to it first and keep this as the second way.",
+   "tradeoffs": {
+    "gains": [
+     "The admin can do it alone, without a call to support",
+     "Nobody is locked out: the test comes first, and an owner keeps a password",
+     "A failed test shows what came back, so the fix is clear",
+     "It can start as a choice and be required later"
+    ],
+    "costs": [
+     "Two products open side by side, with words that differ on both",
+     "The test and its messages are most of the work",
+     "Certificates end, and somebody has to be warned",
+     "The person who sets it up is often not the owner: they need the right to do only this"
+    ]
+   },
+   "seenIn": [
+    "Slack",
+    "GitHub",
+    "Notion"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Settings page: path, title Single sign-on with the badge Off, one line that nothing changes until the last step",
+     "Four numbered steps in one column. The current one is open, finished ones are one line with a tick and Show, later ones only their title",
+     "1. Give these to your provider: Reply URL (ACS) and Identifier (entity ID), each with Copy, a button that opens the provider, and \"I pasted them\"",
+     "2. Paste what the provider gives you: one field for the metadata address, Read it, and \"I have a file instead\"",
+     "3. Test it with your own account: the button, and after it a table of what came back: Signed in as, Email, Matches, each with a tick or a cross",
+     "4. Switch it on: two choices, \"Anybody who wants to\" and \"Everyone with an @company address\", each with its effect, and Switch on",
+     "Once on, the steps go and a status page takes their place: provider, end of the certificate, last sign-in through it, who uses it, Test again, Switch off"
+    ],
+    "flow": [
+     "Copy both values into a new app at the provider and save it there. Press I pasted them",
+     "Copy the provider's metadata address into the field and press Read it. Sign-in URL, issuer and certificate are read from it",
+     "Press Sign in as a test. The provider's page opens in a window: continue as yourself. The window closes and the table shows what came back",
+     "If something is wrong the step stays open, names the field and the setting at the provider, and offers both buttons: Test again and Open the provider",
+     "Choose who uses it and press Switch on. \"Everyone\" first asks, with the number of people and what happens to them",
+     "Later, change \"Anybody\" to \"Everyone\" on the same page"
+    ],
+    "behaviour": [
+     "The domain of the company has to be verified before this page opens (connect-and-verify/copy-and-check)",
+     "The test never touches the running session. Closing the window is not an error",
+     "Step 4 stays shut until a test has worked. Changing step 2 asks for a new test",
+     "Everything is saved step by step, so the admin can stop and send the page to a colleague",
+     "The address is checked: one of our own from step 1, no https, or a page that is not metadata each get their own message",
+     "The usual mistake is a user name in the email field. Show the value that came, and which setting to change",
+     "\"Everyone\" counts addresses of the domain. People outside it, such as an accountant, keep their password",
+     "Whoever is signed in stays in until that session ends. All get an email on the same day",
+     "At least one owner keeps password and code for the day the provider is down. This cannot be switched off",
+     "The certificate: a warning 14 days before its end on this page and by email. Read again fetches the new one, and both work until the old one ends",
+     "Switching off keeps the set-up and lets passwords work again. People without a password get an email to choose one",
+     "Each change is in the activity log with name and time"
+    ],
+    "states": [
+     "default: step 1, both values to copy",
+     "wrong-address: our own address pasted in step 2",
+     "test: ready to test",
+     "test-failed: signed in, but the email is a user name",
+     "tested: step 4, who uses it",
+     "required: on for everyone, status page",
+     "certificate-ending: warning with Read again"
+    ],
+    "keyboard": [
+     "Tab: through the open step only, and Show on finished ones",
+     "Enter in the address field: reads it",
+     "Up and Down: change who uses it",
+     "Escape in the provider's window: stops the test"
+    ],
+    "phone": "It works, but nobody sets this up on a phone. One column, the number stands in the title of the step, values go below their names. The phone is for the emergency: open the page, change Everyone to Anybody.",
+    "a11y": [
+     "The steps are an ordered list, and the open one has aria-current=\"step\"",
+     "After each step the focus moves to the title of the next one",
+     "The result of the test is a table with right and wrong as words, and its title is announced",
+     "Copy buttons name the value they copy"
+    ],
+    "copy": [
+     "Use both names for a value: \"Reply URL (ACS)\", \"Identifier (entity ID)\". Providers use one or the other",
+     "\"Nobody else notices. You stay signed in here, whatever happens.\"",
+     "\"You signed in at Northgate ID, but we cannot tell who you are\", and then the setting to change. Not \"Invalid assertion\"",
+     "\"14 people sign in through Northgate ID from their next sign-in.\" A number, not \"all users\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Reading the status and the way back to passwords. Not the set-up"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command that takes the metadata address and prints both values, for companies that keep settings in files"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "sign-in/company-sign-in",
+     "how": "What staff see once it is on"
+    }
+   ],
+   "alternatives": [
+    "sign-in/company-sign-in",
+    "copy-and-check",
+    "send-to-helper",
+    "integrations/directory-and-page"
+   ],
+   "states": [
+    "default",
+    "wrong-address",
+    "test",
+    "test-failed",
+    "tested",
+    "required",
+    "certificate-ending"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "hr",
+    "projects",
+    "crm",
+    "accounting",
+    "support",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/connect-and-verify/single-sign-on-setup.html",
+   "preview": "web/settings/connect-and-verify/previews/single-sign-on-setup.jpg",
+   "previewSize": [
+    888,
+    674
+   ],
+   "previewPhone": "web/settings/connect-and-verify/previews/single-sign-on-setup-phone.jpg"
+  },
+  {
    "id": "send-to-helper",
    "name": "Send setup steps to a colleague",
    "usefulness": 40,
@@ -937,6 +1317,10 @@
    "linkedFrom": [
     {
      "ref": "connect-and-verify/automatic-dns",
+     "as": "alternative"
+    },
+    {
+     "ref": "connect-and-verify/single-sign-on-setup",
      "as": "alternative"
     }
    ],
@@ -1068,6 +1452,7 @@
   }
  ],
  "linkedFrom": [
+  "personal-details-fields",
   "transactional-emails",
   "action-panels",
   "payouts",

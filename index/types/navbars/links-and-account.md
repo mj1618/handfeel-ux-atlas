@@ -3,7 +3,7 @@
 
 Logo, a few links with the current one marked, and your account on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium products and sites whose main pages fit in one line.
@@ -92,6 +92,7 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
 - [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
+- Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
 
 ## Tested by agents, not by people
 

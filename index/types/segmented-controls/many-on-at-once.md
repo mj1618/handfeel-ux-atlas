@@ -84,7 +84,8 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
 - Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
-- Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/button-group.md) in Buttons: Related buttons in one joined strip or one row. What does not fit goes behind More.
+- Alternative to [Category tabs over cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/category-tabs-over-cards.md) in Card grids: Tabs with a number each stand over the cards. Press one, and only its cards stay.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask several firms at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .form .ui-label { font-weight: var(--fw-medium); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 72px; align-items: start; margin-top: 32px; } .side { position: sticky; top: 24px; }
+  .sent { max-width: 560px; } .sent .ui-dl { width: 100%; } .sent__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .side { position: static; } }
+  /* This option */
+  .cols { grid-template-columns: 344px minmax(0, 1fr); gap: 64px; } .cols h2 { font-size: 18px; line-height: 26px; } .cols .form { margin-top: 16px; }
+  .firms { margin-top: 12px; border-top: 1px solid var(--line-press); } .firms li { border-bottom: 1px solid var(--line); } .firms label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 14px; padding: 16px 8px; margin-inline: -8px; cursor: pointer; border-radius: var(--r-md); } .firms label:hover { background: var(--wash-1); } .firms label:has(input:checked) { background: var(--wash-accent); } .firms b { font-size: 15px; line-height: 22px; } .firms .ui-check { margin-top: 3px; } .firms .t { display: grid; gap: 2px; } .firms .t span { color: var(--text-muted); line-height: 20px; } .firms .e { text-align: end; line-height: 20px; font-variant-numeric: tabular-nums; } .firms .e span { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .go { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 16px; background: var(--surface); } .go p { flex: 1 1 200px; } .job-line { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin-top: 8px; color: var(--text-muted); }
+  .answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(9, auto); gap: 0 20px; margin-top: 28px; } .ans { display: grid; grid-row: span 9; grid-template-rows: subgrid; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .ans h2 { font-size: var(--fs-16); line-height: 22px; } .ans > div { padding-block: 10px; border-top: 1px solid var(--line); line-height: 20px; } .ans > div > span { display: block; font-size: var(--fs-13); color: var(--text-muted); } .ans .rate { padding: 2px 0 12px; border: 0; color: var(--text-muted); } .ans .price { padding-bottom: 10px; font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .ans .ui-btn { margin-top: 14px; align-self: end; } .ans .gapp { color: var(--bad); } .ans.is-off { background: var(--bg); } .ans.is-yes { border-color: var(--accent); } .wait { grid-row: 3 / -1 !important; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .go .ui-btn { width: 100%; } .go { border-top: 1px solid var(--line-press); margin-inline: -16px; padding-inline: 16px; z-index: 2; } .go p { flex-basis: 100%; } .answers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; } .ans { grid-row: auto; grid-template-rows: none; padding: 16px; } .ans > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding-block: 8px; } .ans .rate, .ans .price, .wait { display: block; } .ans .price > span { display: inline; font-weight: var(--fw-regular); letter-spacing: 0; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Tradesquare</b><span class="ui-muted" style="margin-inline-start:auto">Office trades in Melbourne</span></div></header>
+<main class="wrap page"><div id="ask"><h1>Ask three painters at once</h1><p class="lead">Describe the job once and choose up to three firms. Their answers come back side by side.</p>
+  <div class="cols"><section aria-labelledby="j-h"><h2 id="j-h">Your job</h2><form class="form" id="form"><div class="ui-field"><label class="ui-label" for="s-text">What has to be done?</label><textarea class="ui-textarea" id="s-text" rows="5"></textarea></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="s-size">Floor area</label><div class="ui-control"><input class="ui-input ui-input--num" id="s-size" inputmode="decimal"><span class="ui-control__affix">m²</span></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="s-place">Suburb</label><input class="ui-input" id="s-place"></div></div><div class="ui-field"><label class="ui-label" for="s-mail">Your email</label><input class="ui-input" id="s-mail" type="email" autocomplete="email" aria-describedby="m-h"><p class="ui-help" id="m-h">Firms do not see it. Only the one you choose gets your name and number.</p></div></form></section>
+    <section aria-labelledby="f-h"><h2 id="f-h">Choose up to three firms</h2><p class="fine">Nearest first</p><ul class="firms" id="firms"></ul><div class="go" data-ui-foot><p id="count" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" form="form" id="send"></button></div></section></div></div><div id="back" hidden></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The demo runs at ten past two on the day of the page. Promises are written as days and hours from here */
+const receipt = (title, lines) => `<div class="receipt sent"><span class="receipt__mark">${ui.icon('check')}</span><h1 tabindex="-1" style="font-size:28px;line-height:36px">${title}</h1>${lines}</div>`;
+
+/* This option */
+/* name, km, usual price, answer time, stars, jobs, free from; then the answer: price, start, days, in, missing, guarantee, words */
+const F = [
+  ['Brightline Painters', 3, 'Usually $25 to $35 a m²', 'Answers in 4 hours', 4.8, 212, [4950, 'Mon 11 Jan', '3 evenings', 'Two coats, filling holes, moving desks', '', '3 years', 'We can do two evenings if you empty the meeting room.']],
+  ['Osei and Daughters', 6, 'Usually $30 to $40 a m²', 'Answers in 1 day', 4.9, 87, [5600, 'Mon 18 Jan', '4 evenings', 'Two coats, filling holes, moving desks, doors', '', '5 years', 'I would paint the doors as well, so I put them in the price.']],
+  ['Quickcoat Commercial', 11, 'Usually $18 to $28 a m²', 'Answers in 2 hours', 4.3, 540, [3900, 'Tue 5 Jan', '2 evenings', 'Two coats', 'Filling holes, moving desks: $700 more, so $4,600', '1 year', '']],
+  ['Fitzgerald-Papadopoulos Decorating Services', 12, 'Usually $28 to $38 a m²', 'Answers in 1 day', 4.7, 64, [5200, 'Mon 25 Jan', '3 evenings', 'Two coats, filling holes', 'Moving desks: you do it', '3 years', 'Which colour do you have in mind? White is quicker.']],
+  ['Northside Paint Co.', 14, 'Usually $22 to $30 a m²', 'Answers in 3 days', 4.5, 131, [4400, 'Mon 1 Feb', '4 days', 'Two coats, filling holes, moving desks', 'Works by day only', '2 years', '']]];
+let chosen = [], waiting = -1, yes = -1, given = false; const v = (i) => document.getElementById(i).value.trim();
+function firms() { $('#firms').innerHTML = F.map((f, i) => `<li><label><input class="ui-check" type="checkbox" value="${i}"${chosen.includes(i) ? ' checked' : ''}><span class="t"><b>${f[0]}</b><span>${f[1]} km away. ${f[2]}</span></span><span class="e">${f[4]} of 5<span>${f[5]} jobs</span><span>${f[3]}</span></span></label></li>`).join(''); count(); }
+function count() { const n = chosen.length; $('#count').textContent = n === 3 ? 'Three is the limit. Take one off to swap.' : n ? `You can add ${3 - n} more` : 'Choose at least one'; $('#count').className = 'ui-muted'; $('#send').textContent = n ? `Ask ${n === 1 ? 'this firm' : 'these ' + n + ' firms'}` : 'Ask the firms'; }
+$('#firms').addEventListener('change', (e) => { const i = +e.target.value; if (e.target.checked && chosen.length === 3) { e.target.checked = false; $('#count').className = 'ui-strong'; $('#count').textContent = 'Three is the limit. Take one off first.'; ui.say('Three is the limit'); return; } chosen = e.target.checked ? [...chosen, i] : chosen.filter((x) => x !== i); count(); });
+guard($('#form'), { 's-text': (x) => x.trim().length > 14 ? '' : 'Write one or two sentences. All firms get the same text', 's-size': (x) => parseFloat(x) > 0 ? '' : 'Write a number, a guess is fine', 's-place': (x) => x.trim() ? '' : 'Write a suburb', 's-mail': rule.email }, () => { if (!chosen.length) { $('#count').className = 'ui-error'; $('#count').textContent = 'Choose at least one firm'; $('#firms input').focus(); return; } waiting = chosen.length; yes = -1; given = false; answers(true); });
+function card(i, k) {
+  const f = F[i], a = f[6], late = k >= chosen.length - waiting, no = yes >= 0 && yes !== i;
+  if (late) return `<article class="ans"><h2>${f[0]}</h2><p class="rate">${f[4]} of 5, ${f[5]} jobs</p><div class="wait"><p>No answer yet</p><span>${f[3].replace('Answers', 'Usually answers')}. Has seen your job.</span></div></article>`;
+  return `<article class="ans${no ? ' is-off' : ''}${yes === i ? ' is-yes' : ''}"><h2>${f[0]}</h2><p class="rate">${f[4]} of 5, ${f[5]} jobs</p><p class="price">${cash(a[0])}<span style="display:block;font-size:13px;line-height:18px;letter-spacing:0;font-weight:400;color:var(--text-muted)"> Fixed, GST included</span></p><div><span>Starts</span>${a[1]}, ${a[2]}</div><div><span>In it</span>${a[3]}</div><div><span>Not in it</span>${a[4] ? `<b style="font-weight:500">${a[4]}</b>` : 'Nothing you asked for'}</div><div><span>Guarantee</span>${a[5]}</div><div><span>They write</span>${a[6] ? '“' + a[6] + '”' : 'No message'}</div>${no ? '<p class="ui-muted" style="margin-top:14px">' + (given ? 'Told that you chose another firm' : 'Not chosen') + '</p>' : yes === i ? `<p style="margin-top:14px"><b>You chose this one</b></p>` : `<button class="ui-btn" type="button" data-yes="${i}" aria-label="Choose ${f[0]} for ${cash(a[0])}">Choose for ${cash(a[0])}</button>`}</article>`;
+}
+function answers(move) {
+  const n = chosen.length, got = n - waiting, b = $('#back'); $('#ask').hidden = true; b.hidden = false;
+  b.innerHTML = `<h1 tabindex="-1">${yes >= 0 ? 'You chose ' + esc(F[yes][0]) : !got ? `Sent to ${n} ${n === 1 ? 'firm' : 'firms'}` : got === n ? `${n === 1 ? 'One answer' : n + ' answers'} for your job` : `${got} of ${n} have answered`}</h1><p class="job-line"><span>${esc(v('s-text').length > 90 ? v('s-text').slice(0, 88).trim() + '...' : v('s-text'))} ${esc(v('s-size'))} m², ${esc(v('s-place'))}.</span></p>
+    ${yes >= 0 ? `<form class="form" id="who" style="max-width:640px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start;margin-top:20px"><div class="ui-field"><label class="ui-label" for="w-name">Your name</label><input class="ui-input" id="w-name" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="w-phone">Phone</label><input class="ui-input" id="w-phone" type="tel" autocomplete="tel"></div><div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px"><button class="ui-btn ui-btn--primary ui-btn--lg">Give this firm my number</button><button class="ui-btn ui-btn--lg" type="button" id="undo">Undo the choice</button></div></form>` : waiting ? `<p class="lead" style="margin-top:12px">We write to ${esc(v('s-mail'))} when ${waiting === 1 ? 'the last one answers' : 'one answers'}. Firms have until ${say(day(3))}.</p>` : ''}
+    <div class="answers">${chosen.map(card).join('')}</div>${waiting ? '<button class="ui-btn ui-btn--ghost" type="button" id="skip" style="margin-top:20px">Demo: the next answer arrives</button>' : ''}`;
+  if (yes >= 0) guard($('#who'), { 'w-name': rule.name, 'w-phone': rule.phone }, () => { const w = $('#who'), p = v('w-phone'); given = true; $('.answers').innerHTML = chosen.map(card).join(''); $('h1', $('#back')).textContent = F[yes][0] + ' calls you by ' + say(day(1)); w.outerHTML = `<p class="lead" id="told" tabindex="-1" style="margin-top:12px">They have your name and ${esc(p)}. The price of ${cash(F[yes][6][0])} is fixed for the job you described.</p>`; $('#told').focus(); });
+  if (move) { ui.settle(b); scrollTo(0, 0); $('h1', b).focus({ preventScroll: true }); }
+}
+$('#back').addEventListener('click', (e) => { const y = e.target.closest('[data-yes]'); if (y) { yes = +y.dataset.yes; answers(true); } if (e.target.closest('#undo')) { yes = -1; answers(true); } if (e.target.closest('#skip')) { waiting -= 1; answers(); ui.say('One more answer'); ($('#skip') ?? $('h1', $('#back'))).focus(); } });
+const start = () => { const s = ui.state; $('#back').hidden = true; $('#ask').hidden = false; $('#s-text').value = 'Paint an open office and a meeting room, walls and ceilings, some holes to fill. In the evenings. The desks stay in the room.'; $('#s-size').value = '150'; $('#s-place').value = 'Carlton'; $('#s-mail').value = 'elena@marchetti.example'; chosen = s === 'nobody-chosen' ? [] : [0, 1, 2]; if (s === 'nobody-chosen') ['s-text', 's-size', 's-place', 's-mail'].forEach((i) => { document.getElementById(i).value = ''; }); firms(); yes = -1; given = false; waiting = { 'two-answers': 1 }[s] ?? 0; if (['two-answers', 'all-answers', 'chosen'].includes(s)) { if (s === 'chosen') yes = 0; answers(); } };
+document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

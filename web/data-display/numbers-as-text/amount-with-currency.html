@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money with currency</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .amt { display: grid; justify-items: end; gap: 0; }
+  .own { font-size: var(--fs-13); color: var(--text-muted); }
+  .how { min-height: 28px; padding: 0 4px; margin: 0 -4px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-color: var(--line-field); }
+  .how:hover { background: var(--wash-2); color: var(--text); }
+  .lead { font-weight: var(--fw-medium); }
+  .ui-table td { padding-block: 8px; vertical-align: middle; }
+  .ui-table .cc { font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; gap: 14px; margin: 0; } .forms div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; }
+  .forms dt { font-size: var(--fs-13); color: var(--text-muted); } .forms dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; font-weight: var(--fw-medium); }
+  @media (min-width: 641px) { #work { width: 320px; } }
+  #work h3 { margin: 0 0 8px; font-size: var(--fs-14); }
+  #work .ui-totals { margin: 0; } #work .note { margin-top: 8px; }
+  @media (max-width: 640px) { .how { min-height: 44px; } .ui-table :is(th, td) { padding-inline: 4px; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="December payouts">
+    <div class="head"><h2>Paid out in December</h2><span class="ui-segment" role="group" aria-label="Amount that comes first" id="first"><button data-value="paid" aria-pressed="true">As paid</button><button data-value="own" aria-pressed="false">In AUD</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num" id="ah">Amount</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    <p class="note" id="note"></p>
+  </section>
+  <section aria-label="Ways to write money"><h3 class="cap">Ways to write money</h3><dl class="forms">
+    <div><dt>Your own currency, alone</dt><dd>$1,204,330.40</dd></div>
+    <div><dt>Two dollars on one page</dt><dd>US$1,250.00</dd></div>
+    <div><dt>With the code, for banks</dt><dd>1,250.00 USD</dd></div>
+    <div><dt>Sign is clear</dt><dd>€1,250.00</dd></div>
+    <div><dt>Currency without cents</dt><dd>¥413,588</dd></div>
+    <div><dt>Money going out</dt><dd>−£1,250.00</dd></div>
+    <div><dt>Whole prices</dt><dd>$49</dd></div>
+    <div><dt>Not settled yet</dt><dd>about $1,912</dd></div>
+  </dl></section>
+</div>
+<div class="ui-popover ui-popover--sheet" id="work" popover aria-labelledby="wh"><h3 id="wh"></h3><dl class="ui-totals" id="wt"></dl><p class="note" id="wn"></p></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+// What was paid, in its own currency, and the rate of the day the money arrived
+const PAID = { Wholesale: ['USD', 'US$', 567330.07, 1.53, '24 Dec'], Marketplace: ['EUR', '€', 59372.77, 1.625, '23 Dec'], 'Shop counter': ['JPY', '¥', 413588, 0.0102, '28 Dec'], Refunds: ['GBP', '£', -20104.47, 1.935, '22 Dec'] };
+const PLACE = { Wholesale: 'United States', Marketplace: 'Europe', 'Shop counter': 'Tokyo', Refunds: 'United Kingdom', 'Online shop': 'Australia', 'Gift cards': 'Australia' };
+const cash = (n, s = '$', places = 2) => (n < 0 ? '−' : '') + s + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+const noRate = ui.state === 'no-rate-yet'; let first = ui.state === 'own-currency-first' ? 'own' : 'paid';
+const missing = (r) => noRate && r.name === 'Shop counter';
+function draw() {
+  document.querySelectorAll('#first button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === first));
+  $('ah').textContent = first === 'own' ? 'AUD, and as paid' : 'As paid, and in AUD';
+  $('tb').innerHTML = ROWS.map((r, i) => {
+    const p = PAID[r.name], paid = p ? cash(p[2], p[1], p[0] === 'JPY' ? 0 : 2) : cash(r.sales, 'A$');
+    let top = paid, low = '';
+    if (p && missing(r)) low = '<span class="own">Not in AUD yet: no rate for 28 Dec</span>';
+    else if (p) { const own = cash(r.sales, 'A$'); if (first === 'own') top = own; low = '<button type="button" class="how" data-i="' + i + '">' + (first === 'own' ? paid : own) + ', rate of ' + p[4] + '</button>'; }
+    return '<tr><td><span class="ui-two ui-two--wrap"><span>' + r.name + '</span><small>' + PLACE[r.name] + '</small></span></td><td class="is-num"><span class="amt"><span class="lead">' + top + '</span>' + low + '</span></td></tr>';
+  }).join('');
+  const total = noRate ? sum('sales') - 4218.6 : sum('sales');
+  $('tf').innerHTML = '<tr><td>Total' + (noRate ? ' of 5 channels' : '') + '</td><td class="is-num">' + cash(total, 'A$') + '</td></tr>';
+  $('note').textContent = noRate ? 'Shop counter, ¥413,588, is not in the total. It is added when the bank gives the rate, usually by 6 pm.' : 'The total is in your own currency only. Press a converted amount to see how it was worked out.';
+}
+$('first').addEventListener('ui:change', (e) => { first = e.detail.value; draw(); });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('.how'); if (!b) return; const r = ROWS[+b.dataset.i], [code, s, n, rate, day] = PAID[r.name]; $('wh').textContent = r.name + ' in AUD'; $('wt').innerHTML = '<dt>Paid</dt><dd>' + cash(n, s, code === 'JPY' ? 0 : 2) + '</dd><dt>1 ' + code + ' on ' + day + '</dt><dd>' + (rate < 0.1 ? rate.toFixed(4) : rate.toFixed(4)) + ' AUD</dd><div class="ui-totals__sum"><dt>In AUD</dt><dd>' + cash(r.sales) + '</dd></div>'; $('wn').textContent = 'The bank’s rate on the day the money arrived. It does not change afterwards.'; ui.show($('work'), b, { align: 'end' }); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agree or disagree scale</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1008px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .ask { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask > legend { padding: 0; margin-bottom: 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; }
+  .ask > .ui-error { margin: -6px 0 10px; }
+  .points { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .pt { position: relative; display: grid; grid-template-rows: 44px auto; gap: 6px; min-width: 0; text-align: center; cursor: pointer; }
+  .pt > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pt > b { display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .pt:hover > b { border-color: var(--text-muted); background: var(--wash-1); } }
+  .pt > :checked + b { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .pt > :focus-visible + b { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pt > span { color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; } .pt > :checked ~ span { color: var(--text); font-weight: var(--fw-medium); }
+  .is-bad .pt > b { border-color: var(--bad); }
+  /* Between the two ends stands the word of the point that is selected. Its place is always there, so nothing moves. */
+  .ends { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ends > :last-child { text-align: right; }
+  .said { color: var(--text); text-align: center; font-weight: var(--fw-medium); }
+  .skip { margin-top: 12px; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; } .go p { margin: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 520px); justify-content: center; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; grid-template-columns: minmax(0, 1fr); } .cell > h2 { margin-bottom: 10px; } .points { gap: 4px; } .pt { grid-template-rows: 48px auto; } .skip { min-height: 44px; align-items: center; } .go > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="cell"><h2>Nothing selected</h2><form id="form" novalidate><div data-ask="live"></div><div class="go"><button class="ui-btn ui-btn--primary">Save answer</button><p id="saved" role="status"></p></div></form></section>
+<section class="cell"><h2>Selected</h2><div data-ask="sel" data-value="4"></div></section>
+<section class="cell"><h2>A word under every point</h2><div data-ask="words" data-value="2" data-words></div></section>
+<section class="cell"><h2>Seven points</h2><div data-ask="seven" data-points="7" data-value="6"></div></section>
+<section class="cell"><h2>With “Does not apply”</h2><div data-ask="skip" data-skip data-value="skip"></div></section>
+<section class="cell"><h2>Error</h2><div data-ask="err" data-bad></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (id) => document.getElementById(id);
+  const FIVE = ['Strongly disagree', 'Disagree', 'Neither', 'Agree', 'Strongly agree'];
+  const SEVEN = ['Strongly disagree', 'Disagree', 'Slightly disagree', 'Neither', 'Slightly agree', 'Agree', 'Strongly agree'];
+  const ASKS = { live: 'It was easy to choose a delivery day', sel: 'It was easy to choose a delivery day', words: 'The delivery arrived when you said it would', seven: 'I would order from this store again', skip: 'The driver was friendly', err: 'It was easy to choose a delivery day' };
+
+  document.querySelectorAll('[data-ask]').forEach((box) => {
+    const id = box.dataset.ask, words = box.dataset.points === '7' ? SEVEN : FIVE, all = 'words' in box.dataset;
+    /* The word is part of every point for a screen reader, also when only the two ends are written out */
+    box.innerHTML = `<fieldset class="ask" id="${id}" aria-describedby="${id}-e"><legend>${ASKS[id]}</legend>
+      <p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span>Select a point from 1 to ${words.length}</span></p>
+      <div class="points">${words.map((w, i) => `<label class="pt" data-word="${w}"><input type="radio" name="${id}" value="${i + 1}" aria-label="${i + 1}, ${w}"><b>${i + 1}</b>${all ? `<span>${w}</span>` : ''}</label>`).join('')}</div>
+      ${all ? '' : `<div class="ends" aria-hidden="true"><span>${words[0]}</span><span class="said"></span><span>${words.at(-1)}</span></div>`}
+      ${'skip' in box.dataset ? `<label class="ui-choice skip"><input class="ui-radio" type="radio" name="${id}" value="skip"><span>Does not apply</span></label>` : ''}</fieldset>`;
+    const set = $(id), said = set.querySelector('.said'), points = [...set.querySelectorAll('.pt')];
+    const chosen = () => points.find((p) => p.querySelector(':checked'));
+    /* The ends are already written under the row. Only the points between them need their word. */
+    const say = (p) => { if (said) said.textContent = p && ![points[0], points.at(-1)].includes(p) ? p.dataset.word : ''; };
+    if (box.dataset.value) set.querySelector(`[value="${box.dataset.value}"]`).checked = true;
+    set.addEventListener('change', () => { solved(set); say(chosen()); if (id === 'live') $('saved').textContent = ''; });
+    points.forEach((p) => { p.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && say(p)); p.addEventListener('pointerleave', () => say(chosen())); });
+    set.addEventListener('keydown', (e) => {
+      const p = points[+e.key - 1]; if (!p || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault(); const r = p.querySelector('input'); r.focus(); if (!r.checked) r.click();
+    });
+    if ('bad' in box.dataset) bad(set, true);
+    say(chosen());
+  });
+  function bad(set, on) { const e = set.querySelector('.ui-error'); e.hidden = !on; e.style.visibility = ''; set.classList.toggle('is-bad', on); }
+  function solved(set) { set.querySelector('.ui-error').style.visibility = 'hidden'; set.classList.remove('is-bad'); }
+
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const c = $('live').querySelector(':checked'); bad($('live'), !c);
+    if (c) $('saved').textContent = `Saved: ${c.closest('.pt').dataset.word}`;
+    else { ui.say('Select a point from 1 to 5'); $('live').querySelector('input').focus(); }
+  });
+  if (ui.state === 'chosen') $('live').querySelector('[value="3"]').click();
+  if (ui.state === 'error') bad($('live'), true);
+  if (ui.state === 'saved') { $('live').querySelector('[value="5"]').click(); $('form').requestSubmit(); }
+</script>
+</body>
+</html>

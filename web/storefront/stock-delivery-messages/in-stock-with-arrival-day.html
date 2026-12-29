@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In stock with delivery date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1120px; margin-inline: auto; padding: 36px 24px 48px; display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 40px; align-items: start; }
+main > *, .box > *, .cells > *, .msg > * { min-width: 0; } h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; }
+.thing { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; } .thing h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .thing p { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; }
+.chair { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: oklch(.94 .005 230); } /* a photo keeps its colours in every theme */
+symbol .v { fill: var(--v); } symbol .w { fill: color-mix(in oklab, var(--v) 84%, oklch(1 0 0)); } symbol .k { fill: oklch(.36 .01 240); } symbol .m { fill: oklch(.62 .01 240); } symbol .f { fill: oklch(.88 .005 230); } symbol .n { fill: none; stroke: oklch(.62 .01 240); stroke-width: 7; stroke-linecap: round; }
+.black { --v: oklch(.27 .01 240); } .grey { --v: oklch(.67 .008 240); } .green { --v: oklch(.47 .07 150); } .blue { --v: oklch(.48 .09 240); }
+.colours legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .colours legend span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.colours div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.colour { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .colour > span { min-width: 0; } .colour small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+.colour input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .colour i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--v); box-shadow: 0 0 0 1px var(--line-press); }
+.colour:hover { background: var(--wash-1); } .colour:has(:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); } .colour:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .colour.is-out { border-style: dashed; } .colour.is-out:has(:checked) { border-style: solid; }
+.msg { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 0 10px; } .msg::before { content: ""; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--good); } .msg--few::before { background: var(--warn); } .msg--later::before { background: none; box-shadow: inset 0 0 0 2.5px var(--accent); } .msg--out::before { background: none; box-shadow: inset 0 0 0 2.5px var(--text-muted); }
+.msg__a { font-weight: var(--fw-medium); } .msg__b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg__c { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.box .msg__b { font-size: 22px; line-height: 30px; letter-spacing: -.01em; } .box .msg__c { margin-top: 4px; font-size: var(--fs-14); }
+.note { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .note:empty { display: none; } .note.is-good { color: var(--good); } .note.is-bad { color: var(--bad); }
+.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .cell { border-top: 1px solid var(--line); padding-top: 10px; } .cell .ui-btn { margin-top: 10px; }
+@media (max-width: 940px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 640px) { main { padding: 16px 16px 40px; } .box { padding: 16px; } .thing { grid-template-columns: 84px minmax(0, 1fr); } .colour { padding-inline: 10px; } .box .msg__b { font-size: var(--fs-20); line-height: 28px; } }
+@media (max-width: 480px) { .cells { grid-template-columns: minmax(0, 1fr); gap: 20px; } .colour { flex-wrap: wrap; gap: 4px 8px; } }
+/* This option */
+.clock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; } .clock .cap { margin: 0; } .line { display: flex; align-items: center; gap: 8px; } .line::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .cell .ui-skel { display: block; margin: 6px 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="0 0 240 240"><ellipse class="f" cx="120" cy="215" rx="82" ry="11"/><path class="n" d="M120 188 58 208M120 188 88 217M120 188 152 217M120 188 182 208"/><path class="k" d="M114 152h12v38h-12z"/><g class="k"><circle cx="57" cy="211" r="7"/><circle cx="87" cy="219" r="7"/><circle cx="153" cy="219" r="7"/><circle cx="183" cy="211" r="7"/></g><path class="m" d="M112 96h16v46h-16z"/><path class="v" d="M88 22q32-9 64 0 11 3 12 15l4 58q0 13-13 15-35 6-70 0-13-2-13-15l4-58q1-12 12-15z"/><path class="w" d="M93 32q27-7 54 0 7 2 8 9l1 14q-36 8-72 0l1-14q1-7 8-9z"/><path class="k" d="M54 116h7v36h-7zM179 116h7v36h-7z"/><rect class="k" x="44" y="108" width="30" height="10" rx="5"/><rect class="k" x="166" y="108" width="30" height="10" rx="5"/><path class="k" d="M58 146h124v10H58z"/><path class="v" d="M72 126q48-7 96 0 14 3 14 15 0 13-14 14H72q-14-1-14-14 0-12 14-15z"/><path class="w" d="M76 130q44-5 88 0 9 2 9 6-53 6-106 0 0-4 9-6z"/></symbol></svg>
+<main>
+<h1 class="ui-sr">In stock with delivery date</h1>
+<section aria-label="Try it"><div class="clock"><h2 class="cap" id="cl">Try it at another time</h2><span class="ui-segment ui-segment--sm" role="group" aria-labelledby="cl" id="clock"><button type="button" aria-pressed="true" data-value="10:20">10:20 am</button><button type="button" aria-pressed="false" data-value="13:40">1:40 pm</button><button type="button" aria-pressed="false" data-value="14:05">2:05 pm</button></span></div><div class="ui-card box"><div class="thing"><svg id="pic" class="chair black" viewBox="0 0 240 240" aria-hidden="true"><use href="#chair"/></svg><div><h3>Desk chair with armrests</h3><p class="ui-num">$249.00</p></div></div><fieldset class="colours"><legend>Colour: <span id="cname">Black</span></legend><div><label class="colour black"><input type="radio" name="colour" value="black" checked><i></i><span>Black</span></label><label class="colour grey"><input type="radio" name="colour" value="grey"><i></i><span>Grey</span></label><label class="colour green"><input type="radio" name="colour" value="green"><i></i><span>Green</span></label></div></fieldset><div class="msg" id="msg" role="status"><div><p class="msg__a">In stock</p><p class="msg__b">Arrives Thursday 31 December</p><p class="msg__c">Order by 2 pm today. Delivery $9.95.</p></div></div><div class="ui-stack ui-stack--sm"><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add">Add to cart</button><p class="note" id="after" role="status"></p></div></div></section>
+<div class="cells"><section class="cell"><h2 class="cap">After the last order time</h2><div class="msg"><div><p class="msg__a">In stock</p><p class="msg__b">Arrives Monday 4 January</p><p class="msg__c">Order by 2 pm tomorrow. No deliveries on Friday 1 January.</p></div></div></section>
+<section class="cell"><h2 class="cap">Comes from the maker: a range</h2><div class="msg msg--later"><div><p class="msg__a">Ready to order</p><p class="msg__b">Arrives 11 to 14 January</p><p class="msg__c">We email you the exact day when it leaves the maker.</p></div></div></section>
+<section class="cell"><h2 class="cap">Large item: you choose the day</h2><div class="msg"><div><p class="msg__a">In stock</p><p class="msg__b">Any day from Tuesday 5 January</p><p class="msg__c">Choose it at checkout. Two people carry it in, $39.00.</p></div></div></section>
+<section class="cell"><h2 class="cap">Nothing to send</h2><div class="msg"><div><p class="msg__a">Ready straight away</p><p class="msg__b">Download as soon as you have paid</p><p class="msg__c">We email you the link too.</p></div></div></section>
+<section class="cell"><h2 class="cap">One line, for lists and the cart</h2><p class="line">In stock, arrives Thu 31 Dec</p></section>
+<section class="cell"><h2 class="cap">Working out the day</h2><div class="msg"><div><p class="msg__a">In stock</p><span class="ui-skel" style="width:84%;height:18px"></span><p class="msg__c">You can already add it to the cart.</p></div></div></section>
+<section class="cell"><h2 class="cap">The day could not be worked out</h2><div class="msg"><div><p class="msg__a">In stock</p><p class="msg__c">You see the delivery day at checkout, before you pay.</p></div></div></section>
+<section class="cell"><h2 class="cap">Sold out</h2><div class="msg msg--out"><div><p class="msg__a">Sold out</p><p class="msg__b">Expected back around 12 January</p></div></div><button type="button" class="ui-btn" id="bell">Email me when it is back</button></section></div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, today = D.today(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const off = (d) => [0, 6].includes(d.getDay()) || D.iso(d) === '2027-01-01'; // weekends and New Year's Day: nothing is delivered
+  const work = (d, n) => { while (n > 0) { d = D.addDays(d, 1); if (!off(d)) n--; } return d; };
+  const LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const day = (d) => LONG[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()], brief = (d) => d.getDate() + ' ' + MON[d.getMonth()];
+  /** Changes the words in place; the live region reads the new sentence once. */
+  const tell = (kind, a, b, c = '') => { const m = $('#msg'); m.className = 'msg' + (kind ? ' msg--' + kind : ''); $('.msg__a', m).innerHTML = a; $('.msg__b', m).innerHTML = b; $('.msg__c', m).innerHTML = c; };
+  const colour = () => $('[name=colour]:checked').value, paint = () => { $('#pic').setAttribute('class', 'chair ' + colour()); $('#cname').textContent = colour()[0].toUpperCase() + colour().slice(1); };
+  const pick = (c) => { $('[name=colour][value=' + c + ']').checked = true; paint(); };
+  let time = '10:20', inCart = '';
+  const plan = () => { const late = time === '14:05'; const c = colour();
+    if (c === 'grey') return ['later', 'Ready to order', 'Arrives 11 to 14 January', 'Comes from the maker. We email you the exact day when it leaves. Delivery $9.95.', '11 to 14 January'];
+    if (c === 'green') return ['later', 'Made for you', 'Arrives Monday 25 January', 'Covered in green once you order. Delivery $9.95.', 'Monday 25 January'];
+    const d = day(work(late ? D.addDays(today, 1) : today, 3));
+    return ['', 'In stock', 'Arrives ' + d, (late ? 'Order by 2 pm tomorrow. No deliveries on Friday 1 January. ' : time === '13:40' ? 'Order by 2 pm today, 20 minutes from now. ' : 'Order by 2 pm today. ') + 'Delivery $9.95.', d]; };
+  const draw = () => { paint(); const s = ui.state, p = plan();
+    if (s === 'loading') { tell('', 'In stock', '<span class="ui-skel" style="display:inline-block;width:78%;height:20px"></span><span class="ui-sr">Working out the delivery day</span>', 'You can already add it to the cart.'); }
+    else if (s === 'no-date') tell('', 'In stock', '', 'You see the delivery day at checkout, before you pay.');
+    else tell(...p);
+    $('#after').textContent = inCart ? '1 in your cart' + (s === 'no-date' || s === 'loading' ? '.' : ', arrives ' + p[4] + (colour() === 'black' ? ' if you order by 2 pm ' + (time === '14:05' ? 'tomorrow.' : 'today.') : '.')) : ''; };
+  $$('[name=colour]').forEach((r) => r.addEventListener('change', () => { inCart = ''; draw(); }));
+  $('#clock').addEventListener('ui:change', (e) => { time = e.detail.value; draw(); });
+  $('#add').addEventListener('click', async (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(500); b.removeAttribute('aria-busy'); b.textContent = 'Add another'; inCart = 1; draw(); });
+  $('#bell').addEventListener('click', (e) => { e.currentTarget.innerHTML = ui.icon('check') + 'We will email you'; e.currentTarget.setAttribute('aria-disabled', 'true'); });
+  document.addEventListener('ui:state', () => { if (ui.state === 'after-cutoff') { time = '14:05'; $$('#clock button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === time)); } draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

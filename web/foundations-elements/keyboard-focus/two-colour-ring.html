@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-colour ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); } .tiles > section { min-width: 0; }
+  .tile { position: relative; display: grid; place-items: center; min-height: 190px; border-radius: var(--r-lg); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); } .tile > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .tile .b { position: relative; min-height: 48px; padding: 0 var(--sp-6); border: 0; border-radius: var(--r-md); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); cursor: pointer; background: var(--surface); color: var(--text); }
+  .t1 { background: var(--surface); } .t1 .b { box-shadow: inset 0 0 0 1px var(--line-press); } .t2 { background: var(--strong); } .t3 { background: var(--primary); } .t3 .b { background: var(--primary); color: var(--on-primary); text-decoration: underline; text-underline-offset: 4px; } .t4 { background: var(--bad); } .t6 { background: var(--surface-2); } .t6 .b { background: var(--primary); color: var(--on-primary); }
+  .two .b:focus-visible, .two.show .b { outline: 2px solid var(--surface); outline-offset: 0; box-shadow: 0 0 0 4px var(--text), 0 0 0 5px var(--surface); }
+  .one .b:focus-visible, .one.show .b { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-5); } .bar p { margin: 0; flex: 1 1 260px; }
+  .how { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-5); } .how > span { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .how i { width: 28px; height: 6px; box-shadow: 0 0 0 1px var(--line-press); } .how .in { background: var(--surface); } .how .out { background: var(--text); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .tile { min-height: 130px; } .tile .b { padding: 0 var(--sp-3); max-width: calc(100% - 24px); } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo">
+  <h1 class="ui-sr">Two-colour ring</h1>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Ring" id="seg"><button data-value="two">Two colours</button><button data-value="one">One colour</button></span><p id="say" role="status"></p></div>
+  <div class="tiles" id="tiles">
+    <section><h2 class="cap">On the page</h2><div class="tile t1"><button class="b">See prices</button></div></section>
+    <section><h2 class="cap">On a reversed band</h2><div class="tile t2"><button class="b">See prices</button></div></section>
+    <section><h2 class="cap">On the accent colour</h2><div class="tile t3"><button class="b">See prices</button></div></section>
+    <section><h2 class="cap">On red</h2><div class="tile t4"><button class="b">See details</button></div></section>
+    <section><h2 class="cap">On a picture</h2><div class="tile"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="190" fill="var(--c2)"/><circle cx="236" cy="52" r="26" fill="var(--surface)"/><path d="M0 120 70 60l52 46 44-34 80 62 74-40v96H0z" fill="var(--c1)"/><path d="M0 150c60-30 110 10 170-6s100-26 150-4v50H0z" fill="var(--text)"/><path d="M0 172c80-20 150 8 320-10v28H0z" fill="var(--surface-2)"/></svg><button class="b">Shop now</button></div></section>
+    <section><h2 class="cap">Filled button on grey</h2><div class="tile t6"><button class="b">Buy now</button></div></section>
+  </div>
+  <div class="how" id="how"><span><i class="in"></i>Inner line, 2 px, in the page colour</span><span><i class="out"></i>Outer line, 2 px, in the text colour</span><span>One of the two is always seen</span></div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), demo = $('demo'); let kind;
+  const words = () => $('say').textContent = kind === 'two' ? 'The same ring everywhere, and it can always be seen. Press Tab to walk through.' : 'One colour is lost where the background is about as dark. Press Tab to walk through.';
+  const set = k => { kind = k; demo.classList.toggle('two', k === 'two'); demo.classList.toggle('one', k === 'one'); $('how').hidden = k === 'one'; for (const b of $('seg').children) b.setAttribute('aria-pressed', b.dataset.value === k); words(); };
+  $('seg').addEventListener('ui:change', e => { demo.classList.add('show'); set(e.detail.value); });
+  addEventListener('keydown', e => { if (e.key === 'Tab') demo.classList.remove('show'); });
+  $('tiles').addEventListener('focusin', () => demo.classList.remove('show'));
+  document.addEventListener('ui:state', () => { demo.classList.add('show'); set(ui.state === 'one-colour' ? 'one' : 'two'); });
+</script>
+</body>
+</html>

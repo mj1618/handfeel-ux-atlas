@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface text styles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .t-figure { font-size: 2rem; line-height: 2.5rem; font-weight: 600; } .t-page { font-size: 1.5rem; line-height: 2rem; font-weight: 600; } .t-section { font-size: 1rem; line-height: 1.5rem; font-weight: 600; } .t-label { font-size: .875rem; line-height: 1.25rem; font-weight: 500; } .t-body { font-size: .875rem; line-height: 1.25rem; font-weight: 400; } .t-support { font-size: .8125rem; line-height: 1.25rem; font-weight: 400; color: var(--text-muted); } .t-caption { font-size: .75rem; line-height: 1rem; font-weight: 500; }
+  .styles { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .styles li { border-bottom: 1px solid var(--line); }
+  .styles button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); width: 100%; min-height: 48px; padding: var(--sp-2) var(--sp-2); border: 0; background: none; color: var(--text); text-align: left; font-family: inherit; cursor: pointer; } .styles button:hover { background: var(--wash-1); } .styles button[aria-pressed="true"] { background: var(--wash-accent); }
+  .styles button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .styles .spec { text-align: right; }
+  .screen { padding: var(--sp-6); display: grid; gap: var(--sp-5); overflow-wrap: anywhere; } .screen :is(h2, h3, p, dl, dd) { margin: 0; } .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: start; justify-content: space-between; } .bar > div { flex: 1 1 200px; min-width: 0; }
+  .rows { display: grid; } .rows div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .rows dt { min-width: 0; } .rows dt span { display: block; }
+  .block { display: grid; gap: var(--sp-1); } .paid { display: inline-block; padding: 2px 8px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); }
+  .is-shown { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 2px; } .screen .ui-btn { height: auto; min-height: 2.25rem; font-size: .875rem; line-height: 1.25rem; }
+  @media (max-width: 860px) { .demo { padding: var(--sp-4); } .set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .screen { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Interface text styles</h1>
+  <div class="set">
+    <section><h2 class="cap">Seven styles. Press one to see where it is used</h2><ul class="styles" id="styles"></ul></section>
+    <section><h2 class="cap">Together on one screen</h2>
+      <article class="ui-card screen" id="screen">
+        <div class="bar"><div><h2 class="t-page">Invoice INV-2046</h2><p class="t-support" id="who">Harbour Supplies, sent 2 December</p></div><span class="paid t-caption">12 days late</span></div>
+        <div class="block"><h3 class="t-label">Still to pay</h3><p class="t-figure ui-num">$4,290.00</p></div>
+        <div class="block"><h3 class="t-section">What was ordered</h3>
+          <dl class="rows"><div><dt class="t-body"><span id="item">Shelving, 4 bays</span><span class="t-support">Delivered 28 November</span></dt><dd class="t-body ui-num">$2,090.00</dd></div><div><dt class="t-body"><span>Pallet racking, second stage</span><span class="t-support">Delivered 1 December</span></dt><dd class="t-body ui-num">$2,200.00</dd></div></dl></div>
+        <div class="block"><h3 class="t-section">Reminders</h3><p class="t-body">Priya gets a friendly reminder tomorrow at 9 am. You can change the wording before it goes.</p></div>
+        <div><button class="ui-btn ui-btn--primary" id="send">Send a reminder now</button></div>
+      </article></section>
+  </div>
+</main>
+<script>
+const STYLES = [['t-figure', 'Figure', '32 / 40 semibold'], ['t-page', 'Page title', '24 / 32 semibold'], ['t-section', 'Section heading', '16 / 24 semibold'], ['t-label', 'Label', '14 / 20 medium'], ['t-body', 'Body', '14 / 20 regular'], ['t-support', 'Supporting text', '13 / 20 regular, grey'], ['t-caption', 'Caption and badge', '12 / 16 medium']];
+const $ = (id) => document.getElementById(id);
+$('styles').innerHTML = STYLES.map(([c, n, s]) => `<li><button aria-pressed="false" data-c="${c}"><span class="${c}">${n}</span><span class="spec t-support">${s}</span></button></li>`).join('');
+const pick = (b, on) => {
+  $('styles').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b && on));
+  $('screen').querySelectorAll('.is-shown').forEach((x) => x.classList.remove('is-shown'));
+  if (!on) return;
+  const hits = $('screen').querySelectorAll('.' + b.dataset.c); hits.forEach((x) => x.classList.add('is-shown'));
+  ui.say(`${b.firstChild.textContent}: used ${hits.length === 1 ? 'once' : hits.length + ' times'} on this screen`);
+};
+$('styles').onclick = (ev) => { const b = ev.target.closest('button'); if (b) pick(b, b.getAttribute('aria-pressed') !== 'true'); };
+$('send').onclick = () => ui.toast('Reminder sent to priya@harbour.example');
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'one-style-shown') pick($('styles').querySelector('[data-c="t-support"]'), true);
+  if (ui.state === 'text-at-150-percent') document.documentElement.style.fontSize = '150%';
+  if (ui.state === 'long-words') { $('who').textContent = 'Bartholomew Fitzgerald-Nakamura and Partners Engineering Pty Ltd, sent 2 December'; $('item').textContent = 'Shelving for the second stage of the Newcastle and Lake Macquarie warehouse, 4 bays, galvanised'; }
+});
+</script>
+</body>
+</html>

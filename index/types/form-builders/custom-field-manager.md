@@ -83,6 +83,6 @@ Each row becomes a block: name and kind, used in, filled in, who can change it. 
 ## Also consider
 
 - [Form from existing fields](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/form-from-fields.md): Switch on the record fields you want to ask for; each answer goes into its field.
-- [Categories and tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md): Keep the words that everybody sorts by few, clear and right.
+- [Categories, tags and statuses](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.

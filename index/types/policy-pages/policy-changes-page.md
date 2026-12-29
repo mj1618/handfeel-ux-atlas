@@ -93,6 +93,7 @@ Old wording above new in one box. The switch takes the full width; one marked te
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 - Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
 
 ## Tested by agents, not by people

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .head h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head[hidden] { display: none; }
+  .on { color: var(--text); font-weight: var(--fw-medium); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .two.is-one { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  .forms { display: grid; gap: 28px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(88px, auto); gap: 2px 16px; align-items: center; padding: 8px 0; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .rows .tot { text-align: right; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 480px) { .rows li { grid-template-columns: minmax(0, 1fr) auto; } .rows .st { grid-column: 2; grid-row: 2; justify-self: end; } .rows .tot { grid-column: 2; grid-row: 1; } .rows .who { grid-row: 1 / 3; } }
+  
+  .open { margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); display: grid; }
+  .open label { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border-radius: var(--r-sm); cursor: pointer; }
+  .open label:hover { background: var(--wash-1); }
+  .open label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .open input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .open .ui-icon { width: 16px; height: 16px; visibility: hidden; }
+  .open :checked ~ .ui-icon { visibility: visible; }
+  .pair { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .bar { height: 2px; margin-bottom: -2px; position: relative; overflow: hidden; }
+  .bar::after { content: ''; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: run 900ms linear infinite; }
+  @keyframes run { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .bar::after { width: 100%; animation: none; } }
+  #fail { margin-bottom: 12px; }
+  @media (max-width: 640px) { .open label { min-height: 44px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two" id="two">
+  <section aria-label="Orders">
+    <h3 class="cap" id="cap1">In a list</h3>
+    <div class="head"><h2>Orders <span id="n"></span></h2>
+      <button class="ui-btn" id="btn" data-ui-menu="menu" data-ui-align="end"><i data-ui-icon="up-down sm"></i><span class="ui-sr">Sort by: </span><span data-now>Newest first</span><i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="ui-alert ui-alert--bad" id="fail" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The orders could not be sorted</p><p id="failtext"></p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+    <div class="bar" id="bar" hidden></div>
+    <ul class="rows" id="list"></ul>
+  </section>
+  <div class="forms" id="forms">
+    <section><h3 class="cap">Open</h3><fieldset class="open" id="open"><legend class="ui-sr">Sort by</legend></fieldset></section>
+    <section><h3 class="cap">With the word Sort</h3><button class="ui-btn" data-ui-menu="menu"><span class="ui-muted">Sort</span><span data-now>Newest first</span><i data-ui-icon="chevron-down sm"></i></button></section>
+    <section><h3 class="cap">Icon only, where space is tight</h3><button class="ui-btn ui-btn--icon" data-ui-menu="menu" id="icon" aria-label="Sort by: Newest first"><i data-ui-icon="sort"></i></button></section>
+    <section><h3 class="cap">The browser’s own menu</h3><div class="ui-field"><label class="ui-label" for="native">Sort by</label><span class="ui-select"><select id="native"></select></span></div></section>
+  </div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Sort by"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// Orders of one wholesaler, the same in every option of this type
+const ORDERS = [
+  { no: 4190, who: 'Bellbird Primary School', at: '2026-12-28T09:05', by: '2026-12-30', total: 4290, items: 36, status: 'To pack' },
+  { no: 4189, who: 'Okafor and Daughters', at: '2026-12-28T08:12', by: '2027-01-04', total: 318.4, items: 4, status: 'To pack' },
+  { no: 4188, who: 'Harbour Bakery', at: '2026-12-27T16:40', by: '2026-12-29', total: 1204, items: 12, status: 'Packed' },
+  { no: 4187, who: 'Nguyen Dental Group', at: '2026-12-27T10:21', by: '2026-12-31', total: 86.5, items: 1, status: 'Sent' },
+  { no: 4186, who: 'Margaux Oyelaran', at: '2026-12-24T14:14', by: '2026-12-26', total: 412.5, items: 5, status: 'To pack' },
+  { no: 4185, who: 'Association of Independent Community Libraries', at: '2026-12-24T09:30', by: '2026-12-31', total: 2760, items: 48, status: 'Packed' },
+  { no: 4184, who: 'Bellbird Trading', at: '2026-12-23T11:02', by: '2026-12-28', total: 1204, items: 12, status: 'Sent' },
+  { no: 4183, who: 'Élan Studio', at: '2026-12-22T15:55', by: '2027-01-08', total: null, items: 3, status: 'To pack' },
+  { no: 4182, who: 'Dunmore Council', at: '2026-12-18T13:20', by: '2026-12-24', total: 7815.2, items: 120, status: 'To pack' },
+];
+const STEP = { 'To pack': 0, Packed: 1, Sent: 2 };
+// One fact to sort by: its name, its two directions in words, and the direction people usually want
+const FACTS = {
+  at: { name: 'Order date', up: 'Oldest first', down: 'Newest first', usual: 'down', get: (o) => o.at },
+  by: { name: 'Promised date', up: 'Soonest first', down: 'Latest first', usual: 'up', get: (o) => o.by },
+  who: { name: 'Customer', up: 'A to Z', down: 'Z to A', usual: 'up', get: (o) => o.who },
+  total: { name: 'Total', up: 'Lowest first', down: 'Highest first', usual: 'down', get: (o) => o.total },
+  items: { name: 'Items', up: 'Fewest first', down: 'Most first', usual: 'down', get: (o) => o.items },
+  status: { name: 'Status', up: 'To pack first', down: 'Sent first', usual: 'up', get: (o) => STEP[o.status] },
+};
+const byText = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare;
+// levels: [[fact, 'up' | 'down'], ...]. A missing value goes last both ways; equal ones stay newest first.
+function sorted(list, levels) {
+  return [...list].sort((a, b) => {
+    for (const [f, dir] of levels) {
+      const x = FACTS[f].get(a), y = FACTS[f].get(b);
+      if (x === y) continue;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      const c = typeof x === 'string' ? byText(x, y) : x - y;
+      if (c) return dir === 'up' ? c : -c;
+    }
+    return b.no - a.no;
+  });
+}
+const shortDay = (iso) => { const d = ui.date.fromIso(iso.slice(0, 10)), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'today' : n === 1 ? 'yesterday' : d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const upper = (t) => t[0].toUpperCase() + t.slice(1);
+const stateMark = (s) => '<span class="ui-status' + (s === 'Packed' ? ' ui-status--part' : s === 'Sent' ? ' ui-status--done' : '') + '">' + s + '</span>';
+const money = (n) => n == null ? '<span class="ui-muted">Not priced</span>' : ui.money(n);
+
+const list = document.getElementById('list');
+// The fact the list is sorted by is always on the row, so that the order can be checked
+function rowText(o, f, why) {
+  const on = (k, t) => f === k ? '<span class="on">' + t + '</span>' : t;
+  const sub = '#' + o.no + ', ' + (f === 'by' ? on('by', 'promised ' + shortDay(o.by)) : f === 'items' ? on('items', o.items + (o.items === 1 ? ' item' : ' items')) : on('at', shortDay(o.at) + ', ' + clock(o.at)));
+  return '<span class="ui-two ui-two--wrap who"><span' + (f === 'who' ? ' class="on"' : '') + '>' + ui.escape(o.who) + '</span><small>' + sub + '</small></span><span class="st">' + stateMark(o.status) + '</span><span class="ui-num tot' + (f === 'total' ? ' on' : '') + '">' + money(o.total) + '</span>';
+}
+const draw = (rows, f) => { list.innerHTML = rows.map((o) => '<li>' + rowText(o, f) + '</li>').join(''); };
+
+const CHOICES = [['at', 'down'], ['at', 'up'], ['by', 'up'], ['total', 'down'], ['total', 'up'], ['who', 'up']];
+const label = ([f, d]) => f === 'by' ? 'Promised soonest' : f === 'total' ? (d === 'down' ? 'Highest total' : 'Lowest total') : f === 'who' ? 'Customer, A to Z' : FACTS[f][d];
+
+const $ = (id) => document.getElementById(id), rows = ui.state === 'one-order' ? ORDERS.slice(0, 1) : ORDERS;
+let now = 0, wanted = 0, run = 0;
+$('menu').innerHTML = '<div class="ui-menu__label">Sort by</div>' + CHOICES.map((c, i) => '<button class="ui-menu__item" role="menuitemradio" aria-checked="' + !i + '" data-i="' + i + '">' + ui.icon('check') + '<span>' + label(c) + '</span></button>').join('');
+$('open').insertAdjacentHTML('beforeend', CHOICES.map((c, i) => '<label><input type="radio" name="s" value="' + i + '"' + (i ? '' : ' checked') + '>' + ui.icon('check') + '<span>' + label(c) + '</span></label>').join(''));
+$('native').innerHTML = CHOICES.map((c, i) => '<option value="' + i + '">' + label(c) + '</option>').join('');
+
+function name(i) {
+  document.querySelectorAll('[data-now]').forEach((x) => { x.textContent = label(CHOICES[i]); });
+  $('icon').setAttribute('aria-label', 'Sort by: ' + label(CHOICES[i]));
+  $('menu').querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-checked', +b.dataset.i === i));
+  $('open').querySelectorAll('input').forEach((r) => { r.checked = +r.value === i; });
+  $('native').value = i;
+}
+function show(i) { now = i; name(i); draw(sorted(rows, [CHOICES[i]]), CHOICES[i][0]); }
+async function choose(i) {
+  const mine = ++run; wanted = i; $('fail').hidden = true;
+  if (i === now) { $('bar').hidden = true; name(i); return; }
+  if (ui.state === 'slow' || ui.state === 'error') {
+    // The button answers at once; the old rows stay until the new order is there
+    name(i); $('bar').hidden = false; ui.say('Sorting');
+    await new Promise((r) => setTimeout(r, 1400));
+    if (mine !== run) return;
+    $('bar').hidden = true;
+    if (ui.state === 'error' && !tried) { tried = true; name(now); $('failtext').textContent = 'They are still in the old order: ' + label(CHOICES[now]).toLowerCase() + '.'; $('fail').hidden = false; return; }
+  }
+  show(i); ui.say('Sorted by ' + label(CHOICES[i]));
+}
+let tried = false;
+$('menu').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) choose(+b.dataset.i); });
+$('open').addEventListener('change', (e) => choose(+e.target.value));
+$('native').addEventListener('change', (e) => choose(+e.target.value));
+$('again').addEventListener('click', () => { choose(wanted); $('btn').focus(); });
+$('n').textContent = rows.length;
+if (ui.state !== 'default') { $('forms').hidden = true; $('cap1').hidden = true; $('two').classList.add('is-one'); }
+if (rows.length < 2) $('btn').hidden = true;
+show(0);
+if (ui.state === 'slow' || ui.state === 'error') choose(3);
+</script>
+</body>
+</html>

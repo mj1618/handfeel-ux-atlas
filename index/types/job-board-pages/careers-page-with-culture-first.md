@@ -3,7 +3,7 @@
 
 Shows the people, a working day and the hard parts first, then the open jobs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Employers people do not know, and work that many leave in the first months.

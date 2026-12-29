@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First few, then show all</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .back { justify-self: start; margin-left: -10px; }
+  h1:focus { outline: 0; }
+  #home, #other { max-width: 1144px; margin-inline: auto; width: 100%; }
+  #other { max-width: 760px; }
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-8); align-items: start; }
+  .show > div { display: grid; gap: var(--sp-6); }
+  .show.is-alone { grid-template-columns: minmax(0, 760px); }
+  .head { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+  .head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head span { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+
+  /* The page must not move when rows come or go: the script keeps the place, not the browser */
+  .ui-card { overflow: visible; overflow-anchor: none; }
+  .row { position: relative; min-height: 60px; }
+  .row a { color: inherit; text-decoration: none; }
+  .row a::after { content: ""; position: absolute; inset: 0; }
+  .row a:focus-visible { outline: 0; }
+  .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .row { scroll-margin-block: 24px 72px; }
+  .name { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .end { flex: none; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+  .row > .ui-icon { flex: none; color: var(--text-muted); }
+
+  /* The switch is the last line of the list. While the list is open it stays at the bottom of the window. */
+  .foot.is-open { position: sticky; bottom: 0; z-index: 1; }
+  .foot { border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); }
+  .foot > .all { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; min-height: 44px; padding: 8px var(--sp-4); border: 0; border-radius: inherit; background: none; color: var(--text); font-weight: var(--fw-medium); text-decoration: none; cursor: pointer; }
+  .foot > .all:hover { background: var(--wash-1); }
+  .foot > .all:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .foot .all .ui-icon { color: var(--text-muted); }
+  .lost { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: 0; padding: var(--sp-3) var(--sp-4); }
+  .lost p { margin: 0; }
+  @media (max-width: 860px) { .show { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-12); }
+    .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+    .foot { border-radius: 0; } .foot > .all { min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="home">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Adams Accounting</h1></div><p class="ui-pagehead__lead">Customer since March 2025</p></header>
+  <div class="show" id="show"><div><section id="orders"></section></div><div><section id="files"></section><section id="people"></section></div></div>
+</main>
+<main class="ui-page" id="other" hidden></main>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+const FEW = 5, SLACK = 2, MOST = 50;   // five rows; 6 or 7 are simply shown; above 50 the whole list gets its own page
+const day = (back) => { const d = ui.date.addDays(ui.date.today(), -back); return back === 0 ? 'Today' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`; };
+const NOTES = { 0: 'leave at reception', 4: 'signature needed', 9: 'two boxes', 15: 'leave at reception' };
+/* One customer's orders, newest first. The first is the one that heads the other lists of this type. */
+const order = (i) => { const items = i ? 1 + (i * 7) % 9 : 5; return { id: `order-${i ? 1043 - i * 41 : 1043}`, name: `Order #${i ? 1043 - i * 41 : 1043}`, sub: [items === 1 ? '1 item' : `${items} items`, NOTES[i]].filter(Boolean).join(', '), top: ui.money(i ? 38 + (i * 173.35) % 640 : 248.5), end: i === 0 ? 'To pack' : i === 1 ? 'On its way' : `Delivered ${day(i * 27 - 9)}` }; };
+const HOW = { few: 6, one: 1, empty: 0, many: 312 };
+const LISTS = {
+  orders: { title: 'Orders', one: 'order', none: ['No orders yet', 'The first order from this customer shows up here.'], rows: Array.from({ length: HOW[state] ?? 23 }, (_, i) => state === 'many' ? { ...order(i % 23), id: `order-${9400 - i * 13}`, name: `Order #${9400 - i * 13}`, end: i < 2 ? order(i).end : `Delivered ${day(4 + i * 2)}` } : order(i)) },
+  files: { title: 'Files', one: 'file', rows: [['Price agreement 2027.pdf', '1.2 MB', 'Today'], ['Delivery instructions.pdf', '240 KB', '14 Dec'], ['Reception entrance.jpg', '3.8 MB', '14 Dec'], ['Credit application, signed.pdf', '860 KB', '2 Nov'], ['Price agreement 2026.pdf', '1.1 MB', '6 Jan'], ['Office plan, level 2.pdf', '2.4 MB', '6 Jan'], ['Tax details.pdf', '90 KB', '11 Mar 2025'], ['Welcome letter.pdf', '64 KB', '3 Mar 2025']].map(([name, sub, end], i) => ({ id: `file-${i}`, name, sub, end, icon: name.endsWith('jpg') ? 'image' : 'file' })) },
+  people: { title: 'People', one: 'person', rows: [['Rosalind Adams', 'Owner', 'RA'], ['Theo Marsh', 'Office manager', 'TM'], ['Bianca Ferraro', 'Accounts', 'BF']].map(([name, sub, face], i) => ({ id: `person-${i}`, name, sub, face })) },
+};
+for (const l of Object.values(LISTS)) l.open = false;
+const many = (l, n = l.rows.length) => `${n.toLocaleString('en-AU')} ${n === 1 ? l.one : l.title.toLowerCase()}`;
+const folds = (l) => l.rows.length > FEW + SLACK;
+
+const row = (r) => `<li class="ui-list__row ui-list__row--link row">${r.face ? `<span class="ui-avatar" aria-hidden="true">${r.face}</span>` : r.icon ? ui.icon(r.icon) : ''}
+  <span class="ui-two ui-two--wrap"><a class="name" href="#${r.id}">${esc(r.name)}</a><small>${esc(r.sub)}</small></span>
+  ${r.top ? `<span class="ui-two end"><span>${r.top}</span><small>${r.end}</small></span>` : r.end ? `<span class="end ui-small ui-muted">${r.end}</span>` : ''}</li>`;
+function foot(key) {
+  const l = LISTS[key]; if (!folds(l)) return '';
+  if (l.rows.length > MOST) return `<div class="foot"><a class="all" href="#all-${key}">See all ${many(l)}${ui.icon('arrow-right', 'sm')}</a></div>`;
+  if (l.lost) return `<div class="foot"><div class="lost" role="alert"><p>The other ${l.rows.length - FEW} did not load.</p><button class="ui-btn ui-btn--sm" data-all="${key}">Try again</button></div></div>`;
+  return `<div class="foot${l.open ? ' is-open' : ''}"><button class="all" data-all="${key}" aria-expanded="${l.open}" aria-controls="list-${key}">${l.open ? `Show only ${FEW}` : `Show all ${many(l)}`}${ui.icon(l.open ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>`;
+}
+function paint(key) {
+  const l = LISTS[key], n = l.rows.length, part = folds(l) && !l.open ? l.rows.slice(0, FEW) : l.rows;
+  $(key).innerHTML = `<div class="head"><h2 id="h-${key}">${l.title}</h2>${n ? `<span>${n.toLocaleString('en-AU')}</span>` : ''}</div>
+    <div class="ui-card">${n ? `<ul class="ui-list" role="list" id="list-${key}" aria-labelledby="h-${key}">${part.map(row).join('')}</ul>${foot(key)}` : `<div class="ui-empty">${ui.icon('inbox')}<h3>${l.none[0]}</h3><p>${l.none[1]}</p></div>`}</div>`;
+}
+const button = (key) => $(key).querySelector('[data-all]');
+
+/* Opening adds rows under the fifth; nothing above moves. Closing keeps the button where the finger is. */
+function open(key, byKey) {
+  const l = LISTS[key], y = scrollY; l.open = true; l.lost = false; l.here = true; paint(key); scrollTo(0, y);
+  $(key).querySelectorAll('.name')[FEW].focus({ preventScroll: true, focusVisible: byKey }); ui.settle($(`list-${key}`));
+  ui.say(`${many(l)} shown`);
+}
+function close(key, byKey) {
+  const l = LISTS[key], was = button(key).getBoundingClientRect().top; l.open = false; paint(key);
+  const b = button(key); scrollBy(0, b.getBoundingClientRect().top - was); b.focus({ preventScroll: true, focusVisible: byKey }); ui.settle(b.parentElement);
+  /* Too near the top of the page to keep the button there: at least keep it in view */
+  if (b.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'nearest' });
+  ui.say(`First ${FEW} of ${many(l)} shown`);
+}
+$('show').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-all]'); if (!b || b.ariaBusy === 'true') return;
+  const key = b.dataset.all, l = LISTS[key], byKey = e.detail === 0;
+  if (l.open) return close(key, byKey);
+  if (l.here) return open(key, byKey);
+  /* The first time the rest is fetched. The button waits, the five rows stay usable. */
+  b.setAttribute('aria-busy', 'true'); b.innerHTML = `<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Loading ${l.rows.length - FEW} more`;
+  setTimeout(() => {
+    if (state === 'failed' && !l.tried && key === 'orders') { l.tried = l.lost = true; paint(key); button(key).focus({ preventScroll: true, focusVisible: byKey }); } else if ($('home').hidden) { l.open = l.here = true; paint(key); } else open(key, byKey);
+  }, 450);
+});
+
+/* Rows are real links. Back: the same list, still open, at the same place. */
+let place = 0, last = ''; history.scrollRestoration = 'manual';
+function route() {
+  const hash = location.hash.slice(1), home = $('home'), other = $('other'), r = Object.values(LISTS).flatMap((l) => l.rows).find((x) => x.id === hash), all = hash === 'all-orders' && LISTS.orders;
+  if (!r && !all) {
+    if (other.hidden) return;
+    other.hidden = true; home.hidden = false; scrollTo(0, place); $('show').querySelector(`a[href="#${last}"]`)?.focus({ preventScroll: true }); return;
+  }
+  if (!home.hidden) { place = scrollY; last = hash; }
+  const back = `<a class="ui-btn ui-btn--ghost back" href="#home">${ui.icon('arrow-left')}Adams Accounting</a>`;
+  other.innerHTML = all ? `${back}<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Orders</h1></div></header><div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an order" placeholder="Order number or note"></div><p class="ui-small ui-muted ui-num" id="n" role="status" style="margin:0"></p></div><div class="ui-card"><ul class="ui-list" role="list" id="full"></ul></div>`
+    : `${back}<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(r.name)}</h1></div></header><div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows"><div><dt>Customer</dt><dd>Adams Accounting</dd></div><div><dt>Details</dt><dd>${esc(r.sub)}</dd></div>${r.top ? `<div><dt>Total</dt><dd class="ui-num">${r.top}</dd></div>` : ''}${r.end ? `<div><dt>${r.top ? 'Status' : 'Added'}</dt><dd>${r.end}</dd></div>` : ''}</dl></div></div>`;
+  if (all) { const fill = () => { const l = all.rows.filter((x) => ui.matches(`${x.name} ${x.sub}`, $('find').value)); $('full').innerHTML = l.map((x) => row(x)).join(''); $('n').textContent = l.length === all.rows.length ? many(all) : `${l.length} of ${many(all)}`; }; fill(); $('find').oninput = fill; }
+  home.hidden = true; other.hidden = false; scrollTo(0, 0); other.querySelector('h1').focus({ preventScroll: true });
+}
+addEventListener('hashchange', route);
+
+if (['few', 'many', 'empty'].includes(state)) { $('show').classList.add('is-alone'); $('show').lastElementChild.hidden = true; }
+if (state === 'open') LISTS.orders.open = LISTS.orders.here = true;
+Object.keys(LISTS).forEach(paint);
+if (state === 'failed') { LISTS.orders.lost = LISTS.orders.tried = true; paint('orders'); }
+route();
+</script>
+</body>
+</html>

@@ -85,7 +85,7 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 ## Also consider
 
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
 
 ## Tested by agents, not by people

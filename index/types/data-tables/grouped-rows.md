@@ -3,7 +3,7 @@
 
 Rows sit under group headings that show a count and totals and can be collapsed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Work by status, category, month or person, where the total per group matters
@@ -93,9 +93,9 @@ The search box is on top and the four choices fill the width below it. Headings 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 - Alternative to [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
-- Alternative to [Deal table by stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
 
 ## Tested by agents, not by people
 

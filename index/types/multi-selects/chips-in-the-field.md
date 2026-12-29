@@ -84,6 +84,7 @@ Same field with taller chips and rows of 48 px. The list opens directly under it
 
 - phone: Past about six picks a sheet with ticks is easier than chips and a keyboard on one small screen. See [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - voice: "Add Emma and Sam Lee." The answer repeats who was added and the total, and "remove Emma" takes one off.
+- Equivalent to [Removable chips](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
 - Equivalent to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 
 ## Also consider
@@ -93,7 +94,6 @@ Same field with taller chips and rows of 48 px. The list opens directly under it
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 - Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- Alternative to [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md): Tick tags from a shared list, or type a new one; near matches are shown first.
 
 ## Tested by agents, not by people
 

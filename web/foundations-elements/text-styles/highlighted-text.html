@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlighted text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; }
+  .pane { padding: var(--sp-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .find .ui-control { flex: 1 1 180px; min-width: 0; } .find output { min-width: 5ch; color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+  .text { font-size: var(--fs-16); line-height: 28px; max-height: 420px; overflow: auto; padding: 2px 4px; position: relative; } .text p { margin: 0 0 var(--sp-4); } .text p:last-child { margin: 0; }
+  .text:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  mark { background: color-mix(in oklab, var(--mk) 34%, var(--surface)); color: var(--text); font-weight: inherit; text-decoration: none; border-radius: 3px; padding: 2px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; --mk: #f0b429; }
+  mark.is-now { background: var(--primary); color: var(--on-primary); }
+  .s.is-on { box-shadow: 0 2px 0 var(--accent); } mark[data-n] { cursor: pointer; } mark[data-n]:hover { background: color-mix(in oklab, var(--mk) 52%, var(--surface)); }
+  .tools { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); position: fixed; z-index: 5; margin: 0; border: 0; inset: auto; }
+  .mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); } .mine > span { flex: 1 1 200px; min-width: 0; }
+  @media (max-width: 860px) { .demo { padding: var(--sp-4); } .pair { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } .text { max-height: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Highlighted text</h1>
+  <div class="pair">
+    <section><h2 class="cap">Words that match a search</h2>
+      <div class="ui-card pane"><div class="find" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" value="reminder" aria-label="Find in this page" autocomplete="off"></div><output id="count" for="q"></output><span class="ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Previous match"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next match"><i data-ui-icon="chevron-down"></i></button></span></div>
+      <div class="text" id="found" tabindex="0" role="region" aria-label="Article, search matches marked"></div></div></section>
+    <section><h2 class="cap">What a reader marked</h2>
+      <div class="ui-card pane"><div class="mine"><span id="mine"></span><button class="ui-btn ui-btn--sm" id="clear">Remove all</button></div>
+      <div class="text" id="own" tabindex="0" role="region" aria-label="Article, select words to highlight them" aria-describedby="how"></div><p id="how" class="ui-sr">Arrow keys go from sentence to sentence. H highlights the sentence or removes the highlight.</p></div></section>
+  </div>
+  <div class="tools" id="tools" hidden role="toolbar" aria-label="Selected text"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="act">Highlight</button></div>
+</main>
+<script>
+const PARAS = ['Send the first reminder three days before the invoice is due. It is a service, not a demand. Say the amount, the date and how to pay.', 'The second reminder goes out the day after the due date. Keep it friendly and assume a mistake. In many companies the invoice still waits for somebody to approve it.', 'After a week, pick up the phone. A call of two minutes tells you more than a third reminder. Write down what was agreed and the day it will be paid.'];
+const $ = (id) => document.getElementById(id), found = $('found'), own = $('own'), q = $('q'), tools = $('tools');
+/* 1. Search: every match is marked, one of them is the current one */
+let at = 0;
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const search = (keep) => {
+  const need = plain(q.value.trim()); let n = 0;
+  found.innerHTML = PARAS.map((p) => { let out = '', i = 0; const low = plain(p); if (need) for (let j; (j = low.indexOf(need, i)) >= 0; i = j + need.length) { out += ui.escape(p.slice(i, j)) + `<mark>${ui.escape(p.slice(j, j + need.length))}</mark>`; n++; } return `<p>${out}${ui.escape(p.slice(i))}</p>`; }).join('');
+  if (!keep) at = 0; now(n);
+};
+const now = (n = found.querySelectorAll('mark').length, move) => {
+  const m = [...found.querySelectorAll('mark')]; at = n ? (at + n) % n : 0;
+  m.forEach((x, i) => { x.classList.toggle('is-now', i === at); i === at ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); });
+  $('count').textContent = !q.value.trim() ? '' : n ? `${at + 1} of ${n}` : 'No match';
+  $('prev').disabled = $('next').disabled = n < 2;
+  if (move && m[at]) m[at].scrollIntoView({ block: 'nearest' });
+};
+q.oninput = () => search();
+q.onkeydown = (ev) => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); at += ev.shiftKey ? -1 : 1; now(undefined, true); } else if (ev.key === 'Escape' && q.value) { ev.preventDefault(); q.value = ''; search(); } };
+$('next').onclick = () => { at++; now(undefined, true); }; $('prev').onclick = () => { at--; now(undefined, true); };
+/* 2. A reader's own highlights: start and end in the text of the article */
+const ALL = PARAS.join('\n'); let marks = [], on = -1, sel = null;
+const LINES = []; { let base = 0; for (const p of PARAS) { for (const m of p.matchAll(/[^.]+\.\s?/g)) LINES.push([base + m.index, base + m.index + m[0].trimEnd().length]); base += p.length + 1; } }
+const paint = () => {
+  const cuts = [...new Set([0, ALL.length, ...marks.flat(), ...LINES.flat()])].sort((a, b) => a - b); let html = '<p>';
+  for (let i = 0; i < cuts.length - 1; i++) { const [a, b] = [cuts[i], cuts[i + 1]], k = marks.findIndex((m) => m[0] <= a && m[1] >= b), l = on >= 0 && LINES[on][0] <= a && LINES[on][1] >= b;
+    const t = ui.escape(ALL.slice(a, b)).replace(/\n/g, '</p><p>'), c = `s${l ? ' is-on' : ''}`; html += /\n/.test(ALL.slice(a, b)) ? t : k >= 0 ? `<mark class="${c}" data-n="${k}">${t}</mark>` : `<span class="${c}">${t}</span>`; }
+  own.innerHTML = html + '</p>';
+  $('mine').textContent = marks.length ? `${marks.length === 1 ? '1 highlight' : marks.length + ' highlights'}, only you see ${marks.length === 1 ? 'it' : 'them'}` : 'Select words to highlight them';
+  $('clear').hidden = !marks.length;
+};
+const add = (a, b) => { while (a < b && /\s/.test(ALL[a])) a++; while (b > a && /\s/.test(ALL[b - 1])) b--; if (a === b) return; const hit = marks.filter((m) => m[0] <= b && m[1] >= a); marks = marks.filter((m) => !hit.includes(m)); marks.push([Math.min(a, ...hit.map((m) => m[0])), Math.max(b, ...hit.map((m) => m[1]))]); marks.sort((x, y) => x[0] - y[0]); paint(); ui.say('Highlighted'); };
+const cut = (k) => { const before = [...marks]; marks.splice(k, 1); paint(); ui.toast('Highlight removed', { action: 'Undo', onAction: () => { marks = before; paint(); own.focus(); } }); };
+const place = (node, off) => { const r = document.createRange(); r.selectNodeContents(own); r.setEnd(node, off); const p = (node.nodeType === 3 ? node.parentElement : node).closest('p'); return r.toString().length + (p ? [...own.querySelectorAll('p')].indexOf(p) : 0); };
+const float = (rect, label, fn) => { $('act').textContent = label; sel = fn; tools.hidden = false; const w = tools.offsetWidth, h = tools.offsetHeight, below = matchMedia('(pointer: coarse)').matches || rect.top - h - 8 < 0; tools.style.left = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)) + 'px'; tools.style.top = (below ? rect.bottom + 10 : rect.top - h - 8) + 'px'; };
+document.addEventListener('selectionchange', () => { const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !own.contains(s.anchorNode) || !own.contains(s.focusNode)) { if (tools.dataset.by === 'sel') tools.hidden = true; return; } const r = s.getRangeAt(0), a = place(r.startContainer, r.startOffset), b = place(r.endContainer, r.endOffset); tools.dataset.by = 'sel'; float(r.getBoundingClientRect(), 'Highlight', () => { add(a, b); getSelection().removeAllRanges(); }); });
+tools.onpointerdown = (ev) => ev.preventDefault();
+$('act').onclick = () => { const f = sel; tools.hidden = true; tools.dataset.by = ''; f?.(); own.focus({ preventScroll: true }); };
+own.onclick = (ev) => { const m = ev.target.closest('mark'); if (!m || !getSelection().isCollapsed) return; tools.dataset.by = 'mark'; float(m.getBoundingClientRect(), 'Remove highlight', () => cut(+m.dataset.n)); };
+own.onkeydown = (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); on = Math.max(0, Math.min(LINES.length - 1, on + (ev.key === 'ArrowDown' ? 1 : -1))); paint(); own.querySelector('.is-on').scrollIntoView({ block: 'nearest' }); ui.say(ALL.slice(...LINES[on])); }
+  else if (ev.key.toLowerCase() === 'h' && on >= 0) { ev.preventDefault(); const [a, b] = LINES[on], k = marks.findIndex((m) => m[0] <= a && m[1] >= b); k >= 0 ? cut(k) : add(a, b); }
+  else if (ev.key === 'Escape') { tools.hidden = true; on = -1; paint(); }
+};
+own.onblur = () => { if (on >= 0) { on = -1; paint(); } };
+document.addEventListener('pointerdown', (ev) => { if (!tools.contains(ev.target)) tools.hidden = true; });
+addEventListener('scroll', () => { tools.hidden = true; }, true);
+$('clear').onclick = () => { const before = marks; marks = []; paint(); own.focus(); ui.toast('All highlights removed', { action: 'Undo', onAction: () => { marks = before; paint(); } }); };
+const span = (t) => [ALL.indexOf(t), ALL.indexOf(t) + t.length];
+document.addEventListener('ui:state', () => {
+  marks = ui.state === 'nothing-marked' ? [] : [span('three days before the invoice is due'), span('In many companies the invoice still waits for somebody to approve it.')];
+  if (ui.state === 'no-match') q.value = 'refund'; if (ui.state === 'nothing-marked') q.value = '';
+  search(); paint();
+});
+</script>
+</body>
+</html>

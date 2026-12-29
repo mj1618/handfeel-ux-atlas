@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidance beside the field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+  .split { position: relative; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 360px); justify-content: center; gap: 48px; }
+  .notes { position: relative; } .nt { position: absolute; inset: var(--y, 0px) 0 auto 0; padding: 16px 18px 18px; border-radius: var(--r-lg); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); } .nt[hidden] { display: none; }
+  .nt::before { content: ""; position: absolute; left: -6px; top: 20px; width: 11px; height: 11px; rotate: 45deg; background: inherit; border: solid var(--line); border-width: 0 0 1px 1px; }
+  .nt h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .nt p { margin: 0; line-height: 21px; text-wrap: pretty; } .nt .tip { color: var(--text-muted); font-size: var(--fs-13); }
+  .stmt { display: flex; align-items: baseline; gap: 12px; margin: 12px 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-13); } .stmt b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: var(--fw-strong); text-transform: uppercase; } .stmt__d { color: var(--text-muted); white-space: nowrap; }
+  .split .ui-field { gap: 6px; }
+  @media (max-width: 820px) { .split { grid-template-columns: minmax(0, 440px); } .notes { display: none; } .ui-field > .nt { position: relative; inset: auto; margin-top: 6px; } .ui-field > .nt::before { left: 20px; top: -6px; border-width: 1px 0 0 1px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="split">
+  <form class="form" novalidate aria-label="Business details">
+    <div class="ui-field"><label class="ui-label" for="gname"><span>Business name</span></label><input class="ui-input" id="gname" autocomplete="organization" spellcheck="false" data-check="name" required aria-describedby="n-name gname-e"><p class="ui-error" id="gname-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="gmail"><span>Support email</span></label><input class="ui-input" id="gmail" type="email" autocomplete="email" spellcheck="false" data-check="mail" required aria-describedby="n-mail gmail-e"><p class="ui-error" id="gmail-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="gst"><span>Name on card statements</span></label><input class="ui-input is-focus" id="gst" autocomplete="off" spellcheck="false" autocapitalize="characters" data-check="st" required aria-describedby="n-st gst-e" value="Bellbird Trading"><p class="ui-error" id="gst-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="gtel"><span>Phone <span class="opt">(optional)</span></span></label><input class="ui-input" id="gtel" type="tel" autocomplete="tel" data-check="tel" aria-describedby="n-tel gtel-e"><p class="ui-error" id="gtel-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><p class="done"></p>
+  </form>
+  <div class="notes">
+    <section class="nt" id="n-name" data-for="gname" hidden><h2>Why we ask</h2><p>The bank checks this name before it pays money out. It has to match your registration, letter for letter.</p></section>
+    <section class="nt" id="n-mail" data-for="gmail" hidden><h2>Where it is used</h2><p>Customers write here when something is wrong with an order. A shared address is better than your own.</p></section>
+    <section class="nt" id="n-st" data-for="gst" hidden><h2>What customers see</h2><p>The line on their bank or card statement. If they do not know the name, they may ask the bank to take the money back.</p><div class="stmt" aria-hidden="true"><span class="stmt__d">28 Dec</span><b data-live>BELLBIRD TRADING</b><span class="ui-num">−$64.90</span></div><p class="tip">Use the name on your shop. 5 to 22 letters and numbers.</p></section>
+    <section class="nt" id="n-tel" data-for="gtel" hidden><h2>You can leave this out</h2><p>Fill it in only if somebody answers this number. It is shown on receipts and on your contact page.</p></section>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const RULES = {
+  name: (v) => (v ? '' : 'Enter the name of your business.'),
+  mail: (v) => (!v ? 'Enter a support email.' : !v.includes('@') ? 'Add the @ and what comes after it.' : /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? '' : 'Add the ending, such as .com'),
+  st: (v) => (!v ? 'Enter the name customers know you by.' : /[^\p{L}\p{N} .&-]/u.test(v) ? 'Use only letters, numbers, spaces, dots, & and -.' : v.length < 5 ? 'Use at least 5 characters.' : v.length > 22 ? `Take out ${v.length - 22} characters. The limit is 22.` : ''),
+  tel: (v) => { const n = v.replace(/\D/g, '').length; return !v || n >= 8 ? '' : 'Some digits are missing.'; },
+};
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const test = (el) => wrong(el, el.closest('[hidden]') ? '' : RULES[el.dataset.check](el.value.trim()));
+for (const el of document.querySelectorAll('[data-check]')) {
+  el.addEventListener('blur', () => landed(() => { if (document.activeElement === el || !el.value.trim()) return; const had = el.hasAttribute('aria-invalid'), e = test(el); if (e && !had) ui.say(el.labels[0].textContent + ': ' + e); }));
+  el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) test(el); }); // once it is wrong, every key checks again
+  if ('start' in el.dataset) test(el);
+}
+for (const form of document.querySelectorAll('form')) {
+  const done = form.querySelector('.done');
+  form.addEventListener('input', () => { done.textContent = ''; });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = [...form.querySelectorAll('[data-check]')].filter(test); done.textContent = ''; if (bad.length) return bad[0].focus(); done.innerHTML = ui.icon('check-circle') + '<span>Saved.</span>'; ui.say('Saved.'); });
+}
+const fill = (o) => { for (const k in o) { const el = document.getElementById(k); el.value = o[k]; } };
+
+const box = document.querySelector('.notes'), notes = [...document.querySelectorAll('.nt')], st = document.getElementById('gst'), live = document.querySelector('[data-live]'), narrow = matchMedia('(max-width: 820px)');
+let now = 'gst';
+/* The note stands level with its field. It stays when you leave the form, so it can be read to the end. */
+function place() {
+  for (const n of notes) {
+    n.hidden = narrow.matches ? n.dataset.for !== 'gst' : n.dataset.for !== now;
+    if (narrow.matches) { if (n.dataset.for === 'gst' && n.parentElement === box) st.closest('.ui-field').append(n); continue; }
+    if (n.parentElement !== box) box.append(n);
+    if (!n.hidden) n.style.setProperty('--y', Math.max(0, document.getElementById(now).getBoundingClientRect().top - box.getBoundingClientRect().top - 8) + 'px');
+  }
+}
+const mark = () => document.getElementById(now).classList.toggle('is-focus', !document.querySelector('form').contains(document.activeElement));
+document.addEventListener('focusin', (e) => { document.querySelectorAll('.is-focus').forEach((x) => x.classList.remove('is-focus')); if (e.target.matches('[data-check]')) { now = e.target.id; place(); } });
+const write = () => { live.textContent = st.value.trim() || 'YOUR NAME HERE'; };
+st.addEventListener('input', write); addEventListener('resize', place); narrow.addEventListener('change', place); document.addEventListener('submit', () => setTimeout(place)); document.addEventListener('focusout', () => setTimeout(place, 60)); document.addEventListener('input', place);
+
+const setUp = () => { document.querySelector('.is-focus')?.classList.remove('is-focus'); fill({ gname: '', gmail: '', gst: 'Bellbird Trading' }); now = 'gst';
+  if (ui.state === 'first-field') { now = 'gname'; st.value = ''; } if (ui.state === 'with-errors') { fill({ gname: 'Bellbird Trading', gmail: 'help@bellbird', gst: 'BT' }); document.querySelectorAll('[data-check]').forEach(test); } else document.querySelectorAll('[data-check]').forEach((el) => wrong(el, ''));
+  document.getElementById(now).classList.add('is-focus'); write(); place(); };
+document.addEventListener('ui:state', setUp);
+</script>
+</body>
+</html>

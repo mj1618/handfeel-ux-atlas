@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help that comes with the error</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .demo { max-width: 680px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1 { margin: 0 0 var(--sp-6); font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .ui-form { max-width: none; }
+  .fail { border: 1px solid var(--line-press); border-radius: var(--r-lg); outline: none; } .fail .what { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-5); } .fail .what > .ui-icon { color: var(--bad); margin-top: 2px; }
+  .fail h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fail ul { margin: var(--sp-2) 0 0; padding-left: 18px; }
+  .people { border-top: 1px solid var(--line); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .people h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .way p { flex: 1 1 240px; } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .way + .way { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+  details { font-size: var(--fs-13); color: var(--text-muted); } summary { cursor: pointer; padding: 4px 0; } details p { padding: var(--sp-1) 0 0 var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .fail .what, .people { padding: var(--sp-4); } .way .ui-btn { width: 100%; } summary { padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="demo"><h1>Add your bank account</h1><form class="ui-form" id="form" novalidate><div class="ui-fields">
+  <div class="ui-field"><label class="ui-label" for="an">Account name</label><input class="ui-input" id="an" value="Kestrel Joinery Pty Ltd"></div>
+  <div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" value="082-140"></div><div class="ui-field is-half"><label class="ui-label" for="num">Account number</label><input class="ui-input" id="num" inputmode="numeric" value="4471 0028"></div></div>
+  <div id="slot" aria-live="polite"></div>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="go">Save bank account</button></div></form></main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  const REF = 'BA-20418-7', BY = closed ? 'by noon tomorrow' : 'by 2:30 pm today';
+  let fails = { start: 0, 'first-failure': 1 }[ui.state] ?? 2, asked = ui.state === 'asked', saved = false;
+  function draw() {
+    $('go').textContent = saved ? 'Saved' : fails ? 'Try again' : 'Save bank account'; $('go').classList.toggle('ui-btn--primary', !saved); $('go').classList.toggle('ui-btn--done', saved);
+    $('slot').innerHTML = saved || !fails ? '' : fails === 1 ? `<div class="ui-alert ui-alert--bad" id="box" tabindex="-1"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The bank did not accept this account</p><p>Compare the BSB and the account number with a statement, then try again.</p></div></div>`
+      : `<section class="fail" id="box" tabindex="-1" aria-labelledby="ft"><div class="what">${ui.icon('alert')}<div><h2 id="ft">The bank said no ${fails === 2 ? 'twice' : fails + ' times'}. It may not be your typing.</h2><ul><li>Savings accounts often take no payments from outside.</li><li>A BSB changes when a branch closes.</li></ul></div></div>
+        <div class="people">${asked ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">We are looking into it</p><p>Dana writes to accounts@kestrel.example ${BY}. What you typed is kept, so you can leave this page. Your reference is ${REF}.</p></div></div>` : `<h3>Let us sort it out</h3>
+          <div class="way"><p>We ask the bank for you<small>Answer ${BY}, by email</small></p><button class="ui-btn" type="button" id="ask">Ask us to look into it</button></div>
+          <div class="way"><p>${closed ? `<a class="ui-link" href="tel:1800975710">${TEL}</a> opens tomorrow at 8 am` : `Or call <a class="ui-link" href="tel:1800975710">${TEL}</a>`}<small>${closed ? 'Say' : 'Open until 6 pm. Say'} reference <b class="ui-num">${REF}</b></small></p><button class="ui-btn" type="button" data-ui-copy="${REF}">Copy reference</button></div>
+          <details><summary>What we get to see</summary><p>The time, this page, the bank's answer, the BSB and the last three digits of the account. Never the whole number.</p></details>`}</div></section>`;
+    const a = document.getElementById('ask'); if (a) a.onclick = () => { asked = true; draw(); $('box').focus(); ui.say('We are looking into it. Dana writes ' + BY); };
+  }
+  $('form').onsubmit = (ev) => {
+    ev.preventDefault(); const go = $('go'); if (saved || go.getAttribute('aria-busy')) return; go.setAttribute('aria-busy', 'true');
+    const same = $('bsb').value.replace(/\D/g, '') === '082140' && $('num').value.replace(/\D/g, '') === '44710028';
+    setTimeout(() => { go.removeAttribute('aria-busy'); if (same) { fails++; draw(); $('box').focus({ preventScroll: true }); $('box').scrollIntoView({ block: 'nearest' }); } else { saved = true; draw(); ui.toast('Bank account saved', { kind: 'good' }); } }, 1100);
+  };
+  $('form').addEventListener('input', () => { if (saved) { saved = false; fails = 0; draw(); } });
+  draw();
+</script>
+</body>
+</html>

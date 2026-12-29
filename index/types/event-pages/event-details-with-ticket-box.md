@@ -3,7 +3,7 @@
 
 Read about the event on the left; date, price and button stay in a box on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences
@@ -111,9 +111,9 @@ One column: a lower picture, title and lead, then the box at full width, then th
 - [Seat map picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 - Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 - Alternative to [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md): Sign up with name and email; the same page later plays the stream and the recording.
-- Alternative to [Event invitation page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
 
 ## Tested by agents, not by people
 

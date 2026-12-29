@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy of your answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1[tabindex], h2[tabindex], p[tabindex] { outline: none; }
+  .ui-form__actions { flex-wrap: wrap; } button.ui-link { padding-block: 2px; margin-block: -2px; }
+  .stage { max-width: 688px; margin: 0 auto; padding: 32px 24px 48px; }
+  .ui-form > .lead { margin: -16px 0 0; }
+  
+  .done__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+  .done__head > .ui-icon, .done__head > span > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+  .done__head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .done__head p { grid-column: 2; margin: 0; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .ui-form__actions .ui-btn { flex: 1 1 auto; } }
+  .until { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 24px 0 4px; }
+  .until p { margin: 0; }
+  .until h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .rows { margin: 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .row dt { color: var(--text-muted); padding-top: 6px; } .row dd { margin: 0; min-width: 0; }
+  .row .val { padding: 6px 0; overflow-wrap: anywhere; } .row .val small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .row form { display: grid; gap: 8px; } .row form .ui-form__actions { margin: 0; }
+  .row.is-open dd { grid-column: 2 / -1; }
+  .foot { margin-top: 24px; }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .row dt { padding: 0; grid-column: 1; } .row dd.v { grid-column: 1; } .row dd.b { grid-column: 2; grid-row: 1 / span 2; } .row.is-open dd.v { grid-column: 1 / -1; } }
+  @media print { .row dd.b { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section id="ask" hidden><form class="ui-form" id="form" novalidate>
+  <h1 class="ui-title">Report a damaged item</h1><p class="ui-muted lead">Order 10482, Bellbird Trading Pty Ltd</p>
+  <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your report was not sent</p><p>We could not reach the server. Everything you typed is still here.</p></div></div>
+  <div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="item">Item</label><span class="ui-select"><select id="item"><option value="lamp">Desk lamp, black</option><option value="chair">Office chair with adjustable arms</option><option value="board">Whiteboard, 1200 x 900 mm</option></select></span><p class="ui-error" id="item-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the item that is damaged</span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="qty">How many</label><input class="ui-input" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-e"><p class="ui-error" id="qty-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">What is wrong</label><textarea class="ui-textarea" id="what" rows="3" aria-describedby="what-e"></textarea><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is wrong</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Email for the answer</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@bellbird.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as name@company.com</span></p></div>
+  </div>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="send">Send report</button></div>
+</form></section>
+  <section id="done">
+    <div class="done__head"><i data-ui-icon="check-circle"></i><h1 class="ui-title" id="title" tabindex="-1">Report sent</h1><p>This is everything we received. We answer by Wed 30 Dec, 5 pm.</p></div>
+    <div class="until"><div><h2>Your report, CL-2046</h2></div><p class="ui-small" id="until"></p></div>
+    <dl class="rows" id="rows">
+      <div class="row"><dt>Order</dt><dd class="v"><div class="val">10482, Bellbird Trading Pty Ltd</div></dd></div>
+      <div class="row" data-k="item"><dt>Item</dt><dd class="v"><div class="val"><span></span><small hidden></small></div></dd><dd class="b"><button class="ui-btn ui-btn--sm" type="button" aria-label="Change item">Change</button></dd></div>
+      <div class="row" data-k="qty"><dt>How many</dt><dd class="v"><div class="val"><span></span><small hidden></small></div></dd><dd class="b"><button class="ui-btn ui-btn--sm" type="button" aria-label="Change how many">Change</button></dd></div>
+      <div class="row" data-k="what"><dt>What is wrong</dt><dd class="v"><div class="val"><span></span><small hidden></small></div></dd><dd class="b"><button class="ui-btn ui-btn--sm" type="button" aria-label="Change what is wrong">Change</button></dd></div>
+      <div class="row" data-k="mail"><dt>Answer goes to</dt><dd class="v"><div class="val"><span></span><small hidden></small></div></dd><dd class="b"><button class="ui-btn ui-btn--sm" type="button" aria-label="Change answer goes to">Change</button></dd></div>
+      <div class="row"><dt>Sent</dt><dd class="v"><div class="val">Mon 28 Dec 2026, 2:41 pm</div></dd></div>
+    </dl>
+    <div class="ui-form__actions foot ui-noprint"><button class="ui-btn ui-btn--primary" type="button" id="order">Back to order 10482</button><button class="ui-btn" type="button" id="print"><i data-ui-icon="printer"></i>Print or save as PDF</button><button class="ui-btn" type="button" id="copy"><i data-ui-icon="mail"></i>Email me this copy</button></div>
+    <p class="ui-small ui-muted" id="copied" role="status"></p>
+  </section>
+</main>
+<template id="tpl-item"><span class="ui-select"><select aria-label="Item"><option value="lamp">Desk lamp, black</option><option value="chair">Office chair with adjustable arms</option><option value="board">Whiteboard, 1200 x 900 mm</option></select></span></template>
+<template id="tpl-qty"><input class="ui-input" aria-label="How many" inputmode="numeric" autocomplete="off" style="max-width:120px"></template>
+<template id="tpl-what"><textarea class="ui-textarea" aria-label="What is wrong" rows="3"></textarea></template>
+<template id="tpl-mail"><input class="ui-input" aria-label="Email for the answer" type="email" autocomplete="email"></template>
+<!-- handfeel:component:end -->
+<script>
+const $ = id => document.getElementById(id);
+const ITEMS = {
+  lamp: { name: 'Desk lamp, black', one: 'desk lamp', many: 'desk lamps', price: 42, max: 4, days: 7, came: 'Mon 21 Dec' },
+  chair: { name: 'Office chair with adjustable arms', one: 'office chair', many: 'office chairs', price: 289, max: 2, days: 7, came: 'Mon 21 Dec' },
+  board: { name: 'Whiteboard, 1200 x 900 mm', one: 'whiteboard', many: 'whiteboards', price: 118, max: 1, days: 80, came: 'Fri 9 Oct' },
+};
+const SAMPLE = { item: 'lamp', qty: 2, what: 'The glass shade is cracked on both. The boxes looked fine from outside.', mail: 'priya@bellbird.example' };
+const things = r => r.qty + ' damaged ' + (r.qty === 1 ? ITEMS[r.item].one : ITEMS[r.item].many);
+function fill(r) { $('item').value = r.item; $('qty').value = r.qty; $('what').value = r.what; $('mail').value = r.mail; }
+function fault(id, text) {
+  $(id).setAttribute('aria-invalid', text ? 'true' : 'false'); const e = $(id + '-e'); e.hidden = !text;
+  if (text && text !== true) e.querySelector('span').textContent = text;
+  return !!text;
+}
+function read() {
+  const r = { item: $('item').value, qty: Number($('qty').value.trim()), what: $('what').value.trim(), mail: $('mail').value.trim() };
+  const max = r.item ? ITEMS[r.item].max : 99;
+  const bad = [fault('item', !r.item), fault('qty', !(Number.isInteger(r.qty) && r.qty >= 1 && r.qty <= max) && 'Enter a number from 1 to ' + max),
+    fault('what', !r.what), fault('mail', !/^\S+@\S+\.\S+$/.test(r.mail))];
+  const first = ['item', 'qty', 'what', 'mail'][bad.indexOf(true)];
+  if (first) { $(first).focus(); return null; }
+  return r;
+}
+/* failNext makes the next send fail once, so that the retry can be tried */
+let failNext = false, sending = 0;
+function onSend(done) {
+  for (const id of ['item', 'qty', 'what', 'mail']) $(id).addEventListener('input', () => fault(id, false));
+  $('form').onsubmit = e => {
+    e.preventDefault(); if ($('send').getAttribute('aria-busy') === 'true') return;
+    const r = read(); if (!r) return;
+    $('fail').hidden = true; $('send').setAttribute('aria-busy', 'true');
+    sending = setTimeout(() => {
+      $('send').removeAttribute('aria-busy');
+      if (failNext) { failNext = false; $('fail').hidden = false; $('send').textContent = 'Send again'; return; }
+      done(r);
+    }, 700);
+  };
+}
+function stopSending() { clearTimeout(sending); $('send').removeAttribute('aria-busy'); $('fail').hidden = true; for (const id of ['item', 'qty', 'what', 'mail']) fault(id, false); }
+let report, open = null, locked = false;
+const rowOf = k => document.querySelector('.row[data-k="' + k + '"]');
+const words = (k, r) => k === 'item' ? ITEMS[r.item].name : String(r[k]);
+const problem = (k, v) => {
+  const max = ITEMS[k === 'item' ? v : report.item].max;
+  if (k === 'item') return report.qty > max ? 'You had only ' + max + ' of these. Change how many first.' : '';
+  if (k === 'qty') return Number.isInteger(+v) && +v >= 1 && +v <= max ? '' : 'Enter a number from 1 to ' + max;
+  if (k === 'what') return v ? '' : 'Say in a few words what is wrong';
+  return /^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email address, such as name@company.com';
+};
+function draw() {
+  for (const k of ['item', 'qty', 'what', 'mail']) {
+    const row = rowOf(k), was = row.dataset.was;
+    row.querySelector('.val span').textContent = words(k, report);
+    const s = row.querySelector('.val small'); s.hidden = !was; s.textContent = was ? 'Changed 2:44 pm. Before: ' + was : '';
+    row.querySelector('.b').hidden = locked;
+  }
+  $('until').textContent = locked ? 'Closed for changes since 5:00 pm. Call 1800 975 711 to correct something.' : 'You can change it until 5:00 pm today';
+}
+function shut(focus) { if (!open) return; const row = rowOf(open); row.querySelector('form').remove(); row.querySelector('.val').hidden = false; row.querySelector('.b').hidden = locked; row.classList.remove('is-open'); if (focus) row.querySelector('.b button').focus(); open = null; }
+function edit(k) {
+  shut(); open = k; const row = rowOf(k), f = document.createElement('form'); f.noValidate = true;
+  const ctl = $('tpl-' + k).content.cloneNode(true); f.append(ctl);
+  f.insertAdjacentHTML('beforeend', '<p class="ui-error" id="edit-e" hidden>' + ui.icon('alert', 'sm') + '<span></span></p><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save change</button><button class="ui-btn" type="button">Cancel</button></div>');
+  const box = f.querySelector('input, textarea, select'); box.value = report[k]; box.setAttribute('aria-describedby', 'edit-e');
+  row.querySelector('.val').hidden = true; row.querySelector('.b').hidden = true; row.classList.add('is-open'); row.querySelector('.v').append(f); box.focus();
+  f.querySelector('[type=button]').onclick = () => shut(true);
+  f.onkeydown = e => { if (e.key === 'Escape') shut(true); };
+  f.onsubmit = e => {
+    e.preventDefault(); const v = box.value.trim(), p = problem(k, v), er = f.querySelector('.ui-error');
+    er.hidden = !p; er.querySelector('span').textContent = p; box.setAttribute('aria-invalid', !!p); if (p) return box.focus();
+    if (v !== String(report[k])) { if (!row.dataset.was) row.dataset.was = words(k, report); report = { ...report, [k]: k === 'qty' ? +v : v }; if (row.dataset.was === words(k, report)) delete row.dataset.was; ui.toast('Changed. We have the new version.'); }
+    shut(true); draw();
+  };
+}
+$('rows').onclick = e => { const b = e.target.closest('.b button'); if (b) edit(b.closest('.row').dataset.k); };
+function sent(r, move) { shut(); report = { ...r }; for (const x of document.querySelectorAll('.row')) delete x.dataset.was; $('ask').hidden = true; $('done').hidden = false; $('copied').textContent = ''; draw(); if (move) { scrollTo(0, 0); $('title').focus(); ui.settle($('done')); } }
+onSend(r => sent(r, true));
+$('print').onclick = () => print();
+$('order').onclick = () => ui.toast('This would open order 10482');
+$('copy').onclick = () => { $('copied').textContent = 'Sent to ' + report.mail + ' at 2:44 pm.'; };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; stopSending(); fill(SAMPLE); locked = s === 'closed'; sent(SAMPLE);
+  if (s === 'form') { $('ask').hidden = false; $('done').hidden = true; }
+  if (s === 'changing') edit('what');
+  if (s === 'changed') { rowOf('qty').dataset.was = '2'; report.qty = 3; draw(); }
+});
+</script>
+</body>
+</html>

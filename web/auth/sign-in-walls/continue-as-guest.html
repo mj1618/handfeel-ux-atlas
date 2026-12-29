@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout with guest and sign-in side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-6); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .top nav { display: flex; gap: var(--sp-5); flex: 1; min-width: 0; } .top nav a { padding: 6px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav a[aria-current] { color: var(--text); }
+  .linkish { padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; min-height: 28px; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .guide { max-width: 680px; margin: 0 auto; padding: 40px 24px 72px; }
+  .guide h1 { margin-top: 12px; font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; }
+  .by { margin-top: 12px; color: var(--text-muted); }
+  .text { font-size: 17px; line-height: 28px; } .text p + p { margin-top: 16px; } .text h2 { margin: 32px 0 8px; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; font-weight: var(--fw-strong); text-wrap: balance; }
+  .text ol { display: grid; gap: 10px; margin-top: 16px; padding-left: 24px; } .text li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 20px 0 24px; padding: 12px 0; border-block: 1px solid var(--line); }
+  .door { display: grid; gap: var(--sp-4); } .door .ui-segment { display: flex; } .door .ui-segment > * { flex: 1; }
+  .door__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+  .door .ui-help b { color: var(--text); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .oneline { display: flex; align-items: flex-end; gap: var(--sp-2); } .oneline .ui-field { flex: 1; min-width: 0; } .oneline .ui-btn { flex: none; }
+  .ping { position: fixed; inset: auto 24px 24px auto; width: min(320px, calc(100vw - 32px)); margin: 0; padding: 14px 16px; border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); }
+  .ping:popover-open { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; } .ping > .ui-icon { color: var(--text-muted); } .ping .n { font: 600 22px/30px var(--font-mono); letter-spacing: .08em; }
+  @media (max-width: 640px) {
+    .top { padding: 0 var(--sp-4); gap: var(--sp-3); min-height: 56px; } .top nav { visibility: hidden; height: 0; } 
+    .guide { padding: 20px 16px 56px; } .guide h1 { margin-top: 8px; font-size: 28px; line-height: 34px; } .text { font-size: 16px; line-height: 26px; }
+    .linkish { min-height: 44px; } .ping { inset: 12px 16px auto auto; }
+  }
+
+  .shop { max-width: 1080px; margin: 0 auto; padding: 36px 24px 56px; }
+  .shop h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .shop h1 + p { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; margin-top: 24px; align-items: start; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 4px); overflow: clip; } .way { padding: 24px; display: grid; gap: 16px; align-content: start; } .way + .way { border-left: 1px solid var(--line); background: var(--bg); }
+  .way h2, .offer h2, .sum h2 { font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .way h2 + p, .offer h2 + p { margin-top: 2px; color: var(--text-muted); text-wrap: pretty; }
+  .sum { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .sum .ui-totals { width: 100%; }
+  .det { max-width: 560px; display: grid; gap: 20px; } .det .ui-btn--lg { justify-self: start; } .who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--line); } .who span { overflow-wrap: anywhere; min-width: 0; }
+  .offer { max-width: 560px; margin-top: 24px; padding: 24px; border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 4px); display: grid; gap: 16px; } .offer ul { padding-left: 20px; color: var(--text-muted); display: grid; gap: 4px; } .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .next { max-width: 560px; margin-top: 20px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cols .sum { order: -1; padding: 12px 16px; } .sum h2, .sum .ui-totals > :not(.ui-totals__sum) { display: none; } .sum .ui-totals__sum { border: 0; padding: 0; margin: 0; } }
+  @media (max-width: 640px) { .shop { padding: 20px 16px 40px; } .shop h1 { font-size: 24px; line-height: 32px; } .cols { margin-top: 16px; } .two { grid-template-columns: minmax(0, 1fr); } .way { padding: 20px 16px; } .way + .way { border-left: 0; border-top: 1px solid var(--line); } .offer { padding: 20px 16px; } .det .ui-btn--lg { justify-self: stretch; } .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#top" style="color:inherit;text-decoration:none"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M16 11v12M20 17l3 3 0-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tallyfield</span></a><nav aria-label="Main"><a href="#x">Guides</a><a href="#x">Letters</a><a href="#x" aria-current="page">Handbook</a></nav><div id="acct"></div></header>
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<main class="shop" id="main"></main>
+<script>
+const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s);
+  const DANA = { email: 'dana@fernbank.example', name: 'Dana Whitlock', pw: 'blue-kettle-42' };
+  let me = null, onOut = () => {}, onAsk = null;
+  const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const setMe = (p) => {
+    me = p; const a = id('acct');
+    a.innerHTML = p ? '<button class="ui-btn ui-btn--ghost" data-ui-menu="me" data-ui-align="end" aria-label="Your account"><span class="ui-avatar ui-avatar--sm ui-avatar--2">' + ui.escape(initials(p.name)) + '</span></button>' : '<button class="ui-btn" id="top-in">Sign in</button>';
+    id('me-mail').textContent = p?.email ?? ''; if (!p && onAsk) id('top-in').onclick = onAsk;
+  };
+  id('out').onclick = () => { ui.hide(id('me')); setMe(null); onOut(); ui.toast('You are signed out'); };
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"], a[href="#top"]')) e.preventDefault(); });
+  const busy = (b) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, 500); });
+  const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
+  const wrong = (input, text) => {
+    const e = id(input.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : '';
+    if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); if (input.type === 'password') input.select(); ui.say(e.textContent); } else input.removeAttribute('aria-invalid');
+    return !!text;
+  };
+  const field = (i, label, type, value, more = '', help = '') => '<div class="ui-field"><label class="ui-label" for="' + i + '">' + label + '</label>' + (type === 'password'
+    ? '<div class="ui-control"><input class="ui-input" id="' + i + '" type="password" value="' + ui.escape(value) + '" ' + more + ' aria-describedby="' + i + '-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="' + i + '" aria-label="Show password">' + ui.icon('eye') + '</button></div>'
+    : '<input class="ui-input" id="' + i + '" type="' + type + '" value="' + ui.escape(value) + '" ' + more + ' aria-describedby="' + i + '-e">') + (help ? '<p class="ui-help">' + help + '</p>' : '') + '<p class="ui-error" id="' + i + '-e" hidden></p></div>';
+
+  /* Stand-in for the person's own mail program */
+  const mailOut = () => { document.querySelector('.ping')?.remove(); };
+  const mailIn = (code) => { mailOut(); const p = document.createElement('div'); p.className = 'ping'; p.popover = 'manual'; p.setAttribute('role', 'status'); p.innerHTML = ui.icon('mail') + '<div><p class="fine">Your email, now</p><p>Tallyfield code</p><p class="n">' + code.slice(0, 3) + ' ' + code.slice(3) + '</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="Close the message">' + ui.icon('x', 'sm') + '</button>'; ($('dialog[open]') ?? document.body).append(p); $('button', p).onclick = mailOut; p.showPopover(); };
+
+  /* One sign-in form for every wall. It knows what the person wanted, and calls done() when they are in. */
+  const door = (host, o) => {
+    const k = o.id; let view = o.start ?? 'in', mail = o.mail ?? DANA.email, code = '', tries = 5, n = 0;
+    const keep = () => { const m = id(k + '-mail'); if (m) mail = m.value.trim(); };
+    const draw = (focus = true) => {
+      const L = o.label;
+      if (view === 'in' || view === 'join') host.innerHTML = '<form class="door" novalidate><span class="ui-segment" role="group" aria-label="Do you have an account?"><button type="button" aria-pressed="' + (view === 'in') + '" data-value="in">Sign in</button><button type="button" aria-pressed="' + (view === 'join') + '" data-value="join">Create account</button></span>'
+        + field(k + '-mail', 'Email', 'email', mail, 'autocomplete="username"')
+        + (view === 'in' ? field(k + '-pw', 'Password', 'password', mail === DANA.email ? DANA.pw : '', 'autocomplete="current-password"') : field(k + '-pw', 'Choose a password', 'password', '', 'autocomplete="new-password"', 'At least 10 characters'))
+        + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">' + L[view] + '</button>' + (view === 'in' ? '<div class="door__more"><button class="ui-link linkish" type="button" data-code>Email me a code instead</button></div>' : '<p class="fine">Free. No card, and one email a month at most.</p>') + '</form>';
+      if (view === 'mail') host.innerHTML = '<form class="door" novalidate><div class="oneline">' + field(k + '-mail', 'Email', 'email', mail, 'autocomplete="email"') + '<button class="ui-btn ui-btn--primary ui-btn--lg">' + (L.mail ?? 'Continue') + '</button></div><p class="fine">' + (o.note ?? 'New or not, it is the same step: we email you a code.') + '</p></form>';
+      if (view === 'code') host.innerHTML = '<form class="door" novalidate><p>We sent a code to <b class="ui-strong" style="overflow-wrap:anywhere">' + ui.escape(mail) + '</b>.</p>' + (o.name && mail !== DANA.email ? field(k + '-name', 'Your name, shown with your comment', 'text', '', 'autocomplete="name"') : '')
+        + '<div class="oneline"><div class="ui-field"><label class="ui-label" for="' + k + '-code">Six-digit code</label><input class="ui-input ui-input--code" id="' + k + '-code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="' + k + '-code-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">' + L.code + '</button></div><p class="ui-error" id="' + k + '-code-e" hidden></p><div class="door__more"><button class="ui-link linkish" type="button" data-again>Send a new code</button><button class="ui-link linkish" type="button" data-back>Use another email</button></div></form>';
+      const f = $('form', host); f.onsubmit = (e) => { e.preventDefault(); send(f); };
+      $('.ui-segment', f)?.addEventListener('ui:change', (e) => { keep(); view = e.detail.value; draw(); o.turn?.(view); });
+      const c = $('[data-code]', f); if (c) c.onclick = () => { keep(); if (!wrong(id(k + '-mail'), mailLike(mail) ? '' : 'Type your whole email, like name@example.com')) toCode(); };
+      const a = $('[data-again]', f); if (a) a.onclick = () => { fresh(); wrong(id(k + '-code'), ''); id(k + '-code').value = ''; id(k + '-code').focus(); ui.say('A new code is on its way'); };
+      const b = $('[data-back]', f); if (b) b.onclick = () => { mailOut(); view = o.start ?? 'in'; draw(); };
+      const ci = id(k + '-code'); if (ci) ci.oninput = () => { if (ci.value.replace(/\D/g, '').length === 6 && !id(k + '-name')) send(f); };
+      if (focus) (view === 'code' ? id(k + '-name') ?? ci : view === 'join' ? id(k + '-pw') : mailLike(mail) && view === 'in' ? id(k + '-pw') : id(k + '-mail')).focus();
+    };
+    const fresh = () => { code = ['418206', '730952', '265817'][n++ % 3]; tries = 5; const mine = code; setTimeout(() => { if (mine === code && view === 'code') mailIn(mine); }, 700); };
+    const toCode = () => { view = 'code'; draw(); fresh(); o.turn?.('code'); };
+    const finish = (p) => { mailOut(); setMe(p); o.done(p); };
+    const send = async (f) => {
+      const b = $('.ui-btn--primary', f); if (b.getAttribute('aria-busy') === 'true') return;
+      if (view === 'code') {
+        const nm = id(k + '-name'), c = id(k + '-code'), v = c.value.replace(/\D/g, '');
+        if (nm && wrong(nm, nm.value.trim() ? '' : 'Type the name people should see')) return;
+        if (wrong(c, v.length === 6 ? '' : 'The code has six digits')) return;
+        await busy(b); if (v !== code) { tries--; return wrong(c, tries > 0 ? 'That is not the code we sent. ' + tries + (tries === 1 ? ' try' : ' tries') + ' left.' : 'Too many tries. Send a new code.'); }
+        return finish(mail === DANA.email ? DANA : { email: mail, name: nm?.value.trim() || mail.split('@')[0] });
+      }
+      keep(); const m = id(k + '-mail'), p = id(k + '-pw');
+      if (wrong(m, mailLike(mail) ? '' : 'Type your whole email, like name@example.com')) return;
+      if (view === 'mail') { await busy(b); return toCode(); }
+      if (view === 'in') { if (wrong(p, p.value ? '' : 'Type your password')) return; await busy(b); if (wrong(p, mail === DANA.email && p.value === DANA.pw ? '' : 'That email and password do not match')) return; return finish(DANA); }
+      if (wrong(p, p.value.length >= 10 ? '' : 'Too short. Use at least 10 characters.')) return;
+      await busy(b); if (mail === DANA.email) return wrong(m, 'You may already have an account. Sign in, or ask for a code.');
+      finish({ email: mail, name: mail.split('@')[0], fresh: true });
+    };
+    draw(o.focus ?? false);
+    return { focus: () => (id(k + '-pw') ?? id(k + '-mail') ?? id(k + '-code'))?.focus(), set: (v) => { view = v; if (v === 'code') toCode(); else draw(false); }, bad: (w, t) => wrong(id(k + '-' + w), t) };
+  };
+
+  const SUM = '<aside class="sum" aria-label="Your order"><h2>Your order</h2><dl class="ui-totals"><dt>Paid on time, printed handbook</dt><dd>24.00</dd><dt>Delivery, 2 to 4 days</dt><dd>7.50</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>31.50</dd></div></dl></aside>';
+  const HOME = { name: 'Dana Whitlock', street: '48 Wellington Street', suburb: 'Collingwood', post: '3066' };
+  let mail = '', ship = null;
+  const put = (html, move) => { id('main').innerHTML = html; if (move) { scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); } };
+  const choose = (move) => {
+    put('<h1 tabindex="-1">How would you like to check out?</h1><p>One handbook, $31.50 with delivery.</p><div class="cols"><div class="two"><section class="way" aria-labelledby="w1"><div><h2 id="w1">Continue as guest</h2><p>No password. We only need to know where it goes.</p></div><form id="guest" class="door" novalidate>' + field('g-mail', 'Email', 'email', mail, 'autocomplete="email"', 'For the receipt and delivery news') + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Continue as guest</button></form><p class="fine">You can make an account afterwards, in one step.</p></section><section class="way" aria-labelledby="w2"><div><h2 id="w2">Sign in</h2><p>Your address is filled in for you.</p></div><form id="signin" class="door" novalidate>' + field('s-mail', 'Email', 'email', DANA.email, 'autocomplete="username"') + field('s-pw', 'Password', 'password', DANA.pw, 'autocomplete="current-password"') + '<button class="ui-btn ui-btn--lg ui-btn--block">Sign in</button></form></section></div>' + SUM + '</div>', move);
+    id('guest').onsubmit = async (e) => { e.preventDefault(); const m = id('g-mail'); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your whole email, like name@example.com')) return; await busy($('button.ui-btn--primary', e.target)); mail = m.value.trim(); details(true); };
+    id('signin').onsubmit = async (e) => { e.preventDefault(); const p = id('s-pw'); await busy($('.ui-btn--lg', e.target)); if (wrong(p, id('s-mail').value.trim() === DANA.email && p.value === DANA.pw ? '' : 'That email and password do not match')) return; setMe(DANA); mail = DANA.email; ship = { ...HOME }; details(true); };
+  };
+  const details = (move) => {
+    const v = ship ?? { name: '', street: '', suburb: '', post: '' };
+    put('<h1 tabindex="-1">Where should it go?</h1><p>We email an invoice for $31.50, due in 14 days. Nothing to pay now.</p><div class="cols"><form class="det" id="ship" novalidate><div class="who"><span>' + (me ? 'Signed in as ' : 'Guest: ') + '<b class="ui-strong">' + ui.escape(mail) + '</b></span><button class="ui-link linkish" type="button" id="chg">' + (me ? 'Not you?' : 'Change') + '</button></div><div class="ui-fields">' + field('f-name', 'Full name', 'text', v.name, 'autocomplete="name"') + field('f-street', 'Street address', 'text', v.street, 'autocomplete="street-address"') + field('f-suburb', 'Suburb', 'text', v.suburb, 'autocomplete="address-level2"').replace('ui-field', 'ui-field is-half') + field('f-post', 'Postcode', 'text', v.post, 'autocomplete="postal-code" inputmode="numeric"').replace('ui-field', 'ui-field is-half') + '</div><button class="ui-btn ui-btn--primary ui-btn--lg">Place order, $31.50</button></form>' + SUM + '</div>', move);
+    const read = () => ({ name: id('f-name').value.trim(), street: id('f-street').value.trim(), suburb: id('f-suburb').value.trim(), post: id('f-post').value.trim() });
+    id('chg').onclick = () => { ship = me ? null : read(); if (me) setMe(null), mail = ''; choose(true); };
+    id('ship').onsubmit = async (e) => { e.preventDefault(); ship = read(); let bad = null; for (const [k, t] of [['post', 'Four digits, like 3066'], ['suburb', 'Type your suburb'], ['street', 'Type a street and number'], ['name', 'Type the name for the parcel']]) { const ok = k === 'post' ? /^\d{4}$/.test(ship.post) : ship[k]; if (wrong(id('f-' + k), ok ? '' : t)) bad = k; } if (bad) return; await busy($('.ui-btn--primary', e.target)); placed(true); };
+  };
+  const placed = (move, made) => {
+    const first = ship.name.split(' ')[0];
+    put('<h1 tabindex="-1">Thank you, ' + ui.escape(first) + '. Order 4182 is placed.</h1><p>It leaves tomorrow and arrives between Wednesday 30 December and Monday 4 January. The invoice went to ' + ui.escape(mail) + '.</p>'
+      + (me && !made ? '<p class="next">You find it under Orders in your account.</p>' : made ? '<div class="ui-alert ui-alert--good next">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + (made === 'mail' ? 'Look in your email' : 'Your account is ready') + '</p><p>' + (made === 'mail' ? 'We sent a link to ' + ui.escape(mail) + '. Open it to finish the account and add this order.' : 'Order 4182 and your address are in it.') + '</p></div></div>'
+      : '<section class="offer" aria-labelledby="o-t"><div><h2 id="o-t">Keep this order in an account?</h2><p>We have your email and address already. Only a password is missing.</p></div><form id="make" class="door" novalidate>' + '<input type="email" autocomplete="username" value="' + ui.escape(mail) + '" hidden>' + field('n-pw', 'Choose a password', 'password', '', 'autocomplete="new-password"', 'At least 10 characters') + '<div class="btns"><button class="ui-btn ui-btn--primary">Create account</button><button class="ui-btn ui-btn--ghost" type="button" id="no">No, thank you</button></div></form></section>'), move);
+    if (id('make')) { id('make').onsubmit = async (e) => { e.preventDefault(); const p = id('n-pw'); if (wrong(p, p.value.length >= 10 ? '' : 'Too short. Use at least 10 characters.')) return; await busy($('.ui-btn--primary', e.target)); const known = mail === DANA.email; if (!known) setMe({ email: mail, name: ship.name }); placed(true, known ? 'mail' : 'yes'); };
+      id('no').onclick = () => { $('.offer').outerHTML = '<p class="next" id="later" tabindex="-1" style="outline:0">Fine. The link in your email shows where the parcel is, without an account.</p>'; id('later').focus(); }; }
+  };
+  onAsk = () => { if (!id('s-pw')) choose(); id('s-pw').focus(); }; onOut = () => { mail = ''; ship = null; choose(true); };
+  document.addEventListener('ui:state', () => { const s = ui.state; setMe(null); mail = ''; ship = null; if (s === 'default') choose(); else if (s === 'wrong-password') { choose(); id('s-pw').value = 'blue-kettle'; wrong(id('s-pw'), 'That email and password do not match'); } else if (s === 'signed-in') { setMe(DANA); mail = DANA.email; ship = { ...HOME }; details(); } else { mail = 'dana@whitlock.example'; if (s === 'guest-details') details(); else { ship = { ...HOME }; if (s === 'account-made') setMe({ email: mail, name: HOME.name }); placed(false, s === 'account-made' ? 'yes' : ''); } } });
+</script>
+</body>
+</html>

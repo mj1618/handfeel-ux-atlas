@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.one { max-width: 560px; margin-inline: auto; width: 100%; padding: var(--sp-10) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .brand b { color: var(--text); font-size: var(--fs-16); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: 0; } .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.hits { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); padding: 4px; position: absolute; z-index: 5; inset-inline: 0; top: calc(100% + 4px); max-height: 380px; overflow: auto; }
+.find { position: relative; } .hits .ui-option { align-items: flex-start; padding-block: 8px; } .hits .ui-two { min-width: 0; flex: 1; } .hits .ui-two > * { white-space: normal; overflow-wrap: anywhere; }
+.msg { padding: 10px 12px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
+.got { display: grid; gap: var(--sp-5); } .got .top { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: flex-start; flex-wrap: wrap; } .got h2 { margin: 0; font-size: var(--fs-16); outline: 0; } .got .top p { margin: 2px 0 0; }
+.was { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } 
+@media (max-width: 640px) { .one { padding-top: var(--sp-5); } .hits { max-height: 320px; } }
+</style>
+</head>
+<body>
+<main class="one">
+  <div class="brand"><b>Daybook</b><span class="ui-truncate">priya@marlowe.example</span></div>
+  <header><h1>Which company is this for?</h1><p class="lead">Find it in the business register and we fill in the rest.</p></header>
+  <div id="down" hidden></div>
+  <div class="ui-field find" id="findbox"><label class="ui-label" for="q">Company name or ABN</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Harbour Street Bakery" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="hits" id="hits" hidden><div role="listbox" id="opts" aria-label="Companies found"></div><p class="msg" id="msg" role="status" hidden></p><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="hand2" style="justify-content:flex-start;padding-inline:12px"><i data-ui-icon="edit sm"></i>Enter the details yourself</button></div></div>
+  <button class="ui-btn ui-btn--link" id="hand" style="justify-self:start">Not registered yet? Enter the details yourself</button>
+  <form class="got" id="got" hidden novalidate></form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const HOST = '.daybook.example', TAKEN = ['marlowe', 'marlowe-office', 'bellbird', 'acme'], HELD = ['admin', 'app', 'help', 'login', 'www', 'support', 'billing'];
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(pty|ltd|limited|inc|llc|gmbh)\b\.?/g, ' ').replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+const slugError = (s) => !s ? 'Enter a web address.' : /[^a-z0-9-]/.test(s) ? 'Use only small letters, numbers and hyphens.' : s.length < 3 ? 'Use at least 3 characters.' : /^-|-$/.test(s) ? 'Start and end with a letter or number.' : HELD.includes(s) ? `“${s}” is kept for us. Choose another.` : '';
+const free = (s) => !TAKEN.includes(s);
+const offers = (s) => [`${s}-supplies`, `${s}-au`, `${s}-team`].filter((x) => x.length <= 40 && free(x));
+const initials = (t) => (t.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || '').toUpperCase();
+const errText = (t) => `${ui.icon('alert', 'sm')}<span>${t}</span>`;
+const REG = [
+  { n: 'Marlowe Office Supplies Pty Ltd', abn: '98 000 417 206', street: '120 Wharf Road', suburb: 'Port Melbourne', state: 'VIC', post: '3207', type: 'Private company', since: 2019, gst: true },
+  { n: 'Marlowe Office Cleaning Pty Ltd', abn: '98 000 733 518', street: 'Unit 8, 9 Kestrel Court', suburb: 'Dandenong South', state: 'VIC', post: '3175', type: 'Private company', since: 2012, gst: true },
+  { n: 'Marlowe Office Supplies', abn: '98 000 102 664', street: '31 Station Street', suburb: 'Toowoomba City', state: 'QLD', post: '4350', type: 'Sole trader', since: 2008, gone: 'March 2021', gst: false },
+  { n: 'The Trustee for the Marlowe and Daughters Family Trust', abn: '98 000 556 091', street: '4 Orchard Rise', suburb: 'Kew', state: 'VIC', post: '3101', type: 'Family trust', since: 2015, gst: true },
+  { n: 'Marlow Interiors Pty Ltd', abn: '98 000 884 370', street: '77 Tram Road', suburb: 'Box Hill', state: 'VIC', post: '3128', type: 'Private company', since: 2020, gst: true },
+  { n: 'Bellbird Primary School Council', abn: '98 000 290 415', street: '9 Orchard Street', suburb: 'Kew', state: 'VIC', post: '3101', type: 'School', since: 2001, gst: true },
+  { n: 'Harbour Street Bakery Pty Ltd', abn: '98 000 618 927', street: '3 Harbour Street', suburb: 'Williamstown', state: 'VIC', post: '3016', type: 'Private company', since: 2017, gst: true },
+];
+let down = false, pick = null, seq = 0, timer, nav;
+const q = el('q'), digits = (t) => t.replace(/\D/g, ''), fmt = (d) => d.replace(/(\d\d)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4');
+const isNum = (t) => /^[\d\s]+$/.test(t);
+/* a letter more or less still finds it */
+const dist = (a, b) => { let r = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = r[0]; r[0] = i; for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(t + 1, r[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; } } return r[b.length]; };
+const near = (a, b) => a.startsWith(b) || (b.length > 3 && [-1, 0, 1].some((n) => dist(a.slice(0, b.length + n), b) < 2));
+const search = (t) => isNum(t) ? REG.filter((r) => digits(r.abn).startsWith(digits(t))) : REG.filter((r) => t.toLowerCase().split(/\s+/).filter(Boolean).every((w) => `${r.n} ${r.suburb} ${r.state}`.toLowerCase().split(/\s+/).some((x) => near(x, w)))).sort((a, b) => !!a.gone - !!b.gone);
+function hits(open) { el('hits').hidden = !open; q.setAttribute('aria-expanded', String(!!open)); }
+function msg(t, busy) { el('msg').hidden = !t; el('msg').innerHTML = t ? (busy ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : '') + `<span>${t}</span>` : ''; }
+function results(t) {
+  const l = search(t); el('opts').innerHTML = l.map((r) => `<div class="ui-option" role="option" data-i="${REG.indexOf(r)}"><span class="ui-two"><span>${ui.mark(r.n, isNum(t) ? '' : t)}</span><small>${r.suburb} ${r.state} ${r.post}, ABN ${r.abn}</small></span>${r.gone ? `<span class="ui-badge">Closed ${r.gone}</span>` : ''}</div>`).join('');
+  msg(l.length ? '' : isNum(t) && digits(t).length < 11 ? `An ABN has 11 digits. ${digits(t).length} so far.` : `Nothing in the register for “${esc(t)}”. Try the registered name or the ABN.`); hits(true); nav.refresh(); if (l.length) ui.say(`${l.length} found`);
+}
+function look() {
+  clearTimeout(timer); const t = q.value.trim(), n = ++seq; if (t.length < 3) { hits(false); return; }
+  timer = setTimeout(() => { if (!el('opts').children.length) { msg('Searching the register', true); hits(true); } timer = setTimeout(() => { if (n === seq) results(t); }, 300); }, 200);
+}
+nav = ui.listbox(q, el('opts'), { first: true, pick(o) { choose(REG[+o.dataset.i]); } });
+q.addEventListener('input', look); q.addEventListener('focus', () => { if (q.value.trim().length > 2 && el('opts').children.length) hits(true); });
+q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el('hits').hidden) { e.preventDefault(); hits(false); } if (e.key === 'ArrowDown' && el('hits').hidden) look(); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#findbox')) hits(false); });
+q.addEventListener('blur', () => setTimeout(() => { if (!el('findbox').contains(document.activeElement)) hits(false); }, 100));
+const F = (id, label, v, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.hint ? ` <span class="ui-label__hint">${o.hint}</span>` : ''}</label>${o.opts ? `<span class="ui-select"><select id="${id}">${o.opts.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select></span>` : `<input class="ui-input" id="${id}" value="${esc(v)}" ${o.attr || ''}>`}<p class="was" id="${id}-w" role="status" hidden></p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+function choose(r, focus = true) {
+  pick = r; clearTimeout(timer); seq++; hits(false); const m = !r, v = r || { n: q.value.trim() && !isNum(q.value) ? q.value.trim() : '', abn: '', street: '', suburb: '', state: 'VIC', post: '' };
+  el('findbox').hidden = el('hand').hidden = true; el('down').hidden = true;
+  const g = el('got'); g.hidden = false;
+  g.innerHTML = `<div class="top"><div><h2 tabindex="-1" id="gh">${m ? 'Company details' : esc(v.n)}</h2><p class="ui-small ui-muted">${m ? 'You can add the ABN later. Invoices need it.' : `<span class="ui-num" style="color:var(--text)">ABN ${v.abn}</span><br>${v.type} since ${v.since}, ${v.gst ? '' : 'not '}registered for GST`}</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">${m ? 'Search instead' : 'Not this one'}</button></div>
+    ${v.gone ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This registration ended in ${v.gone}</p><p>Invoices with this ABN are not valid. If the business continues, look for its new entry.</p></div></div>` : ''}
+    ${m ? F('n', 'Registered name', v.n, { attr: 'autocomplete="organization"' }) + F('abn', 'ABN', '', { hint: 'Optional', attr: 'inputmode="numeric"' }) : ''}
+    <div class="ui-stack">${m ? '' : '<p style="margin:0"><b>Is this the right address for invoices?</b><br><span class="ui-small ui-muted">From the register. Change it if you moved.</span></p>'}<div class="ui-fields">${F('street', 'Street', v.street)}${F('suburb', 'Suburb or town', v.suburb)}${F('state', 'State', v.state, { opts: ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'], cls: 'is-half is-keep' })}${F('post', 'Postcode', v.post, { cls: 'is-half is-keep', attr: 'inputmode="numeric" maxlength="4"' })}</div></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create workspace</button></div>`;
+  if (focus) { (m ? el('n') : el('gh')).focus(); scrollTo(0, 0); ui.settle(g); }
+}
+const KEYS = ['street', 'suburb', 'state', 'post'];
+function was(id) { if (!pick || !KEYS.includes(id)) return; const ch = el(id).value.trim() !== pick[id], w = el(id + '-w'); w.hidden = !ch; if (ch && !w.innerHTML) w.innerHTML = `Register: ${esc(pick[id])}. <button type="button" class="ui-link" data-reset="${id}">Use it</button>`; if (!ch) w.innerHTML = ''; }
+function err(id, t) { const e = el(id + '-e'), i = el(id); if (!e) return true; e.hidden = !t; e.innerHTML = t ? errText(t) : ''; if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id + '-e'); } else i.removeAttribute('aria-invalid'); return !t; }
+el('got').addEventListener('input', (e) => { was(e.target.id); if (e.target.getAttribute('aria-invalid')) err(e.target.id, ''); });
+el('got').addEventListener('change', (e) => { const d = digits(e.target.value); if (e.target.id === 'abn' && d.length === 11) { const r = REG.find((x) => digits(x.abn) === d); ui.write(e.target, fmt(d)); if (r) ui.toast(`${r.n} has this ABN.`, { action: 'Use its details', ms: 10000, onAction() { choose(r); } }); } });
+el('got').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'again') { el('got').hidden = true; el('findbox').hidden = el('hand').hidden = false; pick = null; el('down').hidden = !down; q.focus(); q.select(); if (!down) look(); } if (b.dataset.reset) { const i = el(b.dataset.reset); i.value = pick[b.dataset.reset]; was(i.id); i.focus(); } });
+el('hand').onclick = el('hand2').onclick = () => choose(null);
+el('got').addEventListener('submit', (e) => {
+  e.preventDefault(); const b = el('go'); if (b.getAttribute('aria-busy') || b.classList.contains('ui-btn--done')) return; const need = { n: 'Enter the registered name.', street: 'Enter the street and number.', suburb: 'Enter the suburb or town.' }; let bad = null;
+  for (const [k, t] of Object.entries(need)) if (el(k) && !err(k, el(k).value.trim() ? '' : t) && !bad) bad = el(k); if (el('abn')) { const n = digits(el('abn').value).length; if (!err('abn', n && n !== 11 ? `An ABN has 11 digits. This one has ${n}.` : '') && !bad) bad = el('abn'); } if (!err('post', /^\d{4}$/.test(el('post').value) ? '' : 'A postcode has 4 digits.') && !bad) bad = el('post');
+  if (bad) { bad.focus(); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); b.classList.remove('ui-btn--primary'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Workspace created`; el('again').hidden = true; ui.say('Workspace created'); }, 800);
+});
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; down = s === 'register-down'; pick = null; q.value = ''; el('opts').innerHTML = ''; el('got').hidden = true; el('findbox').hidden = el('hand').hidden = false; hits(false); el('down').hidden = !down;
+  if (down) { el('findbox').hidden = true; el('hand').hidden = true; choose(null, false); el('again').hidden = true; el('down').hidden = false; el('down').innerHTML = '<div class="ui-alert ui-alert--warn"><i data-ui-icon="cloud"></i><div class="ui-alert__body"><p class="ui-alert__title">The business register does not answer</p><p>Enter the details yourself. We check the ABN when the register is back.</p></div></div>'; }
+  if (s === 'results' || (s === 'default' && hf.preview)) { q.value = 'marlowe office'; results(q.value); } if (s === 'nothing-found') { q.value = 'Copperfield'; results(q.value); }
+  if (s === 'filled-in') choose(REG[0], false); if (s === 'address-changed') { choose(REG[0], false); el('street').value = '44 Dock Street'; was('street'); } if (s === 'closed-company') choose(REG[2], false); if (s === 'by-hand') choose(null, false);
+}));
+</script>
+</body>
+</html>

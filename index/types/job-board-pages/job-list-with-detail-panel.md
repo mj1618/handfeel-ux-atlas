@@ -3,7 +3,7 @@
 
 Jobs in a list at the left. Press one and all of it opens at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and comparing many jobs in one sitting at a desk.

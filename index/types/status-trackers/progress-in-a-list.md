@@ -87,7 +87,7 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 ## Also consider
 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges: One badge for a whole group: the worst status inside it, and how many have it.
+- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.

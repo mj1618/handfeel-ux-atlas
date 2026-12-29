@@ -88,9 +88,9 @@ The Continue block loses its picture and its button takes the full width. Starre
 - [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
+- Alternative to [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/usual-tasks-first.md) in Section landing pages: Three to five large tasks on top, then every page of the area as a plain list.
 - Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
 - Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
-- Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md) in Template gallery pages: One row of starters above your recent projects; a press asks for a name, and it is made.
 
 ## Tested by agents, not by people
 

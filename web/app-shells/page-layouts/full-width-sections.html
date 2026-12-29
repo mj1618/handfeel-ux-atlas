@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade account page in full-width sections</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  .band { padding: 72px var(--sp-6); } .in { max-width: 1040px; margin: 0 auto; min-width: 0; } .band h1, .band h2, .band h3, .band p { margin: 0; }
+  .band h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.12; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .band h2 { font-size: 26px; line-height: 34px; letter-spacing: -.012em; font-weight: var(--fw-strong); text-wrap: balance; } .band h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .band .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 56ch; }
+  .soft { background: var(--surface-2); } .strong { background: var(--strong); color: var(--on-strong); }
+  .open .in { display: grid; gap: var(--sp-5); justify-items: start; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-2); }
+  .tight { padding-block: var(--sp-8); } .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; } .figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; } .figs dt { color: var(--text-muted); } .figs dd { margin: 0; font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-8); margin-top: var(--sp-8); } .three p { color: var(--text-muted); margin-top: var(--sp-1); }
+  /* half a band: the text keeps the edge of the content, the picture runs to the edge of the window */
+  .half { display: grid; grid-template-columns: minmax(var(--sp-6), 1fr) minmax(0, 520px) minmax(0, 520px) minmax(var(--sp-6), 1fr); background: var(--surface-2); } .half .text { grid-column: 2; padding: 72px var(--sp-10) 72px 0; display: grid; gap: var(--sp-4); align-content: center; } .half .pic { grid-column: 3 / 5; min-height: 340px; } .half svg { display: block; width: 100%; height: 100%; } .half p { margin: 0; color: var(--text-muted); max-width: 48ch; } .half h2 { margin: 0; font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); }
+  .strong .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-10); align-items: center; } .strong form { display: grid; gap: var(--sp-2); } .strong .line { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .strong .ui-input { flex: 1 1 200px; min-width: 0; } .strong .msg { min-height: 20px; font-size: var(--fs-13); line-height: 20px; }
+  .strong [hidden] { display: none; } .strong label { font-weight: var(--fw-medium); } .strong .ui-btn { background: var(--surface); color: var(--text); border-color: transparent; } .strong :focus-visible { outline: 2px solid var(--on-strong); outline-offset: 2px; }
+  .lay .band[data-lay], .lay .half[data-lay] { outline-offset: -3px; } .lay .band[data-lay]::after, .lay .half[data-lay]::after { top: 3px; right: 6px; translate: none; }
+  @media (max-width: 859px) { .band { padding: 48px var(--sp-4); } .tight { padding-block: var(--sp-6); } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } .half { grid-template-columns: var(--sp-4) minmax(0, 1fr) var(--sp-4); } .half .text { padding: 48px 0 var(--sp-6); } .half .pic { grid-column: 1 / -1; min-height: 220px; } .strong .in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Northgate Supplies</b><nav aria-label="Main"><a href="#x">Products</a><a href="#x" aria-current="page">Trade accounts</a><a href="#x">Delivery</a></nav><button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-layout" data-ui-press aria-pressed="false">Show layout</button></header>
+<main>
+  <section class="band open" data-lay="Band"><div class="in" data-lay="Content">
+    <h1>Order now, pay at the end of next month</h1><p class="lead">A trade account for shops, schools and offices. One invoice a month, your own prices, and next-day delivery.</p>
+    <div class="acts"><a class="ui-btn ui-btn--primary ui-btn--xl" href="#apply">Apply for an account</a><a class="ui-btn ui-btn--xl" href="#how">How it works</a></div></div></section>
+  <section class="band soft tight" aria-label="In figures" data-lay="Band"><div class="in" data-lay="Content"><dl class="figs"><div><dt>businesses order with us</dt><dd>1,840</dd></div><div><dt>products in stock</dt><dd>6,200</dd></div><div><dt>delivered the next day</dt><dd>96%</dd></div><div><dt>to pay each invoice</dt><dd>30 days</dd></div></dl></div></section>
+  <section class="band" id="how" data-lay="Band"><div class="in" data-lay="Content"><h2>How it works</h2><div class="three"><div><h3>1. Apply</h3><p>Your business name, ABN and an email address. It takes two minutes.</p></div><div><h3>2. We check</h3><p>You hear from us within one working day, with your limit.</p></div><div><h3>3. Order</h3><p>Everybody you invite can order. You see who bought what.</p></div></div></div></section>
+  <section class="half" data-lay="Band, half to the edge"><div class="text"><h2>From our shelf to your door</h2><p>Order before 4:30 pm and it leaves the same day. You get the courier's number and a two-hour window.</p><p><a class="ui-link" href="#x">Where we deliver</a></p></div>
+    <div class="pic"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Shelves with cartons"><rect width="640" height="400" fill="color-mix(in oklab, var(--accent) 16%, var(--surface))"/><g fill="none" stroke="color-mix(in oklab, var(--accent) 60%, var(--text))" stroke-width="6"><path d="M60 0V400M330 0V400M600 0V400M30 130H640M30 262H640M30 392H640"/></g><g fill="color-mix(in oklab, var(--accent) 48%, var(--surface))"><path d="M84 58h92v69H84zM196 78h110v49H196zM356 48h84v79h-84zM84 176h130v83H84zM234 206h72v53h-72zM462 170h112v89H462zM356 212h86v47h-86zM84 318h76v71H84zM180 300h126v89H180zM356 308h104v81H356zM482 330h92v59h-92z"/></g><g fill="color-mix(in oklab, var(--accent) 22%, var(--surface))"><path d="M122 58h14v69h-14zM244 78h14v49h-14zM391 48h14v79h-14zM142 176h14v83h-14zM511 170h14v89h-14zM236 300h14v89h-14zM401 308h14v81h-14z"/></g></svg></div></section>
+  <section class="band" data-lay="Band"><div class="in" data-lay="Content"><h2>Questions</h2><div class="ui-accordion" style="margin-top:16px"><details open><summary>What does an account cost?</summary><p>Nothing. You pay for what you order, 30 days after the end of the month.</p></details><details><summary>Can several people order?</summary><p>Yes. Invite as many as you like and set a limit for each.</p></details><details><summary>What if we are turned down?</summary><p>You can still order with a card, at the same prices. Apply again after six months.</p></details></div></div></section>
+  <section class="band strong" id="apply" data-lay="Band"><div class="in" data-lay="Content"><div><h2>Apply for a trade account</h2><p>We send you a short form. Answer within one working day.</p></div><form id="form" novalidate><label for="mail">Work email</label><div class="line"><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-describedby="msg"><button class="ui-btn ui-btn--xl">Send me the form</button></div><p class="msg" id="msg" role="status"></p></form></div></section>
+  <footer class="band tight"><div class="in ui-small ui-muted">Northgate Supplies, 40 Dock Street, Newcastle NSW 2300</div></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const sent = (mail) => { $('form').querySelector('.line').hidden = true; $('form').querySelector('label').hidden = true; $('msg').textContent = `Sent to ${mail}. The link in it works for 7 days.`; };
+  $('form').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('mail').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('mail').setAttribute('aria-invalid', 'true'); $('msg').textContent = v ? 'Write the whole address, such as you@company.example' : 'Enter your work email'; return $('mail').focus(); } $('mail').removeAttribute('aria-invalid'); sent(v); });
+  // Show layout: number, name and live width of every part
+  const parts = () => [...document.querySelectorAll('[data-lay]')].filter((el) => el.offsetParent);
+  const sizes = () => parts().forEach((el, i) => { el.dataset.size = `${i + 1}  ${el.dataset.lay}, ${Math.round(el.getBoundingClientRect().width)} px`; });
+  const showLayout = (on) => { document.body.classList.toggle('lay', on); $('show-layout').setAttribute('aria-pressed', on); sizes(); };
+  $('show-layout').addEventListener('click', () => queueMicrotask(() => showLayout($('show-layout').getAttribute('aria-pressed') === 'true')));
+  addEventListener('resize', sizes);
+  if (ui.state === 'layout-shown') showLayout(true);
+  if (ui.state === 'form-sent') { sent('priya@harbour.example'); requestAnimationFrame(() => $('apply').scrollIntoView()); }
+</script>
+</body>
+</html>

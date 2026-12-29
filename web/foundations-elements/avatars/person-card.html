@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .face--none { background: var(--surface); border: 1.5px dashed var(--line-field); color: var(--text-muted); }
+  .face--left { background: var(--surface-2); color: var(--text-muted); }
+  body { background: var(--surface); }
+  .demo { max-width: 976px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-6) var(--sp-8); align-items: start; }
+  .demo.is-one { max-width: 368px; grid-template-columns: minmax(0, 1fr); } .demo.is-team { max-width: 976px; grid-template-columns: minmax(0, 1fr); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .card p { margin: 0; } .card h2, .card h3 { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+
+  /* The full card: who, how to reach them, when. In that order, from top to bottom. */
+  .full { padding: var(--sp-6) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-4); }
+  .full .ui-avatar { width: 88px; height: 88px; font-size: 30px; } .full .top { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; } .full h2 { font-size: var(--fs-20); line-height: 28px; }
+  .reach { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .reach > li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); } .reach > li > .ui-icon { flex: none; color: var(--text-muted); }
+  .reach > li > :is(a, span) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .reach > li > span:not(.ui-skel) { padding: 6px 0; } .reach > li > a { padding: 11px 0; } .reach small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .reach .ui-skel { flex: 1; height: 12px; max-width: 70%; }
+  .acts { display: flex; gap: var(--sp-2); } .acts > .ui-btn { flex: 1; }
+  .full .ui-textarea { min-height: 124px; } .full .ui-field { text-align: left; } .sent { display: flex; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sent .ui-icon { flex: none; margin-top: 2px; color: var(--good); }
+
+  /* The short card: the same facts on two lines, the ways to reach somebody as icons. */
+  .shorts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-5); } .is-team .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .shorts > div { min-width: 0; display: flex; flex-direction: column; }
+  .short { flex: 1; padding: var(--sp-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); align-content: start; } .short > .ui-avatar { grid-row: span 2; } .short > div { min-width: 0; }
+  .short h3 { font-size: var(--fs-14); line-height: 20px; } .short p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .short .foot { grid-column: 1 / -1; margin-top: var(--sp-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .short .is-warn { color: var(--warn); } .short .is-gone { color: var(--bad); }
+  @media (max-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr); max-width: 624px; } .is-team .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .shorts, .is-team .shorts { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .is-team .shorts { gap: var(--sp-3); } .reach > li { min-height: 52px; } .reach > li > a { padding: 15px 0; } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo"></main>
+<script>
+  // One company of 32 people. You are Josie.
+  const PEOPLE = Object.fromEntries([
+    ['josie', 'Josie Tanaka', 'Operations manager', 'Leadership'], ['ambrose', 'Ambrose Quill', 'Managing director', 'Leadership'], ['delphine', 'Delphine Marchetti', 'Finance director', 'Leadership'], ['kwame', 'Kwame Adjei', 'Support manager', 'Support'],
+    ['saoirse', 'Saoirse Flanagan', 'Support specialist', 'Support'], ['milo', 'Milo Ostrander', 'Support specialist', 'Support'], ['maya', 'Maya Okonkwo', 'Product designer', 'Product'], ['ravi', 'Ravi Subramaniam', 'Developer', 'Product'],
+    ['linnea', 'Linnea Berg', 'Developer', 'Product'], ['tane', 'Tane Walker', 'Developer', 'Product'], ['yusuf', 'Yusuf Demir', 'Product manager', 'Product'], ['wil', 'Wilhelmina Featherstonehaugh-Vandersteen', 'Head of logistics', 'Operations'],
+    ['hector', 'Hector Villalobos', 'Warehouse manager', 'Operations'], ['ngaire', 'Ngaire', 'Buyer', 'Operations'], ['dmitri', 'Dmitri Volkov', 'Warehouse assistant', 'Operations'], ['bea', 'Bea Lindqvist', 'Stock controller', 'Operations'],
+    ['omar', 'Omar Haddad', 'Buyer', 'Operations'], ['colette', 'Colette Aubert', 'Accountant', 'Finance'], ['ifeoma', 'Ifeoma Nwosu', 'Payroll officer', 'Finance'], ['naoko', '山本 直子 (Naoko Yamamoto)', 'Bookkeeper', 'Finance'],
+    ['rafael', 'Rafael Duarte', 'Sales manager', 'Sales and marketing'], ['ingrid', 'Ingrid Solheim', 'Account manager', 'Sales and marketing'], ['tess', 'Tess Calloway', 'Marketing assistant', 'Sales and marketing'], ['gwilym', 'Gwilym Pryce', 'Account manager', 'Sales and marketing'],
+    ['zara', 'Zara Hussain', 'Content editor', 'Sales and marketing'], ['leo', 'Leopold Finch', 'Sales assistant', 'Sales and marketing'], ['amara', 'Amara Diallo', 'Marketing manager', 'Sales and marketing'], ['otis', 'Otis Bellweather', 'Account manager', 'Sales and marketing'],
+    ['meiling', 'Mei-Ling Zhao', 'Graphic designer', 'Sales and marketing'], ['finn', 'Finn Gallagher', 'Sales assistant', 'Sales and marketing'], ['rosalind', 'Rosalind Achterberg', 'Partnerships manager', 'Sales and marketing'], ['jonah', 'Jonah Stein', 'Copywriter', 'Sales and marketing'],
+    ['tobias', 'Tobias Renn', 'Developer', 'Product', { left: 'Left 11 December' }],
+    ['reminders', 'Invoice reminders', 'Automation, set up by Colette', 'Finance', { kind: 'agent' }],
+    ['timber', 'Harbour Timber', 'Supplier', 'Operations', { kind: 'company' }],
+  ].map(([id, name, role, team, more]) => [id, { id, name, role, team, ...more }]));
+  const ALL = Object.values(PEOPLE).filter((p) => !p.left && !p.kind), YOU = 'josie';
+  Object.assign(PEOPLE.maya, { away: 'Away, back Monday 4 January' }); Object.assign(PEOPLE.otis, { away: 'Away, back Thursday 7 January' });
+  // First letters of the first and last word. One name: one letter. A name in another script: its own first two signs.
+  const initials = (p) => { const w = p.name.replace(/\(.*\)/, '').trim().split(/\s+/); return /[^\u0000-\u024f]/.test(w[0]) ? w[0].slice(0, 2) : w.length > 1 ? w[0][0] + w.at(-1)[0] : w[0][0]; };
+  const latin = (p) => p.name.match(/\((.*)\)/)?.[1] ?? p.name;
+  const first = (p) => latin(p).split(' ')[0];
+  // The colour comes from the name, so a person has the same one on every screen.
+  const hue = (p) => [...p.id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % 6 + 1;
+
+  // Stand-ins for photographs, painted here so the demo needs no files. Skin, hair, clothes, room; then the cut of the hair.
+  const SITTERS = { josie: 'e8bd98 2a2024 3f6b74 d9cfc0 bob', maya: '6f4630 1d1512 c98b2f 8fa39a curls', wil: 'f0c9b0 c9c4bd 5a4a78 b9c4c9 bun glasses', dmitri: 'e6b594 6b4a30 39424c a8a08f short beard', naoko: 'efc7a3 1b1719 8c3b46 cfd3c6 bun', kwame: '5b3826 15110f 2f4a3b c7b79c crop', linnea: 'f3cdb4 d9b66f 7d8fa0 9aa893 long', hector: 'c98f66 3a3330 7a4a32 b3b9bd short beard', ingrid: 'f1c8ae a5512c 4a5b48 c9bfb4 long', rafael: 'cf9a73 251c19 26323f 9fa9a2 short', amara: '4f3022 140f0e a3483a d6c8ae curls', gwilym: 'efc2a8 b8b2aa 38454f a39d92 bald beard glasses', delphine: 'eebf9f 4a2c20 1f2529 c4a99c long', ravi: '9c6a47 17120f 5c6c8a bdc1b4 short glasses', saoirse: 'f6d2bf 9c3f1f 3c5c56 b4b0a4 bob', colette: 'ecc0a2 57402f b86a4c a9b4b5 bun glasses' };
+  const photo = (p) => {
+    if (!SITTERS[p.id]) return '';
+    const [skin, hair, top, room, ...cut] = SITTERS[p.id].split(' '), has = (x) => cut.includes(x), c = (x) => `%23${x}`;
+    const back = has('long') ? '<path d="M27 40c0-17 10-24 21-24s21 7 21 24l3 34H24z"/>' : has('bob') ? '<path d="M28 41c0-17 9-25 20-25s20 8 20 25l1 16H27z"/>' : has('curls') ? '<circle cx="48" cy="31" r="21"/><circle cx="31" cy="40" r="10"/><circle cx="65" cy="40" r="10"/><circle cx="33" cy="26" r="9"/><circle cx="63" cy="26" r="9"/>' : has('bun') ? '<circle cx="48" cy="13" r="8"/><path d="M31 40c0-15 7-23 17-23s17 8 17 23z"/>' : has('short') || has('crop') ? '<path d="M31 42c-2-17 6-26 17-26s19 9 17 26z"/>' : '';
+    const front = has('bald') ? '' : has('crop') ? '<path d="M33 34c0-10 6-16 15-16s15 6 15 16c-3-6-8-9-15-9s-12 3-15 9z"/>' : has('short') ? '<path d="M32 37c-1-13 6-20 17-20 10 0 16 7 15 19-3-5-5-8-8-10-6 3-15 2-19 1-3 3-4 6-5 10z"/>' : has('curls') ? '<path d="M33 34c1-9 7-14 15-14s14 5 15 14c-4-5-8-7-15-7s-11 2-15 7z"/>' : '<path d="M32 40c-1-14 6-21 16-21 11 0 17 7 16 21-3-8-8-12-13-13-5 5-14 5-19 13z"/>';
+    return `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 6 72 72'>${`<defs><filter id="b"><feGaussianBlur stdDeviation=".55"/></filter><filter id="s"><feGaussianBlur stdDeviation="3.2"/></filter><radialGradient id="r" cx=".3" cy=".25" r="1"><stop stop-color="${c('ffffff')}" stop-opacity=".45"/><stop offset="1" stop-color="${c('10181c')}" stop-opacity=".28"/></radialGradient><clipPath id="f"><ellipse cx="48" cy="41" rx="14.5" ry="18"/></clipPath></defs>
+      <rect width="96" height="96" fill="${c(room)}"/><rect width="96" height="96" fill="url(%23r)"/><g filter="url(%23b)"><g fill="${c(hair)}">${back}</g>
+      <path d="M41 52h14v14c0 5-14 5-14 0z" fill="${c(skin)}"/><path d="M41 56c5 5 9 5 14 0v7H41z" fill="${c('201410')}" opacity=".28"/><path d="M12 84c2-15 13-20 27-22 4 6 14 6 18 0 14 2 25 7 27 22v12H12z" fill="${c(top)}"/><path d="M60 62c12 2 22 8 24 22v12H56z" fill="${c('0a1014')}" opacity=".16"/>
+      <ellipse cx="48" cy="41" rx="14.5" ry="18" fill="${c(skin)}"/><g clip-path="url(%23f)"><ellipse cx="66" cy="46" rx="12" ry="24" fill="${c('2a1510')}" opacity=".3" filter="url(%23s)"/><ellipse cx="41" cy="32" rx="8" ry="6" fill="${c('ffffff')}" opacity=".28" filter="url(%23s)"/>${has('beard') ? `<path d="M31 42c2 6 4 7 8 7 3-2 15-2 18 0 4 0 6-1 8-7v24H31z" fill="${c(hair)}" opacity=".9"/>` : ''}</g>
+      <g fill="${c('20140f')}"><ellipse cx="42" cy="40" rx="1.9" ry="1.3" opacity=".85"/><ellipse cx="54" cy="40" rx="1.9" ry="1.3" opacity=".85"/><path d="M38.500 36.500c2-1.500 4.500-1.500 6.500-.4M51 36.100c2-1.100 4.500-1.100 6.500.4" fill="none" stroke="${c('20140f')}" stroke-width="1.300" opacity=".55"/><path d="M49 41c1 3 1.500 5-1.500 5.500" fill="none" stroke="${c('20140f')}" stroke-width="1" opacity=".35"/></g>
+      <path d="M43.500 50.500c3 2.600 6.500 2.600 9 0" fill="none" stroke="${c('7a2f2a')}" stroke-width="1.700" stroke-linecap="round" opacity=".75"/><g fill="${c(hair)}">${front}</g>${has('glasses') ? `<g fill="none" stroke="${c('1a1a1e')}" stroke-width="1.200"><rect x="36.500" y="36.500" width="10" height="7" rx="3"/><rect x="49.500" y="36.500" width="10" height="7" rx="3"/><path d="M46.500 39h3"/></g>` : ''}</g>`.replaceAll('"', "'").replace(/\n\s*/g, '')}</svg>`;
+  };
+  let photosWork = true;
+  // Initials are always there. The photo lies on top once it has loaded, so nothing jumps and a broken photo is never seen.
+  const face = (p, size = '', extra = '') => {
+    if (!p) return `<span class="ui-avatar ${size} face--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+    if (p.kind === 'agent') return `<span class="ui-avatar ${size} ui-avatar--square" aria-hidden="true">${ui.icon('bolt', 'sm')}</span>`;
+    const look = p.left ? 'face--left' : `ui-avatar--${hue(p)}`, src = p.left || p.kind ? '' : photosWork ? photo(p) : photo(p) && 'data:image/png,broken';
+    return `<span class="ui-avatar ${size} ${look} ${p.kind ? 'ui-avatar--square' : ''}" aria-hidden="true">${initials(p)}${src ? `<img src="${src}" alt="" onerror="this.remove()">` : ''}${extra}</span>`;
+  };
+
+  const $ = (s, r = document) => r.querySelector(s), state = ui.state;
+  const MORE = {
+    kwame: { mail: 'kwame@company.example', phone: '0491 570 159', time: '2:41 pm, same time as you', now: 'In the office until 5:30 pm', place: 'Level 2, Support desk' },
+    linnea: { mail: 'linnea@company.example', phone: '0491 570 737' }, hector: { mail: 'hector@company.example', phone: '0491 570 110' }, milo: { mail: 'milo@company.example', phone: '0491 571 266' }, saoirse: { mail: 'saoirse@company.example', phone: '0491 570 156' }, colette: { mail: 'colette@company.example', phone: '0491 570 313' },
+    maya: { mail: 'maya@company.example', phone: '0491 570 006' }, ingrid: { mail: 'ingrid@company.example', phone: '0491 571 491' }, wil: { mail: 'wilhelmina@company.example', phone: '0491 570 158' }, timber: { mail: 'orders@harbourtimber.example', phone: '5550 0142' }, rafael: { mail: 'rafael@company.example' },
+  };
+  const tel = (n) => `tel:${n.replaceAll(' ', '')}`, nick = (p) => ui.escape(first(p));
+  let writing = state === 'writing', sent = state === 'sent', draft = '', load = { loading: 'busy', failed: 'failed' }[state] ?? 'ready', owner = null;
+
+  const copy = (what, text) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-copy="${text}" aria-label="Copy ${what}" data-ui-tip="Copy ${what}">${ui.icon('copy', 'sm')}</button>`;
+  function full() {
+    const p = PEOPLE.kwame, m = MORE.kwame, row = (icon, body, end = '') => `<li>${ui.icon(icon, 'sm')}${body}${end}</li>`;
+    const top = `<div class="top">${face(p, 'ui-avatar--xl')}<div><h2 id="who">${ui.escape(p.name)}</h2><p class="ui-muted">${p.role}</p></div></div>`;
+    const facts = load === 'busy' ? `<ul class="reach" aria-busy="true">${['mail', 'phone', 'clock', 'map-pin'].map((i) => `<li>${ui.icon(i, 'sm')}<span class="ui-skel"></span></li>`).join('')}</ul>`
+      : load === 'failed' ? '<p>We could not load the contact details.</p><div class="acts"><button class="ui-btn" type="button" data-do="again">Try again</button></div>'
+      : `<ul class="reach">${row('mail', `<a class="ui-link ui-link--quiet" href="mailto:${m.mail}">${m.mail}</a>`, copy('email address', m.mail))}${row('phone', `<a class="ui-link ui-link--quiet ui-num" href="${tel(m.phone)}">${m.phone}</a>`, copy('phone number', m.phone))}${row('clock', `<span>${m.now}<small>${m.time}</small></span>`)}${row('map-pin', `<span>${m.place}</span>`)}</ul>`;
+    const body = writing ? `<form class="ui-field" id="write"><label class="ui-label" for="text">Message to ${nick(p)}</label><textarea class="ui-textarea" id="text">${ui.escape(draft)}</textarea></form><div class="acts"><button class="ui-btn" type="button" data-do="back">Back</button><button class="ui-btn ui-btn--primary" form="write">Send</button></div>`
+      : `${facts}${sent ? `<p class="sent">${ui.icon('check', 'sm')}Your message went out at 2:41 pm.</p>` : ''}${load === 'failed' ? '' : `<div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="write">${ui.icon('chat', 'sm')}Message</button></div>`}`;
+    return `<article class="card full" aria-labelledby="who">${top}${body}</article>`;
+  }
+  // The ways to reach somebody. One that is missing is left out: a grey phone icon would only raise a question.
+  const ways = (p) => { const m = MORE[p.id]; return `<a class="ui-btn ui-btn--icon" href="mailto:${m.mail}" aria-label="Email ${nick(p)}" data-ui-tip="${m.mail}">${ui.icon('mail', 'sm')}</a>${m.phone ? `<a class="ui-btn ui-btn--icon" href="${tel(m.phone)}" aria-label="Call ${nick(p)}, ${m.phone}" data-ui-tip="${m.phone}">${ui.icon('phone', 'sm')}</a>` : ''}`; };
+  const short = (p, { line = p?.role, tone = '', extra = '', foot } = {}) => `<article class="card short">${face(p, 'ui-avatar--lg')}<div><h3>${p ? ui.escape(p.name) : 'Nobody yet'}</h3><p>${line}</p>${extra ? `<p class="${tone}">${extra}</p>` : ''}</div><div class="foot">${foot ?? ways(p)}</div></article>`;
+  const P = PEOPLE, mailTo = (p, word = 'Email') => `<a class="ui-btn ui-btn--sm" href="mailto:${MORE[p.id].mail}">${ui.icon('mail', 'sm')}${word} ${nick(p)}</a>`;
+  const nobody = () => (owner ? short(P[owner]) : short(null, { line: 'This customer has no contact here', foot: '<button class="ui-btn ui-btn--sm" type="button" data-ui-menu="takers">Choose a person</button>' }));
+  const CARDS = () => [
+    ['Short, for lists and side panels', short(P.linnea)], ['Company', short(P.timber, { line: 'Supplier, ask for Joan' })],
+    ['Away: who helps meanwhile', short(P.otis, { extra: 'Away until Thursday 7 January', tone: 'is-warn', foot: mailTo(P.ingrid) })], ['Left: who has the work now', short(P.tobias, { extra: P.tobias.left, tone: 'is-gone', foot: mailTo(P.linnea) })],
+    ['Long name: wraps, is not cut', short(P.wil)], [owner ? 'Just chosen' : 'Nobody yet', nobody()],
+  ];
+  function draw() {
+    const one = ['writing', 'sent', 'loading', 'failed'].includes(state), demo = $('#demo'); demo.classList.toggle('is-one', one); demo.classList.toggle('is-team', state === 'team');
+    demo.innerHTML = '<h1 class="ui-sr">Contact card</h1>' + (state === 'team' ? `<div class="shorts">${['kwame', 'saoirse', 'milo', 'linnea', 'maya', 'hector', 'colette', 'rafael', 'wil'].map((id) => `<div>${short(P[id])}</div>`).join('')}</div>`
+      : `<section><p class="cap"${one ? ' hidden' : ''}>Full, for a record or a contact page</p><div id="full">${full()}</div></section>${one ? '' : `<div class="shorts" id="shorts">${CARDS().map(([cap, card], i) => `<div data-card="${i}"><p class="cap">${cap}</p>${card}</div>`).join('')}</div>`}`);
+  }
+  const again = (focus) => { $('#full').innerHTML = full(); $(focus)?.focus(); };
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="takers" popover aria-label="Contact for this customer">${['ingrid', 'rafael', 'milo', 'saoirse'].map((id) => `<button class="ui-menu__item" type="button" data-to="${id}">${face(P[id])}<span class="ui-two"><span>${P[id].name}</span><small>${P[id].role}</small></span></button>`).join('')}</div>`);
+  document.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-do]')?.dataset.do, to = e.target.closest('[data-to]')?.dataset.to, link = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+    if (act === 'write') { writing = true; again('#text'); }
+    if (act === 'back') { writing = false; again('[data-do="write"]'); }
+    if (act === 'again') { load = 'busy'; again(); ui.say('Loading'); setTimeout(() => { load = 'ready'; again('[data-do="write"]'); }, 800); }
+    if (to) { owner = to; ui.hide($('#takers')); const n = $('[data-card="5"]'); n.innerHTML = `<p class="cap">Just chosen</p>${nobody()}`; $('.foot a', n).focus({ focusVisible: false }); ui.toast(`${P[to].name} is the contact now`, { action: 'Undo', onAction() { owner = null; n.innerHTML = `<p class="cap">Nobody yet</p>${nobody()}`; $('.foot button', n).focus(); } }); }
+    if (link) { e.preventDefault(); const at = decodeURIComponent(link.getAttribute('href')); ui.toast(at.startsWith('mailto:') ? `Your email app opens, to ${at.slice(7)}` : `Your phone app opens, with ${at.slice(4)}`); } // in the demo nothing leaves the page
+  });
+  document.addEventListener('input', (e) => { if (e.target.id === 'text') draft = e.target.value; });
+  document.addEventListener('submit', (e) => { e.preventDefault(); if (!draft.trim()) return $('#text').focus(); draft = ''; writing = false; sent = true; again('[data-do="write"]'); ui.say(`Message sent to ${first(P.kwame)}`); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && writing && e.target.id === 'text') { writing = false; again('[data-do="write"]'); } });
+  draw();
+</script>
+</body>
+</html>

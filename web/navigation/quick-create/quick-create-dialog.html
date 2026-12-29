@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick create dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to create from */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg .ui-list__row { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 52px; }
+  .pg .ui-list__row.is-new { background: var(--wash-accent); }
+  .pg .ui-list__row > .ui-two { flex: 1; } .pg .ui-list { border-top: 1px solid var(--line); }
+  .pg__form { max-width: 520px; }
+  .note { display: grid; gap: 6px; max-width: 560px; }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .stagebox { min-height: 640px; align-content: start; } @media (min-width: 768px) { .frame { height: 560px; } }
+  .make { width: 480px; max-width: calc(100vw - 32px); }
+  .make .ui-segment { width: 100%; } .make .ui-segment > button { flex: 1; }
+  .make form { display: contents; } .make .ui-dialog__body { display: grid; gap: 20px; }
+  .make .more { justify-self: start; }
+  .make__same { display: grid; gap: 8px; justify-items: start; } .make__same p { margin: 0; }
+  @media (max-width: 767px) { .make { width: 100%; max-width: none; } .make .ui-dialog__foot { flex-wrap: wrap; } .make .ui-dialog__foot .is-start { flex: 1 0 100%; } .make .ui-dialog__foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#home" data-go="home">Home</a><a class="ui-tab" href="#tasks" data-go="tasks">Tasks</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a></nav>
+      <div class="bar__end"><button class="ui-btn ui-btn--primary" id="new" type="button" data-ui-key="n"><i data-ui-icon="plus"></i>New</button><span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span></div></header>
+  <div class="body"><main class="pg" id="pg"></main></div>
+</div></div>
+<dialog class="ui-dialog ui-dialog--sheet make" id="make" aria-labelledby="make-t"><button class="ui-sheet__grip" type="button"></button>
+  <form id="f" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="make-t">New task</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body">
+      <span class="ui-segment" role="group" aria-label="What to create" id="kind"><button type="button" aria-pressed="true" data-value="task">Task</button><button type="button" aria-pressed="false" data-value="invoice">Invoice</button><button type="button" aria-pressed="false" data-value="customer">Customer</button></span>
+      <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not created: no connection</p><p>What you typed is still here. Press Create to try again.</p></div></div>
+      <div class="ui-fields" id="fields"></div>
+      <div class="ui-alert ui-alert--warn" id="same" role="status" hidden></div>
+    </div>
+    <div class="ui-dialog__foot"><label class="ui-choice is-start"><input class="ui-check" type="checkbox" id="again"><span>Create another</span></label><button class="ui-btn" type="button" id="openit">Create and open</button><button class="ui-btn ui-btn--primary" id="ok">Create</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same people, customers, tasks and invoices. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui, TODAY = D.today(), day = (n) => D.iso(D.addDays(TODAY, n));
+const when = (iso) => { if (!iso) return ''; const d = D.fromIso(iso), n = Math.round((d - TODAY) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Nair', 'PN', 3], sofia: ['Sofia Marin', 'SM', 5] };
+const face = (id) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${TEAM[id][2]}" title="${TEAM[id][0]}">${TEAM[id][1]}</span>`;
+const KIND = {
+  task: { one: 'task', many: 'Tasks', icon: 'check-circle', key: 'T', fields: ['name', 'customer', 'due', 'who'], ask: 'What needs doing', eg: 'Call about the April order' },
+  invoice: { one: 'invoice', many: 'Invoices', icon: 'receipt', key: 'I', fields: ['customer', 'amount', 'due'], must: ['customer', 'amount'] },
+  customer: { one: 'customer', many: 'Customers', icon: 'building', key: 'C', fields: ['name', 'email'], ask: 'Company name', eg: 'Corner Hardware' },
+  project: { one: 'project', many: 'Projects', icon: 'folder', key: 'P', fields: ['name', 'customer', 'due'], ask: 'Project name', eg: 'Spring campaign' },
+  quote: { one: 'quote', many: 'Quotes', icon: 'file', key: 'Q', fields: ['customer', 'amount'], must: ['customer', 'amount'] },
+  expense: { one: 'expense', many: 'Expenses', icon: 'card', key: 'E', fields: ['name', 'amount'], must: ['name', 'amount'], ask: 'What it was for', eg: 'Printing for the open day' },
+};
+const PAGES = ['home', 'tasks', 'invoices', 'customers', 'projects'], kindOf = (page) => Object.keys(KIND).find((k) => KIND[k].many.toLowerCase() === page);
+let serial = 2047;
+const rec = (kind, o) => ({ kind, id: `r${++serial}`, ...o });
+const customers = [['Harbour Bakery', 'office@harbourbakery.example'], ['Cedar Dental', 'accounts@cedardental.example'], ['Bright & Lane Interiors', 'hello@brightlane.example'], ['Northside Cafe', 'mei@northsidecafe.example'], ['Eastern Property Group and Facilities Management', 'facilities@easternproperty.example'], ['Wattle Primary School', 'office@wattleps.example']].map(([name, email]) => rec('customer', { name, email }));
+const db = [...customers,
+  ...[['Send the revised logo files', 'Harbour Bakery', 0, 'dana'], ['Check the print proof', 'Cedar Dental', 1, 'malik'], ['Book the photographer', 'Northside Cafe', 3, 'sofia'], ['Write the website brief', 'Harbour Bakery', 4, 'dana'], ['Renew the font licence', '', 9, 'priya'], ['Agree the colours for the signs at all four entrances with the building manager', 'Eastern Property Group and Facilities Management', 10, 'malik']].map(([name, customer, d, who]) => rec('task', { name, customer, due: day(d), who })),
+  ...[['Harbour Bakery', 1840, -6], ['Cedar Dental', 620.5, 4], ['Northside Cafe', 1275, 11], ['Wattle Primary School', 390, 16]].map(([customer, amount, d], i) => rec('invoice', { no: `INV-${2046 - i}`, customer, amount, due: day(d) })),
+  ...[['Bakery rebrand', 'Harbour Bakery', 32], ['New patient welcome pack', 'Cedar Dental', 18], ['Shop fit-out drawings', 'Bright & Lane Interiors', 60]].map(([name, customer, d]) => rec('project', { name, customer, due: day(d) }))];
+let invoiceNo = 2046;
+const listOf = (kind) => db.filter((r) => r.kind === kind), byId = (id) => db.find((r) => r.id === id);
+const nameOf = (r) => r.name || `${r.kind === 'invoice' ? r.no : 'Quote'}, ${r.customer}`;
+const factsOf = (r) => ({ task: r.customer || 'No customer', invoice: r.no, customer: r.email || 'No email yet', project: r.customer || 'No customer', quote: 'Quote', expense: 'Expense' })[r.kind];
+
+const app = { page: 'home', back: 'home', fresh: '', note: 'Rang about the April order. They want the new labels before' };
+const titled = (r) => (r.kind === 'invoice' || r.kind === 'quote' ? r.customer : r.name || `Untitled ${KIND[r.kind].one}`);
+const rowOf = (r) => `<li><button type="button" class="ui-list__row${r.id === app.fresh ? ' is-new' : ''}" data-open="${r.id}">${r.kind === 'task' && r.who ? face(r.who) : ''}<span class="ui-two"><span>${esc(titled(r))}</span><small>${esc(factsOf(r))}</small></span><span class="ui-list__end">${r.draft ? '<span class="ui-badge">Draft</span>' : ''}${r.amount ? `<span class="ui-num">${money(r.amount)}</span>` : r.due ? `<span class="ui-num">${when(r.due)}</span>` : ''}</span></button></li>`;
+const rowsOf = (list) => `<ul class="ui-list ui-list--flush">${list.map(rowOf).join('')}</ul>`;
+const head = (h, lead = '', back = '') => `<div class="pg__top">${back}<h1 tabindex="-1">${esc(h)}</h1>${lead ? `<p class="ui-muted">${lead}</p>` : ''}</div>`;
+const backTo = (page, words) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-go="${page}">${icon('arrow-left', 'sm')}${words}</button>`;
+const labelOf = (page) => (page === 'home' ? 'Home' : page.startsWith('rec:') ? titled(byId(page.slice(4))) : page[0].toUpperCase() + page.slice(1));
+
+function view(page) {
+  if (page === 'home') return head('Good morning, Dana', 'Four tasks this week. One invoice is late.') + rowsOf(listOf('task').filter((t) => t.due && t.due <= day(6)));
+  if (page.startsWith('rec:')) {
+    const r = byId(page.slice(4)), k = KIND[r.kind];
+    const top = head(titled(r), [k.one[0].toUpperCase() + k.one.slice(1), r.kind === 'invoice' ? r.no : r.kind === 'customer' ? r.email : r.customer, r.amount && money(r.amount), r.due && `due ${when(r.due)}`, r.who && TEAM[r.who][0]].filter(Boolean).map(esc).join(', '), PAGES.includes(k.many.toLowerCase()) ? backTo(k.many.toLowerCase(), k.many) : backTo('home', 'Home'));
+    if (r.kind !== 'customer') return top;
+    const own = db.filter((x) => x.customer === r.name);
+    return `${top}<div class="note"><label class="ui-label" for="note">Note about today's call</label><textarea class="ui-textarea" id="note" rows="2">${esc(app.note)}</textarea></div>${own.length ? rowsOf(own.slice(0, 5)) : '<p class="ui-muted">Nothing for this customer yet.</p>'}`;
+  }
+  const kind = kindOf(page); return head(KIND[kind].many, '') + rowsOf(listOf(kind));
+}
+function go(page, focus = true) {
+  app.page = page; const at = page.startsWith('rec:') ? KIND[byId(page.slice(4)).kind].many.toLowerCase() : page;
+  $$('.bar .ui-tab').forEach((t) => (t.dataset.go === at ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; app.fresh = '';
+  if (focus) $('#pg h1')?.focus({ preventScroll: true });
+  document.dispatchEvent(new Event('went'));
+}
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]'), o = e.target.closest('[data-open]');
+  if (g) { e.preventDefault(); go(g.dataset.go); } else if (o) go(`rec:${o.dataset.open}`);
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'note') app.note = e.target.value; });
+
+/* The short form: the same fields wherever a record is made */
+const LABEL = { customer: 'Customer', amount: 'Amount', due: 'Due', who: 'For', email: 'Email' };
+const mustOf = (k) => KIND[k].must || ['name'];
+function fieldsFor(kind, v = {}, p = 'f') {
+  return KIND[kind].fields.map((f) => {
+    const id = `${p}-${f}`, need = mustOf(kind).includes(f), label = f === 'name' ? KIND[kind].ask : LABEL[f], opt = need || f === 'who' ? '' : ' <span class="ui-label__hint">Optional</span>', val = v[f] ?? '';
+    const box = f === 'customer' ? `<span class="ui-select"><select id="${id}" data-f="customer"><option value="">${need ? 'Choose a customer' : 'None'}</option>${listOf('customer').map((c) => `<option${c.name === val ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></span>`
+      : f === 'who' ? `<span class="ui-select"><select id="${id}" data-f="who">${Object.entries(TEAM).map(([t, x]) => `<option value="${t}"${(val || 'dana') === t ? ' selected' : ''}>${x[0]}${t === 'dana' ? ' (you)' : ''}</option>`).join('')}</select></span>`
+      : f === 'due' ? `<div class="ui-control" data-ui-date><input class="ui-input" id="${id}" data-f="due" data-value="${val}" data-min="${day(0)}" placeholder="fri, 3 feb, +14"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>`
+      : f === 'amount' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" data-f="amount" inputmode="decimal" value="${val}"></div>`
+      : `<input class="ui-input" id="${id}" data-f="${f}" value="${esc(String(val))}" autocomplete="off"${f === 'name' ? ` placeholder="${KIND[kind].eg}"` : ' type="email"'}>`;
+    const half = ['due', 'who', 'amount'].includes(f) ? ' is-half' : '';
+    return `<div class="ui-field${half}"><label class="ui-label" for="${id}">${label}${opt}</label>${box}<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>`;
+  }).join('');
+}
+const valueOf = (el) => (el.dataset.f === 'due' ? el.closest('[data-ui-date]').uiValue || '' : el.value.trim());
+const readForm = (form) => Object.fromEntries($$('[data-f]', form).map((el) => [el.dataset.f, valueOf(el)]));
+function wrong(form, f, words) { const el = $(`[data-f=${f}]`, form), e = $(`#${el.id}-e`); e.hidden = !words; $('span', e).textContent = words || ''; if (words) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id); } else el.removeAttribute('aria-invalid'); return words && el; }
+const amountOf = (t) => Number(String(t).replace(/[$,\s]/g, ''));
+function check(form, kind) {
+  const v = readForm(form); let first = null;
+  for (const f of mustOf(kind)) { const bad = !v[f] ? { name: 'Give it a name', customer: 'Choose who it is for', amount: 'Enter an amount, such as 450' }[f] : f === 'amount' && !(amountOf(v[f]) > 0) ? 'Enter a number, such as 450' : ''; first = wrong(form, f, bad) || first; }
+  const late = $('[data-ui-date] [aria-invalid="true"]', form); if (!first && late) first = late;
+  if (first) { first.focus(); return null; }
+  if (v.amount) v.amount = amountOf(v.amount);
+  return v;
+}
+function save(kind, v) { const r = rec(kind, v); if (kind === 'invoice') r.no = `INV-${++invoiceNo}`; db.unshift(r); app.fresh = r.id; return r; }
+const madeWords = (r) => (r.kind === 'invoice' ? `Invoice ${r.no} created` : `${KIND[r.kind].one[0].toUpperCase()}${KIND[r.kind].one.slice(1)} “${titled(r).length > 40 ? `${titled(r).slice(0, 38)}…` : titled(r)}” created`);
+const tellMade = (r) => ui.toast(madeWords(r), { kind: 'good', action: 'Open', onAction: () => go(`rec:${r.id}`) });
+const harbour = customers[0], HARBOUR = `rec:${harbour.id}`;
+/* ---- this option ---- */
+const make = $('#make'), form = $('#f'); let kind = 'task', offline = false; const kept = {};
+/* Only fields that somebody can answer from memory. The rest is on the page of the thing itself. */
+function draw(k, v) {
+  kind = k; $('#make-t').textContent = `New ${KIND[k].one}`; $('#fail').hidden = $('#same').hidden = true;
+  $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k));
+  const at = app.page.startsWith('rec:') && byId(app.page.slice(4)); v ||= kept[k] || (at?.kind === 'customer' && k !== 'customer' ? { customer: at.name } : {});
+  $('#fields').innerHTML = fieldsFor(k, v);
+}
+const start = () => ($$('[data-f]', form).find((el) => !el.value) || $('[data-f]', form)).focus();
+const typed = () => { const v = readForm(form); return v.name || v.amount || v.email ? v : null; };
+function openMake(k = 'task') { draw(k); ui.open('make', $('#new')); requestAnimationFrame(start); }
+$('#new').onclick = () => openMake({ invoices: 'invoice', customers: 'customer' }[app.page] || 'task');
+$('#kind').addEventListener('ui:change', (e) => { const had = readForm(form); if (typed()) kept[kind] = had; const to = e.detail.value; draw(to, { ...(kept[to] || {}), ...(had.customer ? { customer: had.customer } : {}), ...(had.due ? { due: had.due } : {}) }); start(); });
+
+async function create(open) {
+  const v = check(form, kind); if (!v) return;
+  const b = open ? $('#openit') : $('#ok'); b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 350)); b.removeAttribute('aria-busy');
+  if (offline) { offline = false; $('#fail').hidden = false; b.focus(); return; }
+  const r = save(kind, v); delete kept[kind];
+  if (open) { done = true; ui.close('make'); go(`rec:${r.id}`); ui.toast(madeWords(r), { kind: 'good' }); return; }
+  const again = $('#again').checked; go(app.page, false); app.fresh = '';
+  if (again) { draw(kind, { customer: v.customer, due: v.due, who: v.who }); $('[data-f]:not(select)', form).focus(); ui.settle($('.ui-dialog__foot', make)); ui.toast(madeWords(r), { kind: 'good', at: 'top center' }); return; }
+  done = true; ui.close('make'); tellMade(r);
+}
+let done = false;
+form.onsubmit = (e) => { e.preventDefault(); create(false); };
+$('#openit').onclick = () => create(true);
+form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); create(true); } });
+/* Closing never loses what was typed: the next New brings it back */
+make.addEventListener('close', () => { $('#again').checked = false; if (done) { done = false; return; } const v = typed(); if (v) { kept[kind] = v; ui.toast(`Your new ${KIND[kind].one} is kept`, { action: 'Go on with it', onAction: () => openMake(kind) }); } });
+/* A customer that is already there is offered before a second one is made */
+form.addEventListener('input', () => {
+  if (kind !== 'customer') return; const t = $('[data-f=name]', form).value.trim().toLowerCase(), c = t.length > 3 && listOf('customer').find((x) => x.name.toLowerCase().startsWith(t)), box = $('#same');
+  if (!c) { box.hidden = true; return; } if (!box.hidden && box.dataset.id === c.id) return;
+  box.dataset.id = c.id; box.innerHTML = `${icon('alert')}<div class="ui-alert__body"><p>${esc(c.name)} is already a customer.</p></div><button class="ui-btn ui-btn--sm" type="button">Open it</button>`; box.hidden = false;
+  $('button', box).onclick = () => { done = true; ui.close('make'); go(`rec:${c.id}`); };
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; go(HARBOUR, false); if (s === 'closed') return;
+  setTimeout(() => {
+    openMake(s === 'duplicate' ? 'customer' : 'task');
+    if (s === 'duplicate') { $('[data-f=name]', form).value = 'Cedar Den'; ui.emit($('[data-f=name]', form), 'input'); }
+    if (s === 'failed') { draw('task', { name: 'Send label samples', customer: harbour.name, due: day(2) }); $('#fail').hidden = false; }
+    if (s === 'missing') { $('#ok').click(); }
+  }, 60);
+});
+</script>
+</body>
+</html>

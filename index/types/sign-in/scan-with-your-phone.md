@@ -3,7 +3,7 @@
 
 Scan a code with a phone that is already signed in, and confirm there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard.
@@ -81,8 +81,8 @@ Nobody can scan the phone they hold. The page offers the app and a link by email
 - watch: Say yes on the wrist after the phone has read the code.
 - car: The code on the parked car's screen, read once by the phone.
 - Equivalent to [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md): Type email and password in one form, then sign in.
+- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
 - Equivalent to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
-- Equivalent to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Also consider
 

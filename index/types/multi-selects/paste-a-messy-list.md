@@ -90,6 +90,7 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/to-cc-and-bcc.md) in Message composers: Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
 - Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 
 ## Tested by agents, not by people

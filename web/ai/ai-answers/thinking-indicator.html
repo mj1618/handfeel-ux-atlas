@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking indicator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- question, answer and question box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .said { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; font-size: var(--fs-16); line-height: 26px; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; }
+  .reply ul:not([class]) { display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; font-size: var(--fs-14); line-height: 20px; } .acts > .ui-btn { color: var(--text-muted); }
+  .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  #scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
+  /* ---- this option ---- */
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 32px; display: grid; gap: 40px; } .stage > * { min-width: 0; }
+  .live { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-5); width: 100%; max-width: 680px; min-height: 300px; margin: 0 auto; } .thread { display: grid; gap: var(--sp-5); align-content: start; min-width: 0; }
+  /* the line: grey words, with a brighter copy of them that shows through a moving gap */
+  .think { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 26px; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); } .think > p { margin: 0; min-width: 0; }
+  .sheen { position: relative; display: inline-block; overflow-wrap: anywhere; }
+  .sheen::after { content: attr(data-text) / ""; position: absolute; inset: 0; color: var(--text); pointer-events: none; -webkit-mask: linear-gradient(100deg, transparent 35%, var(--text) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(100deg, transparent 35%, var(--text) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat; animation: sheen 1.8s linear infinite; }
+  @keyframes sheen { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .sheen::after { animation: none; content: none; } }
+  .secs { font-size: var(--fs-14); font-variant-numeric: tabular-nums; white-space: nowrap; } .long { flex: 1 0 100%; font-size: var(--fs-14); line-height: 20px; } .reply .ui-alert { font-size: var(--fs-14); line-height: 20px; }
+  .doing { flex-wrap: wrap; gap: 0 14px; } .words { white-space: nowrap; } .think .words { font-size: var(--fs-14); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 32px 48px; } .tiles[hidden] { display: none; } .tiles section { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); } .tiles h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .tiles h2 b { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; gap: 28px; } .live { min-height: 320px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="live" aria-label="Chat"><div class="thread" id="thread" role="region" aria-label="Questions and answers"></div><div id="ask"></div></section>
+  <div class="tiles" id="tiles" data-ui-when="default"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const QUESTION = 'Why are customers sending things back this month?';
+const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
+function write(el, { done, from = 0, hold = false } = {}) {
+  const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, timer, at = 0;
+  while ((n = walk.nextNode())) if (n.data.trim()) nodes.push([n, n.data, n.data.split(/(?<=\s)/)]);
+  const total = nodes.reduce((s, x) => s + x[2].length, 0), blocks = $$('p, li, tr, ul, table, .acts', el);
+  const draw = () => { let left = at; for (const [t, all, words] of nodes) { t.data = left >= words.length ? all : words.slice(0, Math.max(0, left)).join(''); left -= words.length; } blocks.forEach((b) => { b.hidden = !b.textContent.trim(); }); };
+  const step = () => { at = Math.min(total, at + (calm.matches ? 14 : 2)); draw(); if (at < total) timer = setTimeout(step, calm.matches ? 350 : 55); else done?.(); };
+  at = Math.round(from * total); draw(); if (!hold) step();
+  return { stop() { clearTimeout(timer); }, go: step, get share() { return at / total; } };
+}
+/* The question box: grows with the text, Enter sends, and Send turns into Stop while an answer is on its way. */
+function askBox(host, { label = 'Ask a question', placeholder, send, stop }) {
+  host.innerHTML = `<form class="ask" novalidate><textarea rows="1" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon"></button></form>`;
+  const form = $('form', host), input = $('textarea', host), btn = $('button', host); let busy = false, since = 0;
+  const draw = () => { input.style.height = '24px'; input.style.height = `${Math.min(144, input.scrollHeight)}px`; btn.classList.toggle('ui-btn--primary', !busy); btn.setAttribute('aria-label', busy ? 'Stop' : 'Send'); btn.innerHTML = icon(busy ? 'stop' : 'arrow-up'); };
+  form.onsubmit = (e) => { e.preventDefault(); if (busy) { if (Date.now() - since > 600) stop?.(); return; } const q = input.value.trim(); if (!q) return input.focus(); input.value = ''; draw(); send(q); }; // a double press on Send must not land on Stop
+  form.onclick = (e) => { if (e.target === form) input.focus(); };
+  input.oninput = draw; input.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!busy) form.requestSubmit(); } if (e.key === 'Escape' && busy) stop?.(); };
+  draw(); return { input, busy(on) { busy = on; since = Date.now(); draw(); }, fill(text) { input.value = text; draw(); input.focus(); } };
+}
+
+/* ---- this option ---- */
+const ANSWER = '<p><b>Mostly because things arrive broken.</b> That was the reason for 31 of the 96 returns since 1 December, and 19 of them were the glass carafe.</p><p>Wrong size comes second with 22, mostly the linen apron.</p>';
+const UNKNOWN = '<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p>';
+const STEPS = [[0, 'Thinking'], [900, 'Reading your orders and returns'], [3200, 'Counting 96 returns by reason'], [6000, 'Writing the answer']];
+const LONG = 'This usually takes about 20 seconds.';
+/* The words, then the seconds from the fifth on, then what to expect from the tenth on. */
+const line = (text, secs = 0, long = '') => `<div class="think"><p><span class="sheen" data-text="${esc(text)}">${esc(text)}</span></p>${secs >= 5 ? `<span class="secs">${secs} seconds</span>` : ''}<button class="words" data-stop>Stop</button>${long ? `<p class="long">${esc(long)}</p>` : ''}</div>`;
+const STOPPED = '<div class="doing"><span>Stopped before the answer began.</span><button class="words" data-again>Ask again</button><button class="words" data-change>Change the question</button></div>';
+const FAILED = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">No answer came back</p><p>The connection dropped after 30 seconds. Your question is still here.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div>`;
+const thread = document.getElementById('thread'); let box, run;
+const turn = (q) => { const el = document.createElement('article'); el.style.cssText = 'display:grid;gap:var(--sp-5);min-width:0'; el.innerHTML = `<div class="said">${esc(q)}</div><div class="reply"></div>`; thread.append(el); el.onclick = (e) => { if (e.target.closest('[data-stop]')) { run?.stop(); box.input.focus({ preventScroll: true }); } }; return $('.reply', el); };
+const bind = (out, q) => { const again = $('[data-again]', out), change = $('[data-change]', out); if (again) again.onclick = () => { box.input.focus({ preventScroll: true }); start(q, out); }; if (change) change.onclick = () => box.fill(q); };
+/* One question: the line changes its words in place, and the first word of the answer takes its place. */
+function start(q, out = turn(q), { steps = STEPS, answer = /customers|things|returns|reasons/i.test(q) ? ANSWER : UNKNOWN, slow = false } = {}) {
+  run?.stop(true); box.busy(true); const t0 = Date.now() - (slow ? 11500 : 0); let said = '', shown = '', w, tick;
+  const draw = () => {
+    const ms = Date.now() - t0, now = slow ? 'Counting 12,480 order lines' : steps.findLast(([at]) => ms >= at)[1], secs = Math.floor(ms / 1000), key = `${now}|${secs >= 5 ? secs : ''}`;
+    if (now !== said) { const words = $('.sheen', out); if (words) { words.textContent = now; words.dataset.text = now; } else out.innerHTML = line(now, secs, slow ? LONG : ''); said = now; ui.say(now); } if (key !== shown && secs >= 5) { const s = $('.secs', out); if (s) s.textContent = `${secs} seconds`; else $('.think > p', out).insertAdjacentHTML('afterend', `<span class="secs">${secs} seconds</span>`); }
+    shown = key; if (!slow && ms > 7600 || slow && ms > 22000) { clearInterval(tick); out.innerHTML = answer; ui.say('The answer has started.'); w = write(out, { done() { run = null; box.busy(false); ui.say('The answer is ready.'); } }); }
+  };
+  tick = setInterval(draw, 100);
+  run = { stop(quiet) { clearInterval(tick); run = null; box.busy(false); if (quiet) return; if (w) { w.stop(); out.insertAdjacentHTML('beforeend', '<div class="doing"><span>You stopped it here.</span><button class="words" data-again>Ask again</button></div>'); } else out.innerHTML = STOPPED; bind(out, q); ui.say('Stopped. Your question is kept.'); } }; draw();
+}
+$('#tiles').innerHTML = [['Just sent', 'one word, at once', line('Thinking')], ['Working', 'it names what it does', line('Reading your orders and returns')], ['After 5 seconds', 'the seconds appear', line('Counting 96 returns by reason', 7)], ['After 10 seconds', 'what to expect', line('Counting 12,480 order lines', 12, LONG)], ['Stopped', 'the question is kept', STOPPED], ['No answer', 'says so, never spins on', FAILED]].map(([a, b, html]) => `<section><h2><b>${a}</b> ${b}</h2><div class="reply">${html}</div></section>`).join('');
+$('#tiles').onclick = (e) => { const stop = e.target.closest('[data-stop]'); if (stop) { stop.closest('.reply').innerHTML = STOPPED; return; } if (e.target.closest('[data-again], [data-change]')) { if (e.target.closest('[data-change]')) box.fill(QUESTION); else { thread.replaceChildren(); start(QUESTION); } scrollTo({ top: 0 }); } };
+box = askBox(document.getElementById('ask'), { label: 'Ask about your returns', placeholder: 'Ask about your returns', send: (q) => { while (thread.children.length > 1) thread.firstElementChild.remove(); start(q); }, stop: () => run?.stop() });
+document.addEventListener('ui:state', () => {
+  run?.stop(true); thread.replaceChildren(); const s = ui.state;
+  if (s === 'default') start(QUESTION);
+  else if (s === 'slow') start(QUESTION, undefined, { slow: true });
+  else { const out = turn(QUESTION); out.innerHTML = s === 'stopped' ? STOPPED : s === 'failed' ? FAILED : ANSWER; bind(out, QUESTION); }
+});
+</script>
+</body>
+</html>

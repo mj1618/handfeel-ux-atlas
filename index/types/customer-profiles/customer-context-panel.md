@@ -3,7 +3,7 @@
 
 A narrow panel beside the message shows who is writing and what is open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day

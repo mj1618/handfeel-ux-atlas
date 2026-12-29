@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent looping video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); }
+  body { background: var(--surface); }
+  main { max-width: 1160px; margin: 0 auto; padding: 32px; }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  .film { display: block; width: 100%; height: 100%; font-family: var(--font-ui); }
+  .v { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); }
+  .v-hit { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; } .v-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .v-start { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--day); cursor: pointer; } .v-start:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .v-big { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 4px var(--day); transition: scale var(--dur-2); } .v-big svg { width: 38px; height: 38px; fill: currentColor; } .v-start:hover .v-big { scale: 1.06; }
+  .v-len { position: absolute; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 5px; background: var(--night); font-size: var(--fs-14); line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .v-cap { position: absolute; left: 5%; right: 5%; bottom: 5%; text-align: center; font-size: clamp(14px, 2.7cqw, 24px); line-height: 1.4; pointer-events: none; text-wrap: balance; } .v.is-bar .v-cap { bottom: 58px; } .v-cap span { padding: 2px 8px; border-radius: 4px; background: var(--night); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .v-bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 2px; padding: 4px 6px; background: var(--night); translate: 0 100%; visibility: hidden; transition: translate var(--dur-2), visibility var(--dur-2); } .v.is-bar .v-bar { translate: none; visibility: visible; }
+  .v-b { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--day); cursor: pointer; } .v-b:hover { background: color-mix(in oklab, var(--day) 18%, var(--night)); } .v-b:focus-visible { outline: 2px solid var(--day); outline-offset: -3px; }
+  .v-b[data-v="play"] svg { fill: currentColor; } .v-b[data-v="cc"] { font-size: 12px; font-weight: 700; } .v-b[data-v="cc"] span { padding: 0 4px; border: 2px solid; border-radius: 4px; line-height: 16px; } .v-b[data-v="cc"][aria-pressed="true"] span { border-color: var(--day); background: var(--day); color: var(--night); }
+  .v-line { position: relative; flex: 1; min-width: 40px; height: 40px; margin: 0 8px; } .v-line i { position: absolute; inset: 17px 0; border-radius: 3px; background: linear-gradient(to right, var(--day) calc(var(--at, 0) * 100%), color-mix(in oklab, var(--day) 36%, var(--night)) 0); } .v-line i::after { content: ""; position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--day); translate: -50% -50%; }
+  .v-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .v-line input::-webkit-slider-thumb { appearance: none; width: 1px; height: 40px; } .v-line input::-moz-range-thumb { width: 1px; height: 40px; border: 0; } .v-line:has(:focus-visible) i { outline: 2px solid var(--day); outline-offset: 5px; }
+  .v-time { flex: none; padding: 0 4px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .v-over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; background: var(--night); text-align: center; } .v-over p { max-width: 40ch; font-size: clamp(14px, 2.8cqw, 18px); line-height: 1.45; } .v-over div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .v-over .ui-btn { --_line: color-mix(in oklab, var(--day) 45%, var(--night)); --_bg: var(--night); --_fg: var(--day); --_mix: var(--day); } .v-over .ui-btn--primary { --_bg: var(--day); --_fg: var(--night); --_line: var(--day); --_mix: var(--night); } .v-over .ui-btn:focus-visible { outline-color: var(--day); }
+  .v-load { position: absolute; inset: 0; display: grid; place-items: center; } .v-load span { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 4px var(--day); } .v-load .ui-spinner { color: var(--day); }
+  @container (max-width: 420px) { .v-time em { display: none; } .v-big, .v-load span { width: 64px; height: 64px; } .v-big svg { width: 28px; height: 28px; } } .v-time em { font-style: normal; }
+  @container (max-width: 330px) { .v-b[data-v="full"] { display: none; } }
+  .v:fullscreen { border-radius: 0; }
+  .words { display: grid; gap: 8px; max-width: 68ch; } .words p { font-size: 15px; line-height: 24px; }
+  @media (max-width: 760px) { main { padding: 20px 16px 32px; } .v-b { width: 44px; height: 44px; } .v-line { height: 44px; margin: 0 6px; } .v-line i { inset-block: 19px; } }
+  main { display: grid; gap: 32px; } .loop { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); } .loop > svg { display: block; width: 100%; height: 100%; }
+  .loop .hold { position: absolute; right: 12px; bottom: 12px; z-index: 1; background: var(--surface); } .loop .why { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 6px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; } .loop .why:empty { display: none; }
+  .beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 48px; align-items: center; } .beside .loop { aspect-ratio: 16 / 9; } .beside h2 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; } .beside p { margin-top: 10px; color: var(--text-muted); font-size: var(--fs-16); line-height: 25px; }
+  .behind { display: grid; min-height: 236px; background: var(--night); } .behind > svg { position: absolute; inset: 0; } .behind__text { position: relative; align-self: center; padding: 32px 40px; color: var(--day); } .behind h2 { max-width: 18ch; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; } .behind p { margin-top: 8px; font-size: var(--fs-16); }
+  h3 { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: 500; }
+  @media (max-width: 860px) { .beside { grid-template-columns: minmax(0, 1fr); gap: 16px; } .beside h2 { font-size: 22px; line-height: 28px; } .behind { min-height: 280px; align-content: start; } .behind__text { align-self: start; padding: 24px 20px 76px; } .behind h2 { font-size: 27px; line-height: 33px; } }
+</style>
+</head>
+<body>
+<main>
+  <div><h3>Beside the text it shows</h3><section class="beside"><div><h2>Invoices that write themselves</h2><p>Pick the customer and add what you did. Names, prices and tax are filled in from last time.</p></div><div class="loop" id="a" role="group" aria-label="Moving picture: an invoice fills in line by line, and the total adds up"></div></section></div>
+  <div><h3>Behind a heading (background video)</h3><section class="loop behind" id="b" role="group" aria-label="Moving picture: invoices drift past, decoration only"><div class="behind__text"><h2>Less paperwork, more evenings</h2><p>Invoices, reminders and receipts in one place.</p></div></section></div>
+</main>
+<script>
+/* ---- A 48 second film, drawn from the second it is at. In a product this is a video file. ---- */
+const LEN = 48, c = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
+const r = (x, y, w, h, f, q = 0, o = 1) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${q}" fill="${f}" opacity="${o}"/>`;
+const tx = (x, y, s, f, t, w = 400, a = 'start', o = 1) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}" opacity="${o}">${t}</text>`;
+const ln = (d, s, w = 4, more = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const g = (x, y, k, body, o = 1, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})" opacity="${o}">${body}</g>`;
+const e = (t, a, b) => { const v = Math.max(0, Math.min(1, (t - a) / (b - a))); return v * v * (3 - 2 * v); };
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU') + '.00';
+const DEEP = c(214, 42, 20), INK = c(214, 30, 18), MUTE = c(214, 12, 40), PAPER = c(40, 30, 99), BRICK = c(12, 68, 52), MINT = c(156, 42, 34), SKY = c(204, 46, 88), SAND = c(38, 50, 88), LINE = c(214, 14, 84);
+const tick = (x, y, k, f) => g(x, y, k, `<circle r="26" fill="${f}"/>` + ln('M-11 1 L-3 9 L12 -8', PAPER, 6));
+const plane = (f) => `<path d="M-34 4 L36 -26 L10 30 L-4 12 Z" fill="${f}"/><path d="M-4 12 L36 -26 L-10 6 Z" fill="${c(214, 30, 72)}"/>`;
+const sheet = (t, a) => r(0, 0, 250, 300, c(214, 30, 20, .14), 8).replace('x="0" y="0"', 'x="5" y="8"') + r(0, 0, 250, 300, PAPER, 8) + r(20, 22, 26, 26, BRICK, 6) + tx(56, 41, 15, INK, 'Invoice 2046', 600) + tx(20, 76, 11, MUTE, 'For') + tx(20, 93, 14, INK, 'Bellbird Primary School'.slice(0, Math.round(e(t, a + .6, a + 2.4) * 23)), 600)
+  + [['Paint the front office', 620], ['Two new door locks', 380], ['Call-out on Saturday', 240]].map(([n, m], i) => { const k = e(t, a + 2.8 + i * 1.3, a + 3.4 + i * 1.3); return `<g opacity="${k}" transform="translate(${(1 - k) * 30} 0)">${tx(20, 134 + i * 30, 12, INK, n) + tx(230, 134 + i * 30, 12, INK, cash(m), 400, 'end') + r(20, 143 + i * 30, 210, 1, LINE)}</g>`; }).join('')
+  + tx(20, 250, 15, INK, 'Total', 600) + tx(230, 250, 19, INK, cash(620 * e(t, a + 2.8, a + 3.6) + 380 * e(t, a + 4.1, a + 4.9) + 240 * e(t, a + 5.4, a + 6.2)), 700, 'end') + r(20, 266, 210, 3, INK);
+const SCENES = [
+  [0, (t) => r(0, 0, 640, 360, DEEP) + [[190, 'M-15 -20 H9 L17 -12 V20 H-15 Z M-7 -4 H9 M-7 6 H9'], [320, 'M-20 2 L20 -16 L6 18 L-2 7 Z M-2 7 L20 -16'], [450, 'M-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 M-8 0 L-2 7 L9 -6']].map(([x, d], i) => { const k = e(t, .2 + i * .6, .8 + i * .6); return g(x, 138, k * (1 + .03 * Math.sin(t * 2 + i)), `<circle r="46" fill="${[BRICK, c(204, 52, 48), MINT][i]}"/>` + ln(d, PAPER, 5), 1) + (i < 2 ? ln(`M${x + 56} 138 H${x + 56 + 18 * e(t, .8 + i * .6, 1.3 + i * .6)}`, c(210, 30, 60), 4) : ''); }).join('') + tx(320, 248, 34, PAPER, 'Get paid in three steps', 700, 'middle', e(t, 2, 2.8)) + tx(320, 280, 17, c(210, 30, 82), 'Write it, send it, see the money arrive', 400, 'middle', e(t, 2.6, 3.4))],
+  [6, (t) => r(0, 0, 640, 360, SKY) + g(195, 30, 1, sheet(t, 6)) + [0, 1, 2].map((i) => { const k = e(t, 8.6 + i * 1.3, 9.2 + i * 1.3) * (1 - e(t, 9.6 + i * 1.3, 10 + i * 1.3)); return g(60 + k * 30, 152 + i * 30, 1, r(0, -15, 96, 30, PAPER, 15) + tx(48, 5, 13, INK, ['Painting', 'Locks', 'Call-out'][i], 600, 'middle'), k); }).join('')],
+  [17, (t) => { const k = e(t, 17.6, 19), f = e(t, 20, 23.6), x = 170 + 300 * f, y = 210 - 90 * Math.sin(f * Math.PI) - 20 * f; return r(0, 0, 640, 360, SAND) + ln('M170 210 Q320 20 470 190', c(30, 30, 60), 4, 'stroke-dasharray="2 14"') + r(440, 220, 120, 90, c(24, 40, 62), 4) + `<path d="M424 222 L500 170 L576 222 Z" fill="${BRICK}"/>` + r(484, 256, 32, 54, c(24, 40, 42), 2) + r(454, 238, 22, 22, SKY, 2) + r(524, 238, 22, 22, SKY, 2) + r(60, 306, 520, 4, c(30, 26, 66), 2) + g(170 - 125 * .5 * (1 - k * .8), 210 - 150 * .8 * (1 - k * .8), Math.max(.12, .62 * (1 - k * .8)), sheet(30, 6), 1 - e(t, 18.6, 19.2)) + g(x, y, 1.15, plane(DEEP), e(t, 18.8, 19.3) * (1 - e(t, 23.4, 23.9)), -8 + 30 * f) + g(500, 132, e(t, 23.6, 24.2), r(-82, -20, 164, 40, PAPER, 20) + tx(0, 6, 15, INK, 'Sent, 2:14 pm', 600, 'middle')); }],
+  [26, (t) => { const k = e(t, 26, 27.2), paid = e(t, 31, 31.6), tap = e(t, 29, 30.4); return r(0, 0, 640, 360, c(160, 30, 86)) + g(232, 24 + (1 - k) * 330, 1, r(-8, -8, 192, 340, INK, 28) + r(0, 0, 176, 324, PAPER, 21) + r(66, 8, 44, 8, INK, 4) + tx(18, 52, 12, MUTE, 'Harrow Repairs') + tx(18, 82, 26, INK, '$1,240.00', 700) + tx(18, 102, 12, MUTE, 'Due Friday 1 January') + [0, 1, 2].map((i) => r(18, 124 + i * 20, [120, 96, 108][i], 7, LINE, 3)).join('') + `<g opacity="${1 - paid}">${r(18, 236, 140, 46, t > 30.4 && t < 31 ? c(214, 42, 30) : DEEP, 23) + tx(88, 265, 16, PAPER, 'Pay $1,240', 600, 'middle')}</g>` + `<g opacity="${paid}">${r(4, 116, 168, 200, PAPER, 18) + tick(88, 186, paid * 1.5, MINT) + tx(88, 254, 19, INK, 'Paid', 700, 'middle') + tx(88, 274, 12, MUTE, 'Receipt sent', 400, 'middle')}</g>`) + `<circle cx="${430 - 90 * tap}" cy="${340 - 52 * tap}" r="${17 - 4 * e(t, 30.3, 30.6) + 4 * e(t, 30.6, 31)}" fill="${c(12, 68, 52, .8)}" opacity="${e(t, 28.6, 29) * (1 - e(t, 31.2, 31.8))}"/>`; }],
+  [36, (t) => { const k = e(t, 39, 40.2), rows = [['Bellbird Primary School', 1240], ['Okafor and Daughters', 860], ['McKinnon Physio', 415], ['Harbour Bakery', 420]]; return r(0, 0, 640, 360, SKY) + r(108, 34, 432, 300, c(214, 30, 20, .14), 12) + r(104, 28, 432, 300, PAPER, 12) + tx(128, 64, 17, INK, 'This month', 600) + r(128, 80, 384, 14, LINE, 7) + r(128, 80, 384 * (.28 + .43 * k), 14, MINT, 7) + tx(128, 114, 13, INK, cash(835 + 1240 * k) + ' paid', 600) + tx(512, 114, 13, MUTE, cash(2100 - 1240 * k) + ' still open', 400, 'end') + rows.map(([n, m], i) => { const y = 152 + i * 42, p = i === 0 ? k : i === 1 ? 0 : 1; return r(128, y - 24, 384, 1, LINE) + tx(128, y + 3, 14, INK, n, i ? 400 : 600) + tx(404, y + 3, 14, INK, cash(m), 400, 'end') + `<g opacity="${p}">${r(440, y - 13, 72, 24, c(156, 40, 88), 12) + tx(476, y + 4, 12, c(156, 50, 22), 'Paid', 600, 'middle')}</g><g opacity="${1 - p}">${r(424, y - 13, 88, 24, c(38, 80, 88), 12) + tx(468, y + 4, 12, c(28, 70, 26), 'Due Friday', 600, 'middle')}</g>`; }).join('') + g(556, 60, e(t, 40, 40.6) * (1 - .0001 * t), tick(0, 0, 1.1, MINT)); }],
+];
+function film(t) {
+  const i = SCENES.findLastIndex(([a]) => t >= a), [a, draw] = SCENES[i], k = i ? e(t, a, a + .5) : 1;
+  return (k < 1 ? SCENES[i - 1][1](a) : '') + `<g opacity="${k}">${draw(t)}</g>`;
+}
+const still = (t, ratio = 'meet') => `<svg class="film" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid ${ratio}" aria-hidden="true">${film(t)}</svg>`;
+const WORDS = [[.6, 'Sending an invoice should not take an evening.'], [3.2, 'Here is how it works, in under a minute.'], [6.4, 'Pick a customer. Their details are filled in for you.'], [9.6, 'Add what you did. The total adds itself up.'], [14, 'Check it once, and it is ready.'], [17.4, 'Press Send.'], [20, 'It goes out by email, with a link to pay.'], [26.4, 'Your customer opens it on their phone.'], [29.4, 'One press, and it is paid.'], [32.4, 'They get a receipt, and so do you.'], [36.4, 'Back at your desk you see what came in,'], [40.4, 'and what is still open.'], [44, 'That is all there is to it.']];
+const PARTS = [[0, 'What you will see', 'The whole idea in six seconds'], [6, 'Write the invoice', 'Pick a customer, add what you did'], [17, 'Send it', 'By email, with a link to pay'], [26, 'Your customer pays', 'What they see on their phone'], [36, 'See what is still open', 'Paid and unpaid, side by side']];
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const transcript = () => `<div class="words">${PARTS.map(([a, name], i) => `<p><b>${name}.</b> ${WORDS.filter(([t]) => t >= a && t < (PARTS[i + 1]?.[0] ?? LEN)).map(([, w]) => w).join(' ')}</p>`).join('')}</div>`;
+
+/* ---- Sound: a soft note every half second, so the sound button has something to switch ---- */
+let ctx;
+function note(t) {
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  try {
+    ctx ??= new AudioContext(); const n = Math.round(t * 2), o = ctx.createOscillator(), v = ctx.createGain(), now = ctx.currentTime;
+    o.type = 'triangle'; o.frequency.value = 220 * 2 ** ([0, 7, 12, 4, 9, 7, 16, 12][n % 8] / 12) * (n % 32 > 15 ? .89 : 1);
+    v.gain.setValueAtTime(0, now); v.gain.linearRampToValueAtTime(.05, now + .02); v.gain.exponentialRampToValueAtTime(.0005, now + 1.1); o.connect(v).connect(ctx.destination); o.start(); o.stop(now + 1.2);
+  } catch { /* no sound on this device */ }
+}
+
+/* ---- The player ---- */
+const players = [], playIcon = (on) => on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" stroke-width="3"/></svg>' : ui.icon('play');
+function player(box, o = {}) {
+  o = { poster: 28.4, name: 'How invoices work', end: 'That is how it works.', next: 'Start free', ...o };
+  box.classList.add('v'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Video: ' + o.name);
+  box.innerHTML = `<svg class="film" viewBox="0 0 640 360" aria-hidden="true"></svg><button class="v-hit" type="button" tabindex="-1" aria-label="Play or pause" hidden></button><p class="v-cap" hidden><span></span></p>
+    <div class="v-bar"><button class="v-b" type="button" data-v="play"></button><div class="v-line"><i></i><input type="range" min="0" max="${LEN}" step="1" value="0" aria-label="Place in the video"></div><span class="v-time"></span><button class="v-b" type="button" data-v="cc" aria-label="Captions"><span>CC</span></button><button class="v-b" type="button" data-v="sound"></button><button class="v-b" type="button" data-v="full" aria-label="Full screen">${ui.icon('maximize')}</button></div>
+    <button class="v-start" type="button"><span class="v-big">${ui.icon('play')}</span><span class="v-len">${clock(LEN)}</span></button><div class="v-load" role="status" aria-label="Loading the video" hidden><span><i class="ui-spinner"></i></span></div>
+    <div class="v-over" data-v="end" hidden><p>${o.end}</p><div>${o.next ? `<button class="ui-btn ui-btn--primary" type="button" data-v="next">${o.next}</button>` : ''}<button class="ui-btn" type="button" data-v="again">${ui.icon('refresh')}Watch again</button></div></div>
+    <div class="v-over" data-v="bad" hidden><p>The video did not load. Your connection may be slow.</p><div><button class="ui-btn ui-btn--primary" type="button" data-v="retry">Try again</button></div></div>`;
+  const q = (s) => box.querySelector(s), b = (n) => q(`[data-v="${n}"]`), pic = q('svg'), range = q('input'), start = q('.v-start');
+  const p = { t: 0, on: false, begun: false, ended: false, cc: true, sound: true, box, broken: false };
+  let last = 0, idle = 0, drawn = -1, shown = '';
+  const bar = (yes) => box.classList.toggle('is-bar', yes);
+  const wake = () => { if (!p.begun || p.ended) return; bar(true); clearTimeout(idle); idle = setTimeout(() => { if (p.on && !box.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)) bar(false); }, 2500); };
+  p.draw = () => {
+    const t = p.begun ? p.t : o.poster; if (Math.abs(t - drawn) > .03) { pic.innerHTML = film(t); drawn = t; }
+    const w = p.begun && p.cc && !p.ended ? WORDS.findLast(([a]) => p.t >= a)?.[1] ?? '' : ''; if (w !== shown) { shown = w; q('.v-cap span').textContent = w; q('.v-cap').hidden = !w; }
+    q('.v-line').style.setProperty('--at', p.t / LEN); range.value = Math.round(p.t); range.setAttribute('aria-valuetext', `${clock(p.t)} of ${clock(LEN)}`); q('.v-time').innerHTML = `${clock(p.t)}<em> / ${clock(LEN)}</em>`;
+    o.moved?.(p);
+  };
+  p.look = () => {
+    start.hidden = p.begun || p.broken; q('.v-hit').hidden = !p.begun || p.ended; b('end').hidden = !p.ended; b('bad').hidden = !p.broken;
+    b('play').innerHTML = playIcon(p.on); b('play').setAttribute('aria-label', p.on ? 'Pause' : 'Play');
+    start.setAttribute('aria-label', `${p.t > 0 ? 'Go on with' : 'Play'} the video: ${o.name}, ${clock(LEN)}`);
+    b('cc').setAttribute('aria-pressed', String(p.cc));
+    b('sound').innerHTML = `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/>${p.sound ? '<path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a7 7 0 0 1 0 9.6"/>' : '<path d="m13.5 8 4 4m0-4-4 4"/>'}</svg>`; b('sound').setAttribute('aria-label', p.sound ? 'Sound off' : 'Sound on');
+    if (!p.begun || p.ended) bar(false); drawn = -1; p.draw(); o.changed?.(p);
+  };
+  p.play = () => {
+    if (p.broken) return;
+    for (const x of players) if (x !== p) x.pause();
+    const go = () => { q('.v-load').hidden = true; p.begun = true; if (p.ended || p.t >= LEN) { p.t = 0; p.ended = false; } p.on = true; last = performance.now(); requestAnimationFrame(step); p.look(); wake(); };
+    if (p.begun) return go();
+    /* Nothing is fetched before this press. The half second stands for the first part of the file. */
+    const had = document.activeElement === start; start.hidden = true; q('.v-load').hidden = false; p.waiting = setTimeout(() => { p.waiting = 0; go(); if (had) b('play').focus({ preventScroll: true }); }, 500);
+  };
+  p.pause = () => { if (p.waiting) { clearTimeout(p.waiting); p.waiting = 0; q('.v-load').hidden = true; p.look(); } if (!p.on) return; p.on = false; p.look(); bar(true); };
+  p.seek = (t) => { p.t = Math.max(0, Math.min(LEN, t)); if (p.ended && p.t < LEN) p.ended = false; p.begun = true; p.look(); wake(); if (!p.on) bar(true); };
+  p.flip = () => p.on ? p.pause() : p.play();
+  function step(now) {
+    if (!p.on) return; const d = Math.min(.25, (now - last) / 1000), was = p.t; last = now;
+    if (!hf.paused) { p.t = Math.min(LEN, p.t + d); if (p.sound && Math.floor(p.t * 2) !== Math.floor(was * 2)) note(p.t); p.draw(); }
+    if (p.t >= LEN) { const had = box.contains(document.activeElement); p.on = false; p.ended = true; p.look(); if (document.fullscreenElement === box) document.exitFullscreen(); if (had) b('again').focus({ preventScroll: true }); ui.say('The video has ended'); return; }
+    requestAnimationFrame(step);
+  }
+  start.onclick = p.play; q('.v-hit').onclick = p.flip; b('play').onclick = p.flip; range.oninput = () => p.seek(+range.value);
+  b('cc').onclick = () => { p.cc = !p.cc; p.look(); }; b('sound').onclick = () => { p.sound = !p.sound; p.look(); };
+  b('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen?.().catch(() => ui.toast('Full screen is not possible here', { replace: true }));
+  b('again').onclick = () => { p.play(); b('play').focus({ preventScroll: true }); }; b('retry').onclick = () => { p.broken = false; p.look(); p.play(); };
+  if (b('next')) b('next').onclick = () => ui.toast('Opens the sign-up page', { replace: true });
+  for (const t of ['pointermove', 'pointerdown', 'focusin']) box.addEventListener(t, wake);
+  box.addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || !p.begun) return; const k = ev.key.toLowerCase(), on = ev.target;
+    const act = { k: p.flip, m: () => b('sound').click(), c: () => b('cc').click(), f: () => b('full').click(), arrowleft: () => p.seek(p.t - 5), arrowright: () => p.seek(p.t + 5), ' ': on.matches('button') ? null : p.flip }[k];
+    if (act) { ev.preventDefault(); act(); wake(); }
+  });
+  p.break = () => { p.broken = true; p.look(); };
+  p.finish = () => { p.begun = true; p.t = LEN; p.ended = true; p.look(); };
+  players.push(p); p.look(); return p;
+}
+document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href="#x"]'); if (a) { ev.preventDefault(); ui.toast('Opens another page', { replace: true }); } });
+const st = ui.state, $ = (id) => document.getElementById(id);
+/* The part shown and where it starts again. The background is made so that its last picture is its first. */
+const drift = (t) => `<rect width="1120" height="260" fill="${DEEP}"/>` + Array.from({ length: 9 }, (_, i) => { const w = 60 + (i * 37) % 50, x = 560 + (i * 173) % 600, y = 130 + Math.sin(t / 12 * Math.PI * 2 + i * 1.7) * (26 + i * 3) + ((i * 71) % 120 - 60); return g(x, y, 1, r(-w / 2, -w * .65, w, w * 1.3, c(214, 38, 25 + (i % 3) * 3), 6) + r(-w * .34, -w * .4, w * .5, 5, c(214, 34, 38), 2) + r(-w * .34, -w * .2, w * .68, 4, c(214, 34, 34), 2) + r(-w * .34, -w * .04, w * .6, 4, c(214, 34, 34), 2) + r(w * .02, w * .36, w * .32, 8, c(12, 50, 40), 2), 1, Math.sin(t / 12 * Math.PI * 2 + i) * 8 - 6 + i); }).join('');
+const LOOPS = [{ el: $('a'), box: '0 0 640 360', fit: 'meet', from: 7, len: 9.4, still: 15.4, draw: film }, { el: $('b'), box: '0 0 1120 260', fit: 'slice', from: 0, len: 12, still: 0, draw: drift }];
+let moving = true, why = '';
+for (const x of LOOPS) {
+  x.el.insertAdjacentHTML('afterbegin', `<svg class="film" viewBox="${x.box}" preserveAspectRatio="xMidYMid ${x.fit}" aria-hidden="true"></svg>`);
+  x.el.insertAdjacentHTML('beforeend', `<span class="why"></span><button class="ui-btn ui-btn--icon ui-btn--lg hold" type="button"></button>`);
+  x.svg = x.el.querySelector('svg'); x.t = 0; x.seen = false; x.svg.innerHTML = x.draw(x.still); x.el.querySelector('.hold').onclick = () => { set(!moving); ui.say(moving ? 'Moving pictures play' : 'Moving pictures are paused'); };
+  new IntersectionObserver(([v]) => { x.seen = v.isIntersecting; }, { threshold: .25 }).observe(x.el);
+}
+/* One button holds them all: whoever stops one does not want the others either. Kept for the visit. */
+function set(yes, text = '') { moving = yes; why = text; for (const x of LOOPS) { const b = x.el.querySelector('.hold'); b.innerHTML = ui.icon(yes ? 'pause' : 'play'); b.setAttribute('aria-label', yes ? 'Pause all moving pictures' : 'Play the moving pictures'); x.el.querySelector('.why').textContent = x.el.id === 'a' ? why : ''; } }
+let last = 0;
+function step(now) {
+  const d = Math.min(.1, (now - last) / 1000); last = now;
+  if (moving && !document.hidden && !hf.paused) for (const x of LOOPS) if (x.seen) { x.t = (x.t + d) % x.len; x.svg.innerHTML = x.draw(x.from + x.t); }
+  requestAnimationFrame(step);
+}
+for (const x of LOOPS) x.t = x.still - x.from;
+if (st === 'saver') set(false, 'Paused to save data'); else if (st === 'reduced-motion' || calm()) set(false, 'Paused: your device asks for less motion'); else set(st !== 'paused' && !navigator.connection?.saveData);
+if (st === 'paused') { LOOPS[0].svg.innerHTML = film(11); LOOPS[0].t = 4; }
+requestAnimationFrame((t) => { last = t; step(t); });
+</script>
+</body>
+</html>

@@ -84,6 +84,8 @@ Two columns and three rows, heading at the left. The details come up from the bo
 - [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Company logo with fallback](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/partner-logo-with-fallback.md) in Icons, logos and illustrations: Logos of other firms in equal boxes, with two letters when there is none.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
 
 ## Tested by agents, not by people
 

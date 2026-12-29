@@ -115,6 +115,7 @@ Change stands under the text of its row, 44 px high, and the amount stays at the
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
 
 ## Tested by agents, not by people
 

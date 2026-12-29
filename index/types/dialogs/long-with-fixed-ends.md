@@ -3,7 +3,7 @@
 
 Long text scrolls in the middle while the title and buttons stay in place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Terms, details and forms that are longer than the screen but end in one answer.
@@ -83,6 +83,7 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- Alternative to [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/scroll-box.md) in Scroll areas, sticky parts and back to top: A box scrolls by itself; a shadow at its edge says there is more.
 
 ## Tested by agents, not by people
 

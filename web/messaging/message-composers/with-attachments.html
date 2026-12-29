@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message with files and photos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .room { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; max-width: 760px; margin: 0 auto; }
+  .room > header { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--line); } .room h1 { margin: 0; font-size: var(--fs-16); line-height: 22px; } .room > header p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .talk { overflow-y: auto; min-height: 0; padding: 20px 24px; display: flex; flex-direction: column; } .talk > ol { display: grid; gap: 18px; margin: auto 0 0; padding: 0; list-style: none; grid-template-columns: minmax(0, 1fr); }
+  /* a sent message: photos first, then files, then the words */
+  .m { display: grid; gap: 6px; justify-items: start; justify-self: start; max-width: min(420px, 86%); min-width: 0; } .m--me { justify-items: end; justify-self: end; } .m .ui-bubble { max-width: 100%; white-space: pre-wrap; }
+  .m small.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 0 4px; font-size: var(--fs-12); color: var(--text-muted); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); gap: 4px; border-radius: 12px; overflow: hidden; } .grid--1 { grid-template-columns: minmax(0, 304px); }
+  .shot { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--surface-2); overflow: hidden; cursor: pointer; } .shot:focus-visible { outline-offset: -3px; } .shot > :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot > b { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in oklab, var(--strong) 78%, transparent); color: var(--on-strong); font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .doc { display: flex; align-items: center; gap: 10px; width: 304px; max-width: 100%; box-sizing: border-box; padding: 8px 4px 8px 8px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); } .doc > .ui-two { flex: 1; min-width: 0; }
+  .doc__type { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--surface-2); font-size: 11px; font-weight: var(--fw-strong); color: var(--text-muted); }
+  .going { width: 200px; }
+  /* the box: what you attached stands above the text */
+  .dock { padding: 4px 24px 20px; min-width: 0; }
+  .mc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 6px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .mc:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .mc textarea { display: block; box-sizing: border-box; width: 100%; min-height: 36px; max-height: 136px; padding: 7px 4px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; line-height: 22px; field-sizing: content; } .mc textarea::placeholder { color: var(--text-muted); opacity: 1; } .mc > .ui-btn--ghost { color: var(--text-muted); }
+  .tray { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 4px 6px; list-style: none; max-height: 232px; overflow-y: auto; } .tray[hidden] { display: none; }
+  .tile { position: relative; min-width: 0; } .tile .shot { width: 96px; height: 76px; aspect-ratio: auto; border-radius: 8px; border: 1px solid var(--line); } .tile .doc { width: 248px; height: 76px; padding-right: 36px; border-radius: 8px; border-color: var(--line); }
+  .tile__off.ui-btn { position: absolute; top: 4px; right: 4px; --_h: 24px; width: 24px; height: 24px; min-height: 0; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line-press); }
+  .tile .ui-progress { margin-top: 6px; } .tile .shot + .ui-progress { position: absolute; left: 8px; bottom: 8px; width: 80px; box-shadow: 0 0 0 2px var(--surface); } .tile.is-up .shot > svg { filter: saturate(.4); }
+  .tile.is-bad .doc { border-color: var(--bad); } .tile.is-bad small { color: var(--bad); } .tile .linky { min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; text-align: left; } .tile .linky:hover { text-decoration: underline; }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 4px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note:empty { display: none; } .note.is-bad { color: var(--bad); } .note > span { min-width: 0; overflow-wrap: anywhere; }
+  .over { position: absolute; z-index: 6; inset: 12px; display: grid; place-content: center; justify-items: center; gap: 8px; border: 2px dashed var(--accent); border-radius: 16px; background: color-mix(in oklab, var(--accent) 8%, var(--surface)); text-align: center; } .over[hidden] { display: none; } .over b { font-size: var(--fs-16); } .over p { margin: 0; color: var(--text-muted); } .over .ui-icon { width: 28px; height: 28px; color: var(--accent); }
+  .view { padding: 0; } .view figure { margin: 0; } .view .pic { display: grid; place-items: center; background: var(--surface-2); } .view .pic > :is(svg, img) { display: block; width: 100%; max-height: calc(100dvh - 190px); aspect-ratio: 4 / 3; object-fit: contain; } .view .ui-dialog__title { overflow-wrap: anywhere; } .view .ui-dialog__foot { align-items: center; }
+  .w { fill: color-mix(in oklab, var(--c4) 16%, var(--surface)); } .f { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .a { fill: color-mix(in oklab, var(--c1) 62%, var(--surface)); } .b { fill: color-mix(in oklab, var(--c2) 60%, var(--surface)); } .d { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); } .g { fill: color-mix(in oklab, var(--text) 40%, var(--surface)); } .l { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); } .s { fill: none; stroke: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke-width: 3; stroke-linecap: round; }
+  @media (max-width: 640px) { .room > header { padding: 10px 16px; } .talk { padding: 16px; } .dock { padding: 4px 12px 12px; } .mc textarea { font-size: var(--fs-16); min-height: 44px; padding-block: 11px; } .tile__off.ui-btn { width: 32px; height: 32px; } .tile__off.ui-btn::before { content: ""; position: absolute; inset: -8px; } .tile .doc { width: 236px; padding-right: 44px; } .tile .linky { min-height: 32px; } .m { max-width: 92%; } .tray { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .tray > li { flex: none; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="room" id="room">
+  <header><span class="ui-avatar ui-avatar--4" aria-hidden="true">DW</span><div><h1>Dana Whitlock</h1><p>Banksia Dental Group, order #4182</p></div></header>
+  <div class="talk" id="talk" tabindex="0" role="log" aria-label="Messages"><ol id="list"></ol></div>
+  <div class="dock"><form class="mc" id="box" novalidate><ul class="tray" id="tray" aria-label="Files in this message" hidden></ul><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="plus" data-ui-menu="add" data-ui-tip="Add photos or files"><i data-ui-icon="paperclip"></i></button><textarea id="text" rows="1" aria-label="Message to Dana" placeholder="Message Dana"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" id="send" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></form><div class="note" id="note" role="status"></div></div>
+  <div class="over" id="over" hidden><i data-ui-icon="upload"></i><b>Drop to add to your message</b><p>Up to 10 files, 20 MB each. Nothing is sent yet.</p></div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="Add photos or files"></div>
+<input type="file" id="pick" multiple hidden aria-label="Choose files">
+<dialog class="ui-dialog ui-dialog--lg view" id="view" aria-labelledby="view-t"></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui, MAX = 20, MOST = 10, touch = matchMedia('(pointer: coarse)');
+/* Drawn stand-ins for photos, so that the demo loads nothing */
+const svg = (inner) => `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`, floor = '<path class="w" d="M0 0h160v120H0z"/><path class="f" d="M0 92h160v28H0z"/>';
+const chair = (c, x = 0) => `<g transform="translate(${x})"><path class="s" d="M80 74v22M60 104l20-9 20 9M80 95v11"/><rect class="${c}" x="58" y="22" width="44" height="38" rx="8"/><rect class="${c}" x="54" y="64" width="52" height="11" rx="5"/><path class="s" d="M80 60v4M50 68V54M110 68V54M46 54h9M105 54h9"/></g>`;
+const ART = {
+  lift: svg(`${floor}<path class="g" d="M36 14h88v78H36z"/><path class="l" d="M42 20h37v72H42zM81 20h37v72H81z"/><circle class="b" cx="136" cy="54" r="4"/><circle class="a" cx="136" cy="65" r="4"/><path class="d" d="M66 4h28v7H66z"/>`), door: svg(`${floor}<path class="g" d="M54 16h52v76H54z"/><path class="a" d="M59 21h42v71H59z"/><circle class="l" cx="93" cy="58" r="3"/><path class="l" d="M68 30h24v14H68z"/>`),
+  grey: svg(floor + chair('g')), fabric: svg(`<path class="g" d="M0 0h160v120H0z"/>${Array.from({ length: 12 }, (_, i) => `<path class="${i % 2 ? 'f' : 'd'}" d="M${i * 14} 0h6v120h-6z" opacity=".35"/><path class="l" d="M0 ${i * 11}h160v3H0z" opacity=".3"/>`).join('')}`),
+  stairs: svg(`${floor}${[0, 1, 2, 3, 4, 5].map((i) => `<path class="${i % 2 ? 'l' : 'f'}" d="M${26 + i * 18} ${88 - i * 12}h${134 - i * 18}v12H${26 + i * 18}z"/>`).join('')}<path class="s" d="M24 62l96-58"/>`), boxes: svg(`${floor}<path class="b" d="M34 54h40v40H34zM78 44h46v50H78z"/><path class="b" d="M44 22h36v32H44z"/><path class="l" d="M51 54h6v40h-6zM98 44h6v50h-6zM59 22h6v32h-6z"/>`),
+  desk: svg(`${floor}<path class="b" d="M26 56h108v7H26z"/><path class="d" d="M32 63h5v36h-5zM123 63h5v36h-5z"/><path class="d" d="M62 28h38v24H62z"/><path class="l" d="M65 31h32v18H65z"/><path class="g" d="M78 52h6v4h-6z"/>`), two: svg(floor + chair('g', -32) + chair('a', 32)), room: svg(`${floor}<path class="l" d="M20 16h46v40H20zM92 16h46v40H92z"/><path class="b" d="M44 68h74v7H44z"/><path class="d" d="M50 75h4v24h-4zM108 75h4v24h-4z"/>`),
+};
+const photo = (name, art, mb = 2.1) => ({ name, art, mb }), file = (name, mb) => ({ name, mb });
+const size = (mb) => (mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb.toFixed(1).replace('.0', '')} MB`), type = (n) => (n.split('.').pop() || 'file').slice(0, 4).toUpperCase(), isPic = (f) => !!(f.art || f.url), pic = (f) => (f.url ? `<img src="${f.url}" alt="">` : ART[f.art]);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, t0 = Date.now(), now = () => { const m = 40 + Math.floor((Date.now() - t0) / 6e4); return `4:${String(Math.min(59, m)).padStart(2, '0')} pm`; };
+const MSGS = [
+  { id: 1, files: [photo('Lift on level 2.jpg', 'lift', 1.8), photo('Door to the clinic.jpg', 'door', 2.2)], text: 'This is the lift, and the door to the clinic. Will the chairs fit?', at: '3:52 pm' },
+  { id: 2, me: true, files: [file('INV-2046.pdf', .084)], text: 'They will. The driver measured last time. Here is your invoice as well.', at: '4:05 pm' },
+];
+let FILES = [], serial = 10;
+/* ---- sent messages ---- */
+const sentFiles = (m) => { const p = m.files.filter(isPic), d = m.files.filter((f) => !isPic(f)), show = p.length > 4 ? 4 : p.length; return `${p.length ? `<div class="grid grid--${p.length}">${p.slice(0, show).map((f, i) => `<button class="shot" type="button" data-see="${m.id}:${i}" aria-label="Open photo ${esc(f.name)}${i === 3 && p.length > 4 ? ` and ${p.length - 4} more` : ''}">${pic(f)}${i === 3 && p.length > 4 ? `<b>+${p.length - 4}</b>` : ''}</button>`).join('')}</div>` : ''}${d.map((f) => `<div class="doc"><span class="doc__type" aria-hidden="true">${type(f.name)}</span><span class="ui-two"><span title="${esc(f.name)}">${esc(f.name)}</span><small>${size(f.mb)}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-down="${esc(f.name)}" aria-label="Download ${esc(f.name)}">${icon('download')}</button></div>`).join('')}`; };
+const meta = (m) => { const up = m.files.filter((f) => f.up < 100); return up.length ? `<progress class="ui-progress going" max="100" value="${m.files.reduce((n, f) => n + (f.up ?? 100), 0) / m.files.length}" aria-label="Sending"></progress><small class="meta">Sending, ${m.files.length - up.length} of ${plural(m.files.length, 'file')} ready <button class="ui-link" type="button" data-stop="${m.id}">Cancel</button></small>` : `<small class="meta">${m.me ? 'Sent' : 'Dana'}, ${m.at}</small>`; };
+/* Only what is new is added and what was taken back goes, so that a screen reader does not read the whole talk again. */
+function drawTalk(end = true) { $$('#list > li').forEach((li) => { if (!MSGS.some((m) => m.id === +li.dataset.m)) li.remove(); }); $('#list').insertAdjacentHTML('beforeend', MSGS.filter((m) => !$(`#list > [data-m="${m.id}"]`)).map((m) => `<li class="m${m.me ? ' m--me' : ''}" data-m="${m.id}">${sentFiles(m)}${m.text ? `<div class="ui-bubble${m.me ? ' ui-bubble--me' : ''}">${esc(m.text)}</div>` : ''}<div class="m__meta" data-meta="${m.id}">${meta(m)}</div></li>`).join('')); if (end) requestAnimationFrame(() => { $('#talk').scrollTop = 1e6; }); }
+/* ---- the box ---- */
+const tray = $('#tray'), text = $('#text');
+const inside = (f) => (f.bad ? `<small>Stopped at ${Math.round(f.up)}%</small><button class="linky" type="button" data-again>Try again</button>` : f.up < 100 ? `<progress class="ui-progress" max="100" value="${f.up}" aria-label="Uploading ${esc(f.name)}"></progress>` : `<small>${size(f.mb)}</small>`);
+const tile = (f) => `<li class="tile${f.bad ? ' is-bad' : f.up < 100 ? ' is-up' : ''}" data-id="${f.id}">${isPic(f) ? `<button class="shot" type="button" data-see="tray:${f.id}" aria-label="Look at ${esc(f.name)}">${pic(f)}</button>${f.up < 100 ? inside(f) : ''}` : `<div class="doc"><span class="doc__type" aria-hidden="true">${f.bad ? icon('alert') : type(f.name)}</span><span class="ui-two"><span title="${esc(f.name)}">${esc(f.name)}</span>${inside(f)}</span></div>`}<button class="ui-btn ui-btn--icon tile__off" type="button" data-off aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></li>`;
+const drawTray = () => { tray.hidden = !FILES.length; tray.innerHTML = FILES.map(tile).join(''); ready(); };
+const ready = () => $('#send').setAttribute('aria-disabled', !(text.value.trim() || FILES.length));
+const note = (html = '', bad = false) => { $('#note').className = `note${bad ? ' is-bad' : ''}`; $('#note').innerHTML = html; };
+function add(list) {
+  const big = list.filter((f) => f.mb > MAX), fine = list.filter((f) => f.mb <= MAX && !FILES.some((x) => x.name === f.name && x.mb === f.mb)), room = MOST - FILES.length, take = fine.slice(0, room), left = fine.length - take.length;
+  take.forEach((f) => FILES.push({ up: 0, ...f, id: ++serial })); drawTray(); tray.scrollLeft = 1e6; text.focus({ preventScroll: true });
+  const said = []; if (big.length) said.push(big.length === 1 ? `${esc(big[0].name)} is ${size(big[0].mb)} and was not added. A file can have up to ${MAX} MB.` : `${big.length} files were not added. A file can have up to ${MAX} MB.`); if (left) said.push(`${plural(left, 'file')} left out: ${MOST} is the most for one message.`);
+  note(said.length ? `<span>${said.join(' ')}</span>` : '', true); if (!said.length && take.length) ui.say(`${plural(take.length, 'file')} added`);
+}
+/* Uploading starts at once, while the words are still being written. Only the bar changes, never the whole tile. */
+setInterval(() => {
+  if (window.hf?.paused) return;
+  for (const f of FILES) if (f.up < 100 && !f.bad) { f.up = Math.min(f.end ?? 100, f.up + 9 / Math.max(.6, f.mb)); const li = $(`[data-id="${f.id}"]`, tray), bar = li && $('progress', li); if (f.end && f.up >= f.end) { f.bad = true; f.end = null; li.outerHTML = tile(f); note(`<span>${esc(f.name)} did not upload.</span>`, true); } else if (f.up >= 100) { const had = li?.contains(document.activeElement) && document.activeElement.className; li.outerHTML = tile(f); if (had) $(`[data-id="${f.id}"] [${had.includes('shot') ? 'data-see' : 'data-off'}]`)?.focus(); } else if (bar) bar.value = f.up; }
+  for (const m of MSGS) { if (!m.files.some((f) => f.up < 100)) continue; m.files.forEach((f) => { if (f.up < 100) f.up = Math.min(100, f.up + 9 / Math.max(.6, f.mb)); }); const done = !m.files.some((f) => f.up < 100), box = $(`[data-meta="${m.id}"]`); if (done) { m.at = now(); const had = box.contains(document.activeElement); box.innerHTML = meta(m); if (had) text.focus(); ui.say('Sent'); } else { $('progress', box).value = m.files.reduce((n, f) => n + (f.up ?? 100), 0) / m.files.length; } }
+}, 250);
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); go(); });
+function go(without) {
+  if (without) FILES = FILES.filter((f) => !f.bad); const bad = FILES.filter((f) => f.bad), words = text.value.trim();
+  if (!words && !FILES.length) return text.focus();
+  if (bad.length) { note(`<span>${bad.length === 1 ? `${esc(bad[0].name)} is` : `${bad.length} files are`} not uploaded.</span><button class="ui-btn ui-btn--sm" type="button" data-all>Try again</button><button class="ui-btn ui-btn--sm" type="button" data-without>Send without ${bad.length === 1 ? 'it' : 'them'}</button>`, true); return $('[data-all]').focus(); }
+  MSGS.push({ id: ++serial, me: true, files: FILES, text: words, at: now() }); FILES = []; text.value = ''; note(); drawTray(); drawTalk(); text.focus({ preventScroll: true });
+}
+text.addEventListener('input', ready);
+text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && (!touch.matches || e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!e.repeat) go(); } });
+tray.addEventListener('click', (e) => {
+  const li = e.target.closest('.tile'), f = FILES.find((x) => x.id === +li?.dataset.id); if (!f) return;
+  if (e.target.closest('[data-off]')) { const i = FILES.indexOf(f); FILES.splice(i, 1); drawTray(); note(); ui.say(`${f.name} removed`); ($$('[data-off]', tray)[Math.min(i, FILES.length - 1)] ?? text).focus(); }
+  if (e.target.closest('[data-again]')) { f.bad = false; drawTray(); note(); text.focus(); }
+});
+$('#note').addEventListener('click', (e) => { if (e.target.closest('[data-without]')) go(true); if (e.target.closest('[data-all]')) { FILES.forEach((f) => { f.bad = false; }); drawTray(); note(); text.focus(); } });
+$('#list').addEventListener('click', (e) => {
+  const down = e.target.closest('[data-down]'), stop = e.target.closest('[data-stop]'); if (down) ui.toast(`Downloading ${down.dataset.down}`);
+  if (stop) { const i = MSGS.findIndex((m) => m.id === +stop.dataset.stop), [m] = MSGS.splice(i, 1); FILES = [...m.files, ...FILES]; text.value = [m.text, text.value].filter(Boolean).join('\n'); drawTalk(); drawTray(); text.focus(); ui.say('Not sent. It is back in the box'); }
+});
+/* ---- adding: the paperclip, a paste, or a drop anywhere on the conversation ---- */
+const OFFER = [photo('Grey chairs in the shop.jpg', 'two', 2.4), file('INV-2046.pdf', .084), file('Delivery note 4182.pdf', .061), file('Assembly video.mov', 64)];
+$('#add').innerHTML = `<div class="ui-menu__label">From order #4182</div>${OFFER.map((f, i) => `<button class="ui-menu__item" type="button" data-i="${i}">${icon(isPic(f) ? 'image' : f.mb > MAX ? 'video' : 'file')}<span class="ui-two"><span>${f.name}</span><small>${size(f.mb)}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="browse">${icon('upload')}<span>Choose from this device</span></button>`;
+$('#add').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) setTimeout(() => add([OFFER[b.dataset.i]])); });
+const real = (l) => [...l].map((f) => ({ name: f.name, mb: Math.max(.001, f.size / 1e6), url: /^image\//.test(f.type) ? URL.createObjectURL(f) : undefined }));
+$('#browse').onclick = () => $('#pick').click(); $('#pick').onchange = (e) => { add(real(e.target.files)); e.target.value = ''; };
+text.addEventListener('paste', (e) => { if (e.clipboardData.files.length) { e.preventDefault(); add(real(e.clipboardData.files)); } });
+let depth = 0; for (const t of ['dragenter', 'dragleave', 'dragover', 'drop']) $('#room').addEventListener(t, (e) => { e.preventDefault(); depth = t === 'dragenter' ? depth + 1 : t === 'dragleave' ? depth - 1 : t === 'drop' ? 0 : depth; $('#over').hidden = depth <= 0; if (t === 'drop') add(real(e.dataTransfer.files)); });
+/* ---- looking at a photo ---- */
+let seen = [], at = 0, opener = null;
+function look() { const f = seen[at], v = $('#view'), had = v.contains(document.activeElement) && (document.activeElement.dataset.go ? `[data-go="${document.activeElement.dataset.go}"]` : '[data-ui-close]'); v.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="view-t">${esc(f.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><figure class="pic">${pic(f)}</figure><div class="ui-dialog__foot"><span class="is-start ui-muted" role="status">${seen.length > 1 ? `${at + 1} of ${seen.length}` : size(f.mb)}</span>${seen.length > 1 ? `<button class="ui-btn ui-btn--icon" type="button" data-go="-1" aria-label="Photo before">${icon('chevron-left')}</button><button class="ui-btn ui-btn--icon" type="button" data-go="1" aria-label="Next photo">${icon('chevron-right')}</button>` : ''}<button class="ui-btn" type="button" data-save>${icon('download')}Download</button></div>`; if (had && v.open) $(had, v).focus(); }
+const step = (n) => { at = (at + n + seen.length) % seen.length; look(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-see]'); if (!b) return; const [from, i] = b.dataset.see.split(':'); seen = (from === 'tray' ? FILES : MSGS.find((m) => m.id === +from).files).filter(isPic); at = from === 'tray' ? seen.findIndex((f) => f.id === +i) : +i; look(); ui.open('view'); });
+$('#view').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) step(+g.dataset.go); if (e.target.closest('[data-save]')) ui.toast(`Downloading ${seen[at].name}`); });
+$('#view').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (seen.length > 1) step(e.key === 'ArrowLeft' ? -1 : 1); } });
+
+/* ---- states ---- */
+const s = ui.state, WORDS = 'This is the grey you chose, and how to put them together.';
+const start = (list, words) => { FILES = list.map((f) => ({ up: 100, ...f, id: ++serial })); text.value = words; };
+if (s === 'many-photos') MSGS.push({ id: 3, files: [photo('Reception.jpg', 'room'), photo('Meeting room.jpg', 'desk'), photo('Stairs to level 2.jpg', 'stairs', 3.1), photo('Boxes in the corridor.jpg', 'boxes'), photo('Lift, inside.jpg', 'lift'), photo('Back door.jpg', 'door'), photo('Old chairs.jpg', 'two')], text: 'And these are the rooms they go in.', at: '4:31 pm' });
+else if (s === 'upload-failed') { start([photo('Grey fabric.jpg', 'fabric', 1.4), { ...file('Assembly guide for the Arlo desk chair.pdf', 3.2), up: 40, bad: true }], WORDS); note('<span>Assembly guide for the Arlo desk chair.pdf did not upload.</span>', true); }
+else if (s === 'too-big') { start([photo('Grey fabric.jpg', 'fabric', 1.4)], WORDS); add([OFFER[3]]); document.activeElement.blur(); }
+else if (s === 'dropping') $('#over').hidden = false;
+else if (s !== 'viewer') start([photo('Arlo chair, grey.jpg', 'grey', 2.4), photo('Grey fabric.jpg', 'fabric', 1.4), { ...file('Assembly guide.pdf', 12), up: 58 }], WORDS);
+drawTray(); drawTalk(); if (s === 'viewer') queueMicrotask(() => $('[data-see="1:0"]').click());
+</script>
+</body>
+</html>

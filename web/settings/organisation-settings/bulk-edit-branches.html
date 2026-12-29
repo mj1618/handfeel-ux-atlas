@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk edit branches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html { --bar-bottom: 76px; }
+.what { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 260px) minmax(0, 1fr); gap: var(--sp-4); align-items: end; }
+.what p { margin: 0; padding-bottom: 8px; }
+.t { width: 100%; } .t td { vertical-align: top; padding-block: 10px; } .t th.w { width: 24%; }
+.t small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.t .now { color: var(--text-muted); } .t .is-off .after { color: var(--text-muted); }
+.after b { font-weight: 600; } .after .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 6px; }
+.grp td { background: var(--surface-2); padding-block: 6px !important; vertical-align: middle; height: 34px; }
+.grp label { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); font-weight: 600; }
+.bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; background: var(--bg); border-top: 1px solid var(--line-press); }
+.bar p { margin: 0; flex: 1 1 200px; min-width: 0; }
+.lab { display: none; }
+@media (max-width: 720px) {
+  html { --bar-bottom: 136px; }   .what { grid-template-columns: minmax(0, 1fr); } .what p { padding: 0; }
+  .t, .t tbody, .t tr, .t td { display: block; } .t thead { display: none; }
+  .t tr:not(.grp) { display: grid; grid-template-columns: 32px minmax(0, 1fr); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  .t td { padding: 0 !important; border: 0; height: auto; min-height: 0; } .t td:not(.c):not(.n) { grid-column: 2; } .grp td { padding: 6px 8px !important; }
+  .lab { display: inline; } .bar .ui-btn { flex: 1 1 auto; } .t .now:empty, .t .after:empty { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto;width:100%">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#branches">Branches</a></li><li aria-current="page">Change several</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Change several branches</h1></div>
+  </header>
+  <div id="res" aria-live="polite" hidden></div>
+  <div class="what" id="what">
+    <div class="ui-field"><label class="ui-label" for="set">Setting</label><span class="ui-select"><select id="set"></select></span></div>
+    <div class="ui-field" id="valbox"><label class="ui-label" for="val">New value</label><span id="valwrap"></span></div>
+    <p class="ui-small ui-muted" id="tip"></p>
+  </div>
+  <div class="ui-tablewrap"><table class="ui-table t"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Tick all branches"></th><th>Branch</th><th class="w" id="h-now">Now</th><th class="w" id="h-after">After</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="bar" data-ui-foot id="bar"><p id="sum" aria-live="polite"></p><button class="ui-btn" id="clear">Untick all</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<script>
+const BRANCHES = [
+  { id: 'mel', name: 'Port Melbourne', main: true, street: '120 Wharf Road', suburb: 'Port Melbourne', state: 'VIC', post: '3207', phone: '(03) 5550 0140', mgr: 'Priya Nair', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-37.8, 144.9], orders: 38 },
+  { id: 'gee', name: 'Geelong', street: '14 Foundry Lane', suburb: 'North Geelong', state: 'VIC', post: '3215', phone: '(03) 5550 0162', mgr: 'Tom Okafor', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-38.1, 144.35], orders: 14 },
+  { id: 'bal', name: 'Ballarat', street: '7 Tannery Street', suburb: 'Ballarat Central', state: 'VIC', post: '3350', phone: '(03) 5550 0175', mgr: 'Mei Lindqvist', open: '8:30 am', shut: '5:00 pm', sat: 'Closed', at: [-37.55, 143.85], orders: 9 },
+  { id: 'par', name: 'Parramatta', street: 'Unit 3, 61 Mill Street', suburb: 'Parramatta', state: 'NSW', post: '2150', phone: '(02) 5550 0118', mgr: 'Daniel Haddad', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-33.8, 151], orders: 27 },
+  { id: 'new', name: 'Newcastle and Hunter Valley Trade Counter', street: '205 Industrial Drive', suburb: 'Mayfield West', state: 'NSW', post: '2304', phone: '(02) 5550 0131', mgr: 'Alexandra Papadopoulos', open: '7:00 am', shut: '4:00 pm', sat: 'Closed', at: [-32.9, 151.75], orders: 11 },
+  { id: 'can', name: 'Canberra', street: '33 Printers Way', suburb: 'Fyshwick', state: 'ACT', post: '2609', phone: '(02) 5550 0149', mgr: 'Ruth Callaghan', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-35.3, 149.15], orders: 16 },
+  { id: 'bri', name: 'Brisbane', street: '88 Ferry Road', suburb: 'West End', state: 'QLD', post: '4101', phone: '(07) 5550 0126', mgr: 'Jack Tauiliili', open: '7:30 am', shut: '5:00 pm', sat: '9:00 am to 1:00 pm', at: [-27.5, 153], orders: 22 },
+  { id: 'ade', name: 'Adelaide', street: '19 Chandler Street', suburb: 'Thebarton', state: 'SA', post: '5031', phone: '(08) 5550 0153', mgr: 'Sofia Marchetti', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-34.9, 138.6], orders: 13 },
+  { id: 'per', name: 'Perth', street: '5 Railway Parade', suburb: 'Welshpool', state: 'WA', post: '6106', phone: '(08) 5550 0187', mgr: '', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-32, 115.95], opens: '18 Jan', orders: 0 },
+  { id: 'hob', name: 'Hobart', street: '2 Cooper Street', suburb: 'Moonah', state: 'TAS', post: '7009', phone: '(03) 5550 0191', mgr: 'Tom Okafor', open: '8:30 am', shut: '4:30 pm', sat: 'Closed', at: [-42.85, 147.3], closed: '30 Sep 2026', orders: 0 },
+];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const ST = { VIC: 'Victoria', NSW: 'New South Wales', ACT: 'Australian Capital Territory', QLD: 'Queensland', SA: 'South Australia', WA: 'Western Australia' };
+const B = BRANCHES.filter((b) => !b.closed);
+const SETS = {
+  sat: { name: 'Saturday hours', opts: ['Closed', '9:00 am to 1:00 pm', '9:00 am to 4:00 pm'], v: (b) => b.sat },
+  week: { name: 'Monday to Friday hours', opts: ['7:00 am to 4:00 pm', '8:00 am to 5:00 pm', '8:00 am to 5:30 pm', '8:30 am to 6:00 pm'], v: (b) => `${b.open} to ${b.shut}` },
+  terms: { name: 'Payment terms', opts: ['On receipt', '7 days', '14 days', '30 days', '60 days'], v: (b) => b.id === 'new' ? '14 days' : '30 days' },
+  price: { name: 'Price list', opts: ['Standard', 'Trade', 'Remote delivery'], v: (b) => ({ new: 'Trade', per: 'Remote delivery' }[b.id] || 'Standard') },
+  mail: { name: 'Email for invoices', text: true, v: (b) => b.id === 'per' ? 'perth@marlowe.example' : 'accounts@marlowe.example' },
+};
+let data, key = '', val = '', on = new Set(), fail = {}, done = null, busy = false;
+const now = (b) => data[key][b.id], will = (b) => on.has(b.id) && key && val && now(b) !== val;
+const changes = () => B.filter(will);
+function field() {
+  const s = SETS[key]; el('valbox').hidden = !s; if (!s) return;
+  el('valwrap').innerHTML = s.text ? `<input class="ui-input" id="val" type="email" value="${esc(val)}" placeholder="name@company.com" aria-describedby="val-e"><p class="ui-error" id="val-e" hidden></p>` : `<span class="ui-select"><select id="val"><option value="">Choose</option>${s.opts.map((o) => `<option${o === val ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`;
+}
+function rows() {
+  const states = [...new Set(B.map((b) => b.state))];
+  el('rows').innerHTML = states.map((s) => { const l = B.filter((b) => b.state === s);
+    return (l.length > 1 ? `<tr class="grp"><td colspan="4"><label><input class="ui-check" type="checkbox" data-state="${s}">${ST[s]}</label></td></tr>` : `<tr class="grp"><td colspan="4"><label>${ST[s]}</label></td></tr>`)
+      + l.map((b) => `<tr data-id="${b.id}"><td class="is-check c"><input class="ui-check" type="checkbox" data-b="${b.id}" id="c-${b.id}"></td><td class="n"><label for="c-${b.id}">${esc(b.name)}</label><small>${b.mgr || 'No manager'}${b.opens ? `, opens ${b.opens}` : ''}</small></td><td class="now"></td><td class="after"></td></tr>`).join(''); }).join('');
+}
+function draw() {
+  for (const r of $$('#rows tr[data-id]')) {
+    const b = B.find((x) => x.id === r.dataset.id), t = on.has(b.id), w = will(b), f = fail[b.id];
+    $('.ui-check', r).checked = t; $('.ui-check', r).disabled = busy;
+    r.classList.toggle('is-off', !w);
+    $('.now', r).innerHTML = key ? `<span class="lab">Now: </span>${esc(done && b.id in done.old ? done.old[b.id] : now(b))}` : '';
+    $('.after', r).innerHTML = !key ? '' : f ? `<span class="ui-badge ui-badge--bad">Not changed</span><small>${f}</small>` : done && b.id in done.old ? `${ui.icon('check', 'sm')}<b>${esc(now(b))}</b><small>Changed</small>`
+      : busy && w ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Changing"></span>' : w ? `<span class="lab">After: </span><b>${esc(val)}</b>` : t && val ? 'Has it already' : done ? '' : 'Stays as it is';
+  }
+  for (const g of $$('[data-state]')) { const l = B.filter((b) => b.state === g.dataset.state), n = l.filter((b) => on.has(b.id)).length; g.checked = n === l.length; g.indeterminate = n > 0 && n < l.length; g.disabled = busy; }
+  el('all').checked = on.size === B.length; el('all').indeterminate = on.size > 0 && on.size < B.length; el('all').disabled = busy;
+  const c = changes(), s = SETS[key], same = [...on].length - c.length;
+  el('clear').hidden = !on.size || busy; el('go').textContent = busy ? 'Changing' : c.length === 1 ? 'Change 1 branch' : `Change ${c.length || ''} branches`.replace('  ', ' ');
+  el('go').setAttribute('aria-disabled', String(!c.length)); busy ? el('go').setAttribute('aria-busy', 'true') : el('go').removeAttribute('aria-busy');
+  el('sum').innerHTML = !key ? 'Choose a setting first.' : !val ? `Choose the new ${s.name.toLowerCase()}.` : !on.size ? 'Tick the branches that should change.' : !c.length ? `The ticked branches already have ${esc(val)}.` : `<b>${s.name}: ${esc(val)}</b><br><span class="ui-small ui-muted">${on.size} ticked${same ? `, ${same} already ${same === 1 ? 'has' : 'have'} it` : ''}</span>`;
+  el('tip').textContent = key && !val ? 'The table shows what each branch has now.' : '';
+}
+function result(ok, bad) {
+  const r = el('res'); r.hidden = !ok && !bad; if (r.hidden) { r.innerHTML = ''; return; }
+  r.innerHTML = `<div class="ui-alert ${bad ? 'ui-alert--warn' : 'ui-alert--good'}"><i data-ui-icon="${bad ? 'alert' : 'check-circle'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${ok} ${ok === 1 ? 'branch' : 'branches'} changed${bad ? `, ${bad} not` : ''}</p><p>${SETS[key].name}: ${esc(val)}. ${bad ? `${bad === 1 ? esc(B.find((b) => fail[b.id]).name) + ' still has its' : 'The rest still have their'} old value.` : ''}</p></div>${bad ? '<button class="ui-btn ui-btn--sm" id="retry">Try again</button>' : ''}<button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>`;
+}
+function clean() { done = null; fail = {}; result(0, 0); }
+function apply(slow = true, breaks = true) {
+  const c = changes(); if (!c.length || busy) return; if (SETS[key].text && !/^\S+@\S+\.\S+$/.test(val)) { bad(); return; }
+  busy = true; const first = !done; draw();
+  const end = () => {
+    busy = false; const old = done ? done.old : {}; fail = {};
+    for (const b of c) if (breaks && first && b.id === 'bri') fail[b.id] = 'Jack Tauiliili is editing Brisbane right now.'; else { old[b.id] = now(b); data[key][b.id] = val; on.delete(b.id); }
+    done = { old, key }; draw(); result(Object.keys(old).length, Object.keys(fail).length); el('res').scrollIntoView({ block: 'nearest' }); ($('#retry') || $('#undo')).focus({ preventScroll: true });
+  };
+  slow ? setTimeout(end, 900) : end();
+}
+function bad() { el('val-e').hidden = false; el('val-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Write the whole address, such as name@company.com</span>`; el('val').setAttribute('aria-invalid', 'true'); el('val').focus(); }
+el('go').onclick = () => { if (el('go').getAttribute('aria-disabled') === 'true') { (key ? val ? $('#rows .ui-check') : el('val') : el('set')).focus(); return; } apply(); };
+el('res').addEventListener('click', (e) => {
+  if (e.target.id === 'retry') { const f = Object.keys(fail); fail = {}; f.forEach((x) => on.add(x)); apply(true, false); }
+  if (e.target.id === 'undo') { const ids = Object.keys(done.old); for (const id of ids) { data[key][id] = done.old[id]; on.add(id); } const n = ids.length; clean(); draw(); ui.toast(`Undone. ${n} ${n === 1 ? 'branch has its' : 'branches have their'} old value again.`); el('go').focus(); }
+});
+el('set').addEventListener('change', () => { key = el('set').value; val = ''; clean(); field(); draw(); });
+el('valwrap').addEventListener('input', () => { if (done) clean(); val = el('val').value.trim(); if (el('val-e')) { el('val-e').hidden = true; el('val').removeAttribute('aria-invalid'); } draw(); });
+document.addEventListener('change', (e) => {
+  const t = e.target; if (t.id === 'all') B.forEach((b) => t.checked ? on.add(b.id) : on.delete(b.id)); else if (t.dataset?.state) B.filter((b) => b.state === t.dataset.state).forEach((b) => t.checked ? on.add(b.id) : on.delete(b.id)); else if (t.dataset?.b) t.checked ? on.add(t.dataset.b) : on.delete(t.dataset.b); else return;
+  if (done) clean(); draw();
+});
+el('clear').onclick = () => { on.clear(); if (done) clean(); draw(); el('all').focus(); };
+document.addEventListener('click', (e) => { if (e.target.closest('.ui-crumbs a')) e.preventDefault(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; data = Object.fromEntries(Object.entries(SETS).map(([k, x]) => [k, Object.fromEntries(B.map((b) => [b.id, x.v(b)]))]));
+  key = ''; val = ''; on = new Set(); busy = false; clean();
+  if (s !== 'default' || hf.preview) { key = 'sat'; val = '9:00 am to 1:00 pm'; on = new Set(['mel', 'gee', 'bal', 'bri', 'ade']); }
+  if (s === 'partly-failed') { data.sat.bri = 'Closed'; } if (s === 'nothing-to-change') on = new Set(['mel', 'par']);
+  el('set').innerHTML = '<option value="">Choose</option>' + Object.entries(SETS).map(([k, x]) => `<option value="${k}"${k === key ? ' selected' : ''}>${x.name}</option>`).join('');
+  rows(); field(); draw(); if (s === 'partly-failed' || s === 'done') { apply(false, s === 'partly-failed'); document.activeElement?.blur(); }
+}));
+</script>
+</body>
+</html>

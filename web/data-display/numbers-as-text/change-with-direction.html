@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change with direction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .chg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chg .ui-icon { width: 14px; height: 14px; stroke-width: 2; flex: none; }
+  .chg.is-bad { color: var(--bad); } .chg.is-good { color: var(--good); } .chg.is-still { color: var(--text-muted); }
+  .ui-table td .ui-two small { font-variant-numeric: tabular-nums; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+  .ui-table .from { font-size: var(--fs-13); color: var(--text-muted); }
+  .top { margin: 0 0 20px; } .top p { margin: 0; } .top .chg { font-weight: var(--fw-medium); }
+  .forms { display: grid; gap: 14px; margin: 0; } .forms dt { font-size: var(--fs-12); color: var(--text-muted); } .forms dd { margin: 0; font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .from { display: none; } .ui-table .chg { white-space: normal; } .ui-table :is(th, td) { padding-inline: 4px; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="Sales against the time before">
+    <div class="top"><p class="ui-muted">Sales in December</p><p class="big" id="tot"></p><p id="totc"></p></div>
+    <div class="opts"><span class="ui-segment" role="group" aria-label="Compare with" id="vs"><button data-value="before" aria-pressed="true">November</button><button data-value="year" aria-pressed="false">December 2025</button></span>
+      <span class="ui-segment" role="group" aria-label="Show the change as" id="as"><button data-value="pct" aria-pressed="true">%</button><button data-value="amt" aria-pressed="false">$</button></span>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="green"><span>Colour good news too</span></label></div>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num from" id="fh"></th><th scope="col" class="is-num">December</th><th scope="col" class="is-num">Change</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  <section aria-label="Kinds of change"><h3 class="cap">Kinds of change</h3><dl class="forms" id="forms"></dl></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+const YEAR = { 'Online shop': 1018432.9, Wholesale: 912004.5, Marketplace: 0, 'Shop counter': 5102.75, 'Gift cards': 640, Refunds: -41870.6 };
+const cash = (n, places = 0) => '$' + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+let vs = ui.state === 'against-last-year' ? 'year' : 'before', as = ui.state === 'in-dollars' ? 'amt' : 'pct';
+const old = (r) => vs === 'year' ? YEAR[r.name] : r.before, when = () => vs === 'year' ? 'December 2025' : 'November';
+// An arrow and a word say the direction. Colour only says whether it needs a look.
+function mark(way, text, tone) { return '<span class="chg' + (tone === 'bad' ? ' is-bad' : tone === 'good' && $('green').checked ? ' is-good' : tone === 'still' ? ' is-still' : '') + '">' + (way ? ui.icon(way > 0 ? 'arrow-up' : 'arrow-down') + '<span class="ui-sr">' + (way > 0 ? 'Up' : 'Down') + ' </span>' : '') + text + '</span>'; }
+function change(now, was, moreIsBad) {
+  const a = Math.abs(now), b = Math.abs(was), d = Math.round((a - b) * 100) / 100, way = Math.sign(d);
+  if (!d) return mark(0, 'No change', 'still');
+  if (!b) return mark(0, 'New, none before', 'still');
+  if (!a) return mark(-1, 'to zero', 'bad');
+  const p = Math.abs(d) / b * 100, tone = p < 1 ? 'still' : (way > 0) === !!moreIsBad ? (p >= 3 ? 'bad' : '') : 'good';
+  const text = as === 'amt' ? cash(d) : p < 0.1 ? 'under 0.1%' : p >= 1000 ? Math.round(a / b) + ' times' : (p < 100 ? p.toFixed(1) : Math.round(p)) + '%';
+  return mark(way, text, tone);
+}
+function draw() {
+  document.querySelectorAll('#vs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === vs)); document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === as));
+  const now = sum('sales'), was = Math.round(ROWS.reduce((t, r) => t + old(r), 0) * 100) / 100;
+  $('tot').textContent = cash(now, 2); $('totc').innerHTML = change(now, was) + ' <span class="ui-muted">from ' + cash(was) + ' in ' + when() + '</span>';
+  $('fh').textContent = when();
+  $('tb').innerHTML = ROWS.map((r) => '<tr><td>' + r.name + '</td><td class="is-num from">' + (old(r) < 0 ? '−' : '') + cash(old(r), 2) + '</td><td class="is-num">' + (r.sales < 0 ? '−' : '') + cash(r.sales, 2) + '</td><td class="is-num">' + change(r.sales, old(r), r.name === 'Refunds') + '</td></tr>').join('');
+  $('forms').innerHTML = [['More is good', mark(1, '12.4% more sales', 'good')], ['More is bad', mark(1, '14.0% more refunds', 'bad')], ['Less is good', mark(-1, '2 days faster', 'good')], ['Between two percentages', mark(1, '1.3 points, to 41.2%', 'good')], ['Too small to matter', mark(1, '0.4%', 'still')], ['Same as before', mark(0, 'No change', 'still')], ['Nothing before, so no percent', mark(0, 'New, none before', 'still')], ['Very large', mark(1, '14 times as many', 'good')]].map(([t, v]) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>').join('');
+}
+$('vs').addEventListener('ui:change', (e) => { vs = e.detail.value; draw(); ui.say('Compared with ' + when()); });
+$('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+$('green').addEventListener('change', draw);
+draw();
+</script>
+</body>
+</html>

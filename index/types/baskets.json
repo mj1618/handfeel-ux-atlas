@@ -3,7 +3,7 @@
  "name": "Shopping carts",
  "section": "storefront",
  "job": "See what you are buying and what it costs, change it, and go on to pay.",
- "summary": "Page, drawer, popup, and carts that settle problems, sellers, a group order or a deadline.",
+ "summary": "Page, drawer, popup, promo code field, and carts for problems, sellers, a group order or a deadline.",
  "usefulness": 70,
  "aka": [
   "cart",
@@ -21,7 +21,15 @@
   "multi-vendor cart",
   "split cart",
   "group order",
-  "shared cart"
+  "shared cart",
+  "promo code",
+  "coupon code field",
+  "discount code field",
+  "voucher code",
+  "coupon box",
+  "apply coupon",
+  "enter promo code",
+  "redeem code"
  ],
  "tags": [
   "cart",
@@ -49,6 +57,11 @@
    "if": "People add many things in a row",
    "use": "added-popup",
    "because": "It confirms without covering the page or asking to be closed."
+  },
+  {
+   "if": "You give out discount codes and need the place to type one, in any cart or checkout",
+   "use": "promo-code-field",
+   "because": "It is one part of the summary. A closed link keeps people without a code on the page."
   },
   {
    "if": "Carts are kept for days",
@@ -128,6 +141,13 @@
     "On the line",
     "Ways to send per line",
     "Large: real arrival days"
+   ],
+   "promo-code-field": [
+    "A link in the summary",
+    "Around it, nothing covered",
+    "Not its job",
+    "It is that room",
+    "Medium: a reason for each refusal"
    ]
   }
  },
@@ -154,7 +174,8 @@
   "A big open box for codes. It sends people off to search for one; a link is enough.",
   "Lines that jump when a number changes, so the next press hits another product.",
   "Counting down a reserved cart when nothing is really reserved.",
-  "Using the cart page as the only answer to \"Add to cart\", so people have to find their way back each time."
+  "Using the cart page as the only answer to \"Add to cart\", so people have to find their way back each time.",
+  "\"Invalid code\" for everything. Say whether it ended, was used, needs a bigger order or does not exist."
  ],
  "usedIn": [
   "product-pages",
@@ -170,7 +191,10 @@
   "drawers",
   "toasts",
   "empty-states",
-  "order-confirmation-pages"
+  "order-confirmation-pages",
+  "promotion-sections",
+  "discounts",
+  "text-fields"
  ],
  "sources": [
   {
@@ -324,6 +348,38 @@
    "howUsed": "Read the public listing titles to see which options exist; no paid code was opened.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Checkout UX: avoid Apply buttons",
+   "url": "https://baymard.com/research-articles/checkout-usability-apply-buttons",
+   "publisher": "Baymard Institute",
+   "howUsed": "Promo codes are one of the few places where an Apply button is right. The field belongs behind a link, and what the code changed must be shown.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Coupon fields",
+   "url": "https://goodui.org/patterns/1/",
+   "publisher": "GoodUI",
+   "howUsed": "A collection of shop tests that show, hide or remove the code field or its link. Results differ from shop to shop and many are not significant, so test it in yours.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Managing coupons",
+   "url": "https://woocommerce.com/document/coupon-management/",
+   "publisher": "WooCommerce",
+   "howUsed": "The rules a code can have: smallest order, use alone, products, email addresses, number of uses. Each is a reason to refuse.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "How to hide the promo code field in checkout",
+   "url": "https://docs.piano.io/en/subscriptions/how-to-hide-the-promo-code-field-in-checkout-and-show-it-only-after-a-link-click",
+   "publisher": "Piano",
+   "howUsed": "The field appears after a press on a link.",
+   "accessed": "2026-12-29",
+   "verified": true
   }
  ],
  "variants": [
@@ -452,15 +508,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "cart-pay-buttons/cart-icon-with-count",
+     "as": "alternative"
+    },
+    {
      "ref": "shop-promises/promises-in-cart",
      "as": "alternative"
     },
     {
-     "ref": "storefront-screen/product-listing-with-cart-drawer",
-     "as": "alternative"
-    },
-    {
-     "ref": "related-products/basket-add-ons",
+     "ref": "baskets/promo-code-field",
      "as": "alternative"
     }
    ],
@@ -586,15 +642,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "cart-pay-buttons/add-to-cart-button",
+     "as": "alternative"
+    },
+    {
      "ref": "drawers/over-the-page",
      "as": "alternative"
     },
     {
      "ref": "shop-promises/promises-in-cart",
-     "as": "alternative"
-    },
-    {
-     "ref": "promotion-sections/spend-and-save",
      "as": "alternative"
     }
    ],
@@ -605,6 +661,141 @@
     860
    ],
    "previewPhone": "web/storefront/baskets/previews/drawer-after-adding-phone.jpg"
+  },
+  {
+   "id": "promo-code-field",
+   "name": "Promo code field",
+   "usefulness": 66,
+   "idea": "A quiet link opens the field, which says what the code took off or exactly why not.",
+   "bestFor": "The order summary of a cart or a checkout in a shop that gives out codes",
+   "avoidWhen": "You give no codes at the moment: take the link away. Or the offer is for everybody: apply it by itself and show it as a line.",
+   "tradeoffs": {
+    "gains": [
+     "People without a code hardly notice it, so they do not leave to search for one",
+     "Every refusal says the reason and what would help",
+     "Codes a signed-in customer has can be used without typing"
+    ],
+    "costs": [
+     "Somebody with a code has to find the link",
+     "Needs a written reason for each way a code can fail",
+     "Codes that exclude each other need a rule and a question"
+    ]
+   },
+   "seenIn": [
+    "WooCommerce cart (coupon form in the totals)",
+    "Piano checkout (promo field after a press on a link)",
+    "Shops in the GoodUI test collection (\"Use discount code\" link)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "It stands in the summary, between the costs and the total",
+     "Closed: the link \"Add a discount code\"",
+     "Open: label \"Discount code\", field, plain button \"Apply\"",
+     "Under the field, only after a refusal: the reason",
+     "A code that counts: its name, what it takes off as a minus amount, what it is (\"10% off everything\") and Remove",
+     "The total: the old one struck through beside the new one",
+     "Signed in with codes: \"Your codes (3)\" opens a list with what each saves now and a Use button, and \"Type a code\" beside it"
+    ],
+    "flow": [
+     "Press the link. The field opens in its place with the cursor in it",
+     "Type or paste the code and press Enter or Apply. The button works for half a second",
+     "It counts: the field goes, the line with the amount comes, and the total changes at once",
+     "It does not: the field stays with the text marked, and the reason stands under it. Typing takes the reason away",
+     "A second code that excludes the first: both savings are shown and the person picks, \"Use TEAM15\" or \"Keep DESK10\""
+    ],
+    "behaviour": [
+     "Capitals, spaces and hyphens do not matter: \"desk-10 \" is DESK10. The field shows capitals",
+     "The code is checked only on Enter or Apply, never while typing",
+     "A code in the link from an email is applied by itself, and the line says where it came from",
+     "The best of the customer’s own codes is marked \"Saves most\". Codes that cannot be used yet stay in the list and say what is missing",
+     "A percentage counts on the goods, not on delivery. Free delivery is judged on the amount before the code, so a code never takes it away",
+     "When the cart falls under the smallest order, the code stays with $0.00 and \"Does not count yet. Add $61.00 more.\" It counts again by itself",
+     "Two codes that work together, such as 10% and free delivery, are two lines",
+     "Remove works at once and brings the link back. No question",
+     "The code stays with the cart through reloads and on the way to payment. There it can still be changed",
+     "A gift card number typed here is recognised and sent to the payment page",
+     "Slow down after ten wrong codes in a row, so nobody can guess them. Never suggest a code that is close to the typed one"
+    ],
+    "states": [
+     "Closed, counting and refused stand side by side in the default",
+     "Counting (?state=applied)",
+     "Refused, with the reason (?state=refused)",
+     "Your codes, signed in (?state=your-codes)",
+     "Two that exclude each other (?state=two-codes)",
+     "Applied from a link (?state=from-a-link)",
+     "Under the smallest order (?state=below-minimum)",
+     "No connection: nothing changed, press Apply again (?state=no-connection)"
+    ],
+    "keyboard": [
+     "Enter on the link: opens the field with the cursor in it",
+     "Enter in the field: applies the code",
+     "Escape in the field: closes it, and the focus goes back to the link",
+     "After a code counts the focus is on its Remove button, after a refusal in the field with the text marked"
+    ],
+    "phone": "The same, full width in the summary under the lines. The field has 16 px text so the page does not zoom, and capitals come on by themselves. The bar with the total at the bottom changes too.",
+    "a11y": [
+     "A real form with a label. The code is not the placeholder",
+     "The reason is tied to the field with aria-describedby and read out",
+     "After a code counts: \"DESK10 counts. 10% off everything. You save $14.60. The total is now $140.90\"",
+     "The old total has \"Before\" in front of it for screen readers"
+    ],
+    "copy": [
+     "The reason and the way out: \"PAPER20 starts at $200.00. Your items come to $146.00, so add $54.00 more.\"",
+     "With the date: \"DESK20 ended on 30 November. Your prices are unchanged.\"",
+     "Unknown: \"We have no code NOPE. Check it letter by letter: O and 0 look alike.\"",
+     "Never only \"Invalid code\"",
+     "\"Discount code\" is the word in the cart. Use the same word in the email and on the card"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A row \"Discount code\" in the summary opens a sheet with the customer’s own codes and a field"
+    },
+    {
+     "formFactor": "pos",
+     "ref": "",
+     "how": "The cashier scans the code from the phone or the card, and the till says the same reasons"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"I have a code\": it is spelled out, repeated, and the new total is said"
+    }
+   ],
+   "alternatives": [
+    "baskets/page-to-check",
+    "promotion-sections/promo-code-banner",
+    "promotion-sections/spend-and-save",
+    "discounts/discount-form",
+    "text-fields"
+   ],
+   "states": [
+    "default",
+    "applied",
+    "refused",
+    "your-codes",
+    "two-codes",
+    "from-a-link",
+    "below-minimum",
+    "no-connection"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/baskets/promo-code-field.html",
+   "preview": "web/storefront/baskets/previews/promo-code-field.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/storefront/baskets/previews/promo-code-field-phone.jpg"
   },
   {
    "id": "added-popup",
@@ -710,6 +901,14 @@
     "booking"
    ],
    "linkedFrom": [
+    {
+     "ref": "cart-pay-buttons/add-to-cart-button",
+     "as": "alternative"
+    },
+    {
+     "ref": "cart-pay-buttons/cart-icon-with-count",
+     "as": "alternative"
+    },
     {
      "ref": "storefront-screen/product-listing-with-cart-drawer",
      "as": "alternative"
@@ -832,7 +1031,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "stock-delivery-messages/low-stock",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/baskets/sorts-out-trouble.html",
    "preview": "web/storefront/baskets/previews/sorts-out-trouble.jpg",
    "previewSize": [
@@ -1195,11 +1399,11 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "sign-up",
-  "phone-main-actions",
-  "order-history-pages",
-  "shop-home-designs",
-  "storefront-screen",
-  "shop-promises"
+  "terms-consent",
+  "cart-pay-buttons",
+  "sign-in-walls",
+  "price-displays",
+  "phone-main-actions"
  ],
  "path": "web/storefront/baskets",
  "doc": "index/types/baskets.md",

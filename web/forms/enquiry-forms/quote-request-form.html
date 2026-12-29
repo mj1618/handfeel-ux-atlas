@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote request form on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .form .ui-label { font-weight: var(--fw-medium); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 72px; align-items: start; margin-top: 32px; } .side { position: sticky; top: 24px; }
+  .sent { max-width: 560px; } .sent .ui-dl { width: 100%; } .sent__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .side { position: static; } }
+  /* This option */
+  .part { display: grid; gap: 20px; } .part + .part { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line-press); }
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .choices { border: 0; margin: 0; padding: 0; min-width: 0; } .choices legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .foot { margin-top: 32px; } .files li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); } .files span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .get h2 { font-size: var(--fs-16); line-height: 24px; } .get > ol { margin-top: 16px; } .get li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 14px; padding-bottom: 24px; position: relative; } .get li::before { content: ""; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); z-index: 1; box-sizing: border-box; margin: 2px 1px; } .get li:not(:last-child)::after { content: ""; position: absolute; inset: 20px auto 0 10px; border-inline-start: 1.5px solid var(--line-press); }
+  .get li.is-on::before { border-color: var(--accent); background: var(--accent); } .get li.is-top::before { box-shadow: inset 0 0 0 3px var(--surface); } .get b { line-height: 24px; } .get p { grid-column: 2; color: var(--text-muted); line-height: 20px; } .get li.is-top b { font-size: var(--fs-16); } .get .say { margin-top: 2px; color: var(--text); }
+  @media (max-width: 860px) { .side { position: sticky; top: 0; z-index: 3; order: -1; margin-inline: -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line-press); } .get h2, .get li:not(.is-top) { display: none; } .get > ol { margin: 0; } .get li { padding: 0; } .get li::after { display: none; } .get .why { display: none; } .get .say { font-size: var(--fs-13); } html { scroll-padding-top: 96px; } }
+  @media (max-width: 480px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Harlow Office Interiors</b><a class="tel" href="tel:+61370106620"><i data-ui-icon="phone sm"></i>(03) 7010 6620</a></div></header>
+<main class="wrap page"><div id="ask"><h1>Request a quote</h1><p class="lead">Three fields are enough to start. The more you add, the closer the price you get back.</p>
+  <div class="cols"><form id="form">
+    <section class="part" aria-labelledby="p1"><h2 id="p1">The job</h2>
+      <fieldset class="choices" id="kinds"><legend>What do you need?</legend><div class="kinds"><label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" value="Painting"><span>Painting</span></label><label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" value="Walls and doors"><span>Walls and doors</span></label><label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" value="Desks and chairs"><span>Desks and chairs</span></label><label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" value="Flooring"><span>Flooring</span></label></div></fieldset>
+      <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="q-size">Size of the office <span class="ui-label__hint">Optional</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="q-size" inputmode="decimal"><span class="ui-control__affix">m²</span></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="q-place">Suburb <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="q-place" autocomplete="address-level2"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="q-date">Finished by <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="q-date" data-min="2027-01-11" placeholder="For example 28 Feb"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="q-budget">Budget <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="q-budget"><option value="">I do not know yet</option><option>Under $5,000</option><option>$5,000 to $20,000</option><option>$20,000 to $60,000</option><option>More than $60,000</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="q-text">Anything we should know <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="q-text" rows="4" placeholder="Rooms, colours, what stays in the room, when we can work"></textarea></div></div>
+      <div class="ui-field"><span class="ui-label" id="fl">Plans or photos <span class="ui-label__hint">Optional</span></span><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Add files</b><span>JPG, PNG or PDF, up to 20 MB each</span><input type="file" multiple accept="image/*,.pdf" aria-label="Add plans or photos"></label><ul class="files" id="files"></ul></div></section>
+    <section class="part" aria-labelledby="p2"><h2 id="p2">Where the quote goes</h2><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="q-name">Your name</label><input class="ui-input" id="q-name" autocomplete="name"></div><div class="ui-field is-half"><label class="ui-label" for="q-firm">Company <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="q-firm" autocomplete="organization"></div><div class="ui-field is-half"><label class="ui-label" for="q-mail">Email</label><input class="ui-input" id="q-mail" type="email" autocomplete="email"></div><div class="ui-field is-half"><label class="ui-label" for="q-phone">Phone <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="q-phone" type="tel" autocomplete="tel"></div></div></section>
+    <div class="foot form"><button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Request a quote</button><p class="fine">Free. You can say no without a reason.</p></div>
+  </form><aside class="side get" aria-labelledby="g-h"><h2 id="g-h">What you get back</h2><ol id="get"></ol></aside></div></div><div id="done" hidden></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The demo runs at ten past two on the day of the page. Promises are written as days and hours from here */
+const receipt = (title, lines) => `<div class="receipt sent"><span class="receipt__mark">${ui.icon('check')}</span><h1 tabindex="-1" style="font-size:28px;line-height:36px">${title}</h1>${lines}</div>`;
+
+/* This option */
+const form = $('#form'), val = (i) => document.getElementById(i).value.trim(), size = () => parseFloat(val('q-size').replace(/,/g, '')) || 0; let files = [];
+const kinds = () => $$('#kinds input:checked').map((i) => i.value);
+/* Three answers a firm can give, and what each one needs */
+const STEPS = [
+  { name: 'Questions by email', by: say(day(1)), needs: () => [] , text: 'We write back to ask what we need to know.' },
+  { name: 'A price range', by: say(day(2)), needs: () => [kinds().length ? '' : 'what you need', size() ? '' : 'the size'].filter(Boolean), text: 'From and to, with the reasons for the gap.' },
+  { name: 'A fixed price', by: say(day(8)), needs: () => [kinds().length ? '' : 'what you need', size() ? '' : 'the size', val('q-place') ? '' : 'the suburb', files.length ? '' : 'a plan or photos'].filter(Boolean), text: 'Valid for 30 days, without a visit.' }];
+const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+let was = -1;
+function get() {
+  const top = STEPS.findLastIndex((s) => !s.needs().length), next = STEPS[top + 1];
+  $('#get').innerHTML = STEPS.map((s, i) => `<li class="${i <= top ? 'is-on' : ''}${i === top ? ' is-top' : ''}"><b>${s.name}</b><p class="say">${i > top ? 'Add ' + list(s.needs()) : i === top ? 'By ' + s.by + (next ? `. <span class="ui-muted">${next.name}: add ${list(next.needs())}</span>` : '') : ''}</p>${i === top ? `<p class="why">${s.text}</p>` : ''}</li>`).join('');
+  if (innerWidth > 860) $$('#get .is-top .say .ui-muted').forEach((x) => x.remove());
+  if (was >= 0 && top !== was) ui.say('You get back: ' + STEPS[top].name); was = top; return STEPS[top];
+}
+const showFiles = () => { $('#files').innerHTML = files.map((f, i) => `<li>${ui.icon('file')}<span>${esc(f.name)}</span><small class="ui-muted ui-num">${f.size > 1e6 ? (f.size / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1e3)) + ' KB'}</small><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-i="${i}" aria-label="Remove ${esc(f.name)}">${ui.icon('x', 'sm')}</button></li>`).join(''); get(); };
+$('#drop').addEventListener('ui:files', (e) => { const big = [...e.detail.files].filter((f) => f.size > 2e7); files.push(...[...e.detail.files].filter((f) => f.size <= 2e7).map((f) => ({ name: f.name, size: f.size }))); wrong($('#drop input'), big.length ? big[0].name + ' is larger than 20 MB. Send a smaller one' : ''); showFiles(); });
+$('#files').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { files.splice(+b.dataset.i, 1); showFiles(); ($('#files button') ?? $('#drop input')).focus(); } });
+form.addEventListener('input', get); form.addEventListener('change', get); addEventListener('resize', get);
+$('#q-size').addEventListener('change', () => wrong($('#q-size'), !val('q-size') || size() > 0 ? '' : 'Write a number, for example 180'));
+$('#kinds').addEventListener('change', () => { if (kinds().length) wrong($('#kinds input'), ''); });
+function sent() {
+  const s = get(); $('#ask').hidden = true; const d = $('#done'); d.hidden = false;
+  const rows = [['You need', list(kinds())], ['Size', size() ? size() + ' m²' : ''], ['Suburb', val('q-place')], ['Finished by', $('[data-ui-date]').uiValue ? val('q-date') : ''], ['Budget', val('q-budget')], ['Files', files.map((f) => f.name).join(', ')], ['You wrote', val('q-text')]].filter((r) => r[1]);
+  d.innerHTML = receipt(`${s.name} by ${s.by}`, `<p>Sam Okafor writes to ${esc(val('q-mail'))}. Your request has the number Q-2214, and a copy is on its way to you.</p><dl class="ui-dl ui-dl--rows">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="sent__acts"><button class="ui-btn" type="button" id="more">Add or change something</button></div>`);
+  $('#more').onclick = () => { d.hidden = true; $('#ask').hidden = false; $('#send').textContent = 'Send the changes'; $('#q-size').focus(); }; ui.settle(d); scrollTo(0, 0); $('h1', d).focus({ preventScroll: true });
+}
+/* The kinds are checked first, because they stand first */
+form.addEventListener('submit', (e) => { if (kinds().length) return; e.preventDefault(); e.stopImmediatePropagation(); wrong($('#kinds input'), 'Tick at least one'); wrong($('#q-name'), rule.name(val('q-name'))); wrong($('#q-mail'), rule.email(val('q-mail'))); $('#kinds input').focus(); }, true);
+guard(form, { 'q-name': rule.name, 'q-mail': rule.email }, sent);
+const start = () => { const s = ui.state; form.reset(); files = []; $('#done').hidden = true; $('#ask').hidden = false;
+  if (s === 'filled' || s === 'sent') { $$('#kinds input').slice(0, 2).forEach((i) => { i.checked = true; }); $('#q-size').value = '180'; $('#q-place').value = 'Carlton'; $('#q-text').value = 'Open office for 12 people. We want one meeting room with a glass door, and all walls painted. The desks stay.'; $('#q-budget').selectedIndex = 3; $('#q-name').value = 'Elena Marchetti'; $('#q-firm').value = 'Marchetti Translations'; $('#q-mail').value = 'elena@marchetti.example'; files = [{ name: 'Floor plan level 2.pdf', size: 1840000 }, { name: 'Meeting corner.jpg', size: 2310000 }]; }
+  showFiles(); if (s === 'sent') sent(); if (s === 'invalid') { $('#q-mail').value = 'elena@marchetti'; wrong($('#kinds input'), 'Tick at least one'); wrong($('#q-name'), rule.name('')); wrong($('#q-mail'), rule.email('x')); } };
+document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

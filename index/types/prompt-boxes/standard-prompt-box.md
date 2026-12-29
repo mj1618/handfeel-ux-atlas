@@ -3,7 +3,7 @@
 
 A box that grows as you type, takes files, and swaps Send for Stop while it works.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: General chat, and as the base for every other option here
@@ -99,8 +99,8 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Model picker](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 - Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
-- Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
 ## Tested by agents, not by people
 

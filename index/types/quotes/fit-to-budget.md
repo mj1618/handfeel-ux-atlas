@@ -87,6 +87,7 @@ The box comes first and is as wide as the screen. The button stands under the te
 
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
 - [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
+- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people

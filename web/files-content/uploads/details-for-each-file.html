@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload many files with details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  html { --bar-bottom: 84px; } body { background: var(--bg); padding: 32px 24px 24px; }
+  .box { width: min(1080px, 100%); margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .box__top { display: grid; gap: 16px; padding: 24px 24px 20px; } .box__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .box__head h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .zone { width: 100%; font: inherit; } .zone > * { pointer-events: none; } .zone u { text-underline-offset: 3px; } .zone .is-finger { display: none; } .box.is-first .zone { min-height: 220px; align-content: center; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; } col.c-tick { width: 56px; } col.c-file { width: 27%; } col.c-type { width: 19%; } col.c-date { width: 17%; } col.c-x { width: 56px; }
+  th { padding: 8px 6px; border-block: 1px solid var(--line); text-align: left; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; } th:first-child, td:first-child { padding-left: 24px; } th:last-child, td:last-child { padding-right: 16px; }
+  .all td { background: var(--bg); vertical-align: middle; } .all b { font-weight: var(--fw-medium); } .tick { display: grid; place-items: center start; min-height: 36px; } tr.is-on td { background: var(--wash-accent); }
+  .file { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 36px; } .file .ui-two { flex: 1; min-width: 0; } .file small { white-space: normal; } .file .ui-progress { margin: 5px 0 3px; } .is-bad { color: var(--bad) !important; } .is-bad .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; } .kind { width: 36px; height: 36px; }
+  .cell { display: grid; gap: 4px; min-width: 0; } .cell > * { min-width: 0; } .cell .ui-error { font-size: var(--fs-13); } .cell__l { display: none; } .ui-select { width: 100%; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; padding: 16px 24px; border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } #next { display: inline-block; padding-block: 2px; min-height: 24px; } .foot p { flex: 1 1 200px; margin: 0; min-width: 0; } .foot p .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; } .out { margin: 0; }
+  .desk { user-select: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
+  @media (hover: none), (max-width: 799px) { .desk { display: none; } .zone .is-finger { display: inline; } .box:not(.is-first) .zone { display: block; text-align: center; padding-block: 10px; } .box:not(.is-first) .zone > .ui-icon { display: inline-block; vertical-align: -5px; margin-right: 8px; } .box:not(.is-first) .zone > span { display: block; } .zone .is-mouse { display: none; } }
+  @media (max-width: 799px) { body { padding: 0; background: var(--surface); } .box { border: 0; border-radius: 0; } .box__top { padding: 20px 16px 16px; } .box__head { flex-wrap: wrap; gap: 2px 12px; }
+    table, tbody { display: block; } thead, colgroup { display: none; } tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 16px; border-top: 1px solid var(--line); } tr.all { background: var(--bg); } td, td:first-child, td:last-child { display: block; padding: 0; border: 0; } td.t-tick { display: none; } td.t-file { grid-column: 1 / -1; padding-right: 48px; } td.t-name { grid-column: 1 / -1; } .all td.t-name { display: none; } td.t-x { position: absolute; right: 8px; } tr { position: relative; } .cell__l { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .foot { padding: 12px 16px; border-radius: 0; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1; } .kind { width: 40px; height: 40px; } }
+</style>
+</head>
+<body>
+<main class="box" id="box">
+  <div class="box__top"><div class="box__head"><h1>Add files to Oak desk, 140 cm</h1><span class="ui-small ui-muted ui-num" id="n"></span></div>
+    <button class="ui-drop zone" type="button" id="zone"></button><p class="ui-error out" id="out" role="alert" hidden></p></div>
+  <table id="table" aria-label="Files and their details"><colgroup><col class="c-tick"><col class="c-file"><col><col class="c-type"><col class="c-date"><col class="c-x"></colgroup>
+    <thead><tr><th><span class="ui-sr">Tick</span></th><th>File</th><th>Name</th><th>Type</th><th>Date</th><th><span class="ui-sr">Remove</span></th></tr></thead>
+    <tbody id="rows"><tr class="all" id="all"><td class="t-tick"><span class="tick"><input class="ui-check" type="checkbox" id="tick-all" aria-label="Tick all files"></span></td><td class="t-file"><b id="all-l"></b></td><td class="t-name"><span class="ui-small ui-muted" id="all-h">Pick a type or date once. Tick files to set only those.</span></td>
+      <td class="t-type"><div class="cell"><span class="cell__l" aria-hidden="true">Type</span><span class="ui-select ui-select--sm"><select id="all-type"></select></span></div></td><td class="t-date"><div class="cell"><span class="cell__l" aria-hidden="true">Date</span><div class="ui-control ui-control--sm" data-ui-date id="all-date"><input class="ui-input" id="all-date-i" placeholder="Set for all"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar sm"></i></button></div></div></td><td class="t-x"></td></tr></tbody></table>
+  <div class="foot" id="foot"><p class="ui-small" id="say" role="status"></p><button class="ui-btn" type="button" id="some" hidden></button><button class="ui-btn ui-btn--primary" type="button" id="save"></button></div>
+</main>
+<div class="desk" id="desk"><span>Drag a sample file:</span></div>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M70 120h200v12H70zM82 132v108M258 132v108M180 132v40h78M70 92h200M70 84v16M270 84v16M288 120v120M280 120h16M280 240h16"/><text class="p-text" x="170" y="80">140 cm</text><text class="p-text" x="321" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard, and never between the two halves of a press: that would lose the press. */
+let held = null; const later = new Map(), letGo = () => { held = null; for (const [el, again] of [...later]) { later.delete(el); again(); } };
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, (e) => { if (ev === 'pointerdown' || e.key === ' ') held = e.target; }, true);
+for (const ev of ['pointerup', 'pointercancel', 'keyup']) addEventListener(ev, () => setTimeout(letGo, 60), true);
+addEventListener('click', () => { held = null; }, true);
+function paint(el, html, fallback) {
+  if (held && el.contains(held)) { later.set(el, () => paint(el, html, fallback)); return; } later.delete(el);
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: a row per file with its details. One value can go to all, and what is missing is counted ---------- */
+const LIMIT = 20 * MB, TAKES = ['pdf', 'jpg', 'jpeg', 'png'], TYPES = ['Photo', 'Drawing with sizes', 'Assembly guide', 'Certificate', 'Other'], WHAT = { name: 'Add a name', type: 'Choose a type', date: 'Add the date' };
+const SAMPLES = [make('oak-desk-front.jpg', 3.2 * MB, { scene: 'front', taken: '2026-12-12' }), make('oak-desk-side.jpg', 2.9 * MB, { scene: 'side', taken: '2026-12-12' }), make('IMG_2048.jpg', 4.1 * MB, { scene: 'drawer', taken: '2026-12-14' }), make('assembly-guide.pdf', 2.4 * MB), make('safety-certificate-2026-signed-by-the-test-laboratory-in-melbourne.pdf', 1.1 * MB), make('oak-desk-sizes.png', 420 * KB, { scene: 'sizes' }), make('price-list.xlsx', 96 * KB), make('print-catalogue.pdf', 48 * MB)];
+/* What the file says by itself: a name from the file name, the type of a photo, the day it was taken. Never a guess about the rest. */
+function read(f) { const t = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(), camera = /^(img|dsc|scan|image|pxl|photo)?\s?\d*$/i.test(t); return Object.assign(f, { d: { name: camera ? '' : t[0].toUpperCase() + t.slice(1), type: f.taken ? 'Photo' : '', date: f.taken ?? '' }, on: false }); }
+const give = (i, more, d) => { const f = read({ ...fresh(SAMPLES[i]), ...more }); Object.assign(f.d, d); return f; }, G = 'Assembly guide', C = 'Certificate', S = 'Drawing with sizes', ok = { state: 'done' };
+const START = { empty: [], ready: [give(0, ok), give(1, ok), give(3, ok, { type: G, date: '2026-11-03' }), give(4, ok, { name: 'Safety certificate 2026', type: C, date: '2026-10-21' })], default: [give(0, ok), give(2, ok), give(3, { state: 'waiting', part: .55 }), give(4, ok, { type: C }), give(5, ok)], ticked: [give(0, ok), give(1, ok), give(3, ok), give(4, ok), give(5, ok)], failed: [give(0, ok), give(3, { state: 'failed', part: .4, why: 'The connection broke at 40%.' }, { type: G, date: '2026-11-03' }), give(5, ok, { type: S, date: '2026-11-03' })],
+  many: Array.from({ length: 24 }, (_, i) => read(make(`oak-desk-photo-${String(i + 1).padStart(2, '0')}.jpg`, (2 + i * .1) * MB, { scene: ['front', 'side', 'drawer', 'room'][i % 4], state: 'done' }))) };
+let files = [], tried = false, waiting = false, saved = 0, lastAt = null;
+const rows = $('#rows'), box = $('#box'), lacks = (f) => ['name', 'type', 'date'].filter((k) => !f.d[k]), busy = (f) => f.state === 'waiting' || f.state === 'going', whole = (f) => !lacks(f).length && f.state === 'done', targets = () => (files.some((f) => f.on) ? files.filter((f) => f.on) : files);
+const options = (v, none) => `<option value="" ${v ? '' : 'selected'}>${none}</option>` + TYPES.map((t) => `<option ${t === v ? 'selected' : ''}>${t}</option>`).join('');
+
+/* A row is made once. Afterwards only its parts change, so a field is never drawn again under somebody's fingers. */
+function addRow(f) { const n = esc(f.name), tr = document.createElement('tr'); tr.id = 'f' + f.id; f.el = tr;
+  tr.innerHTML = `<td class="t-tick"><span class="tick"><input class="ui-check" type="checkbox" data-k="on" ${f.on ? 'checked' : ''} aria-label="Tick ${n}"></span></td><td class="t-file"><div class="file">${kind(f)}<span class="ui-two ui-two--wrap">${fname(f.name)}<span data-part></span></span></div></td>
+    <td class="t-name"><div class="cell"><span class="cell__l" aria-hidden="true">Name</span><input class="ui-input ui-input--sm" data-k="name" value="${esc(f.d.name)}" aria-label="Name of ${n}" autocomplete="off" placeholder="What is it?"><p class="ui-error" data-e="name" id="e-name-${f.id}" hidden>${WHAT.name}</p></div></td>
+    <td class="t-type"><div class="cell"><span class="cell__l" aria-hidden="true">Type</span><span class="ui-select ui-select--sm"><select data-k="type" aria-label="Type of ${n}">${options(f.d.type, 'Choose')}</select></span><p class="ui-error" data-e="type" id="e-type-${f.id}" hidden>${WHAT.type}</p></div></td>
+    <td class="t-date"><div class="cell"><span class="cell__l" aria-hidden="true">Date</span><div class="ui-control ui-control--sm" data-ui-date data-k="date"><input class="ui-input" data-value="${f.d.date}" aria-label="Date of ${n}" placeholder="Add date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Open calendar">${ui.icon('calendar', 'sm')}</button></div><p class="ui-error" data-e="date" id="e-date-${f.id}" hidden>${WHAT.date}</p></div></td>
+    <td class="t-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove ${n}">${ui.icon('x', 'sm')}</button></td>`;
+  const at = files.indexOf(f), after = files[at + 1]?.el; after?.isConnected ? after.before(tr) : rows.append(tr); part(f); }
+function part(f) { const el = $('[data-part]', f.el), now = f.state; if (now === 'going' && el.dataset.now === now) { $('progress', el).value = f.part; $('small', el).textContent = `${(f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`; return; } el.dataset.now = now;
+  el.innerHTML = now === 'done' ? `<small>${size(f.bytes)}</small>` : now === 'failed' ? `<small class="is-bad">${ui.icon('alert', 'sm')}${esc(f.why)} <button class="ui-link" type="button" data-again>Try again</button></small>` : `<progress class="ui-progress" max="1" value="${f.part}" aria-label="Uploading ${esc(f.name)}"></progress><small class="ui-num">${now === 'waiting' ? 'Waiting' : `${(f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`}</small>`; }
+const field = (f, k) => $(k === 'date' ? '[data-k="date"] input' : `[data-k="${k}"]`, f.el);
+const setDate = (el, v) => { el.uiSet ? el.uiSet(v) : ($('input', el).dataset.value = v); };
+function count() { // everything that depends on the rows, without touching the rows' fields
+  const n = files.length, on = files.filter((f) => f.on).length, bad = files.filter(lacksAny), gaps = bad.reduce((s, f) => s + lacks(f).length, 0), lost = files.filter((f) => f.state === 'failed').length, up = files.filter(busy).length;
+  $('#n').textContent = n ? plural(n, 'file') : ''; box.classList.toggle('is-first', !n); $('#table').hidden = !n; $('#foot').hidden = !n && !saved; $('#save').hidden = !n; $('#zone').classList.toggle('ui-drop--sm', !!n); if (!$('#zone').classList.contains('is-over')) zoneWords();
+  $('#all-l').textContent = on ? `For the ${plural(on, 'ticked file')}` : n === 1 ? 'For this file' : `For all ${n} files`; const T = targets(), same = (k) => (T.length && T.every((f) => f.d[k] === T[0].d[k]) ? T[0].d[k] : ''); $('#all-type').innerHTML = options(same('type'), 'Set for ' + (on ? 'ticked' : 'all')); $('#all-type').setAttribute('aria-label', `Type for ${on ? 'the ticked files' : 'all files'}`); $('#all-date-i').setAttribute('aria-label', `Date for ${on ? 'the ticked files' : 'all files'}`); $('#all-date-i').placeholder = 'Set for ' + (on ? 'ticked' : 'all'); if (document.activeElement !== $('#all-date-i')) queueMicrotask(() => setDate($('#all-date'), same('date')));
+  const ta = $('#tick-all'); ta.checked = on === n && n > 0; ta.indeterminate = on > 0 && on < n;
+  files.forEach((f) => { f.el.classList.toggle('is-on', f.on); for (const k of ['name', 'type', 'date']) { const no = tried && !f.d[k], i = field(f, k), e = $(`[data-e="${k}"]`, f.el); e.hidden = !no; no ? (i.setAttribute('aria-invalid', true), i.setAttribute('aria-describedby', e.id)) : (i.getAttribute('aria-describedby') === e.id && (i.removeAttribute('aria-invalid'), i.removeAttribute('aria-describedby'))); } });
+  const full = files.filter(whole).length; $('#save').textContent = `Save ${plural(n, 'file')}`; waiting ? $('#save').setAttribute('aria-busy', true) : $('#save').removeAttribute('aria-busy'); const rest = tried && full && full < n; $('#some').hidden = !rest; $('#some').textContent = full === 1 ? 'Save the complete one' : `Save the ${full} complete ones`;
+  const word = lost ? `<span class="${tried ? 'is-bad' : ''}">${ui.icon('alert', 'sm')}${plural(lost, 'file')} did not arrive.</span> Try again or remove it.` : gaps ? `<span class="${tried ? 'is-bad' : 'ui-muted'}">${tried ? ui.icon('alert', 'sm') : ''}${plural(gaps, 'detail')} missing in ${plural(bad.length, 'file')}.</span> <button class="ui-link" type="button" id="next">Go to the next one</button>` : waiting ? `Saves as soon as ${plural(up, 'upload')} ${up === 1 ? 'is' : 'are'} done.` : !n && saved ? `${ui.icon('check', 'sm')}${plural(saved, 'file')} saved to Oak desk, 140 cm.` : n ? `<span class="ui-muted">${up ? `Uploading ${plural(up, 'file')}. ` : ''}All details are filled in.</span>` : ''; if ($('#say').dataset.was !== word) { $('#say').innerHTML = word; $('#say').dataset.was = word; } }
+const lacksAny = (f) => lacks(f).length > 0;
+function zoneWords(n = 0) { $('#zone').innerHTML = n ? `${ui.icon('download')}<b>Drop to add ${typeof n === 'number' ? plural(n, 'file') : 'files'}</b><span>PDF, JPG or PNG, up to 20 MB each</span>` : `${ui.icon('upload')}<b><span class="is-mouse">Drop files here or <u>choose files</u></span><span class="is-finger">Choose files or take photos</span></b><span>PDF, JPG or PNG, up to 20 MB each</span>`; }
+
+function add(list) { if (!list.length) return; saved = 0; const no = []; for (const f of list) { const why = !TAKES.includes(f.ext) ? 'is not a PDF, JPG or PNG' : f.bytes > LIMIT ? `is ${size(f.bytes)}, and the most is 20 MB` : files.some((x) => x.name === f.name) ? 'is already here' : ''; if (why) { no.push(`${f.name} ${why}`); continue; } read(f); files.push(f); addRow(f); upload(f); }
+  $('#out').hidden = !no.length; $('#out').innerHTML = no.length ? `${ui.icon('alert', 'sm')}<span>${esc(no.join('. '))}. ${no.length > 1 ? 'They were' : 'It was'} not added.</span>` : ''; waiting = false; count(); ui.say(`${plural(list.length - no.length, 'file')} added`); const first = list.find((f) => files.includes(f)); first?.el.scrollIntoView({ block: 'nearest' }); if (first) (lacks(first)[0] ? field(first, lacks(first)[0]) : field(first, 'name')).focus({ preventScroll: true }); }
+const of = (e) => files.find((f) => f.el?.contains(e.target));
+rows.addEventListener('input', (e) => { const f = of(e), k = e.target.dataset.k; if (f && k === 'name') { f.d.name = e.target.value.trim(); count(); } });
+rows.addEventListener('change', (e) => { const f = of(e), k = e.target.dataset.k; if (e.target.id === 'tick-all') { files.forEach((x) => { x.on = e.target.checked; $('[data-k="on"]', x.el).checked = x.on; }); return count(); } if (e.target.id === 'all-type') return forAll('type', e.target.value); if (!f) return; if (k === 'on') { f.on = e.target.checked; count(); } if (k === 'type') { f.d.type = e.target.value; count(); } });
+rows.addEventListener('ui:change', (e) => { if (e.target.id === 'all-date') { if (e.detail.value) forAll('date', e.detail.value); return; } const f = of(e); if (f && e.target.dataset.k === 'date') { f.d.date = e.detail.value || ''; count(); } });
+/* One value for all, or for the ticked ones. It replaces what was there, says so, and can be taken back. */
+function forAll(k, v) { if (!v) return count(); const T = targets(), was = T.map((f) => f.d[k]), over = was.filter((x) => x && x !== v).length; const put = (vals) => { T.forEach((f, i) => { f.d[k] = vals[i]; k === 'type' ? (field(f, k).value = vals[i]) : setDate($('[data-k="date"]', f.el), vals[i]); }); count(); }; if (was.every((x) => x === v)) return; put(T.map(() => v)); const shown = k === 'type' ? v : ui.date.text(ui.date.fromIso(v)); ui.toast(`${k === 'type' ? 'Type' : 'Date'} is ${shown} for ${plural(T.length, 'file')}${over ? `. ${over} had another one` : ''}`, { action: 'Undo', onAction: () => put(was) }); }
+rows.addEventListener('keydown', (e) => { const f = of(e); if (f && e.key === 'Enter' && e.target.dataset.k === 'name') { e.preventDefault(); const n = files[files.indexOf(f) + (e.shiftKey ? -1 : 1)]; if (n) { field(n, 'name').focus(); field(n, 'name').select(); } } });
+let gone = 0; rows.addEventListener('click', (e) => { const f = of(e); if (!f) return; if (e.target.closest('[data-again]')) { upload(f); part(f); return count(); } if (!e.target.closest('[data-x]') || performance.now() - gone < 350) return; gone = performance.now(); const i = files.indexOf(f), busyNow = busy(f); drop(f); files.splice(i, 1); f.el.remove(); waiting = false; count(); const n = files[i] ?? files[i - 1]; (n ? $('[data-x]', n.el) : $('#zone')).focus(); ui.toast(`${f.name} removed`, { action: 'Undo', onAction() { files.splice(Math.min(i, files.length), 0, f); saved = 0; addRow(f); if (busyNow) upload(f); count(); } }); });
+/* The next empty field after the one people were in last */
+rows.addEventListener('focusin', (e) => { if (e.target.closest('tr[id^="f"]')) lastAt = e.target; });
+function nextGap() { const all = files.flatMap((f) => lacks(f).map((k) => field(f, k))); if (!all.length) return; const el = all.find((x) => lastAt?.isConnected && lastAt.compareDocumentPosition(x) & 4) ?? all[0]; el.scrollIntoView({ block: 'center' }); el.focus(); }
+$('#say').addEventListener('click', (e) => { if (e.target.id === 'next') nextGap(); });
+const keep = (list) => { saved = list.length; list.forEach((f) => f.el.remove()); files = files.filter((f) => !list.includes(f)); };
+function save() { const bad = files.some(lacksAny) || files.some((f) => f.state === 'failed'); if (bad) { tried = true; waiting = false; lastAt = null; count(); return files.some(lacksAny) ? nextGap() : $('[data-again]')?.focus(); } if (files.some(busy)) { waiting = true; return count(); } waiting = tried = false; $('#out').hidden = true; keep(files.slice()); count(); $('#zone').focus({ preventScroll: true }); ui.settle($('#zone')); }
+$('#save').onclick = save; $('#some').onclick = () => { const done = files.filter(whole); keep(done); ui.toast(`${plural(done.length, 'file')} saved. ${files.length} still here.`, { kind: 'good' }); count(); lastAt = null; nextGap(); };
+onStep = (f) => f.el && part(f); onChange = () => { files.forEach(part); count(); if (waiting && !files.some(busy)) save(); };
+$('#zone').onclick = async (e) => add(await chooseFiles({ title: 'Choose files', files: SAMPLES, many: true, by: e.currentTarget }));
+addEventListener('paste', async (e) => { const list = [...(e.clipboardData?.files ?? [])]; if (list.length) { e.preventDefault(); add(await Promise.all(list.map(real))); } });
+
+/* Dropping: the whole card takes files. The window is watched, so a near miss never opens the file in place of the page. */
+const zone = $('#zone'), carries = (e) => [...e.dataTransfer.types].some((t) => t === 'Files' || t === 'text/x-sample'), hot = () => { zone.classList.remove('is-over'); zoneWords(); };
+addEventListener('dragover', (e) => { if (!carries(e)) return; e.preventDefault(); if (box.contains(e.target)) { if (!zone.classList.contains('is-over')) { zone.classList.add('is-over'); zoneWords(e.dataTransfer.types.includes('text/x-sample') ? 1 : e.dataTransfer.items.length || 'some'); } } else hot(); });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) hot(); }); addEventListener('drop', async (e) => { if (!carries(e)) return; e.preventDefault(); hot(); if (!box.contains(e.target)) return; const i = e.dataTransfer.getData('text/x-sample'); add(i ? [fresh(SAMPLES[+i])] : await Promise.all([...e.dataTransfer.files].map(real))); });
+[1, 3, 6].forEach((i) => { const s = document.createElement('span'); s.draggable = true; s.innerHTML = `${ui.icon(SAMPLES[i].scene ? 'image' : 'file', 'sm')}${SAMPLES[i].name}`; s.ondragstart = (e) => e.dataTransfer.setData('text/x-sample', String(i)); $('#desk').append(s); });
+
+const now = ui.state === 'missing' ? 'default' : ui.state; files = START[now] ?? START.default; if (now === 'ticked') files.slice(2, 4).forEach((f) => { f.on = true; }); files.forEach(addRow); files.filter((f) => f.state === 'waiting').forEach((f) => { const p = f.part; upload(f); f.part = p; part(f); }); count(); if (ui.state === 'default' || ui.state === 'missing') { clockHeld = true; for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); } if (ui.state === 'missing') addEventListener('DOMContentLoaded', () => { tried = true; count(); });
+</script>
+</body>
+</html>

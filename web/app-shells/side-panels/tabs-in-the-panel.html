@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs in the panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h1, h2, h3, p { margin: 0; }
+  .ed { display: grid; grid-template: 56px minmax(0, 1fr) / minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .top .ui-small { margin-right: auto; }
+  .work { overflow: auto; padding: 32px; min-width: 0; } .site { max-width: 860px; margin-inline: auto; padding: 24px 32px 40px; border-radius: 4px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); } .site.is-narrow { max-width: 600px; } .site.is-grey { background: var(--surface-2); }
+  .site { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; } .b { grid-column: 1 / -1; position: relative; min-height: 26px; min-width: 0; cursor: pointer; border-radius: 3px; outline: 0; } .b--card { grid-column: span 1; display: grid; } .site.is-narrow .b--card { grid-column: 1 / -1; }
+  .b:hover { box-shadow: 0 0 0 1px var(--accent); } .b[aria-selected="true"] { box-shadow: 0 0 0 2px var(--accent); } .b:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .b__in { display: block; overflow-wrap: anywhere; line-height: 1.3; } .b--button .b__in { display: inline-grid; place-content: center; border-radius: 6px; } .b--card .b__in { display: grid; gap: 4px; align-content: start; } .b--card b { font-weight: var(--fw-strong); } .b--card strong { font-size: 1.9em; line-height: 1.2; font-variant-numeric: tabular-nums; } .b--card small { font-size: max(12px, .88em); }
+  .b.is-off .b__in { filter: grayscale(1); outline: 1px dashed var(--text-muted); outline-offset: 3px; } .b__off { display: none; } .b.is-off .b__off { display: block; padding-top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .panel { width: 320px; display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); } .head .ui-two { flex: 1; min-width: 0; } .head b { font-weight: var(--fw-strong); }
+  .scroll { overflow: auto; flex: 1; min-height: 0; padding-bottom: 24px; }
+  .grp { padding: 14px 16px; border-bottom: 1px solid var(--line); } .grp > h3 { font-size: var(--fs-13); font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 8px; align-items: center; min-height: 36px; padding-block: 2px; } .row > .lab { display: flex; align-items: center; gap: 2px; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row .ctl { min-width: 0; display: flex; align-items: center; gap: 8px; } .row .ctl > .ui-control, .row .ctl > .ui-input, .row .ctl > .ui-select { flex: 1; min-width: 0; } .row .ui-error { grid-column: 2; }
+  .row .ui-segment { width: 100%; } .row .ui-segment button { flex: 1; min-width: 0; padding-inline: 4px; }
+  .sw { display: flex; gap: 8px; } .sw label { position: relative; width: 26px; height: 26px; display: grid; } .sw input { appearance: none; margin: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-field); background: var(--sw); cursor: pointer; } .sw input:checked { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .sw input:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
+  .undot { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; cursor: pointer; } .undot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); } .undot:hover { background: var(--wash-1); } .undot:focus-visible { outline: 2px solid var(--accent); }
+  .grab { display: none; }
+  @media (max-width: 760px) {
+    .ed { grid-template: 52px minmax(0, 1fr) auto / minmax(0, 1fr); } .top { padding: 0 8px 0 16px; } .work { padding: 16px 12px; } .site { padding: 16px 16px 28px; column-gap: 12px; } .b--card { grid-column: 1 / -1; }
+    .panel { width: auto; height: 52vh; height: 52dvh; border-left: 0; border-top: 1px solid var(--line-press); border-radius: 12px 12px 0 0; box-shadow: var(--shadow); } .panel.is-low { height: auto; } .panel.is-low > :not(.head) { display: none !important; } .panel.is-low .head { border-bottom: 0; }
+    .grab { display: inline-flex; } .row { min-height: 48px; grid-template-columns: 116px minmax(0, 1fr); } .sw { gap: 4px; } .sw label { width: 44px; height: 44px; place-items: center; } .undot { width: 36px; height: 44px; } .row > .lab { gap: 0; }
+  }
+  .tabs { margin: 0; padding-inline: 8px; flex: none; } .tabs .ui-tab { flex: 1; justify-content: center; } .err { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--surface); font-size: var(--fs-12); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<div class="ed" id="ed">
+  <header class="top"><h1>Pricing page</h1><span class="ui-small ui-muted">Draft</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" aria-label="Undo" data-ui-tip="Undo" data-ui-tip-side="bottom" aria-disabled="true"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--primary" onclick="ui.toast('Published', { kind: 'good' })">Publish</button></header>
+  <main class="work" aria-label="The page"><div class="site" id="site" role="listbox" aria-label="Parts of the page"></div></main>
+  <aside class="panel" id="panel" aria-label="Settings"><div class="head" id="head"></div><div class="ui-tabs tabs" role="tablist" aria-label="Settings" id="tabs"><button class="ui-tab" role="tab" aria-controls="scroll" data-value="Content">Content<span data-n></span></button><button class="ui-tab" role="tab" aria-controls="scroll" data-value="Design" aria-selected="true">Design<span data-n></span></button><button class="ui-tab" role="tab" aria-controls="scroll" data-value="Advanced">Advanced<span data-n></span></button></div><div class="scroll" id="scroll"></div></aside>
+</div>
+<script>
+(() => {
+  const MARKS = true, MANY = false;
+
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], I = ui.icon, esc = ui.escape;
+  /* key, label, tab, group, type, choices or limits, start value per kind, words the search also knows */
+  const C = 'Content', D = 'Design', A = 'Advanced';
+  const P = [
+    ['title', 'Page title', C, 'Content', 'text', 0, { page: 'Pricing' }, 'name heading tab'],
+    ['address', 'Address', C, 'Content', 'text', 0, { page: '/pricing' }, 'url slug link'],
+    ['about', 'Description', C, 'Content', 'text', 0, { page: 'Plans for every team' }, 'search engines seo summary'],
+    ['text', 'Text', C, 'Content', 'text', 0, { heading: 'x', text: 'x', button: 'x' }, 'words label title'],
+    ['name', 'Plan name', C, 'Content', 'text', 0, { card: 'x' }, 'title text'],
+    ['price', 'Price', C, 'Content', 'num', [0, 999, '$'], { card: 0 }, 'cost amount'],
+    ['note', 'Line below', C, 'Content', 'text', 0, { card: 'x' }, 'description text'],
+    ['link', 'Link', C, 'Content', 'text', 0, { button: 'x' }, 'url address goes to'],
+    ['tab', 'New tab', C, 'Content', 'on', 0, { button: false }, 'open window target'],
+    ['style', 'Style', D, 'Look', 'seg', ['Filled', 'Outline', 'Plain'], { button: 'Filled' }, 'variant type ghost solid'],
+    ['fill', 'Colour', D, 'Look', 'colour', ['White', 'Grey', 'Ink', 'Blue', 'Orange'], { button: 'Blue', card: 'White' }, 'color background fill'],
+    ['fs', 'Text size', D, 'Look', 'num', [12, 56, 'px'], { heading: 34, text: 16, card: 15, button: 15 }, 'font bigger smaller'],
+    ['weight', 'Weight', D, 'Look', 'seg', ['Regular', 'Bold'], { heading: 'Bold', text: 'Regular', button: 'Bold' }, 'font thick strong'],
+    ['align', 'Align', D, 'Look', 'seg', ['Left', 'Centre', 'Right'], { heading: 'Centre', text: 'Centre', card: 'Left', button: 'Centre' }, 'position center middle'],
+    ['wide', 'Page width', D, 'Look', 'seg', ['Narrow', 'Wide'], { page: 'Wide' }, 'size'],
+    ['ground', 'Background', D, 'Look', 'seg', ['White', 'Grey'], { page: 'White' }, 'color colour'],
+    ['width', 'Width', D, 'Size and space', 'seg', ['Auto', 'Full'], { button: 'Auto' }, 'size stretch'],
+    ['tall', 'Height', D, 'Size and space', 'num', [28, 72, 'px'], { button: 44 }, 'size'],
+    ['pad', 'Space inside', D, 'Size and space', 'num', [0, 48, 'px'], { card: 20, button: 22 }, 'padding'],
+    ['above', 'Space above', D, 'Size and space', 'num', [0, 120, 'px'], { heading: 16, text: 8, card: 24, button: 20 }, 'margin gap top'],
+    ['below', 'Space below', D, 'Size and space', 'num', [0, 120, 'px'], { heading: 0, text: 0, card: 0, button: 0 }, 'margin gap bottom'],
+    ['radius', 'Corner radius', D, 'Border and shadow', 'num', [0, 32, 'px'], { card: 8, button: 6 }, 'rounded corners round'],
+    ['line', 'Border width', D, 'Border and shadow', 'num', [0, 6, 'px'], { card: 1, button: 1 }, 'outline stroke line'],
+    ['shadow', 'Shadow', D, 'Border and shadow', 'on', 0, { card: false, button: false }, 'elevation depth'],
+    ['desk', 'On computers', A, 'Where it shows', 'on', 0, { heading: true, text: true, card: true, button: true }, 'show hide visible desktop'],
+    ['phone', 'On phones', A, 'Where it shows', 'on', 0, { heading: true, text: true, card: true, button: true }, 'show hide visible mobile'],
+    ['menu', 'In the menu', A, 'Where it shows', 'on', 0, { page: true }, 'show hide navigation'],
+    ['find', 'In web search', A, 'Where it shows', 'on', 0, { page: true }, 'google seo index noindex'],
+    ['report', 'Report name', A, 'Tracking', 'text', 0, { card: '', button: '' }, 'analytics event tracking id'],
+    ['anchor', 'Anchor', A, 'Tracking', 'text', 0, { heading: '', text: '', card: '', button: '' }, 'jump link id hash']
+  ].map(([k, label, tab, group, type, arg, start, words]) => ({ k, label, tab, group, type, arg, start, words }));
+  const KIND = { page: ['Page', 'file'], heading: ['Heading', 'heading'], text: ['Text', 'edit'], card: ['Plan card', 'card'], button: ['Button', 'link'] };
+  const BLOCKS = [['h1', 'heading', { text: 'Plans for every team' }], ['p1', 'text', { text: 'Start free for 30 days. Change or cancel at any time.' }],
+    ['c1', 'card', { name: 'Starter', price: 19, note: 'For one person' }], ['c2', 'card', { name: 'Team', price: 49, note: 'Up to 10 people' }], ['c3', 'card', { name: 'Business', price: 99, note: 'Up to 50 people, with priority support' }],
+    ['b1', 'button', { text: 'Start free trial', link: '/sign-up' }], ['b2', 'button', { text: 'Talk to sales', link: '/contact', style: 'Outline', above: 10 }]];
+  const kind = { page: 'page', ...Object.fromEntries(BLOCKS.map(([id, k]) => [id, k])) }, IDS = BLOCKS.map((b) => b[0]);
+  const first = {}; Object.keys(kind).forEach((id) => { first[id] = {}; P.forEach((p) => { if (kind[id] in p.start) first[id][p.k] = p.start[kind[id]]; }); }); BLOCKS.forEach(([id, , own]) => Object.assign(first[id], own));
+  let adding = false, v = structuredClone(first), sel = [], past = [], last = '';
+  const target = () => sel.length ? sel : ['page'], has = (p, id) => kind[id] in p.start, shared = () => P.filter((p) => target().every((id) => has(p, id)));
+  const values = (k) => [...new Set(target().map((id) => v[id][k]))], one = (k) => { const x = values(k); return x.length === 1 ? x[0] : undefined; };
+  const called = (id) => id === 'page' ? 'Pricing page' : v[id].name ?? v[id].text, changed = (k) => target().some((id) => v[id][k] !== first[id][k]), prop = (k) => P.find((p) => p.k === k);
+  const text = (p, x) => p.type === 'on' ? (x ? 'On' : 'Off') : p.type === 'num' ? (p.arg[2] === '$' ? '$' + x : x + ' px') : x === '' ? 'Empty' : String(x);
+
+  /* Everything that is changed goes through here. Changes of one setting within a second are one step of undo. */
+  function change(k, make) {
+    const tag = k + target(), now = performance.now(); if (tag !== last || now - change.at > 1000) past.push({ v: structuredClone(v), sel: [...sel] }); last = tag; change.at = now;
+    target().forEach((id) => { v[id][k] = typeof make === 'function' ? make(v[id][k], id) : make; }); paint(); sync();
+  }
+  function undo() { const p = past.pop(); if (!p) return; const same = String(p.sel) === String(sel); v = p.v; sel = p.sel; last = ''; paint(); same ? sync() : draw(); ui.say('Undone'); }
+
+  const site = $('#site'); site.innerHTML = BLOCKS.map(([id, k]) => `<div class="b b--${k}" id="${id}" role="option" tabindex="-1" aria-selected="false"><span class="b__in">${k === 'card' ? '<b></b><strong></strong><small></small>' : ''}</span><span class="b__off">Hidden on computers</span></div>`).join('');
+  const FILL = { White: ['--surface', '--text', '--text'], Grey: ['--surface-2', '--text', '--text'], Ink: ['--strong', '--on-strong', '--text'], Blue: ['--primary', '--on-primary', '--accent'], Orange: ['--accent-2', '--on-accent-2', '--accent-2'] };
+  function paint() {
+    site.classList.toggle('is-narrow', v.page.wide === 'Narrow'); site.classList.toggle('is-grey', v.page.ground === 'Grey');
+    IDS.forEach((id) => {
+      const el = document.getElementById(id), x = v[id], b = el.firstElementChild, f = FILL[x.fill], filled = x.style === undefined || x.style === 'Filled', on = sel.includes(id);
+      el.setAttribute('aria-selected', on); el.tabIndex = (sel[0] ?? IDS[0]) === id ? 0 : -1; el.classList.toggle('is-off', !x.desk); el.setAttribute('aria-label', `${KIND[kind[id]][0]}: ${called(id)}`);
+      el.style.cssText = `margin-top:${x.above}px;margin-bottom:${x.below}px;text-align:${{ Left: 'left', Centre: 'center', Right: 'right' }[x.align]}`;
+      b.style.cssText = `font-size:${x.fs}px;font-weight:${x.weight === 'Bold' ? 600 : 400};` + (f ? `border-radius:${x.radius}px;background:${filled ? `var(${f[0]})` : 'transparent'};color:var(${filled ? f[1] : f[2]});border:${x.style === 'Plain' ? 0 : x.line}px solid ${kind[id] === 'card' ? 'var(--line-press)' : 'currentColor'};${x.shadow ? 'box-shadow:0 6px 18px -4px color-mix(in oklab, var(--text) 40%, transparent);' : ''}${kind[id] === 'card' ? `padding:${x.pad}px` : `padding:0 ${x.pad}px;min-height:${x.tall}px;${x.width === 'Full' ? 'display:grid' : ''}`}` : '');
+      if (kind[id] === 'card') { b.children[0].textContent = x.name; b.children[1].textContent = '$' + x.price; b.children[2].textContent = x.note; } else b.textContent = x.text || 'No text';
+    });
+    $('#undo').setAttribute('aria-disabled', !past.length);
+  }
+
+  const badLink = (t) => !/^(\/|#|https?:\/\/[^ ]+\.|mailto:|tel:)/.test(t);
+  function control(p) {
+    const id = 'f-' + p.k, x = one(p.k), mixed = x === undefined, lab = `aria-labelledby="l-${p.k}"`;
+    if (p.type === 'text') return `<input class="ui-input ui-input--sm" id="${id}" value="${esc(x ?? '')}" placeholder="${mixed ? 'Mixed' : p.k === 'report' || p.k === 'anchor' ? 'None' : ''}" autocomplete="off">`;
+    if (p.type === 'num') return `<span class="ui-control ui-control--sm">${p.arg[2] === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="${id}" inputmode="numeric" value="${x ?? ''}" placeholder="${mixed ? 'Mixed' : ''}" autocomplete="off">${p.arg[2] === 'px' ? '<span class="ui-control__affix">px</span>' : ''}</span>`;
+    if (p.type === 'on') return `<input class="ui-switch" type="checkbox" role="switch" id="${id}">`;
+    if (p.type === 'seg') return `<span class="ui-segment ui-segment--sm" role="group" ${lab}>${p.arg.map((o) => `<button type="button" data-value="${o}" aria-pressed="false">${o}</button>`).join('')}</span>`;
+    return `<span class="sw" role="radiogroup" ${lab}>${p.arg.map((o) => `<label data-ui-tip="${o}"><input type="radio" name="${id}" value="${o}" aria-label="${o}" style="--sw:var(${FILL[o][0]})"></label>`).join('')}</span>`;
+  }
+  const row = (p) => `<div class="row" data-k="${p.k}"><span class="lab"><label id="l-${p.k}" for="f-${p.k}">${p.label}</label><button class="undot" type="button" data-back hidden></button></span><span class="ctl">${control(p)}</span><p class="ui-error" id="e-${p.k}" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+  const grouped = (list) => [...new Set(list.map((p) => p.group))].map((g) => [g, list.filter((p) => p.group === g)]);
+
+  /* Writes the values into the fields that are there. The field somebody is typing in is left alone. */
+  function sync() {
+    $$('.row', panel).forEach((r) => {
+      const p = prop(r.dataset.k), x = one(p.k), mixed = x === undefined, f = $('#f-' + p.k, r);
+      if (p.type === 'text' || p.type === 'num') { if (f !== document.activeElement) { f.value = x ?? ''; } f.placeholder = mixed ? 'Mixed' : p.k === 'report' || p.k === 'anchor' ? 'None' : ''; }
+      else if (p.type === 'on') { f.checked = !!x; f.classList.toggle('is-mixed', mixed); mixed ? f.setAttribute('aria-description', 'Mixed') : f.removeAttribute('aria-description'); }
+      else if (p.type === 'seg') $$('button', r.querySelector('.ui-segment')).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === x));
+      else $$('.sw input', r).forEach((i) => { i.checked = i.value === x; });
+      const back = $('[data-back]', r), ch = MARKS && changed(p.k); back.hidden = !ch; if (ch) { const t = target().length > 1 ? 'the start values' : text(p, first[target()[0]][p.k]); back.setAttribute('aria-label', `Put ${p.label} back to ${t}`); back.dataset.uiTip = 'Back to ' + t; }
+      if (p.k === 'link' && f !== document.activeElement) fault(r, !mixed && badLink(x) ? 'Start with / for a page of this site, or https://' : '');
+    });
+    window.afterSync?.();
+  }
+  function fault(r, words) { const e = $('.ui-error', r), f = $('input', r); e.hidden = !words; $('span', e).textContent = words; f.toggleAttribute('aria-invalid', !!words); if (words) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', e.id); } else f.removeAttribute('aria-describedby'); }
+
+  const panel = $('#panel');
+  panel.addEventListener('input', (e) => {
+    const r = e.target.closest('.row'); if (!r) return; const p = prop(r.dataset.k), t = e.target.value.trim();
+    if (p.type === 'text') change(p.k, e.target.value); else if (p.type === 'on') change(p.k, e.target.checked); else if (p.type === 'colour') change(p.k, e.target.value);
+    else if (p.type === 'num' && /^\d+$/.test(t) && +t >= p.arg[0] && +t <= p.arg[1]) change(p.k, +t);
+  });
+  panel.addEventListener('focusout', (e) => { const r = e.target.closest?.('.row'); if (!r || !e.target.matches('.ui-input')) return; const p = prop(r.dataset.k), t = e.target.value.trim(), clamp = (n) => Math.max(p.arg[0], Math.min(p.arg[1], n));
+    if (p.type === 'num') { if (/^[+-]\d+$/.test(t)) change(p.k, (x) => clamp(x + +t)); else if (/^\d+$/.test(t) && +t !== one(p.k)) change(p.k, clamp(+t)); } queueMicrotask(sync); });
+  panel.addEventListener('keydown', (e) => {
+    const r = e.target.closest('.row'), p = r && prop(r.dataset.k);
+    if (p?.type === 'num' && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const step = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowUp' ? 1 : -1); change(p.k, (x) => Math.max(p.arg[0], Math.min(p.arg[1], x + step))); e.target.value = one(p.k) ?? ''; }
+    else if (p && e.key === 'Enter' && e.target.matches('.ui-input')) { e.target.blur(); e.target.focus(); e.target.select(); }
+    else if (e.key === 'Escape' && !e.defaultPrevented) { (document.getElementById(sel[0]) ?? document.getElementById(IDS[0])).focus(); }
+  });
+  panel.addEventListener('ui:change', (e) => { const r = e.target.closest('.row'); if (r) change(r.dataset.k, e.detail.value); });
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-back]'); if (b) { const k = b.closest('.row').dataset.k; const f = $('.ctl :is(input, button)', b.closest('.row')); f.focus(); change(k, (x, id) => first[id][k]); if (f.matches('.ui-input')) { f.value = one(k) ?? ''; if (k === 'link') fault(b.closest('.row'), ''); } }
+    if (e.target.closest('[data-page]')) { pick([]); document.getElementById(IDS[0]).focus(); }
+    const g = e.target.closest('.grab'); if (g) { const low = panel.classList.toggle('is-low'); g.innerHTML = I(low ? 'chevron-up' : 'chevron-down'); g.setAttribute('aria-label', low ? 'Show the settings' : 'Hide the settings'); }
+  });
+
+  /* Choosing on the page */
+  function pick(ids) { document.activeElement?.closest?.('#panel') && document.activeElement.blur(); sel = ids; last = ''; paint(); draw(); const el = document.getElementById(ids[0]); el?.scrollIntoView({ block: 'nearest' }); }
+  site.addEventListener('click', (e) => { const b = e.target.closest('.b'); if (!b) return; e.stopPropagation(); const add = MANY && (e.shiftKey || e.metaKey || e.ctrlKey || adding); pick(add ? sel.includes(b.id) ? sel.filter((x) => x !== b.id) : [...sel, b.id] : [b.id]); b.focus({ preventScroll: true }); });
+  $('.work').addEventListener('click', () => pick([]));
+  site.addEventListener('keydown', (e) => {
+    const at = IDS.indexOf(document.activeElement.id); if (at < 0) return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); const id = IDS[Math.max(0, Math.min(IDS.length - 1, at + d))]; pick(MANY && e.shiftKey ? [...new Set([...sel, id])] : [id]); document.getElementById(id).focus(); }
+    else if (e.key === ' ') { e.preventDefault(); const id = IDS[at]; pick(MANY && sel.length && !sel.includes(id) ? [...sel, id] : [id]); document.getElementById(id).focus(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!sel.includes(IDS[at])) pick([IDS[at]]); const f = $$('.ctl :is(input, button)', panel).find((x) => x.getClientRects().length); f?.focus(); f?.select?.(); }
+    else if (e.key === 'Escape') { pick([]); document.getElementById(IDS[at]).focus(); }
+  });
+  $('#undo').onclick = undo;
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('input:not([type=radio]):not([type=checkbox]), textarea')) { e.preventDefault(); undo(); } });
+  const head = () => { const ids = target(), k = kind[ids[0]]; return `<span class="ui-two"><b>${KIND[k][0]}</b><small>${esc(called(ids[0]))}</small></span>${k === 'page' ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-page>Page settings</button>'}`; };
+  const GRAB = '<button class="ui-btn ui-btn--ghost ui-btn--icon grab" type="button" aria-label="Hide the settings">' + I('chevron-down') + '</button>';
+
+
+  /* The tab stays when another part is chosen: somebody setting colours stays with colours. */
+  let tab = ui.state === 'content' ? 'Content' : ui.state === 'advanced' ? 'Advanced' : 'Design';
+  $$('#tabs [role=tab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.value === tab));
+  function draw() { $('#head').innerHTML = head() + GRAB; fill(); }
+  function fill() { $('#scroll').innerHTML = grouped(shared().filter((p) => p.tab === tab)).map(([g, list], i, all) => `<section class="grp">${all.length > 1 ? `<h3>${g}</h3>` : ''}${list.map(row).join('')}</section>`).join(''); $('#scroll').scrollTop = 0; sync(); }
+  $('#tabs').addEventListener('ui:change', (e) => { if (e.target.closest('.row')) return; tab = e.detail.value; fill(); });
+  /* A fault on a tab that is not open is counted on that tab. */
+  window.afterSync = () => { const bad = target().some((id) => v[id].link !== undefined && badLink(v[id].link)); $$('#tabs [role=tab]').forEach((t) => { $('[data-n]', t).innerHTML = bad && t.dataset.value === 'Content' ? '<span class="err" aria-label="1 fault">1</span>' : ''; }); };
+  sel = ['b1']; if (ui.state === 'error') v.b1.link = 'www.harrowstreet';
+  paint(); draw(); document.getElementById(sel[0])?.scrollIntoView({ block: 'center' });
+})();
+</script>
+</body>
+</html>

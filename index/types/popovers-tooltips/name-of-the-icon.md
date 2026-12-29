@@ -87,6 +87,8 @@ There is no hover, and a tap acts at once. So print the name under the icon, or 
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
+- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
 
 ## Tested by agents, not by people
 

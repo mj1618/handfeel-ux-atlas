@@ -3,7 +3,7 @@
 
 Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces, and any shop where parts of a cart come from different places with their own delivery.

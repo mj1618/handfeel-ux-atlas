@@ -3,7 +3,7 @@
 
 A few tiles of different sizes; the biggest one matters most.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Overviews, feature sections and front pages with four to nine different things
@@ -86,7 +86,7 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
 - Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
+- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
 
 ## Tested by agents, not by people
 

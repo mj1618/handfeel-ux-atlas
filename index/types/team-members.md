@@ -3,16 +3,19 @@
 
 See who has access, let people in, and take access away cleanly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members.
+9 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need one members page for a team product: **Members table with roles** (`list-with-roles`). People, roles and open invitations are all in one table.
 - If what a person may do differs per location, project or client: **Member page with access by location** (`member-page`). One role in a table row cannot say that. A page per person can, and it answers "what may she do here?" at a glance.
+- If whole teams need the same access, and people change teams: **User groups** (`user-groups`). You set the access once per team, and a rule keeps the list of people right.
 - If ten or more people start together: **Bulk invite from a pasted list** (`invite-many`). One paste replaces ten forms. Mistakes, repeats and the cost show before anything is sent.
+- If you invite in waves, and many invitations are never answered: **Pending invitations list** (`pending-invites`). It shows who has not come, whether the email arrived and when the link ends, with the remedy in the row.
 - If you do not have the addresses, or the group is large and open: **Invite link and domain join** (`link-or-domain`). People let themselves in, so a wrongly typed address does not matter. Give the lowest role and set an end.
+- If people can ask to come in, and somebody has to check them first: **Approve new members** (`approve-new-members`). Who they are, how they came and what seat they cost stand beside Accept and Decline.
 - If members own customers, orders or connections, and one of them leaves: **Offboard a member** (`someone-is-leaving`). A plain remove button ends the access but leaves the work in the old name.
 - If your customers are companies with their own staff directory: **Directory groups mapped to roles** (`directory-groups`). Joining, changing role and leaving then follow the directory, with nothing to forget.
 
@@ -22,8 +25,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Members table with roles | Everyone, one row each | Seeing and changing roles | One by one | At once, with undo | Too few roles for the need | Good: rows become cards |
 | Bulk invite from a pasted list | A pasted list | Starting a team | Ten to a few hundred | On Send | Wrong role for many | Works, pasting is harder |
+| Pending invitations list | Invitations nobody accepted yet | Getting the last people in | One, or several ticked | At once; cancelling has undo | Pestering people with repeats | Good: three buttons per card |
 | Member page with access by location | One person in full | Access that differs by place | One, or copied from another | On Save | Slow for a whole team | Good: list, then page |
+| User groups | A team and its access | Same access for a team | A whole team | People at once, access on Save | Overlapping groups are hard to trace | Good: list, then group |
 | Offboard a member | One person who leaves | Handing over work | One | Now or on a date | Too long for a guest | Good: one long page |
+| Approve new members | People who asked to join | Checking who comes in | One by one, colleagues together | On Accept, with undo | Requests wait, nobody looks | Good: made for a phone |
 | Invite link and domain join | A rule, not persons | Open or unknown groups | Any number | When they join | Link reaches the wrong people | Good: copy and share |
 | Directory groups mapped to roles | Groups, not single persons | Large companies | Hundreds | After Apply, then by itself | One change reaches many | For checking, not set-up |
 
@@ -39,22 +45,37 @@ Everyone in one table. Change a role in the row, and see open invitations on top
 Paste a list of addresses, check who it found, and send all invitations at once. Best for: The first day of a new team, a new season or class, or moving over from another tool. Avoid when: People come one at a time: a small dialog with one field is faster. In the test: Trustworthy: it shows what it understood, person by person, before anything goes out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/invite-many.html)
 
-### 3. Member page with access by location (`member-page`)
+### 3. Pending invitations list (`pending-invites`)
+
+Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row. Best for: Teams that invite in waves, pay per seat, or see invitations get lost in spam filters. Avoid when: There are never more than three open invitations. Then a group on top of the members table is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/pending-invites.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/pending-invites.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/pending-invites-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/pending-invites.html)
+
+### 4. Member page with access by location (`member-page`)
 
 Open one person, set what they may do in each location, then save. Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only. Avoid when: Everybody has the same access everywhere: a role in a table row is enough. Take permissions/access-levels-by-area when access differs by part of the product, such as orders or reports; this one when it differs by location or client. In the test: Thorough and clear about one person. It feels slow when the question is about the whole team.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/member-page.html)
 
-### 4. Offboard a member (`someone-is-leaving`)
+### 5. User groups (`user-groups`)
+
+Choose a group, set what its members may do, and see who is in by hand or by a rule. Best for: Teams of about 20 people and more, where whole departments share the same access. Avoid when: Three or four roles cover everybody. Groups then only add a second place to look.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/user-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/user-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/user-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/user-groups.html)
+
+### 6. Offboard a member (`someone-is-leaving`)
 
 Choose who takes over the work and when access ends, then remove the person. Best for: Products where members own customers, orders, projects, files or connections. Avoid when: Guests and viewers who own nothing: a short question is enough. In the test: Reassuring. It says who gets what, what stops, and what can be taken back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/someone-is-leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/someone-is-leaving-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/someone-is-leaving.html)
 
-### 5. Invite link and domain join (`link-or-domain`)
+### 7. Approve new members (`approve-new-members`)
+
+People who asked to join, each with who they are, a role to give, and Accept or Decline. Best for: Teams that let people ask to come in: by company email, by an invite link, or because a colleague asked for them. Avoid when: Only admins invite people. Nobody asks then, and the page stays empty.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/approve-new-members.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/approve-new-members.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/approve-new-members-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/approve-new-members.html)
+
+### 8. Invite link and domain join (`link-or-domain`)
 
 Share one link, or let anybody with your company email join, within limits you set. Best for: Classes, communities and whole companies, where you do not know every address. Avoid when: The data is sensitive, or each new person costs money without anybody checking. In the test: Very little work, and a slight worry about who else has the link.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html)
 
-### 6. Directory groups mapped to roles (`directory-groups`)
+### 9. Directory groups mapped to roles (`directory-groups`)
 
 Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe: nothing happens until you have read how many people it touches.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/directory-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/directory-groups.html)
@@ -74,6 +95,9 @@ Give each company directory group a role. People come, change and go with the gr
 - Reading a pasted "Name <address>" list wrongly, so that names count as people and the price is wrong.
 - Searching a field that is not shown. "tom" then finds everybody in "customer service".
 - Letting an admin make owners, or remove one. Only an owner may do that.
+- Moving a row away the moment somebody presses Send again. It should stay where it is and say that it was sent.
+- Accepting somebody by name alone. Show the address, how they came and whether the name is already in the team.
+- A remove button on a person who is in a group by rule: the rule puts them back.
 
 ## Test results
 
@@ -104,6 +128,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [HR screens](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [HR screens](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=team-members. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.json

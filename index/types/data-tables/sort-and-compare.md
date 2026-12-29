@@ -3,7 +3,7 @@
 
 Click a column header to sort. Header, first column and totals stay in view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Product performance, price lists, balances: choosing by several figures
@@ -93,9 +93,9 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
-- Alternative to [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
-- Alternative to [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
-- Alternative to [Scatter plot with four groups](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots and histograms: One dot per product, two numbers as its place, and a name for each corner.
+- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
+- Alternative to [Table with a totals row](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
+- Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
 
 ## Tested by agents, not by people
 

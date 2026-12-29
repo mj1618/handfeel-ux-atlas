@@ -3,7 +3,7 @@
 
 Folders, message list and the open message sit side by side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Mixed mail read at a desk all day, where people compare messages and jump between them.
@@ -92,7 +92,7 @@ One pane at a time. The list is first, folders are a menu on the title, "Select"
 - [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - Alternative to [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
-- Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
+- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
 
 ## Tested by agents, not by people
 

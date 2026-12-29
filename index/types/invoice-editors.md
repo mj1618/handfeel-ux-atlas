@@ -3,14 +3,15 @@
 
 Let someone make a correct invoice and send it to the customer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: invoice-editors/send-invoice-panel.
+7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice, send invoice, email invoice, send invoice dialog, schedule invoice, invoice email, send later.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If lines need accounts, tax rates and discounts, and people type invoices daily: **Full-page invoice form** (`full-page-form`). Only the full width holds every column, and the keyboard does it all.
 - If small businesses send now and then and care how it looks: **Invoice form with live preview** (`form-beside-the-paper`). They see invoice, email and payment page change while they type.
+- If the invoice is written and has to go out by email: **Send invoice panel** (`send-invoice-panel`). It is the last step after any of the editors: who gets it, with which words, now or later.
 - If hours, products or costs are already logged in your product: **Invoice from unbilled work** (`from-work-done`). One tick adds a forgotten cost, and nothing is billed twice.
 - If the same customer pays about the same every month: **Recurring invoice** (`by-itself-every-month`). Real dates show the rule, and one month can differ.
 - If one person bills dozens of customers in one sitting: **Batch invoicing** (`many-in-one-go`). It shows the few odd ones first and handles failed emails.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Full-page invoice form | Empty fields | Press Preview | All seven | Fast by keyboard | Credit note, units or amount | Medium |
 | Invoice form with live preview | Empty fields | Always, beside the form | Six, one line at a time | Medium: one line open | Copy that cancels it | Medium |
+| Send invoice panel | A finished invoice | Always, beside the panel | None, it only sends | One at a time | Not here: edit, then resend | Medium: timing, bounced emails |
 | WYSIWYG invoice editor | The empty invoice | It is the form | Five, printed ones | Medium | Copy that cancels it | High: undo, editing in place |
 | Invoice from unbilled work | Work already logged | After making the draft | Quantity and price | Very fast | Cancel and bill again | Medium, needs logged work |
 | Recurring invoice | A rule and lines | Preview for each date | Six, in a dialog | Once, then by itself | Corrected one cancels it | High: dates and exceptions |
@@ -39,22 +41,27 @@ Fill in customer, dates and a wide table of lines on one page, then review and s
 Fill in a short form on the left and watch the finished invoice on the right. Best for: Small businesses and freelancers who send now and then and want to be sure of what the customer will see. Avoid when: Lines need accounts and many columns, or screens are mostly narrow: half the width is given to the preview. In the test: Calm and reassuring. The page changes as you type, so there is little left to check before sending.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/form-beside-the-paper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/form-beside-the-paper-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/form-beside-the-paper.html)
 
-### 3. WYSIWYG invoice editor (`write-on-the-invoice`)
+### 3. Send invoice panel (`send-invoice-panel`)
+
+The finished invoice stays in view while a panel beside it asks who gets it, what to say and when. Best for: The step after any invoice editor, for quotes, statements and reminders too, when people want to see what goes out. Avoid when: Dozens go out at once: use batch invoicing. Or the customer is always the same and nobody changes the email: one dialog with amount and address is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/send-invoice-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/send-invoice-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/send-invoice-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/send-invoice-panel.html)
+
+### 4. WYSIWYG invoice editor (`write-on-the-invoice`)
 
 Click any part of the finished invoice and type there. There is no separate form. Best for: People who make short invoices rarely and think in terms of the document, such as sole traders and studios. Avoid when: Invoices are long or typed all day, or lines need accounts and settings that never show on the document. In the test: The most direct: see the wrong thing, press it, type. On a phone lines turn into an ordinary sheet.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/write-on-the-invoice.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/write-on-the-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/write-on-the-invoice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/write-on-the-invoice.html)
 
-### 4. Invoice from unbilled work (`from-work-done`)
+### 5. Invoice from unbilled work (`from-work-done`)
 
 Tick the hours, products and costs not billed yet, and the invoice writes itself. Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms. Avoid when: Nothing is logged before billing, or every invoice is the same: use a form or a recurring invoice. In the test: The least typing when the work is logged. You decide what goes on it instead of writing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/from-work-done.html)
 
-### 5. Recurring invoice (`by-itself-every-month`)
+### 6. Recurring invoice (`by-itself-every-month`)
 
 Set the lines and the rhythm once, and see the real dates and amounts, sent and to come. Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month. Avoid when: The amount depends on what was used or done, or cards are charged by themselves: that is a subscription. In the test: Set once and trust it: the list of real dates shows at once if the rule is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/by-itself-every-month.html)
 
-### 6. Batch invoicing (`many-in-one-go`)
+### 7. Batch invoicing (`many-in-one-go`)
 
 Bill all customers together: look at the few odd ones first, then send the rest. Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person. Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough. In the test: Fast and safe for the crowd, a little slower for one customer. The odd ones first is what earns trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/many-in-one-go.html)
@@ -73,6 +80,8 @@ Bill all customers together: look at the few odd ones first, then send the rest.
 - Finding out that there is no email address after pressing Send. Ask for it in the send dialog and keep it.
 - Cancelling the sent invoice as soon as somebody presses Correct. Let them write the new one first, and cancel the old one when the new one is sent.
 - Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure.
+- Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.
+- Showing “Sent” when the email came back. Say “Not delivered” and open the address.
 
 ## Test results
 
@@ -103,6 +112,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Colour pickers](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=invoice-editors. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.json

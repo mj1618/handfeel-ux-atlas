@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services section with cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .svc { max-width: 640px; } .svc dl { margin-block: var(--sp-6); } .svc h2 { margin-top: var(--sp-8); } .svc .ticks { margin-top: var(--sp-3); } .svc form { max-width: 400px; margin-top: var(--sp-4); }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 16px; border-block: 1px solid var(--line); } .facts dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts dd { font-weight: var(--fw-medium); }
+  /* This option */
+  .top { max-width: 640px; } .top h2 { font-size: 32px; line-height: 40px; letter-spacing: -.025em; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 40px; }
+  .cards li { position: relative; min-width: 0; } .cards h3 { margin-top: 16px; font-size: 18px; line-height: 26px; } .cards p { margin-top: 4px; color: var(--text-muted); font-size: 15px; line-height: 22px; } .cards .price { margin-top: 8px; color: var(--text); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  .cards a { color: inherit; text-decoration: none; } .cards a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .cards a:focus-visible { outline: 0; } .cards a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .cards li:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  .pic .p { fill: var(--surface); stroke: var(--line-press); } .pic .l { stroke: var(--line-press); stroke-width: 4; stroke-linecap: round; } .pic .t { stroke: var(--text); stroke-width: 5; stroke-linecap: round; } .pic .a { fill: var(--accent); } .pic .s { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; } .pic .q { fill: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .pic .k { stroke: var(--on-accent); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .is-plain .pic { display: none; } .is-plain .cards h3 { margin-top: 0; } .is-plain .cards li { padding-top: 16px; border-top: 1px solid var(--line-press); }
+  .all { margin-top: 40px; } .all a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: var(--fw-medium); color: var(--accent); text-decoration: none; } .all a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .top h2 { font-size: 26px; line-height: 32px; } .cards { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 20px; } .cards li, .is-plain .cards li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; align-items: start; padding-block: 16px; border-top: 1px solid var(--line); } .is-plain .cards li { grid-template-columns: minmax(0, 1fr); } .cards h3 { margin-top: 0; font-size: 16px; line-height: 22px; } .cards p { font-size: 14px; line-height: 20px; } .cards a:focus-visible::after { outline-offset: -2px; } .all { margin-top: 16px; } }
+</style>
+</head>
+<body>
+<main id="list"><section class="wrap page" aria-labelledby="h">
+  <div class="top"><h2 id="h">Accounting for small businesses</h2><p class="lead">Six things most of our 340 clients ask for. Fixed prices, and one person who knows your books.</p></div>
+  <ul class="cards" id="cards"></ul>
+  <p class="all"><a href="#/all">All 18 services<i data-ui-icon="arrow-right sm"></i></a></p>
+</section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The firm: 18 services in five groups. [id, name, one line, price, unit, other words people use] */
+const GROUPS = [
+  ['tax', 'Tax', [
+    ['tax-return', 'Personal tax return', 'Lodged for you, with every deduction checked', 190, 'each year', 'income tax individual sole trader refund'],
+    ['company-tax', 'Company tax return', 'Return, tax estimate and dates to pay', 980, 'each year', 'corporate income tax'],
+    ['bas', 'BAS and GST', 'Worked out, checked and lodged on time', 165, 'each quarter', 'activity statement sales tax vat'],
+    ['tax-planning', 'Tax planning', 'What to do before 30 June, in plain words', 420, 'each year', 'save tax advice minimise'],
+    ['tax-letters', 'Letters from the tax office', 'We read it, answer it and speak for you', 110, 'an hour', 'ato audit review debt payment plan']]],
+  ['books', 'Bookkeeping', [
+    ['bookkeeping', 'Monthly bookkeeping', 'Your books up to date by the 10th', 260, 'a month', 'accounts receipts bank reconciliation'],
+    ['catch-up', 'Catch-up bookkeeping', 'Months or years behind, sorted out once', 85, 'an hour', 'behind late overdue backlog messy'],
+    ['paying-bills', 'Paying suppliers', 'Bills entered and ready for you to approve', 140, 'a month', 'accounts payable invoices'],
+    ['software', 'Accounting software set-up', 'Set up, connected to your bank and explained', 480, 'once', 'xero myob quickbooks move switch']]],
+  ['staff', 'Staff and pay', [
+    ['payroll', 'Payroll', 'Pay, tax and super done every pay day', 12, 'a person, each month', 'wages salaries payslips super'],
+    ['first-employee', 'First employee set-up', 'Registrations, contract list and first pay run', 350, 'once', 'hiring staff employer'],
+    ['contractors', 'Contractor reports', 'Who you paid and how much, for the tax office', 130, 'each year', 'subcontractors tpar']]],
+  ['start', 'Starting and changing', [
+    ['company-setup', 'Company set-up', 'Registered, with ABN, GST and bank papers', 890, 'once', 'start new business register pty ltd abn'],
+    ['structure', 'Sole trader or company', 'One meeting to choose, with the sums for both', 240, 'once', 'trust partnership structure'],
+    ['closing', 'Selling or closing a business', 'Final returns, staff and tax in the right order', 1200, 'once', 'exit deregister sale']]],
+  ['advice', 'Looking ahead', [
+    ['year-end', 'Year-end accounts', 'Profit, what you own and what you owe', 1450, 'each year', 'financial statements annual report'],
+    ['cash-flow', 'Cash flow forecast', 'See the tight months before they come', 620, 'once', 'budget plan money'],
+    ['loan', 'Papers for a bank loan', 'What the bank asks for, in the form it wants', 540, 'once', 'finance lending mortgage']]],
+];
+const ALL = Object.fromEntries(GROUPS.flatMap(([g, n, list]) => list.map(([id, name, line, price, unit, aka]) => [id, { id, name, line, price, unit, aka, group: n }])));
+const from = (s) => 'From ' + cash(s.price) + ' ' + s.unit;
+/* Where a service leads: a short page of its own, with an enquiry that already names the service. Back returns to the same place */
+(() => {
+  const list = $('#list'); if (!list) return;
+  const page = document.createElement('main'); page.id = 'detail'; page.className = 'wrap page'; page.hidden = true; list.after(page);
+  let y = 0, last = null;
+  const show = () => {
+    const id = location.hash.slice(2), s = ALL[id];
+    if (!s && id !== 'all') { if (!page.hidden) { page.hidden = true; list.hidden = false; scrollTo(0, y); const again = last && $(`#list a[href="${last}"]`); again?.focus({ preventScroll: true }); } return; }
+    if (page.hidden) y = scrollY; last = location.hash; list.hidden = true; page.hidden = false;
+    page.innerHTML = '<a class="back" href="#">' + ui.icon('arrow-left', 'sm') + 'Back</a>' + (s ? `<article class="svc"><h1 tabindex="-1">${s.name}</h1><p class="lead">${s.line}.</p>
+      <dl class="facts"><div><dt>Costs from</dt><dd>${cash(s.price)} ${s.unit}</dd></div><div><dt>Answer</dt><dd>One working day</dd></div><div><dt>First talk</dt><dd>Free, 15 minutes</dd></div></dl>
+      <div id="ask"><h2>Ask about this service</h2><form class="form"><div class="ui-field"><label class="ui-label" for="d-name">Your name</label><input class="ui-input" id="d-name" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="d-reach">Phone or email</label><input class="ui-input" id="d-reach"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Ask us</button></form></div></article>`
+      : '<h1 tabindex="-1">All 18 services</h1>' + GROUPS.map(([, n, l]) => `<h2 style="margin-top:32px">${n}</h2><ul class="ui-cols" style="--min:240px;--gap:4px 32px;margin-top:8px">${l.map((x) => `<li><a class="ui-link" style="display:inline-flex;align-items:center;min-height:36px" href="#/${x[0]}">${x[1]}</a></li>`).join('')}</ul>`).join(''));
+    scrollTo(0, 0); $('h1', page).focus({ preventScroll: true }); ui.settle(page);
+    if (s) guard($('form', page), { 'd-name': rule.name, 'd-reach': rule.reach }, () => { const who = $('#d-name').value.trim(), at = $('#d-reach').value.trim(); $('#ask').innerHTML = `<div class="receipt" style="margin-top:32px"><span class="receipt__mark">${ui.icon('check')}</span><h2 tabindex="-1">We have it, ${esc(who)}</h2><p>Priya answers at ${esc(at)} by ${say(day(1))}, 5 pm.</p></div>`; $('#ask h2').focus(); });
+  };
+  addEventListener('hashchange', show); if (location.hash.length > 2) show();
+})();
+
+/* This option */
+const sheet = (x, y, w, h, in_ = '') => `<g transform="translate(${x} ${y})"><rect class="p" width="${w}" height="${h}" rx="6"/>${in_}</g>`;
+const PIC = {
+  bookkeeping: sheet(62, 34, 110, 150, '<path class="t" d="M16 24h42"/><path class="l" d="M16 46h78M16 62h64M16 78h78M16 94h50"/>') + sheet(150, 58, 112, 150, '<path class="t" d="M16 24h50"/><path class="l" d="M16 48h44M78 48h18M16 68h36M78 68h18M16 88h48M78 88h18"/>') + '<circle class="a" cx="252" cy="62" r="17"/><path class="k" d="m244 62 6 6 11-12"/>',
+  bas: sheet(90, 30, 140, 130, '<path d="M0 6a6 6 0 0 1 6-6h128a6 6 0 0 1 6 6v24H0z" class="a"/>' + [0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => `<rect class="${r === 1 && c === 3 ? 'a' : 'q'}" x="${14 + c * 23}" y="${44 + r * 26}" width="16" height="16" rx="4"/>`).join('')).join('')),
+  payroll: [0, 1, 2].map((i) => sheet(64 + i * 14, 28 + i * 34, 170, 52, `<circle class="${i === 2 ? 'a' : 'q'}" cx="28" cy="26" r="13"/><path class="t" d="M54 20h48"/><path class="l" d="M54 35h32M128 26h26"/>`)).join(''),
+  'tax-return': sheet(98, 26, 124, 170, '<path class="t" d="M18 28h56"/><path class="l" d="M36 58h68M36 82h54M36 106h68"/><path class="s" d="m16 57 4 4 7-8M16 81l4 4 7-8M16 105l4 4 7-8"/>'),
+  'company-setup': sheet(76, 36, 168, 118, '<path class="t" d="M40 34h88"/><path class="l" d="M28 56h112M44 72h80"/><circle class="a" cx="84" cy="98" r="15"/>') + '<path class="a" d="m150 142-6 26 16-9 16 9-6-26z"/>',
+  'cash-flow': sheet(62, 34, 196, 122, '<path class="l" d="M18 100h160"/><rect class="q" x="26" y="54" width="18" height="42" rx="3"/><rect class="q" x="56" y="66" width="18" height="30" rx="3"/><rect class="a" x="86" y="80" width="18" height="16" rx="3"/><rect class="q" x="116" y="58" width="18" height="38" rx="3"/><rect class="q" x="146" y="40" width="18" height="56" rx="3"/><path class="s" d="m24 40 41 10 30 14 30-14 38-24"/>'),
+};
+const NOTE = { 'company-setup': ['Company set-up', 'Registered in three working days, with ABN, GST and bank papers'] };
+function draw() {
+  const some = ui.state === 'three' ? ['bookkeeping', 'bas', 'payroll'] : ['bookkeeping', 'bas', 'payroll', 'tax-return', 'company-setup', 'cash-flow'];
+  document.body.classList.toggle('is-plain', ui.state === 'no-pictures');
+  $('.lead').textContent = (some.length === 3 ? 'Three' : 'Six') + ' things most of our 340 clients ask for. Fixed prices, and one person who knows your books.';
+  $('#cards').innerHTML = some.map((id) => { const s = ALL[id]; return `<li><svg class="pic" viewBox="0 0 320 180" aria-hidden="true">${PIC[id]}</svg><div><h3><a href="#/${id}">${s.name}</a></h3><p>${NOTE[id]?.[1] ?? s.line}</p><p class="price">${from(s)}</p></div></li>`; }).join('');
+}
+document.addEventListener('ui:state', draw); draw();
+</script>
+</body>
+</html>

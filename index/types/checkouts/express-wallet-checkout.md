@@ -86,8 +86,9 @@ Its best place. The sheet comes up from the bottom with Approve under the thumb.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md): Address, delivery and card are filled in from last time. Check three lines and pay.
 - [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
+- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
 - Alternative to [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
-- Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
 
 ## Tested by agents, not by people
 

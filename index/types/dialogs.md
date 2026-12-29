@@ -3,13 +3,14 @@
 
 Let someone finish one short job without leaving the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: dialogs/dialog-or-sheet.
+7 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog, responsive dialog, responsive modal, drawer dialog, dialog or drawer, bottom sheet on mobile.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people add or edit something with one to six fields: **Small form dialog** (`one-short-job`). Few fields, one button, and the new row shows up in the list.
+- If the same choice or edit is made on computers and on phones: **Dialog that becomes a sheet** (`dialog-or-sheet`). In the middle suits a mouse, at the bottom suits a thumb. It is the same content, so nothing is built twice.
 - If something changed and people must answer before going on: **Alert dialog** (`one-thing-to-know`). It cannot be missed. If it can wait, put a line on the page instead.
 - If people pick from things that already exist: people, products, files: **Picker dialog** (`choose-from-a-list`). Search, tick boxes and a count let them add many at once.
 - If the content is longer than a screen but ends in one yes or no: **Scrollable dialog with sticky footer** (`long-with-fixed-ends`). The buttons stay in reach while the text scrolls.
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What people do | Time inside | Page behind | Closing half way | On a phone |
 |---|---|---|---|---|---|
 | Small form dialog | Fill in one to six fields | Under a minute | Locked, partly covered | Asks once, then text is gone | Sheet from the bottom |
+| Dialog that becomes a sheet | Choose or change one thing | Under a minute | Locked, part stays in sight | Asks if something changed | Sheet you can pull down |
 | Alert dialog | Read and answer | A few seconds | Locked, partly covered | Counts as not answered | Small window in the middle |
 | Picker dialog | Search and tick | About half a minute | Locked, half covered | Cancel clears, the cross keeps | Fills the screen |
 | Scrollable dialog with sticky footer | Read, then accept | One to three minutes | Locked, half covered | Keeps place and text | Fills the screen |
@@ -34,27 +36,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A small window with a few fields and one button that saves. Best for: Quick adds and edits from a list: a task, a customer, a new name. Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in. Take form-layouts/quick-then-more when the record has many more fields, which can be filled in now or later; this one when the few fields are all there is. In the test: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html)
 
-### 2. Alert dialog (`one-thing-to-know`)
+### 2. Dialog that becomes a sheet (`dialog-or-sheet`)
+
+The same content opens in the middle on a wide screen and slides up from below on a phone. Best for: Short choices and edits in a product that is used on both computers and phones: change a status, assign, filter, share. Avoid when: The content fills a phone screen anyway (use a full page there), or it is a warning that needs an answer (keep it in the middle).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/dialog-or-sheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/dialog-or-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/dialog-or-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/dialog-or-sheet.html)
+
+### 3. Alert dialog (`one-thing-to-know`)
 
 One important message in the middle, with a button to answer it. Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end. Avoid when: It can wait. Use a line on the page or a toast. Too many alerts and people stop reading them. In the test: Impossible to miss, and one press ends it. The line left on the page makes a hasty press harmless.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-thing-to-know.html)
 
-### 3. Picker dialog (`choose-from-a-list`)
+### 4. Picker dialog (`choose-from-a-list`)
 
 Search a long list, tick what you want and add it all at once. Best for: Adding existing people, products or files to something, a few or many at a time. Avoid when: There are fewer than about seven choices, or only one can be picked. Use tick boxes or a select. In the test: Fast. The likely people are on top, the count never leaves the screen, and closing costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/choose-from-a-list.html)
 
-### 4. Scrollable dialog with sticky footer (`long-with-fixed-ends`)
+### 5. Scrollable dialog with sticky footer (`long-with-fixed-ends`)
 
 Long text scrolls in the middle while the title and buttons stay in place. Best for: Terms, details and forms that are longer than the screen but end in one answer. Avoid when: People need to link to it, print it or come back to it. Make it a page. In the test: A long text that never feels like a trap: the way out and the way on are always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html)
 
-### 5. Wizard dialog with live preview (`preview-then-act`)
+### 6. Wizard dialog with live preview (`preview-then-act`)
 
 A large window with a few steps on the left and the result on the right. Best for: Creating an invoice, export, label or template from a page. Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own. In the test: Reassuring: the invoice is there from the first second and every change shows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html)
 
-### 6. Floating window (non-modal) (`floats-beside-the-work`)
+### 7. Floating window (non-modal) (`floats-beside-the-work`)
 
 A small window you can move and minimise while you keep using the page. Best for: Writing a message, notes, find and replace, or a chat while looking at the page. Avoid when: The page is full to the edges, or most people use a phone. Use a side panel. In the test: Free. You keep reading and clicking the page while the message waits, but it always sits on something.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html)
@@ -100,6 +107,6 @@ Goals:
 
 ## Often used with it
 
-[Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md)
+[Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [New button and create menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=dialogs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.json

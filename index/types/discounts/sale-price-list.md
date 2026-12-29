@@ -81,7 +81,7 @@ Each product is a card: name, percent and sale price side by side, then what you
 ## Also consider
 
 - [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
 - Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.

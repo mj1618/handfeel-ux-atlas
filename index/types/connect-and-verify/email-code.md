@@ -3,7 +3,7 @@
 
 We email a 6-digit code to the address, and you type it here.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One sender address, a reply address, a new login email or a billing contact.
@@ -86,4 +86,4 @@ One column. The number pad opens, and the phone offers the code from the email a
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
 - Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
 - Alternative to [Panel with the current value and Change](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-current-value.md) in Action panels (single settings): The setting as it is now in large text, with Change to edit it in place.
-- Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/small-deposit-proof.md): We send 1 cent with a code to your bank account, and you type the code here.
+- Alternative to [Verify a phone number](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/verify-a-phone-number.md): We text, call or message a 6-digit code to your number, and you type it here.

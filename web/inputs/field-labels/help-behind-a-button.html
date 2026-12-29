@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help behind a question mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 440px)); justify-content: center; gap: 40px 72px; }
+  .lab { display: flex; align-items: center; gap: 2px; height: 20px; } .why { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -4px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; } .why::after { content: ""; position: absolute; inset: -8px; } .why:hover { background: var(--wash-1); color: var(--text); } .why[aria-expanded="true"] { background: var(--wash-2); color: var(--text); } .why[aria-expanded="true"] svg { color: var(--accent); }
+  .has-note { position: relative; } .note { position: absolute; z-index: 4; inset: calc(100% + 10px) 0 auto 0; width: auto; max-width: none; padding: 14px 44px 16px 16px; } .note[hidden] { display: none; } .note.is-up { inset: auto 0 calc(100% + 10px) 0; } .note:focus { outline: 0; }
+  .note p, .inline p { margin: 0; line-height: 21px; text-wrap: pretty; } .note p + p, .inline p + p { margin-top: 8px; } .note .ui-btn { position: absolute; top: 8px; right: 8px; }
+  .fold { justify-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; border: 0; background: none; font-size: var(--fs-13); line-height: 20px; cursor: pointer; text-align: left; } .fold svg { transition: rotate var(--dur-1); } .fold[aria-expanded="true"] svg { rotate: 90deg; }
+  .inline { padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); margin-bottom: 4px; } @media (max-width: 640px) { .fold { min-height: 44px; margin-block: -8px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid two">
+  <section><h2 class="cap">Question mark: a note opens over the form</h2>
+    <form class="form" novalidate aria-label="Note over the form">
+    <div class="ui-field"><label class="ui-label" for="qname"><span>Business name</span></label><input class="ui-input" id="qname" autocomplete="organization" spellcheck="false" data-check="name" required aria-describedby="qname-e"><p class="ui-error" id="qname-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="qmail"><span>Support email</span></label><input class="ui-input" id="qmail" type="email" autocomplete="email" spellcheck="false" data-check="mail" required aria-describedby="qmail-e"><p class="ui-error" id="qmail-e" hidden></p></div>
+    <div class="ui-field has-note"><div class="lab"><label class="ui-label" for="qst"><span>Name on card statements</span></label><button type="button" class="why" aria-expanded="false" aria-controls="qn" aria-label="Help: name on card statements"><i data-ui-icon="help sm"></i></button></div><p class="ui-help" id="qst-h">5 to 22 letters and numbers.</p><input class="ui-input" id="qst" autocomplete="off" spellcheck="false" autocapitalize="characters" data-check="st" required aria-describedby="qst-h qst-e"><p class="ui-error" id="qst-e" hidden></p><div class="note ui-popover" id="qn" role="group" aria-label="Help: name on card statements" tabindex="-1" hidden><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-close aria-label="Close help"><i data-ui-icon="x sm"></i></button><p>Customers find this line on their bank or card statement. If they do not know the name, they may ask the bank to take the money back. Use the name on your shop.</p></div></div>
+    <div class="ui-field"><label class="ui-label" for="qtel"><span>Phone <span class="opt">(optional)</span></span></label><input class="ui-input" id="qtel" type="tel" autocomplete="tel" data-check="tel" aria-describedby="qtel-e"><p class="ui-error" id="qtel-e" hidden></p></div>
+    <button class="ui-btn ui-btn--lg">Save</button><p class="done"></p>
+  </form></section>
+  <section><h2 class="cap">Words to press: the help unfolds in the form</h2>
+    <form class="form" novalidate aria-label="Help that unfolds">
+    <div class="ui-field"><label class="ui-label" for="wname"><span>Business name</span></label><input class="ui-input" id="wname" autocomplete="organization" spellcheck="false" data-check="name" required aria-describedby="wname-e"><p class="ui-error" id="wname-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="wmail"><span>Support email</span></label><input class="ui-input" id="wmail" type="email" autocomplete="email" spellcheck="false" data-check="mail" required aria-describedby="wmail-e"><p class="ui-error" id="wmail-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="wst"><span>Name on card statements</span></label><p class="ui-help" id="wst-h">5 to 22 letters and numbers.</p><button type="button" class="ui-link fold" aria-expanded="false" aria-controls="wn"><i data-ui-icon="chevron-right sm"></i>Where do customers see this?</button><div class="inline" id="wn" hidden><p>Customers find this line on their bank or card statement. If they do not know the name, they may ask the bank to take the money back. Use the name on your shop.</p></div><input class="ui-input" id="wst" autocomplete="off" spellcheck="false" autocapitalize="characters" data-check="st" required aria-describedby="wst-h wst-e"><p class="ui-error" id="wst-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="wtel"><span>Phone <span class="opt">(optional)</span></span></label><input class="ui-input" id="wtel" type="tel" autocomplete="tel" data-check="tel" aria-describedby="wtel-e"><p class="ui-error" id="wtel-e" hidden></p></div>
+    <button class="ui-btn ui-btn--lg">Save</button><p class="done"></p>
+  </form></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const RULES = {
+  name: (v) => (v ? '' : 'Enter the name of your business.'),
+  mail: (v) => (!v ? 'Enter a support email.' : !v.includes('@') ? 'Add the @ and what comes after it.' : /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? '' : 'Add the ending, such as .com'),
+  st: (v) => (!v ? 'Enter the name customers know you by.' : /[^\p{L}\p{N} .&-]/u.test(v) ? 'Use only letters, numbers, spaces, dots, & and -.' : v.length < 5 ? 'Use at least 5 characters.' : v.length > 22 ? `Take out ${v.length - 22} characters. The limit is 22.` : ''),
+  tel: (v) => { const n = v.replace(/\D/g, '').length; return !v || n >= 8 ? '' : 'Some digits are missing.'; },
+};
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const test = (el) => wrong(el, el.closest('[hidden]') ? '' : RULES[el.dataset.check](el.value.trim()));
+for (const el of document.querySelectorAll('[data-check]')) {
+  el.addEventListener('blur', () => landed(() => { if (document.activeElement === el || !el.value.trim()) return; const had = el.hasAttribute('aria-invalid'), e = test(el); if (e && !had) ui.say(el.labels[0].textContent + ': ' + e); }));
+  el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) test(el); }); // once it is wrong, every key checks again
+  if ('start' in el.dataset) test(el);
+}
+for (const form of document.querySelectorAll('form')) {
+  const done = form.querySelector('.done');
+  form.addEventListener('input', () => { done.textContent = ''; });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = [...form.querySelectorAll('[data-check]')].filter(test); done.textContent = ''; if (bad.length) return bad[0].focus(); done.innerHTML = ui.icon('check-circle') + '<span>Saved.</span>'; ui.say('Saved.'); });
+}
+const fill = (o) => { for (const k in o) { const el = document.getElementById(k); el.value = o[k]; } };
+
+const why = document.querySelector('.why'), note = document.getElementById('qn'), foldBtn = document.querySelector('.fold'), inline = document.getElementById('wn');
+function show(open, focus) {
+  note.hidden = !open; why.setAttribute('aria-expanded', open); if (!open) return;
+  note.classList.remove('is-up'); const r = note.parentElement.getBoundingClientRect(), h = note.offsetHeight + 20;
+  if (innerHeight - r.bottom < h && r.top >= h) note.classList.add('is-up'); // no room below: above the label
+  if (focus) note.focus({ preventScroll: true, focusVisible: false });
+}
+why.addEventListener('click', () => show(note.hidden, true));
+note.querySelector('[data-close]').addEventListener('click', () => { show(false); why.focus({ focusVisible: false }); });
+/* A press elsewhere closes it. A press in the field it explains does not: people read and fill in at the same time. */
+document.addEventListener('pointerdown', (e) => { if (!note.hidden && !e.target.closest('.has-note')) show(false); });
+document.addEventListener('focusin', (e) => { if (!note.hidden && note.parentElement.parentElement.contains(e.target) && !e.target.closest('.has-note')) show(false); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || note.hidden) return; const inNote = note.contains(document.activeElement); show(false); if (inNote) why.focus(); });
+const fold = (open) => { inline.hidden = !open; foldBtn.setAttribute('aria-expanded', open); };
+foldBtn.addEventListener('click', () => fold(inline.hidden));
+
+const setUp = () => { const open = ui.state !== 'closed'; fold(open && ui.state !== 'note-only'); setTimeout(() => show(open), 0); };
+document.addEventListener('ui:state', setUp);
+</script>
+</body>
+</html>

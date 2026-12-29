@@ -3,7 +3,7 @@
 
 The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in.
@@ -93,6 +93,7 @@ The two buttons stand below each other across the width, Approve on top, 12 px a
 - [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Tested by agents, not by people
 

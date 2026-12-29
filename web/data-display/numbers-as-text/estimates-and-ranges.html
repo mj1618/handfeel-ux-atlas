@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimates and ranges</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); }
+  .why { padding: 0 4px; margin: 0 -4px; min-height: 28px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; text-align: right; text-decoration: underline dotted; text-decoration-color: var(--line-field); text-underline-offset: 5px; }
+  .why:hover { background: var(--wash-2); }
+  .ui-table td { font-variant-numeric: tabular-nums; }
+  .know { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (min-width: 641px) { #how { width: 320px; } }
+  #how h3 { margin: 0 0 4px; font-size: var(--fs-14); } #how p { margin: 0 0 8px; } #how .ui-dl { margin: 0; }
+  .forms { display: grid; gap: 14px; margin: 0; } .forms dt { font-size: var(--fs-12); color: var(--text-muted); } .forms dd { margin: 0; font-weight: var(--fw-medium); font-size: var(--fs-16); }
+  .live { margin: 0 0 24px; } .live p { margin: 0; }
+  @media (max-width: 640px) { .why { min-height: 44px; } .why { white-space: normal; } .know { display: none; } .ui-table :is(th, td) { padding-inline: 4px; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="January, estimated">
+    <div class="live"><p class="ui-muted">Sales in January, estimated</p><p class="big" id="tot"></p><p class="ui-muted" id="tots"></p></div>
+    <div class="head"><h2>By channel</h2><span class="ui-segment" role="group" aria-label="Write estimates as" id="as"><button data-value="about" aria-pressed="true">About</button><button data-value="between" aria-pressed="false">Between</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num">December</th><th scope="col" class="is-num">January, estimated</th><th scope="col" class="know">How sure</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="note">Press an estimate to see where it comes from.</p>
+  </section>
+  <section aria-label="Ways to say it is not exact"><h3 class="cap">Ways to say it is not exact</h3><dl class="forms">
+    <div><dt>A guess, rounded</dt><dd>About 2,100 orders</dd></div>
+    <div><dt>A range</dt><dd>1,900 to 2,300 orders</dd></div>
+    <div><dt>Still being counted</dt><dd>At least 10,412 orders</dd></div>
+    <div><dt>A limit</dt><dd>Up to 5 days</dd></div>
+    <div><dt>Too little to go on</dt><dd>3 of 7 people said yes</dd></div>
+    <div><dt>Not known yet</dt><dd>Known after 5 January</dd></div>
+    <div><dt>Exact, once it is</dt><dd>2,134 orders</dd></div>
+  </dl></section>
+</div>
+<div class="ui-popover ui-popover--sheet" id="how" popover aria-labelledby="hh"><h3 id="hh"></h3><p id="hp"></p><dl class="ui-dl" id="hd"></dl></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type
+const ROWS = [
+  { name: 'Online shop', orders: 8412, sales: 1204330.4, before: 1071470.1, margin: 41.2 },
+  { name: 'Wholesale', orders: 392, sales: 868015, before: 895784.31, margin: 28.5 },
+  { name: 'Marketplace', orders: 1903, sales: 96480.75, before: 96095.36, margin: 19 },
+  { name: 'Shop counter', orders: 97, sales: 4218.6, before: 4218.6, margin: 52.4 },
+  { name: 'Gift cards', orders: 0, sales: 0, before: 1250, margin: null },
+  { name: 'Refunds', orders: 211, sales: -38902.15, before: -34118.02, margin: null },
+];
+const sum = (k) => Math.round(ROWS.reduce((t, r) => t + r[k], 0) * 100) / 100;
+const $ = (id) => document.getElementById(id);
+
+const GUESS = { 'Online shop': [1080000, 1310000, 'Fairly sure', 'The last three Januaries were within 10% of December.', '36 months of orders'], Wholesale: [790000, 830000, 'Quite sure', '14 of 16 customers have already ordered for January.', 'Signed orders of $742,300'], Marketplace: [61000, 118000, 'Rough guess', 'The channel is 5 months old, so there is no January to compare with.', '5 months of orders'], 'Shop counter': [3600, 4400, 'Fairly sure', 'Usually the same as December, with 2 days closed.', '24 months of sales'], 'Gift cards': null, Refunds: [-46000, -36000, 'Fairly sure', 'About 2 in every 100 dollars sold in December come back in January.', '36 months of refunds'] };
+let as = ui.state === 'ranges' ? 'between' : 'about', still = ui.state === 'still-counting';
+const cash = (n, p = 2) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: p, maximumFractionDigits: p });
+// Round to a step that fits the width of the range: a wide range never gets a sharp-looking middle
+function about(lo, hi) { const w = Math.abs(hi - lo), step = 10 ** Math.floor(Math.log10(w)) * (w / 10 ** Math.floor(Math.log10(w)) >= 5 ? 1 : 0.5); return Math.round((lo + hi) / 2 / step) * step; }
+const say = (lo, hi) => as === 'about' ? 'about ' + cash(about(lo, hi), 0) : Math.abs(lo) < Math.abs(hi) ? cash(lo, 0) + ' to ' + cash(hi, 0) : cash(hi, 0) + ' to ' + cash(lo, 0);
+function draw() {
+  document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === as));
+  if (!still) $('tot').textContent = as === 'about' ? 'About $2.1 million' : '$1.9 to $2.2 million'; if (!still) $('tots').textContent = 'December was exactly ' + cash(sum('sales')) + '. We will know January on 1 February.';
+  $('tb').innerHTML = ROWS.map((r, i) => { const g = GUESS[r.name]; return '<tr><td>' + r.name + '</td><td class="is-num">' + cash(r.sales, 0) + '</td><td class="is-num">' + (g ? '<button type="button" class="why" data-i="' + i + '" aria-label="' + r.name + ', ' + say(g[0], g[1]) + ', show where it comes from">' + say(g[0], g[1]) + '</button>' : '<span class="ui-muted">No estimate</span>') + '</td><td class="know">' + (g ? g[2] : 'Too few sold') + '</td></tr>'; }).join('');
+}
+$('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('.why'); if (!b) return; const r = ROWS[+b.dataset.i], [lo, hi, sure, why, from] = GUESS[r.name]; $('hh').textContent = r.name + ' in January'; $('hp').textContent = why; $('hd').innerHTML = '<dt>Most likely</dt><dd class="num">about ' + cash(about(lo, hi), 0) + '</dd><dt>Between</dt><dd class="num">' + cash(Math.abs(lo) < Math.abs(hi) ? lo : hi, 0) + ' and ' + cash(Math.abs(lo) < Math.abs(hi) ? hi : lo, 0) + '</dd><dt>Based on</dt><dd>' + from + '</dd><dt>How sure</dt><dd>' + sure + '</dd>'; ui.show($('how'), b, { align: 'end' }); });
+draw();
+// While the count runs the figure only says "at least". When it is done the words go and the number is exact.
+if (still) {
+  const [title, sub] = [$('tot').previousElementSibling, $('tots')], done = 11015; let n = 10412;
+  const tell = () => { const end = n === done; title.textContent = 'Orders in December'; $('tot').textContent = (end ? '' : 'At least ') + n.toLocaleString('en-AU'); sub.textContent = end ? 'Counted just now, all 6 channels.' : 'Still counting: 4 of 6 channels are in. The number can only go up.'; };
+  tell(); const t = setInterval(() => { n = Math.min(done, n + 67); tell(); if (n === done) { clearInterval(t); ui.say('11,015 orders, exact'); } }, 700);
+}
+</script>
+</body>
+</html>

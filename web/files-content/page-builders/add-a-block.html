@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Block inserter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The customer's page. Always light, whatever the theme of the editor, and it adapts to its own width, not the window's. */
+  .site.ui-paper { container-type: inline-size; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 15px; line-height: 1.55; --earth: color-mix(in oklab, var(--c2) 42%, var(--c4)); --sand: color-mix(in oklab, var(--earth) 12%, var(--surface)); --wall: color-mix(in oklab, var(--earth) 20%, var(--surface)); --floor: color-mix(in oklab, var(--earth) 36%, var(--surface)); --sofa: color-mix(in oklab, var(--c1) 62%, var(--surface)); --sofa-2: color-mix(in oklab, var(--c1) 78%, var(--text)); --wood: color-mix(in oklab, var(--c2) 58%, var(--text) 12%); --glow: color-mix(in oklab, var(--c4) 42%, var(--surface)); --leaf: color-mix(in oklab, var(--c6) 66%, var(--surface)); --ink: color-mix(in oklab, var(--text) 82%, var(--surface)); }
+  .site p, .site h2, .site h3, .site ul { margin: 0; padding: 0; } .site h2, .site h3, .s-brand { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+  .site h2 { font-size: 24px; line-height: 1.2; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site svg.pic { display: block; width: 100%; height: 100%; }
+  .s-btn { display: inline-block; padding: 10px 20px; border-radius: 3px; background: var(--text); color: var(--surface); font-weight: 600; font-size: 14px; line-height: 20px; }
+  .site { padding: 0; } .site h2 { font-size: 28px; line-height: 1.2; } .site p, .site li { font-size: 16px; line-height: 1.6; } .site .pic { aspect-ratio: 16 / 8; border-radius: 3px; } .site ul.dots { padding-left: 22px; list-style: disc; } .site hr { margin: 0; border: 0; border-top: 1px solid var(--line-press); }
+  .s-btn { display: inline-block; padding: 10px 20px; border-radius: 3px; background: var(--text); color: var(--surface); font-weight: 600; font-size: 14px; line-height: 20px; outline-offset: 3px; }
+  body { background: var(--surface); }
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 6px 16px 6px 8px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar .ui-two { flex: 1; min-width: 0; } #publish { margin-left: 8px; }
+  .stage { padding: 24px 24px 160px; background: var(--bg); min-height: calc(100dvh - 57px); } .page.site.ui-paper { max-width: 820px; margin: 0 auto; padding: 32px 64px 24px; box-shadow: 0 0 0 1px var(--line); }
+  /* A list of blocks with a gap between every two. The gap is where a block can be added. */
+  .block { position: relative; } .block > .body { position: relative; outline: 0; } .block > .body::after { content: ''; position: absolute; inset: -6px -10px; pointer-events: none; border-radius: var(--r-sm); } .block:hover > .body::after { box-shadow: 0 0 0 1px var(--line-press); } .block.is-on > .body::after { box-shadow: 0 0 0 2px var(--accent); } .block:has(.block:hover) > .body::after { box-shadow: none; }
+  .block [contenteditable] { outline: 0; min-height: 1em; } .block [contenteditable]:empty::before { content: attr(data-hint); color: var(--text-muted); }
+  .gap { position: relative; display: grid; align-items: center; height: 28px; margin: 0 -10px; } .gap::before { content: ''; grid-area: 1 / 1; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; } .gap .plus { grid-area: 1 / 1; justify-self: center; z-index: 3; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 2px solid var(--surface); border-radius: 50%; background: var(--primary); color: var(--on-primary); cursor: pointer; opacity: 0; font-family: var(--font-ui); }
+  .aim { position: absolute; left: 50%; bottom: 0; width: min(388px, 100%); height: 28px; translate: -50% 0; pointer-events: none; }
+  .gap:hover::before, .gap:hover .plus, .gap:has(:focus-visible)::before, .gap .plus:focus-visible, .gap.is-open::before, .gap.is-open .plus, .gap.is-near .plus { opacity: 1; } .gap.is-open .plus svg { rotate: 45deg; }
+  .end { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; padding: 8px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text-muted); font: var(--fw-medium) 14px/20px var(--font-ui); cursor: pointer; } .end:hover, .end.is-open { color: var(--text); border-color: var(--accent); background: var(--wash-1); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; } .cols > div { min-width: 0; } .cols .end { margin: 0; min-height: 96px; } .cols .gap { height: 24px; }
+  .own { position: absolute; z-index: 6; right: -10px; top: -44px; display: flex; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-family: var(--font-ui); } .own .ui-btn { min-height: 0; width: 32px; height: 32px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-family: var(--font-ui); } .shots > p { grid-column: 1 / -1; font-size: 14px !important; font-weight: var(--fw-medium); } .shots button { display: grid; gap: 4px; padding: 0 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: none; color: inherit; font: 13px/18px var(--font-ui); cursor: pointer; } .site .shots .pic { aspect-ratio: 4 / 3; border-radius: 0; } .shots button:hover { border-color: var(--accent); }
+  .good { display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr); align-items: center; gap: 20px; } .site .good .pic { aspect-ratio: 1; } .good b { display: block; font-weight: 600; } .quote h2 { font-size: 22px; } .quote p { margin-top: 8px; color: var(--text-muted); } .faq { border-block: 1px solid var(--line-press); padding: 12px 0; } .faq b { display: block; font-weight: 600; font-size: 16px; } .note { padding: 14px 16px; border-radius: 3px; background: var(--sand); }
+  /* The inserter */
+  .ins { width: min(388px, calc(100vw - 24px)); padding: 0; overflow: hidden; } .ins__find { padding: 12px 12px 8px; } .ins__list { max-height: min(384px, 52vh); overflow-y: auto; padding: 0 8px 8px; overscroll-behavior: contain; } .ins__list h3 { margin: 0; padding: 10px 4px 6px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } .tile { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 8px 4px; border-radius: var(--r-md); text-align: center; font-size: var(--fs-13); line-height: 18px; cursor: pointer; overflow-wrap: anywhere; } .tile:hover { background: var(--wash-1); } .tile.is-active { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .tile svg.wire { width: 76px; height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); }
+  .ins__foot { min-height: 40px; margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ins__foot b { color: var(--text); font-weight: var(--fw-medium); } .ins__none { margin: 0; padding: 16px 8px 20px; }
+  @media (max-width: 700px) { .stage { padding: 0 0 120px; } .page.site.ui-paper { padding: 16px 20px 24px; box-shadow: none; } .site h2 { font-size: 24px; } .cols { grid-template-columns: 1fr; gap: 12px; } .own { top: -50px; } .own .ui-btn { width: 44px; height: 44px; } .gap.is-near { height: 44px; } .gap.is-near .plus { width: 44px; height: 44px; border-width: 4px; } .ins { width: 100%; } .ins__list { max-height: 50dvh; } .bar { padding-right: 12px; } .bar .slim { display: none; } .good { grid-template-columns: minmax(0, 96px) minmax(0, 1fr); } }
+  @media (hover: none) { .gap:not(.is-near, .is-open):hover::before, .gap:not(.is-near, .is-open):hover .plus { opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#pages" aria-label="Back to pages"><i data-ui-icon="arrow-left"></i></a><span class="ui-two"><h1 class="ui-truncate">Delivery</h1><small id="saved">Draft saved</small></span>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon slim" type="button" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" type="button" id="publish">Publish</button></header>
+<main class="stage" id="stage"><div class="page site ui-paper" id="page"></div></main>
+<div class="ui-popover ui-popover--sheet ins" id="ins" popover="manual" role="dialog" aria-label="Add a block">
+  <div class="ins__find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" role="combobox" aria-expanded="true" aria-controls="tiles" aria-label="Find a block" placeholder="Find a block" autocomplete="off"></div></div>
+  <div class="ins__list" id="tiles" role="listbox" aria-label="Blocks"></div><p class="ins__foot" id="what"></p></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+/* Drawn pictures, so the demo needs no files. */
+const THING = {
+  sofa: '<path fill="var(--sofa-2)" d="M0 40q0-14 14-14h152q14 0 14 14v46H0z"/><rect fill="var(--sofa)" x="18" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="92" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="16" y="56" width="148" height="24" rx="8"/><rect fill="var(--sofa-2)" x="-6" y="36" width="24" height="50" rx="11"/><rect fill="var(--sofa-2)" x="162" y="36" width="24" height="50" rx="11"/><path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M10 88v12M170 88v12"/>',
+  chair: '<path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M14 84 6 108M82 84l8 24"/><rect fill="var(--leaf)" x="14" y="0" width="68" height="66" rx="22"/><rect fill="color-mix(in oklab, var(--leaf) 80%, var(--ink))" x="4" y="54" width="88" height="32" rx="14"/>',
+  table: '<path stroke="var(--wood)" stroke-width="6" stroke-linecap="round" d="M14 10 6 64M76 10l8 54M14 40h62"/><rect fill="var(--wood)" x="-4" y="0" width="98" height="10" rx="5"/>',
+  lamp: '<path fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" d="M70 150V50Q70 0 30 8 14 12 10 34"/><path fill="var(--ink)" d="M50 146h40v6H50z"/><path fill="var(--glow)" d="M-12 58Q-10 32 10 32t22 26z"/>',
+  plant: '<path fill="var(--leaf)" d="M24 50Q-6 40 0 8q26 6 24 42zM26 50Q22 10 50-6 60 34 26 50z"/><path fill="var(--wood)" d="M8 48h34l-5 32H13z"/>',
+  rug: '<ellipse fill="var(--sofa)" opacity=".5" cx="0" cy="0" rx="130" ry="26"/><ellipse fill="none" stroke="var(--surface)" stroke-width="3" cx="0" cy="0" rx="108" ry="19"/>',
+  frame: '<rect fill="var(--surface)" stroke="var(--wood)" stroke-width="4" width="56" height="70"/><circle fill="var(--glow)" cx="28" cy="28" r="12"/><path fill="var(--leaf)" d="M6 64 24 44l12 12 8-8 6 16z"/>',
+  shelf: '<path fill="var(--wood)" d="M0 0h110v7H0zM0 58h110v7H0zM0 116h110v7H0zM0 0h7v140H0zM103 0h7v140h-7z"/><path fill="var(--sofa)" d="M16 24h10v34H16zM28 18h8v40h-8z"/><path fill="var(--leaf)" d="M38 28h9v30h-9zM70 86h24v30H70z"/><path fill="var(--glow)" d="M64 34h28v24H64zM16 80h12v36H16z"/>',
+  van: '<path fill="var(--sofa)" d="M0 10Q0 0 10 0h120v84H0z"/><path fill="var(--sofa-2)" d="M130 22h34l28 34v28h-62z"/><path fill="var(--glow)" d="M140 32h20l16 22h-36z"/><circle fill="var(--ink)" cx="38" cy="86" r="16"/><circle fill="var(--ink)" cx="154" cy="86" r="16"/><circle fill="var(--surface)" cx="38" cy="86" r="6"/><circle fill="var(--surface)" cx="154" cy="86" r="6"/>',
+};
+const put = (name, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THING[name]}</g>`;
+const PICS = {
+  room: { name: 'Living room', alt: 'A blue sofa with a floor lamp and a side table', draw: '<path fill="var(--wall)" d="M0 0h400v210H0z"/><path fill="var(--floor)" d="M0 210h400v90H0z"/>' + put('frame', 78, 42) + put('rug', 196, 252) + put('sofa', 74, 134, 1.1) + put('lamp', 272, 78, 1.02) + put('plant', 22, 160, .95) },
+  sofa: { name: 'Linen sofa', alt: 'Blue linen sofa with two seats', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('sofa', 74, 96, 1.4) },
+  table: { name: 'Side table', alt: 'Round oak side table', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('table', 118, 96, 1.8) },
+  lamp: { name: 'Floor lamp', alt: 'Curved black floor lamp', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('lamp', 146, 36, 1.5) },
+  chair: { name: 'Armchair', alt: 'Green armchair on wooden legs', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('chair', 112, 60, 1.8) },
+  shelf: { name: 'Shelf', alt: 'Oak shelf with books and a vase', draw: '<path fill="var(--wall)" d="M0 0h400v300H0z"/><path fill="var(--floor)" d="M0 236h400v64H0z"/>' + put('shelf', 122, 40, 1.45) },
+  van: { name: 'Delivery van', alt: 'Blue delivery van in front of a house', draw: '<path fill="var(--sand)" d="M0 0h400v230H0z"/><path fill="var(--floor)" d="M0 230h400v70H0z"/><path fill="var(--wall)" d="M210 90h150v140H210z"/><path fill="var(--wood)" d="M196 92 285 34l89 58zM300 160h34v70h-34z"/>' + put('van', 44, 138, 1.05) },
+};
+const pic = (id, alt = '') => `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${(PICS[id] || PICS.room).draw}</svg>`;
+const GOODS = [['Linen sofa', 'sofa', 1490, 2190], ['Oak side table', 'table', 189, 270], ['Arc floor lamp', 'lamp', 229, 320], ['Wing armchair', 'chair', 540, 760]].map(([name, pic, price, was]) => ({ name, pic, price, was }));
+const cost = (n) => '$' + n.toLocaleString('en-AU');
+/* Undo and redo over one plain object. Typing in the same field counts as one step until there is a pause. */
+function memory(now, draw) {
+  let past = [], next = [], last = '', at = 0;
+  const go = (from, to) => { if (!from.length) return; const step = from.pop(), key = document.activeElement; to.push({ label: step.label, was: JSON.stringify(now) }); now = JSON.parse(step.was); last = ''; draw(step.label); if (key?.disabled) document.getElementById(key.id === 'undo' ? 'redo' : 'undo')?.focus(); return step.label; };
+  return { get now() { return now; }, get back() { return past.at(-1)?.label; }, get on() { return next.at(-1)?.label; },
+    change(label, fn, key = '') { const was = JSON.stringify(now); fn(now); if (JSON.stringify(now) === was) return; const t = performance.now(); if (!(key && key === last && t - at < 1200)) past.push({ label, was }); next = []; last = key; at = t; draw(label, key); },
+    undo: () => go(past, next), redo: () => go(next, past) };
+}
+/* ---- The blocks: name, one line on what it is, other words people type, a small drawing, what a new one holds ---- */
+const ink = (inside) => `<svg class="wire" viewBox="0 0 76 52" aria-hidden="true"><g fill="color-mix(in oklab, var(--text) 42%, var(--surface))">${inside}</g></svg>`, l = (x, y, w, h = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`, hill = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" opacity=".35"/><path d="M${x + w * .12} ${y + h * .84}l${w * .25} ${-h * .45} ${w * .16} ${h * .22} ${w * .13} ${-h * .14} ${w * .22} ${h * .37}z"/>`;
+const B = {
+  text: ['Text', 'A paragraph', 'paragraph words copy', ink(l(12, 14, 52) + l(12, 21, 50) + l(12, 28, 52) + l(12, 35, 30)), { text: '' }],
+  heading: ['Heading', 'Starts a new part of the page', 'title h2 headline', ink(l(12, 21, 42, 9)), { text: '' }],
+  picture: ['Picture', 'One picture from your files', 'image photo img', ink(hill(12, 9, 52, 34)), { pic: '' }],
+  button: ['Button', 'A link that stands out', 'link action cta', ink('<rect x="17" y="18" width="42" height="16" rx="3"/>'), { text: 'Shop now' }],
+  list: ['List', 'Points under each other', 'bullets points', ink([14, 24, 34].map((y) => l(14, y, 4, 4) + l(23, y, 38)).join('')), { text: '' }],
+  columns: ['Two columns', 'Two blocks side by side', 'grid layout side by side row', ink('<rect x="10" y="10" width="26" height="32" rx="2" opacity=".35"/><rect x="40" y="10" width="26" height="32" rx="2" opacity=".35"/>'), { cols: [[], []] }],
+  gap: ['Line', 'A thin line between two parts', 'divider separator rule hr', ink(l(10, 25, 56, 2))],
+  quote: ['Customer quote', 'One review with a name', 'review testimonial', ink(l(12, 15, 52) + l(12, 22, 44) + l(12, 34, 20)), { text: 'The sofa arrived two days early.', who: 'Priya N., Geelong' }],
+  note: ['Note', 'A sentence on a coloured ground', 'callout info tip warning', ink('<rect x="8" y="14" width="60" height="24" rx="2" opacity=".35"/>' + l(14, 22, 44) + l(14, 28, 30)), { text: '' }],
+  video: ['Video', 'A film from your files', 'film movie clip', ink('<rect x="12" y="9" width="52" height="34" rx="2" opacity=".35"/><path d="M33 18l14 8-14 8z"/>'), { pic: 'van' }],
+  product: ['Product', 'Picture, name and price', 'item buy shop', ink(hill(12, 12, 24, 28) + l(42, 18, 22) + l(42, 25, 14) + l(42, 32, 18, 6)), { good: 0 }],
+  question: ['Question', 'A question with its answer', 'faq accordion help', ink(l(12, 14, 36, 4) + l(58, 14, 5, 4) + l(12, 24, 48) + l(12, 30, 40)), { text: 'Can I choose the day?', who: 'Yes. We call two days before.' }],
+};
+const GROUPS = [['Used most', ['text', 'heading', 'picture', 'button', 'list', 'columns']], ['Text', ['quote', 'note', 'question']], ['Picture and layout', ['video', 'gap']], ['Shop', ['product']]];
+let serial = 0; const make = (kind, d = {}) => ({ id: 'b' + ++serial, kind, ...structuredClone(B[kind][4] ?? {}), ...d });
+const START = () => ({ list: [
+  make('heading', { text: 'How we deliver' }), make('text', { text: 'Small items arrive in 2 to 4 working days. Sofas, tables and shelves take 5 to 10. We carry them to the room you choose and take the packaging away.' }), make('picture', { pic: 'van' }),
+  make('heading', { text: 'What it costs' }), make('columns', { cols: [[make('text', { text: 'Small items: $9, or free over $100.' })], []] }), make('text', { text: 'We come to every address in Melbourne, Geelong and Ballarat.' }) ] });
+let on = '', spot = null;
+const EMPTY = ui.state === 'empty', page = memory(EMPTY ? { list: [] } : START(), (label, key) => { by('saved').textContent = 'Draft saved'; if (!key) draw(); tools(); });
+const listOf = (where) => { if (!where) return page.now.list; const [id, i] = where.split('.'); return page.now.list.find((b) => b.id === id).cols[+i]; };
+const seek = (id) => { for (const [i, b] of page.now.list.entries()) { if (b.id === id) return { b, where: '', i }; if (b.cols) for (const c of [0, 1]) { const j = b.cols[c].findIndex((x) => x.id === id); if (j >= 0) return { b: b.cols[c][j], where: `${b.id}.${c}`, i: j }; } } };
+
+const edit = (b, key, tag, hint) => `<${tag} contenteditable="true" role="textbox" spellcheck="false" ${key === 'text' ? 'data-first' : ''} data-key="${key}" data-id="${b.id}" data-hint="${hint}" aria-label="${B[b.kind][0]}">${esc(b[key]).replace(/\n/g, '<br>')}</${tag}>`;
+const LOOK = {
+  text: (b) => edit(b, 'text', 'p', 'Write your text'), heading: (b) => edit(b, 'text', 'h2', 'Write a heading'), note: (b) => `<div class="note">${edit(b, 'text', 'p', 'Write one sentence')}</div>`, button: (b) => edit(b, 'text', 'span', 'Words on the button').replace('<span', '<span class="s-btn"'),
+  list: (b) => `<ul class="dots" contenteditable="true" role="textbox" aria-multiline="true" data-first data-key="text" data-id="${b.id}" aria-label="List">${(b.text || '').split('\n').map((t) => `<li>${esc(t) || '<br>'}</li>`).join('')}</ul>`,
+  gap: () => '<hr tabindex="-1">', quote: (b) => `<div class="quote">${edit(b, 'text', 'h2', 'What did they say?')}${edit(b, 'who', 'p', 'Name and place')}</div>`, question: (b) => `<div class="faq">${edit(b, 'text', 'b', 'Write the question')}${edit(b, 'who', 'p', 'Write the answer')}</div>`,
+  picture: (b) => (b.pic ? pic(b.pic, PICS[b.pic].alt) : `<div class="shots" role="group" aria-label="Choose a picture"><p>Choose a picture</p>${['sofa', 'van', 'room'].map((k) => `<button type="button" data-pic="${k}" data-id="${b.id}">${pic(k)}<span>${PICS[k].name}</span></button>`).join('')}</div>`),
+  video: (b) => `<div style="position:relative">${pic(b.pic, 'Video: how we deliver a sofa')}<span style="position:absolute;inset:0;display:grid;place-items:center"><span class="s-btn">Play, 1 min 20 s</span></span></div>`,
+  product: (b) => { const g = GOODS[b.good]; return `<div class="good">${pic(g.pic, g.name)}<div><b>${g.name}</b><p>${cost(g.price)}</p></div></div>`; },
+  columns: (b) => `<div class="cols">${b.cols.map((c, i) => `<div>${flow(c, `${b.id}.${i}`)}</div>`).join('')}</div>`,
+};
+const near = (a) => (a && a.kind ? B[a.kind][0].toLowerCase() : '');
+const gapAt = (where, i, list) => `<div class="gap" data-where="${where}" data-i="${i}"><button class="plus" type="button" data-plus aria-label="Add a block ${i === 0 ? `before the ${near(list[0])}` : `between ${near(list[i - 1])} and ${near(list[i])}`}">${icon('plus', 'sm')}</button><span class="aim"></span></div>`;
+const endAt = (where, i) => `<button class="end" type="button" data-plus data-end data-where="${where}" data-i="${i}">${icon('plus', 'sm')}<span>Add a block${where ? '<span class="ui-sr"> in this column</span>' : i ? '' : ' to start the page'}</span></button>`;
+const flow = (list, where) => list.map((b, i) => (where && !i ? '' : gapAt(where, i, list)) + `<div class="block" data-block="${b.id}"><div class="body" ${/gap|video|product|picture/.test(b.kind) && !(b.kind === 'picture' && !b.pic) ? `tabindex="0" role="group" aria-label="${B[b.kind][0]}"` : ''}>${LOOK[b.kind](b)}</div></div>`).join('') + (where && list.length ? `<div style="height:12px"></div>` : '') + (where && list.length ? endAt(where, list.length).replace('class="end"', 'class="end" style="min-height:40px"') : endAt(where, list.length));
+function draw() { by('page').innerHTML = flow(page.now.list, ''); if (on && !seek(on)) on = ''; mark(); tools(); }
+/* The chosen block has its outline and small tools; the plus above and below it stay in sight, so a finger needs no hover. */
+function mark() { $$('.own').forEach((o) => o.remove()); $$('.block').forEach((b) => b.classList.toggle('is-on', b.dataset.block === on)); $$('.gap').forEach((g) => g.classList.remove('is-near')); const el = on && $(`[data-block="${on}"]`); if (!el) return; [el.previousElementSibling, el.nextElementSibling].forEach((g) => g?.classList.contains('gap') && g.classList.add('is-near')); if (spot) return; const s = seek(on), n = listOf(s.where).length;
+  el.insertAdjacentHTML('beforeend', `<div class="own" role="toolbar" aria-label="${B[s.b.kind][0]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-own="up" aria-label="Move up" ${s.i ? '' : 'disabled'}>${icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-own="down" aria-label="Move down" ${s.i < n - 1 ? '' : 'disabled'}>${icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-own="del" aria-label="Delete">${icon('trash', 'sm')}</button></div>`); }
+function tools() { by('undo').disabled = !page.back; by('redo').disabled = !page.on; }
+const choose = (id) => { if (id !== on) { on = id; mark(); } };
+
+/* ---- The inserter ---- */
+const ins = by('ins'), find = by('find'), tiles = by('tiles'); let nowOn = '';
+const allowed = (k) => !(k === 'columns' && spot?.where);
+function fill() { const q = find.value.trim(), tile = (k) => `<div class="tile" role="option" id="t-${k}" data-kind="${k}" aria-selected="false">${B[k][3]}<span>${q ? ui.mark(B[k][0], q) : B[k][0]}</span></div>`;
+  if (q) { const hit = Object.keys(B).filter((k) => allowed(k) && ui.matches(`${B[k][0]} ${B[k][2]}`, q)).sort((a, b) => ui.matches(B[b][0], q) - ui.matches(B[a][0], q)); tiles.innerHTML = hit.length ? `<div class="tiles" style="padding-top:4px">${hit.map(tile).join('')}</div>` : `<p class="ins__none">No block called “${esc(q)}”. <button class="ui-link" type="button" id="wipe">Show all blocks</button></p>`; return light(hit[0]); }
+  tiles.innerHTML = GROUPS.map(([n, ks]) => `<div role="group" aria-label="${n}"><h3>${n}</h3><div class="tiles">${ks.filter(allowed).map(tile).join('')}</div></div>`).join(''); tiles.scrollTop = 0; light(''); }
+function light(k) { nowOn = k ?? ''; $$('.tile', tiles).forEach((t) => { const y = t.dataset.kind === nowOn; t.classList.toggle('is-active', y); t.setAttribute('aria-selected', y); if (y) t.scrollIntoView({ block: 'nearest' }); }); nowOn ? find.setAttribute('aria-activedescendant', 't-' + nowOn) : find.removeAttribute('aria-activedescendant'); say(nowOn); }
+function say(k) { by('what').innerHTML = k ? `<b>${B[k][0]}.</b> ${B[k][1]}` : spot ? esc(whereText()) : ''; }
+function whereText() { const list = listOf(spot.where), a = list[spot.i - 1], b = list[spot.i]; return spot.where ? 'Goes into the column' : a && b ? `Goes between the ${near(a)} and the ${near(b)}` : a ? 'Goes to the end of the page' : b ? 'Goes to the top of the page' : 'Starts the page'; }
+function openAt(el) { shut(false); const g = el.closest('.gap') ?? el; spot = { where: g.dataset.where, i: +g.dataset.i }; g.classList.add('is-open'); on = ''; mark(); find.value = ''; fill(); ui.show(ins, $('.aim', g) ?? el, { manual: true }); find.focus({ preventScroll: true }); }
+function shut(back = true) { if (!spot) return; const s = spot; spot = null; ui.hide(ins); $$('.is-open').forEach((g) => g.classList.remove('is-open')); if (back) $(`[data-where="${s.where}"][data-i="${s.i}"]`)?.closest('.gap, .end')?.querySelector('[data-plus]')?.focus({ preventScroll: true }) ?? $(`.end[data-where="${s.where}"][data-i="${s.i}"]`)?.focus({ preventScroll: true }); }
+function add(kind) { const s = spot, b = make(kind); shut(false); on = b.id; page.change(`${B[kind][0]} added`, () => listOf(s.where).splice(s.i, 0, b)); ui.say(`${B[kind][0]} added`); const el = $(`[data-block="${b.id}"]`); el.scrollIntoView({ block: 'nearest' }); const t = $('[data-first]', el) ?? $('button', $('.body', el)) ?? $('.body', el); t.focus({ preventScroll: true }); if (b.text) getSelection().selectAllChildren(t); ui.settle(el, 300); }
+find.addEventListener('input', fill);
+find.addEventListener('keydown', (e) => { const all = $$('.tile', tiles), i = all.findIndex((t) => t.dataset.kind === nowOn); if (e.key === 'Enter') { e.preventDefault(); if (nowOn) add(nowOn); return; } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (find.value) { find.value = ''; return fill(); } return shut(); } if (e.key === 'Tab') { e.preventDefault(); return shut(); }
+  if (!/^Arrow/.test(e.key) || !all.length || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && find.value)) return; e.preventDefault(); if (i < 0) return light(all[e.key === 'ArrowUp' ? all.length - 1 : 0].dataset.kind);
+  if (e.key === 'ArrowRight') return light(all[Math.min(i + 1, all.length - 1)].dataset.kind); if (e.key === 'ArrowLeft') return light(all[Math.max(i - 1, 0)].dataset.kind);
+  const me = all[i].getBoundingClientRect(), dir = e.key === 'ArrowDown' ? 1 : -1, next = all.map((t) => [t, t.getBoundingClientRect()]).filter(([, r]) => (r.top - me.top) * dir > 4).sort((a, b) => Math.abs(a[1].top - me.top) - Math.abs(b[1].top - me.top) || Math.abs(a[1].left - me.left) - Math.abs(b[1].left - me.left))[0]; if (next) light(next[0].dataset.kind); });
+tiles.addEventListener('pointerover', (e) => { const t = e.target.closest('.tile'); if (t && e.pointerType === 'mouse') say(t.dataset.kind); }); tiles.addEventListener('pointerleave', () => say(nowOn));
+tiles.addEventListener('mousedown', (e) => e.preventDefault()); tiles.addEventListener('click', (e) => { if (e.target.id === 'wipe') { find.value = ''; fill(); return find.focus(); } const t = e.target.closest('.tile'); if (t) add(t.dataset.kind); });
+ins.addEventListener('ui:dismiss', () => shut(false)); document.addEventListener('pointerdown', (e) => { if (spot && !ins.contains(e.target) && !e.target.closest('[data-plus]')) shut(false); }, true);
+
+/* ---- The page ---- */
+const P = by('page');
+P.addEventListener('click', (e) => { const plus = e.target.closest('[data-plus]'); if (plus) { const open = plus.closest('.is-open'); return open ? shut() : openAt(plus); }
+  const own = e.target.closest('[data-own]'); if (own) { const s = seek(on), what = own.dataset.own, name = B[s.b.kind][0]; if (what === 'del') { page.change(`${name} deleted`, () => listOf(s.where).splice(s.i, 1)); ui.toast(`${name} deleted`, { action: 'Undo', onAction: undo }); return ($(`[data-where="${s.where}"][data-i="${Math.min(s.i, listOf(s.where).length)}"]`)?.querySelector('button') ?? $('.end'))?.focus(); } page.change(`${name} moved`, () => { const L = listOf(s.where); L.splice(s.i + (what === 'up' ? -1 : 1), 0, L.splice(s.i, 1)[0]); }); return ($(`[data-own="${what}"]:not(:disabled)`) ?? $('[data-own]:not(:disabled)'))?.focus(); }
+  const shot = e.target.closest('[data-pic]'); if (shot) { const id = shot.dataset.id; page.change('Picture chosen', () => { seek(id).b.pic = shot.dataset.pic; }); return $(`[data-block="${id}"] .body`).focus({ preventScroll: true }); }
+  const block = e.target.closest('.block'); if (block) choose(block.dataset.block); });
+P.addEventListener('focusin', (e) => { const b = e.target.closest('.block'); if (b && !e.target.closest('.own, .gap, .end')) choose(b.dataset.block); });
+P.addEventListener('input', (e) => { const t = e.target.closest('[data-key]'); if (!t) return; const v = t.matches('ul') ? $$('li', t).map((x) => x.textContent).join('\n') : t.innerText.replace(/\n$/, ''); if (!t.textContent && !t.matches('ul')) t.textContent = ''; page.change('Typing', () => { seek(t.dataset.id).b[t.dataset.key] = v; }, t.dataset.id + t.dataset.key); });
+P.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+P.addEventListener('keydown', (e) => { const t = e.target.closest('[data-key]'); if (t && e.key === 'Enter' && !e.shiftKey && !t.matches('ul')) { e.preventDefault(); const s = seek(t.dataset.id); if (s.b.kind === 'button') return; const b = make('text'); on = b.id; page.change('Text added', () => listOf(s.where).splice(s.i + 1, 0, b)); return $(`[data-block="${b.id}"] [data-first]`).focus(); }
+  if (e.key === 'Escape' && on) { on = ''; mark(); document.activeElement.blur(); } if ((e.key === 'Delete' || e.key === 'Backspace') && e.target.matches('.body')) { e.preventDefault(); $('[data-own="del"]')?.click(); } });
+const undo = () => { const x = page.undo(); if (x) ui.say('Undone: ' + x); }, redo = () => { const x = page.redo(); if (x) ui.say('Done again: ' + x); }; by('undo').onclick = undo; by('redo').onclick = redo;
+document.addEventListener('keydown', (e) => { if (e.target === find) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); redo(); } });
+by('publish').onclick = (e) => { ui.toast('Delivery is live', { kind: 'good' }); by('saved').textContent = 'Live, no changes since'; };
+
+draw(); const s = ui.state, plus = (i, w = '') => $(`.gap[data-where="${w}"][data-i="${i}"] [data-plus]`);
+requestAnimationFrame(() => {
+  if (s === 'default') openAt(plus(2)); if (s === 'search' || s === 'no-match') { openAt(plus(2)); find.value = s === 'search' ? 'photo' : 'carousel'; fill(); }
+  if (s === 'rest') { choose(page.now.list[1].id); } if (s === 'added') { spot = { where: '', i: 2 }; add('picture'); }
+  if (s === 'in-a-column') { const e = $(`.end[data-where$=".1"]`); e.scrollIntoView({ block: 'center' }); openAt(e); }
+});
+});
+</script>
+</body>
+</html>

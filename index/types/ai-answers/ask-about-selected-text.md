@@ -3,7 +3,7 @@
 
 Select words in an answer and ask about them beside it. The main chat stays as it is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Long answers with terms and figures: reports, explanations, contracts, health and learning texts
@@ -104,6 +104,7 @@ A sheet over the lower half, at most 56% of the height. The page behind it is no
 - [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
 
 ## Tested by agents, not by people
 

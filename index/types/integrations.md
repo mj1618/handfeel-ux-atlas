@@ -3,16 +3,19 @@
 
 Connect other systems, see that they work, and repair them when they do not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: app directory, connected apps, connections, connectors, app marketplace, API keys, webhooks, developer settings, data sync, sync errors, field mapping, sync status.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: integrations/connection-settings, integrations/ways-to-be-paid, integrations/connect-a-sales-channel.
+10 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: app directory, connected apps, connections, connectors, app marketplace, API keys, webhooks, developer settings, data sync, sync errors, field mapping, sync status, connection settings, sync settings, two-way sync, connect social media, sales channels, channel setup, payment methods settings, payment provider setup, accept payments.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If records move to another system by themselves: **Connection status list** (`health-of-connections`). Somebody has to see that it stopped, and repair it in one place.
+- If customers choose what is synced, which way and how often: **Settings of one connection** (`connection-settings`). One page shows every kind of record with its direction and its last result.
 - If you offer more than about ten apps: **Integration directory** (`directory-and-page`). People search by job, and need to read the rights before they agree.
+- If your customers take money from their own customers: **Payment methods for customers** (`ways-to-be-paid`). They decide by fee and by days until paid, and trust it after one test payment.
 - If the other system refuses single records: **Sync errors grouped by cause** (`sync-errors-by-reason`). Office staff can fix a cause, but not an error code.
 - If customers write their own scripts: **API key manager** (`keys-shown-once`). Each script gets its own small rights, and can be cut off alone.
+- If products or posts go out to a shop or social page: **Connect a social or store channel** (`connect-a-sales-channel`). The right page and what the public will see have to be settled before the first sync.
 - If fields differ from company to company: **Field mapping** (`match-the-fields`). Only the customer knows where a value belongs.
 - If two systems must agree to the cent: **Compare both systems** (`compare-both-sides`). A missing record reports no error. Only a comparison finds it.
 - If developers ask why a message did not arrive: **Webhook delivery log** (`what-was-sent`). Only the message and the answer to it show which side has the problem.
@@ -22,10 +25,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Answers the question | Unit shown | For whom | Finds silent gaps | Repair happens | Work to build |
 |---|---|---|---|---|---|---|
 | Connection status list | Does it run? | A connection | Everybody | No | By signing in again | Low |
+| Settings of one connection | What moves, which way, how often? | A kind of record | Admins | No | By opening the record left out | Medium: rules per record |
 | Integration directory | What can I connect? | An app | Everybody | No | On the app page: sign in again | Medium: texts per app |
+| Payment methods for customers | How can customers pay us? | A way to pay | Owners | No | By adding what is missing | Medium: checks take days |
 | Sync errors grouped by cause | Why did these not arrive? | A cause with its records | Office staff | No, only refused ones | Here, once per cause | High: a repair per cause |
 | API key manager | Who has access by code? | A key | Developers | No | By replacing the key | Medium |
 | Field mapping | What goes where? | A field | Whoever knows both systems | No | Before sending, for later records | High: kinds, rules, test |
+| Connect a social or store channel | What do we sell there? | A page and its products | Shop and marketing staff | No, only left-out products | By completing a product | High: other side reviews |
 | Compare both systems | Is everything there? | A pair of records | Accounts, operations | Yes | Here, per pair | High: reads both sides |
 | Webhook delivery log | What exactly was said? | A message | Developers, support | No, only refused messages | By sending again | Medium |
 
@@ -36,32 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One row per connection: working or not, what waits, and the button that repairs it. Best for: Products that exchange records with other systems by themselves, day and night. Avoid when: There is one connection only, or data moves only when somebody presses a button. In the test: Calm. The one thing that needs a person is on top, with the money it holds up and one button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/health-of-connections.html)
 
-### 2. Integration directory (`directory-and-page`)
+### 2. Settings of one connection (`connection-settings`)
+
+One page per connection: what is synced, which way, how often, and how the last run went. Best for: Connections that move several kinds of records, set up by an admin and looked at when something seems wrong. Avoid when: There is nothing to choose. Then the status list with Reconnect is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/connection-settings.html)
+
+### 3. Integration directory (`directory-and-page`)
 
 Browse or search apps, read what each may read and change, then connect. Best for: Products with more than about ten partners, where people come with a job and not a name. Avoid when: There are three or four connections: put them on the status list with a Connect button each. In the test: Like a good shop page: found by the job, the rights in plain words, and nothing sent before the last button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/directory-and-page.html)
 
-### 3. Sync errors grouped by cause (`sync-errors-by-reason`)
+### 4. Payment methods for customers (`ways-to-be-paid`)
+
+Switch on cards, wallets and bank payments, with fee, days until paid and a test payment. Best for: Shops, invoicing, bookings and memberships whose users take money from their own customers. Avoid when: You only charge for your own product. That is billing, and the customer adds a card there.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/ways-to-be-paid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/ways-to-be-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/ways-to-be-paid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/ways-to-be-paid.html)
+
+### 5. Sync errors grouped by cause (`sync-errors-by-reason`)
 
 Records that did not arrive, grouped by cause. Fix the cause once and send them all. Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff. Avoid when: Developers need the raw messages, or failures are so rare that one message each is enough. In the test: Nine failures read like four short questions, and each answer clears a group.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/sync-errors-by-reason.html)
 
-### 4. API key manager (`keys-shown-once`)
+### 6. API key manager (`keys-shown-once`)
 
 Create a named key with limits, copy it once, and replace it without a gap. Best for: Products that developers and scripts talk to. Avoid when: Nobody who uses the product writes code: offer ready connections instead. In the test: Careful in the right places: small rights at first, a warning before the key is gone, and a last use for each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/keys-shown-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/keys-shown-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/keys-shown-once.html)
 
-### 5. Field mapping (`match-the-fields`)
+### 7. Field mapping (`match-the-fields`)
 
 Say which field goes where, and see a real record change as you choose. Best for: Connections where every company uses its fields differently, such as orders to invoices. Avoid when: Both sides are fixed: match them yourself and show nothing. For one file, use an import. In the test: Like filling in the invoice once, with a real order looking back at you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/match-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/match-the-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/match-the-fields.html)
 
-### 6. Compare both systems (`compare-both-sides`)
+### 8. Connect a social or store channel (`connect-a-sales-channel`)
+
+Four steps on one page: sign in there, choose the page, choose the products, publish. Best for: Shops that also sell on a social network or a marketplace, and tools that post to pages. Avoid when: Nothing becomes public and there is no page to choose. A Connect button is enough then.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connect-a-sales-channel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connect-a-sales-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connect-a-sales-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/connect-a-sales-channel.html)
+
+### 9. Compare both systems (`compare-both-sides`)
 
 Put both systems side by side and see which records are missing or different. Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month. Avoid when: One side is only a copy that can be made again, or the other system cannot be read back. In the test: Like checking two lists with a ruler. The gaps show themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/compare-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/compare-both-sides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/compare-both-sides.html)
 
-### 7. Webhook delivery log (`what-was-sent`)
+### 10. Webhook delivery log (`what-was-sent`)
 
 Every message sent to another system: open it, read the answer, send it again. Best for: Developers and support staff who have to find out why something did not arrive. Avoid when: Readers are not technical. Show them the records that failed and why. In the test: Everything a developer asks for in one place, and still a title in plain words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/what-was-sent.html)
@@ -79,6 +100,15 @@ Every message sent to another system: open it, read the answer, send it again. B
 - Switching off a key without saying what used it last.
 - One email per failed record. Send one per cause and day.
 - Trusting equal counts: a missing and a double record cancel each other out.
+- Changing the direction of a sync without saying what will be overwritten. Give the number of records first.
+- Saying "Published" when the other side still has to look at it. Say sent, then on sale.
+- A payment method that can be switched on but does not work yet. Show what is missing in its row.
+- Changing the direction of a sync without saying what will be overwritten. Give the number of records first.
+- Saying "Published" when the other side still has to look at it. Say sent, then on sale.
+- A payment method that can be switched on but does not work yet. Show what is missing in its row.
+- Changing the direction of a sync without saying what will be overwritten. Give the number of records first.
+- Saying "Published" when the other side still has to look at it. Say sent, then on sale.
+- A payment method that can be switched on but does not work yet. Show what is missing in its row.
 
 ## Test results
 
@@ -112,6 +142,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Payouts](https://mj1618.github.io/handfeel-ui-library/index/types/payouts.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=integrations. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.json

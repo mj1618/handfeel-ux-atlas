@@ -78,3 +78,4 @@ The title has the first line, search and filter share the second. When even that
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
+- Alternative to [Compact toolbar with icon buttons](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/icon-tools.md) in Toolbars over tables and lists: Title at the left, tools as small icons at the right; search and filters open when pressed.

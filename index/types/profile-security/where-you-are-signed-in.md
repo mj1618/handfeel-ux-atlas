@@ -88,6 +88,7 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - phone: A notification asks “Was this you?” with both answers on it; the list is a settings screen.
 - watch: The question about a new sign-in, with yes and no. No list.
 - tv: A sign-out button on the device itself, for a hotel or a holiday home.
+- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
 
 ## Also consider
 
@@ -95,7 +96,7 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
 - Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
-- Alternative to [Who viewed my record](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/access-log.md) in Privacy settings and data requests: A list of people and apps that opened your record, when and why. Ask, or stop them.
+- Alternative to [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Check your email, link expired and account locked: Shows when, where and on what device. No signs it out and helps you secure the account.
 
 ## Tested by agents, not by people
 

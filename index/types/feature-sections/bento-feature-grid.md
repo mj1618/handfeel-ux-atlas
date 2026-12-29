@@ -3,7 +3,7 @@
 
 Tiles of different sizes, each with a cropped picture; the biggest matters most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to six features of clearly different weight, with a product that looks good in small pieces

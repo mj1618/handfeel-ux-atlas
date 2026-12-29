@@ -101,6 +101,7 @@ The bookings are a screen of their own with a way back. Then one column: the cho
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- Alternative to [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar and events: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
 ## Tested by agents, not by people
 

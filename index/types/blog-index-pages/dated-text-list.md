@@ -94,6 +94,7 @@ The years become a strip that stays under the site header and scrolls sideways t
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
+- Alternative to [Article list](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
 - Alternative to [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md): Read the latest issue in full beside the sign-up form, with past issues below.
 - Alternative to [Text list with image preview](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md) in Portfolio pages: A sortable list of project names; the picture beside it follows the row you are on.
 

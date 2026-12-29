@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removable chips</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .tags > li { display: flex; min-width: 0; max-width: 100%; }
+  /* One chip: what it is, then the cross, with its own target. The kit's token, a little larger because here it is the subject. */
+  .ui-token { height: auto; min-height: 32px; white-space: normal; line-height: 20px; padding-block: 0; padding-left: 10px; gap: 6px; font-size: var(--fs-14); min-width: 0; }
+  .ui-token > .t { padding-block: 6px; } .ui-token > .k { white-space: nowrap; } .ui-token > button { flex: none; width: 30px; height: 32px; } .ui-token:not(:has(> button)) { padding-right: 10px; }
+  .ui-token > .t { min-width: 0; overflow-wrap: anywhere; } .ui-token > .ui-icon { flex: none; color: var(--text-muted); }
+  .ui-token > .ui-avatar { flex: none; margin-left: -5px; } .ui-token > .k { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ui-token:has(> button:hover) { background: var(--wash-2); } .ui-token > button:hover { background: var(--wash-3); }
+  .ui-token.is-line { background: none; box-shadow: inset 0 0 0 1px var(--line-press); }
+  .ui-token[aria-busy="true"] { color: var(--text-muted); } .ui-token .ui-spinner { flex: none; width: 14px; height: 14px; margin: 0 8px; }
+  .main { padding: var(--sp-5) var(--sp-6) var(--sp-6); } .main h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .main h2 + p { margin: 0 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .main .ui-error { margin-top: var(--sp-3); } .none { color: var(--text-muted); min-height: 32px; align-items: center; }
+  .forms { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
+  .forms > div { padding: var(--sp-4) var(--sp-6) var(--sp-5); min-width: 0; } .forms > div:nth-child(n+3) { border-top: 1px solid var(--line); } .forms > div:nth-child(even) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .forms dd { margin: 0; min-height: 32px; }
+  @media (pointer: coarse), (max-width: 640px) { .ui-token { min-height: 40px; } .ui-token > button { width: 40px; height: 40px; } .ui-token > button::before { inset: -3px 0; } .forms dd { min-height: 40px; } .none { min-height: 40px; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .main { padding: var(--sp-4) var(--sp-4) var(--sp-5); } .forms { grid-template-columns: minmax(0, 1fr); } .forms > div { padding: var(--sp-4); border-left: 0 !important; } .forms > div + div { border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Removable chips</h1>
+  <div class="ui-card">
+    <section class="main" aria-labelledby="who"><h2 id="who">Thornbury School</h2><p>Customer tags</p><div data-set="tags"></div></section>
+    <dl class="forms" id="forms">
+      <div><dt>With a person</dt><dd data-set="people"></dd></div>
+      <div><dt>With an icon</dt><dd data-set="files"></dd></div>
+      <div><dt>Name and value, with Clear all</dt><dd data-set="filters"></dd></div>
+      <div><dt>Outline</dt><dd data-set="outline"></dd></div>
+      <div><dt>One that has to stay: a lock, no cross</dt><dd data-set="fixed"></dd></div>
+      <div><dt>Long name: wraps, is not cut</dt><dd data-set="long"></dd></div>
+    </dl>
+  </div>
+</main>
+<div class="ui-menu" id="add-menu" popover aria-label="Add a tag"></div>
+
+<script>
+  const state = ui.state, readOnly = state === 'read-only';
+  const ALL = ['Pays late', 'Invoice only', 'School', 'Wholesale', 'Large orders', 'Newsletter', 'Gift wrap', 'VIP'];
+  // Every group of chips on the page works the same way.
+  const SETS = {
+    tags: { of: 'Thornbury School', word: 'tag', add: true, chips: (state === 'none' ? [] : ALL.slice(0, 5)).map((t) => ({ t })) },
+    people: { of: 'the invitation', word: 'person', words: 'people', chips: [{ t: 'Priya Raghunathan', face: ['PR', 5] }, { t: 'Oskar Lindgren', face: ['OL', 2] }] },
+    files: { of: 'the message', word: 'file', chips: [{ t: 'Invoice 2046.pdf', icon: 'file' }, { t: 'Desk.jpg', icon: 'image' }] },
+    filters: { of: 'the order list', word: 'filter', clear: true, chips: [{ k: 'Status', t: 'Late' }, { k: 'Placed', t: 'Last 7 days' }] },
+    outline: { of: 'the product', word: 'size', line: true, chips: [{ t: 'Small' }, { t: 'Medium' }, { t: 'Large' }] },
+    fixed: { of: 'Aroha Ngata', word: 'tag', chips: [{ t: 'Trade account', lock: 'Set by the price list. Change it there.' }, { t: 'Newsletter' }] },
+    long: { of: 'order 1043', word: 'tag', chips: [{ t: 'Deliver to the loading dock, not to reception' }] },
+  };
+  const $ = (s, r = document) => r.querySelector(s), box = (id) => $(`[data-set="${id}"]`);
+  const name = (c) => (c.k ? `${c.k}: ${c.t}` : c.t);
+
+  function chip(c, i, set) {
+    const lead = c.face ? `<span class="ui-avatar ui-avatar--xs ui-avatar--${c.face[1]}" aria-hidden="true">${c.face[0]}</span>` : c.icon ? ui.icon(c.icon, 'sm') : '';
+    const end = c.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : c.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">. ${c.lock}</span>` : readOnly ? '' : `<button type="button" data-i="${i}" aria-label="Remove ${ui.escape(name(c))}">${ui.icon('x', 'sm')}</button>`;
+    return `<li><span class="ui-token${set.line ? ' is-line' : ''}"${c.busy ? ' aria-busy="true"' : ''}${c.lock ? ` title="${c.lock}"` : ''}>${lead}${c.k ? `<span class="k">${c.k}</span>` : ''}<span class="t">${ui.escape(c.t)}</span>${end}</span></li>`;
+  }
+  function draw(id) {
+    const set = SETS[id], can = set.chips.filter((c) => !c.lock).length;
+    const tail = readOnly ? '' : (set.add ? `<li><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="add-menu" data-end>${ui.icon('plus', 'sm')}Add tag</button></li>` : '') + (set.clear && can > 1 ? '<li><button class="ui-btn ui-btn--ghost" type="button" data-clear>Clear all</button></li>' : '');
+    const none = set.chips.length ? '' : `<li class="none" tabindex="-1">No ${set.words ?? `${set.word}s`}</li>`;
+    box(id).innerHTML = `<ul class="tags" aria-label="${set.word[0].toUpperCase() + (set.words ?? `${set.word}s`).slice(1)} of ${set.of}">${none}${set.chips.map((c, i) => chip(c, i, set)).join('')}${tail}</ul>${set.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${set.error} <button class="ui-link" type="button" data-again>Try again</button></span></p>` : ''}`;
+  }
+  // The focus goes to the chip that took the place, else to the one before, else to Add tag.
+  const land = (id, i) => { const l = [...box(id).querySelectorAll('[data-i]')]; (l.find((b) => +b.dataset.i >= i) ?? l.at(-1) ?? $('[data-end]', box(id)) ?? $('.none', box(id)))?.focus({ focusVisible: byKey, preventScroll: !byKey }); };
+  let byKey = false; addEventListener('keydown', () => { byKey = true; }, true); addEventListener('pointerdown', () => { byKey = false; }, true);
+
+  // Chips taken off while the message is still there come back together.
+  let gone = [], toast = null;
+  function remove(id, list, focusAt) {
+    const set = SETS[id];
+    if (!toast?.isConnected || gone[0]?.id !== id) gone = [];
+    list.forEach((c) => gone.push({ id, c, i: set.chips.indexOf(c), before: [...set.chips] })); set.chips = set.chips.filter((c) => !list.includes(c)); set.error = '';
+    draw(id); land(id, focusAt);
+    const back = [...gone], text = back.length > 1 ? `${back.length} ${set.words ?? `${set.word}s`} removed` : `${name(back[0].c)} removed`;
+    toast = ui.toast(text, { action: 'Undo', onAction() { const now = SETS[id].chips, was = back[0].before; SETS[id].chips = [...was.filter((c) => now.includes(c) || back.some((b) => b.c === c)), ...now.filter((c) => !was.includes(c))]; gone = []; draw(id); land(id, back[0].i); ui.say(`${back.map((b) => name(b.c)).join(', ')} added again`); } });
+  }
+  function press(id, i) {
+    const set = SETS[id], c = set.chips[i];
+    remove(id, [c], i);
+  }
+  document.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-set]')?.dataset.set; if (!id) return;
+    const b = e.target.closest('[data-i]');
+    if (b && e.detail < 2) press(id, +b.dataset.i); // the second half of a double press must not take the next chip
+    if (e.target.closest('[data-clear]')) remove(id, SETS[id].chips.filter((c) => !c.lock), 0);
+    if (e.target.closest('[data-again]')) { // the chip never left; it waits with a spinner and goes when the change is saved
+      const set = SETS[id], i = set.chips.findIndex((c) => set.error.startsWith(c.t)), c = set.chips[i]; c.busy = true; set.error = ''; draw(id); land(id, i + 1); ui.say(`Removing ${c.t}`);
+      setTimeout(() => { delete c.busy; remove(id, [c], i); }, 900);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const b = e.target.closest?.('[data-i]'); if (!b) return;
+    const l = [...b.closest('ul').querySelectorAll('[data-i]')], at = l.indexOf(b), to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: l.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, to))].focus(); }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat) b.click(); }
+  });
+  // Adding: the tags this customer does not have yet.
+  const menu = document.getElementById('add-menu');
+  const fill = () => { const free = ALL.filter((t) => !SETS.tags.chips.some((c) => c.t === t)); menu.innerHTML = free.map((t) => `<button class="ui-menu__item" type="button" data-add="${t}"><span>${t}</span></button>`).join('') || '<p class="ui-menu__none">All tags are on</p>'; };
+  menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fill(); });
+  menu.addEventListener('click', (e) => { const t = e.target.closest('[data-add]')?.dataset.add; if (!t) return; ui.hide(menu); SETS.tags.chips.push({ t }); SETS.tags.error = ''; draw('tags'); $('[data-end]').focus({ focusVisible: byKey }); ui.say(`${t} added`); });
+  fill();
+
+  if (state && !['default', 'all-kinds'].includes(state)) document.getElementById('forms').remove();
+  Object.keys(SETS).forEach((id) => box(id) && draw(id));
+  if (state === 'removed') addEventListener('load', () => remove('tags', [SETS.tags.chips[1]], 1));
+  if (state === 'not-saved') { SETS.tags.error = 'Invoice only is still on. We could not save the change.'; draw('tags'); }
+</script>
+</body>
+</html>

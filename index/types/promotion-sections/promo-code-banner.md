@@ -78,3 +78,4 @@ Text, then the card. The button is as wide as the card. The effect stands right 
 - [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.
 - [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
 - [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.

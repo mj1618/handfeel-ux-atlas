@@ -94,9 +94,9 @@ One column. The act, Later and Not needed share one row and wrap when the act is
 - [Planned actions you can stop](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
 - Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 - Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
-- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
 
 ## Tested by agents, not by people
 

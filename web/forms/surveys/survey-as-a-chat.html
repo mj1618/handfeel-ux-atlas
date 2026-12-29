@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey as a chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; }
+  .talk { max-width: 640px; margin: 0 auto; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; } .talk > header { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 14px 24px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; } .talk h1 { flex: 1; font-size: var(--fs-16); min-width: 0; } .talk header span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .log { padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; } .turn { display: grid; gap: 8px; } .turn + .turn { margin-top: 8px; } .ask { justify-self: start; } .mine { justify-self: end; display: flex; align-items: center; gap: 4px; max-width: 92%; min-width: 0; } .mine .ui-bubble { min-width: 0; margin: 0; max-width: none; overflow-wrap: anywhere; } .ask.ui-bubble { max-width: 84%; }
+  .turn.is-in { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; } .picks .ui-btn { height: auto; min-height: var(--h-lg); white-space: normal; text-align: left; } .write { display: grid; gap: 8px; } .write .ui-textarea { min-height: 80px; } .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 100%; } .five .ui-btn { justify-content: center; text-align: center; } .ends { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: -4px; }
+  .note { justify-self: center; text-align: center; } @media (max-width: 640px) { .log { padding: 16px; } .talk > header { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="talk"><header><h1>Harrow Office survey</h1><span class="ui-small ui-muted" id="n"></span></header><div class="log" id="log"></div></main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  /* the survey. A question with "if" is asked only when it returns true */
+  const YOU = 'imogen@pellrowe.example', PARTS = ['Your experience', 'How you order', 'Support', 'What comes next'];
+  const Q = [
+    { id: 'sat', part: 0, kind: 'scale', q: 'Overall, how satisfied are you with Harrow Office?', names: ['Very dissatisfied', 'Dissatisfied', 'Neither', 'Satisfied', 'Very satisfied'] },
+    { id: 'bad', part: 0, kind: 'many', q: 'What let you down?', opts: ['Late delivery', 'Wrong or damaged items', 'Prices', 'Hard to find things', 'Slow answers from support', 'Something else'], opt: true, if: (a) => a.sat && a.sat <= 3 },
+    { id: 'good', part: 0, kind: 'many', q: 'What works well for you?', opts: ['Fast delivery', 'The range of products', 'Prices', 'Easy to order again', 'Help from support', 'Something else'], opt: true, if: (a) => a.sat > 3 },
+    { id: 'often', part: 1, kind: 'one', q: 'How often do you order from us?', opts: ['Every week', 'Every month', 'A few times a year', 'I have ordered once'] },
+    { id: 'who', part: 1, kind: 'one', q: 'Who places the orders in your company?', opts: ['Only me', 'A few of us', 'Somebody else'] },
+    { id: 'people', part: 1, kind: 'one', q: 'How many people order?', opts: ['2 to 5', '6 to 20', 'More than 20'], if: (a) => a.who === 'A few of us' },
+    { id: 'help', part: 2, kind: 'one', q: 'Have you contacted our support in the last three months?', opts: ['Yes', 'No'] },
+    { id: 'solved', part: 2, kind: 'one', q: 'Was it solved?', opts: ['Yes', 'Partly', 'No'], if: (a) => a.help === 'Yes' },
+    { id: 'first', part: 3, kind: 'one', q: 'What should we improve first?', opts: ['Delivery times', 'Prices', 'Range of products', 'The website', 'Invoices and accounts', 'Nothing, it works for me'] },
+    { id: 'more', part: 3, kind: 'text', q: 'Is there anything else we should know?', opt: true }];
+  const asked = (a) => Q.filter((q) => !q.if || q.if(a)), has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const said = (q, a) => { const v = a[q.id]; return !has(v) ? 'No answer' : q.kind === 'scale' ? `${v}, ${q.names[v - 1]}` : Array.isArray(v) ? v.join(', ') : v; };
+  const DEMO = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month', who: 'A few of us', people: '2 to 5', help: 'Yes', solved: 'Partly', first: 'Delivery times', more: 'Please tell us the day before when a delivery comes in two parts.' };
+  let a = {}, open = 'sat', back = false, sent = false, picked = [], draft = '', note = '', fresh = '';
+  const HELLO = 'Hello Imogen. I am an automatic assistant with about eight questions from Harrow Office. It takes 2 minutes, and you can change every answer.';
+  const REACT = { bad: () => 'I am sorry to hear that.', good: () => 'Good to hear.', solved: () => 'Thank you.', first: () => 'Nearly there.' };
+  /* a question is behind us when it has an answer or was skipped (null) */
+  const done = (q) => q.id in a, next = () => asked(a).find((q) => !done(q))?.id || '';
+  function controls(q) {
+    const v = back ? a[q.id] : undefined;
+    if (q.kind === 'text') return `<form class="write" data-write><textarea class="ui-textarea" id="text" aria-label="${q.q}" maxlength="1000"></textarea><div class="ui-row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn ui-btn--ghost" type="button" data-skip>${back ? 'Leave it empty' : 'No, that is all'}</button></div></form>`;
+    if (q.kind === 'scale') return `<div class="picks" role="group" aria-label="${q.q}"><div class="five">${q.names.map((n, i) => `<button class="ui-btn ui-btn--lg" type="button" data-v="${i + 1}" aria-label="${i + 1}, ${n}" ${v === i + 1 ? 'aria-current="true"' : ''}>${i + 1}</button>`).join('')}</div><div class="ends ui-small ui-muted"><span>${q.names[0]}</span><span>${q.names[4]}</span></div></div>`;
+    if (q.kind === 'many') return `<div class="picks" role="group" aria-label="${q.q} Choose all that fit">${q.opts.map((o) => `<button class="ui-btn ui-btn--toggle" type="button" data-many="${o}" aria-pressed="${picked.includes(o)}">${o}</button>`).join('')}</div><div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" data-ok ${picked.length ? '' : 'disabled'}>Send ${picked.length || ''}</button><button class="ui-btn ui-btn--ghost" type="button" data-skip>None of these</button></div>`;
+    return `<div class="picks" role="group" aria-label="${q.q}">${q.opts.map((o) => `<button class="ui-btn" type="button" data-v="${o}">${o}</button>`).join('')}</div>`;
+  }
+  function draw(focus) {
+    const list = asked(a), upto = list.filter((q) => done(q) || q.id === open);
+    $('n').textContent = sent ? 'Sent' : `${list.filter(done).length} of ${list.length}`;
+    $('log').innerHTML = `<div class="turn"><div class="ui-bubble ask">${HELLO}</div></div>` + upto.map((q, i) => { const prev = upto[i - 1], pre = prev && REACT[prev.id] && has(a[prev.id]) ? REACT[prev.id]() + ' ' : ''; return `<div class="turn ${q.id === fresh ? 'is-in' : ''}" data-q="${q.id}"><div class="ui-bubble ask">${pre}${q.q}${q.kind === 'many' ? ' Choose all that fit.' : ''}</div>${q.id === open ? controls(q) + (back ? '<div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-keep>Keep my answer</button></div>' : '') : `<div class="mine"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-change="${q.id}" aria-label="Change my answer to: ${q.q}">Change</button><div class="ui-bubble ui-bubble--me">${ui.escape(has(a[q.id]) ? said(q, a) : q.kind === 'many' ? 'None of these' : 'No, that is all')}</div></div>`}</div>`; }).join('')
+      + (note ? `<p class="note ui-small ui-muted">${note}</p>` : '')
+      + (!open ? `<div class="turn ${fresh === 'end' ? 'is-in' : ''}"><div class="ui-bubble ask" id="last" tabindex="-1">${sent ? 'Thank you, your answers have arrived. We publish what we change because of them on Monday 1 February, and email it to you. Changed your mind? Press Change until Friday 15 January.' : 'That was the last question. Scroll up if you want to change something, or send your answers.'}</div>${sent ? '' : '<div><button class="ui-btn ui-btn--primary" type="button" data-send>Send my answers</button></div>'}</div>` : '');
+    const now = $('log').querySelector(`[data-q="${open}"]`); if (open && $('text')) $('text').value = draft;
+    if (focus) { if (!back) scrollTo(0, document.documentElement.scrollHeight); else now?.scrollIntoView({ block: 'center' }); (now ? now.querySelector('textarea, .picks button') : document.querySelector('[data-send]') || $('last'))?.focus({ preventScroll: true }); }
+  }
+  function give(v) {
+    const q = Q.find((x) => x.id === open), before = asked(a).filter(done).map((x) => x.id), was = back; a[q.id] = v; const keep = asked(a), gone = before.filter((id) => !keep.some((x) => x.id === id));
+    gone.forEach((id) => delete a[id]); note = was ? (gone.length ? 'Changed. One later question no longer fits and is taken out.' : 'Changed.') : ''; const added = keep.some((x) => !done(x)); if (was && sent && !added) note += ' We have your new answer.'; if (was && added && sent) sent = false;
+    back = false; picked = []; draft = ''; open = next(); fresh = open || 'end'; draw(true); ui.settle($('log'), 300); const n = Q.find((x) => x.id === open); ui.say([note, n ? n.q : 'That was the last question'].join(' '));
+  }
+  $('log').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, q = Q.find((x) => x.id === open);
+    if (d.v) give(q.kind === 'scale' ? +d.v : d.v);
+    else if (d.many) { picked = picked.includes(d.many) ? picked.filter((x) => x !== d.many) : q.opts.filter((o) => picked.includes(o) || o === d.many); b.setAttribute('aria-pressed', picked.includes(d.many)); const ok = document.querySelector('[data-ok]'); ok.disabled = !picked.length; ok.textContent = `Send ${picked.length || ''}`; }
+    else if ('ok' in d) give(picked); else if ('skip' in d) give(null);
+    else if ('keep' in d) { const id = open; back = false; open = next(); draft = ''; fresh = ''; note = ''; draw(false); $('log').querySelector(`[data-change="${id}"]`).focus(); }
+    else if (d.change) { const x = Q.find((y) => y.id === d.change); back = true; open = x.id; note = ''; fresh = ''; picked = x.kind === 'many' ? a[x.id] || [] : []; draft = x.kind === 'text' ? a[x.id] || '' : ''; draw(true); }
+    else if ('send' in d) { sent = true; fresh = 'end'; note = ''; draw(true); }
+  });
+  $('log').addEventListener('submit', (e) => { e.preventDefault(); const v = $('text').value.trim(); if (v) give(v); else $('text').focus(); }); $('log').addEventListener('input', (e) => { if (e.target.id === 'text') draft = e.target.value; });
+  $('log').addEventListener('keydown', (e) => { if (e.target.id === 'text' && ui.isKey(e, 'mod+enter')) e.target.form.requestSubmit(); if (e.key === 'Escape' && back) document.querySelector('[data-keep]').click(); const l = [...document.querySelectorAll('.picks button')], i = l.indexOf(e.target), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && i >= 0) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } });
+  const s = ui.state;
+  if (s === 'default') a = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month' }; if (s === 'last-question') { a = { ...DEMO }; delete a.more; }
+  if (s === 'changing') { a = { sat: 4, good: ['Fast delivery'], often: 'Every month', who: 'A few of us', people: '2 to 5' }; } if (s === 'ready-to-send' || s === 'sent') { a = { ...DEMO }; sent = s === 'sent'; }
+  open = next(); if (s === 'changing') { open = 'sat'; back = true; } draw(false); if (s !== 'changing' && s !== 'first-question') scrollTo(0, document.documentElement.scrollHeight);
+</script>
+</body>
+</html>

@@ -89,6 +89,7 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- Alternative to [Help menu](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
 - Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 
 ## Tested by agents, not by people

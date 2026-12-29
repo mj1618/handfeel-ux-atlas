@@ -3,7 +3,7 @@
   "name": "File uploads",
   "section": "files-content",
   "job": "Let someone add files, see that they arrived, and fix the ones that did not.",
-  "summary": "Upload button, dropzone, QR code, checklist, bulk upload that sorts itself, image slots, full page, queue.",
+  "summary": "Upload button, dropzone, details per file, QR code, checklist, bulk sorting, image slots, full page, queue.",
   "usefulness": 75,
   "aka": [
     "file upload",
@@ -34,7 +34,14 @@
     "smart matching",
     "auto-categorise documents",
     "document classification",
-    "match files to requests"
+    "match files to requests",
+    "upload with metadata",
+    "bulk upload details",
+    "file metadata",
+    "edit details before saving",
+    "tag files on upload",
+    "apply to all files",
+    "batch upload form"
   ],
   "tags": [
     "files",
@@ -44,7 +51,8 @@
     "documents",
     "forms",
     "phone",
-    "camera"
+    "camera",
+    "metadata"
   ],
   "decide": [
     {
@@ -61,6 +69,11 @@
       "if": "The form is on a computer, but the photos or papers are on the phone",
       "use": "upload-from-phone-by-qr-code",
       "because": "Nobody has to mail files to themselves. Add it beside Choose files, not instead."
+    },
+    {
+      "if": "Every file needs a name, a type or a date before it is saved",
+      "use": "details-for-each-file",
+      "because": "One table for all, one value for many, and the gaps are counted."
     },
     {
       "if": "You need a few specific papers and somebody checks them",
@@ -161,6 +174,14 @@
         "A corner of every page",
         "Retries alone, then lists it",
         "Bar at the bottom"
+      ],
+      "details-for-each-file": [
+        "Two to about fifty",
+        "Drop, press, paste",
+        "The person, with set details",
+        "A row of fields each",
+        "Try again, or save the rest",
+        "Good, a card per file"
       ]
     }
   },
@@ -191,7 +212,8 @@
     "Drawing a moving list again between press and release: the press is lost.",
     "A double press on a remove button that takes the next file as well.",
     "Placing files automatically without showing where and why. Name the place, and say what was read on the page.",
-    "Guessing when two places are possible. Ask one question, with the page beside it."
+    "Guessing when two places are possible. Ask one question, with the page beside it.",
+    "Asking for ten details per file. People then type anything. Ask for what is needed to find the file again."
   ],
   "usedIn": [
     "product-editors",
@@ -209,7 +231,9 @@
     "long-jobs",
     "toasts",
     "form-validation",
-    "empty-states"
+    "empty-states",
+    "editable-grids",
+    "media-library-pages"
   ],
   "sources": [
     {
@@ -379,6 +403,33 @@
       "accessed": "2026-12-28",
       "verified": true,
       "product": "Canopy"
+    },
+    {
+      "title": "Metadata application",
+      "url": "https://help.dalet.com/ooyalaflex/flex_web_transfer/metadata_application/",
+      "product": "Dalet FlexMOVE",
+      "publisher": "Dalet",
+      "howUsed": "Details filled in during a bulk upload, for all files or, with Apply to all off, for one; a label where the files differ.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Bulk upload assets",
+      "url": "https://help.intelligencebank.com/support/solutions/articles/51000504764",
+      "product": "IntelligenceBank",
+      "publisher": "IntelligenceBank",
+      "howUsed": "Details for a selected number or all files of an upload, with names and dates filled in from the files.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Bulk metadata edit",
+      "url": "https://experienceleague.adobe.com/en/docs/experience-manager-assets-essentials/help/bulk-metadata-edit",
+      "product": "Adobe Experience Manager Assets",
+      "publisher": "Adobe",
+      "howUsed": "One form that sets the same details on several chosen files.",
+      "accessed": "2026-12-29",
+      "verified": true
     }
   ],
   "variants": [
@@ -762,6 +813,133 @@
         "any"
       ],
       "origin": "sourced"
+    },
+    {
+      "id": "details-for-each-file",
+      "name": "Upload many files with details",
+      "usefulness": 60,
+      "idea": "One row per file with its name, type and date. Set a value once for all, and see what is missing.",
+      "bestFor": "Files that have to be found again later: media libraries, project papers, product files, contracts, records. About 2 to 50 at once.",
+      "avoidWhen": "The file name is enough, or the details can be read from the file. Then do not ask.",
+      "tradeoffs": {
+        "gains": [
+          "Details are filled in while the files upload",
+          "One choice fills a whole column",
+          "Missing details are counted and one press away"
+        ],
+        "costs": [
+          "More to do before saving, so ask for three or four details at most",
+          "Needs 800 px of width before it turns into cards",
+          "A wrong value for all is wrong many times, so Undo has to be close"
+        ]
+      },
+      "seenIn": [
+        "Dalet FlexMOVE: details during the upload, for all files or for one",
+        "IntelligenceBank: bulk upload with details for all or the selected files, names filled in from the file names",
+        "Adobe Experience Manager Assets: one form for the details of several chosen files"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that names the record, Add files to Oak desk, 140 cm, and the number of files",
+          "Drop area in one row, also a button, with kinds and size",
+          "Table: tick, file (small picture, name, size or progress), Name, Type, Date, remove",
+          "First row on a grey ground: For all 5 files, with the same Type and Date fields",
+          "Foot that stays in view: 6 details missing in 4 files, Go to the next one, and Save 5 files"
+        ],
+        "flow": [
+          "Drop or choose many files. Every one gets a row and uploads by itself",
+          "What the file says is filled in: a name from the file name, Photo and the day for a photo",
+          "The cursor goes to the first empty field of the new files",
+          "Pick a type or date in the grey row: it goes to every file. Tick some files first, and it goes only to those",
+          "Press Go to the next one to jump from gap to gap",
+          "Press Save. When something is missing, the gaps turn red with a sentence each, and the cursor is in the first",
+          "Fill them in, or press Save the 2 complete ones and go on with the rest"
+        ],
+        "behaviour": [
+          "Name comes from the file name: oak-desk-front.jpg gives Oak desk front. A camera name such as IMG_2048 gives nothing, because it says nothing",
+          "Type and date are never guessed for papers. A wrong value is worse than an empty one",
+          "The value for all replaces what was there, and the message says so: Type is Photo for 5 files. 2 had another one. Undo brings each old value back",
+          "The grey row shows a value when all files have the same, otherwise Set for all",
+          "Nothing is red before the first Save. After it, each mark goes as soon as its field is filled",
+          "Uploading and typing do not wait for each other. A row is never drawn again while somebody types in it",
+          "Save waits for running uploads and then saves by itself: Saves as soon as 2 uploads are done.",
+          "A file that did not arrive keeps its details and offers Try again",
+          "Files of a wrong kind, over 20 MB or already in the list are not added, and one line names them with the reason",
+          "Three uploads run at a time",
+          "Remove has Undo for 6 seconds, with the details"
+        ],
+        "states": [
+          "Some details missing, one file still uploading",
+          "No files: a large drop area",
+          "Save pressed with gaps: red fields with a sentence, Save the complete one",
+          "Files ticked: For the 2 ticked files",
+          "Everything filled in: All details are filled in.",
+          "A file that did not arrive: reason and Try again",
+          "24 files: the foot stays, the list scrolls",
+          "Saved: 5 files saved to Oak desk, 140 cm."
+        ],
+        "keyboard": [
+          "Tab: through the fields of a row, then the next row",
+          "Enter in a name: to the name below. Shift+Enter: to the one above",
+          "Type: letters choose in the list. Date: typed as 3 nov or picked",
+          "Ctrl or Cmd+V: add files from the clipboard"
+        ],
+        "phone": "Each file is a card: picture and file name, then Name in full width, Type and Date side by side, each with its label. For all 5 files is the first card. Ticks go: on a phone the value is for all. Count and Save stay at the bottom.",
+        "a11y": [
+          "A real table; each field is named with its file: Type of assembly-guide.pdf",
+          "The count of missing details is a status that is read when it changes",
+          "An error is tied to its field and says what to do",
+          "Ticks and tint are together: the grey row says For the 2 ticked files"
+        ],
+        "copy": [
+          "6 details missing in 4 files. Go to the next one",
+          "Add a name, Choose a type, Add the date",
+          "Save 5 files, Save the 3 complete ones",
+          "price-list.xlsx is not a PDF, JPG or PNG. It was not added."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One file per screen with its three fields and Next, after one screen with the values for all."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table in landscape, cards in portrait."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same table in a window; files dropped on the app's icon open it."
+        }
+      ],
+      "alternatives": [
+        "uploads/dropzone-with-file-list",
+        "uploads/bulk-upload-sorted-into-checklist",
+        "editable-grids",
+        "imports-exports"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "missing",
+        "ticked",
+        "ready",
+        "failed",
+        "many"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "content",
+        "commerce",
+        "projects",
+        "property",
+        "hr"
+      ]
     },
     {
       "id": "document-checklist",

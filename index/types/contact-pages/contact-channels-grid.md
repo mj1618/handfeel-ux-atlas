@@ -80,7 +80,6 @@ Cards become rows with a line between: name at the left, figure at the right, wh
 - tablet: Two cards to a row.
 - kiosk: Three large buttons at a counter: talk to somebody, be called back, take a number.
 - voice: The phone queue says the wait and offers a call back without losing the place.
-- Equivalent to [Team page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
 
 ## Also consider
 
@@ -88,6 +87,7 @@ Cards become rows with a line between: name at the left, figure at the right, wh
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
 - [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
 - Alternative to [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - Alternative to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 

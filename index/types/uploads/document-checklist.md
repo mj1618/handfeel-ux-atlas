@@ -3,7 +3,7 @@
 
 A list of the documents you need, each with its own upload button and status.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee.

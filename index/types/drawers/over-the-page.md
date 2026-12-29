@@ -91,8 +91,8 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - Alternative to [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- Alternative to [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
 - Alternative to [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- Alternative to [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md): Drag it to one of three heights, so a list and a map share the screen.
 
 ## Tested by agents, not by people
 

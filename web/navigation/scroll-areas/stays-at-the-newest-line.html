@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stays at the newest line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  .demo { max-width: 860px; height: 100dvh; min-height: 480px; margin: 0 auto; padding: var(--sp-5) var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1; min-width: 0; }
+  .frame { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .frame:has(.box:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .box { flex: 1; min-height: 0; overflow-y: auto; outline: 0; padding: var(--sp-3) 0; overflow-anchor: none; } .log { font: var(--fs-13)/22px var(--font-mono); } .log div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--sp-3); padding: 1px var(--sp-4); overflow-wrap: anywhere; } .log time { color: var(--text-muted); } .log .bad { color: var(--bad); } .log .end { font-weight: 600; }
+  .chat { padding: var(--sp-4); }
+  .jump { position: absolute; z-index: 2; right: 50%; translate: 50% 0; bottom: var(--sp-4); box-shadow: var(--shadow); background: var(--surface-float); } .frame.has-form .jump { bottom: 72px; }
+  .say { display: flex; gap: var(--sp-2); padding: var(--sp-3); border-top: 1px solid var(--line); } .say input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3) var(--sp-4) var(--sp-4); gap: var(--sp-3); } .head h1 { flex-basis: 100%; } .log div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 3px; } .log { line-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="head"><h1 id="title">Importing 1,250 products</h1><span class="ui-segment" role="group" aria-label="Example" id="kind"><button aria-pressed="true" data-value="log">Log</button><button aria-pressed="false" data-value="chat">Chat</button></span><button class="ui-btn ui-btn--sm" id="pause"></button></div>
+  <div class="frame" id="frame"><div class="box log" id="box" tabindex="0" role="log" aria-live="off" aria-label="Import log"></div>
+    <button class="ui-btn jump" id="jump" hidden></button>
+    <form class="say" id="say" hidden><input class="ui-input" id="msg" aria-label="Message" placeholder="Write a message" autocomplete="off"><button class="ui-btn ui-btn--primary">Send</button></form></div>
+  <p class="cap" id="cap" role="status"></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const GOODS = ['Copy paper, A4', 'Ballpoint pens, blue', 'Shelf labels, 40 x 60 mm', 'Packing tape, clear', 'Thermal receipt rolls', 'Lever arch files, assorted, pack of 10', 'Whiteboard markers', 'Archive boxes with lids', 'Sticky notes, 76 mm'];
+  const BEFORE = ['Hi, can I order on account with you?', 'Yes. Apply online, and you hear back within one working day.', 'Done. How will I know?', 'You get an email with your limit.', 'It came through, thank you.', 'Good to have you with us.', 'I have just placed my first order.', 'I can see it: #4182, five products.'];
+  const TALK = ['Morning. Has order #4182 left yet?', 'It is on the packing table now.', 'Great. Could you add two more boxes of pens?', 'Added. The new total is $1,033.07.', 'Thank you. Same invoice?', 'Yes, one invoice for all of it.', 'And it still comes on Wednesday?', 'Yes, before noon. The courier sends a two-hour window.', 'Somebody will be at the side door from seven.', 'Noted, I put that on the label.', 'One more thing: the last carton of paper was wet.', 'Sorry about that. We will put a new one in, at no cost.'];
+  let kind = 'log', n = 0, live = true, follow = true, missed = 0, clock = 8 * 3600 + 41 * 60;
+  const box = $('box'), stamp = () => { clock += 1 + n % 3; return [clock / 3600, clock / 60 % 60, clock % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':'); };
+  const logLine = () => { n += 1; const bad = n % 17 === 0; return `<div class="${bad ? 'bad' : ''}"><time>${stamp()}</time><span>${bad ? `Row ${n}: no price, skipped` : `Row ${n}: ${GOODS[n % 9]}, ${n % 5 ? 'updated' : 'added'}`}</span></div>`; };
+  const chatLine = () => { const i = n++, t = i < 8 ? BEFORE[i] : TALK[(i - 8) % TALK.length]; return `<div class="ui-bubble ${i % 2 ? 'ui-bubble--me' : ''}">${t}</div>`; };
+  const atEnd = () => box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  const show = () => {
+    $('jump').hidden = follow; $('jump').innerHTML = `${ui.icon('arrow-down')}${missed ? `${missed} new ${kind === 'log' ? (missed === 1 ? 'line' : 'lines') : missed === 1 ? 'message' : 'messages'}` : 'Newest'}`;
+    $('pause').innerHTML = live ? `${ui.icon('pause', 'sm')}Pause` : `${ui.icon('play', 'sm')}Resume`; $('pause').hidden = ended;
+    const cap = ended ? 'Finished. 1,176 products imported, 74 skipped.' : !live ? 'Paused. Nothing new is added.' : follow ? 'Following the newest line. Scroll up to stop and read.' : 'You are reading. New lines are added below and nothing moves.'; if ($('cap').textContent !== cap) $('cap').textContent = cap;
+  };
+  let ended = false;
+  const add = (html, mine) => {
+    if (!follow && !mine && !missed++) { box.querySelector('[data-new]')?.remove(); if (kind === 'chat') html = `<div class="ui-divider ui-divider--label" data-new>New</div>${html}`; }
+    box.insertAdjacentHTML('beforeend', html);
+    // Drop the oldest only while following: somebody who reads must not see the text jump
+    if (follow) while (box.childElementCount > 500) box.firstElementChild.remove();
+    if (follow || mine) toEnd(); show();
+  };
+  const toEnd = () => { follow = true; missed = 0; box.scrollTop = box.scrollHeight; };
+  // Only a move by the person changes the mode: up stops, back to the end starts again
+  let lastTop = 0; box.addEventListener('scroll', () => { const up = box.scrollTop < lastTop - 1; lastTop = box.scrollTop; if (atEnd()) { if (!follow) { follow = true; missed = 0; show(); } } else if (up && follow) { follow = false; missed = 0; show(); } }, { passive: true });
+  $('jump').addEventListener('click', () => { toEnd(); show(); box.focus({ preventScroll: true }); });
+  $('pause').addEventListener('click', () => { live = !live; show(); });
+  $('say').addEventListener('submit', (ev) => { ev.preventDefault(); const t = $('msg').value.trim(); if (!t) return; add(`<div class="ui-bubble ui-bubble--me">${ui.escape(t)}</div>`, true); $('msg').value = ''; });
+  const start = (k) => { kind = k; n = 0; missed = 0; follow = true; ended = false; live = true; box.className = `box ${k === 'log' ? 'log' : 'ui-chat chat'}`; $('title').textContent = k === 'log' ? 'Importing 1,250 products' : 'Harbour Bakery'; box.setAttribute('aria-label', k === 'log' ? 'Import log' : 'Messages'); box.setAttribute('aria-live', k === 'log' ? 'off' : 'polite'); $('say').hidden = k === 'log'; $('frame').classList.toggle('has-form', k === 'chat'); box.innerHTML = Array.from({ length: k === 'log' ? 60 : 20 }, k === 'log' ? logLine : chatLine).join(''); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); toEnd(); lastTop = box.scrollTop; show(); };
+  $('kind').addEventListener('ui:change', (ev) => start(ev.detail.value));
+  start(ui.state === 'chat' ? 'chat' : 'log');
+  if (ui.state === 'scrolled-up') { follow = false; box.scrollTop -= 320; lastTop = box.scrollTop; for (let i = 0; i < 12; i++) add(logLine()); }
+  if (ui.state === 'finished') { add('<div class="end"><time>08:58:12</time><span>Finished: 1,176 products imported, 74 skipped</span></div>'); ended = true; live = false; show(); }
+  if (ui.state === 'paused') { live = false; show(); }
+  new ResizeObserver(() => { if (follow) toEnd(); }).observe(box);
+  let tick = 0; setInterval(() => { if (!live || window.hf?.paused || document.hidden) return; tick += 1; if (kind === 'log' || tick % 4 === 0) add(kind === 'log' ? logLine() : chatLine()); }, 900);
+</script>
+</body>
+</html>

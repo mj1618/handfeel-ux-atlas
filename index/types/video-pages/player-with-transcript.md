@@ -97,7 +97,8 @@ The player stays at the top, the search field sticks under it, and the text scro
 - [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- Alternative to [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
+- Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- Alternative to [Small player that follows](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/follows-while-you-scroll.md) in Videos inside a page: Scroll past a playing video and it goes on in the corner until you close it.
 
 ## Tested by agents, not by people
 

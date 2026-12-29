@@ -3,7 +3,7 @@
   "name": "Transactional emails",
   "section": "messaging",
   "job": "Tell one person by email what happened to their thing, and let them act or stop worrying.",
-  "summary": "Resets, receipts, codes, order news, warnings, replies, approvals and digests, side by side.",
+  "summary": "Resets, receipts, codes, order news, warnings, renewals, tasks, replies, approvals and digests, side by side.",
   "usefulness": 80,
   "aka": [
     "system emails",
@@ -40,7 +40,15 @@
     "weekly summary email",
     "plain text email",
     "founder email",
-    "HTML email"
+    "HTML email",
+    "renewal reminder email",
+    "subscription renewal email",
+    "cancellation email",
+    "subscription cancelled email",
+    "price increase email",
+    "task assigned email",
+    "assignment notification",
+    "new task email"
   ],
   "tags": [
     "email",
@@ -76,6 +84,16 @@
       "if": "Something will stop on a certain day",
       "use": "deadline-warning-email",
       "because": "The day, the loss and what is not in danger let people decide calmly and in time."
+    },
+    {
+      "if": "Something they pay for goes on, ends or gets dearer, and nothing is wrong",
+      "use": "renewal-email",
+      "because": "It gives the day and the sum in time, and lets people change it or cancel it in one place."
+    },
+    {
+      "if": "Somebody has given them work to do",
+      "use": "task-assigned-email",
+      "because": "Who, what and until when are in the email, so people can plan before they open anything."
     },
     {
       "if": "Somebody wrote to them in the product",
@@ -169,6 +187,20 @@
         "In working hours",
         "Slowly",
         "Low, but somebody must answer"
+      ],
+      "renewal-email": [
+        "Nothing, or change it",
+        "Yes, if you keep it",
+        "Weeks before, or on cancelling",
+        "When it renews or changes",
+        "Low: one email, one page"
+      ],
+      "task-assigned-email": [
+        "Open the task, or reply",
+        "To know it, not to finish",
+        "At once, several in one",
+        "When it is moved or done",
+        "Medium: incoming replies"
       ]
     }
   },
@@ -195,7 +227,9 @@
     "A plain-text part that only says “View this email in your browser”.",
     "Offers inside receipts and security emails. They make people distrust or skip the next one, and may make it advertising in the eyes of the law.",
     "The same subject every time, so the inbox shows ten equal lines.",
-    "Two emails for one event, one from the shop and one from the payment service."
+    "Two emails for one event, one from the shop and one from the payment service.",
+    "A renewal email that hides the day, the sum or the way out. People find the charge on their card instead, and ask the bank to take it back.",
+    "“You have a new task” and nothing else. Put the task itself, the day and the person in the email."
   ],
   "usedIn": [
     "account-recovery",
@@ -204,7 +238,9 @@
     "approvals",
     "team-members",
     "getting-paid",
-    "mail-inbox"
+    "mail-inbox",
+    "task-lists",
+    "customer-account-pages"
   ],
   "goesWith": [
     "notification-preferences",
@@ -257,7 +293,7 @@
       "url": "https://docs.stripe.com/billing/revenue-recovery/customer-emails.md",
       "product": "Stripe",
       "publisher": "Stripe",
-      "howUsed": "When warnings go out: after each failed payment, a month before a card expires, seven days before a trial ends, and what makes a link invalid.",
+      "howUsed": "When warnings go out: after each failed payment, a month before a card expires, seven days before a trial ends, and what makes a link invalid. Also reminders of a coming renewal: sent a set number of days before, in the time zone of the customer, with a link to manage or cancel.",
       "accessed": "2026-12-28",
       "verified": true
     },
@@ -385,6 +421,22 @@
       "publisher": "MailerLite",
       "howUsed": "Emails above 102 KB are cut off behind a link, so the end, with the way to stop them, is hidden. Why the text stands first and the HTML stays small.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Managing task notifications",
+      "url": "https://www.thomsonreuters.com/en-gb/help/highq/tasks-module/advanced/managing-task-notifications",
+      "publisher": "Thomson Reuters HighQ",
+      "howUsed": "What an email about a new task holds (title, who made it, when it is due, a link), that several tasks given at once come in one email, and that nobody is told about a task they gave themselves.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Notifications",
+      "url": "https://linear.app/docs/notifications",
+      "publisher": "Linear",
+      "howUsed": "Being made responsible for an issue subscribes a person to it, and what they are told about follows their settings.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -1012,6 +1064,269 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "renewal-email",
+      "name": "Renewal or cancelled email",
+      "usefulness": 70,
+      "idea": "Says what renews or ends, on which day and for how much, with one button to change it.",
+      "bestFor": "Yearly plans and rentals that renew, price rises, cancellations, and contracts that end by themselves.",
+      "avoidWhen": "A payment failed: that needs a warning. Monthly plans at the same price: the receipt is enough, a reminder every month is noise.",
+      "tradeoffs": {
+        "gains": [
+          "No surprise on the card, so fewer refunds, complaints and disputes",
+          "Keeping it takes no press at all",
+          "A cancellation leaves a proof with a date, which ends most worries"
+        ],
+        "costs": [
+          "Reminds people that they can leave, and some do",
+          "The price and the day must be right weeks ahead",
+          "Useless if the button leads to a page where cancelling is hidden"
+        ]
+      },
+      "seenIn": [
+        "Stripe: reminder of a coming renewal, with a link to manage or cancel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Inbox line. Sender: the product. Subject: what, the day, the sum, “Business plan renews Wed 27 January for $348.00”. Preview: whether the price is the same, and until when they can cancel",
+          "Headline: the same three facts in a full sentence",
+          "First line: what happens if they do nothing, in bold: “To keep it, do nothing.” Then until which day they can change it for free",
+          "Table: what they pay for and what is in it; the day; the sum with tax and whether it is the same as last time; paid with which card; what it was good for in the past period",
+          "One button: “Change or cancel”. For something already cancelled an outlined one: “Keep the water cooler”",
+          "Small line: what is still possible later, such as money back after the renewal",
+          "Foot: why you get this, and that it goes out whatever was chosen for other emails"
+        ],
+        "flow": [
+          "A yearly plan comes within 30 days of its renewal, a price changes, or somebody cancels",
+          "The person who pays gets one email",
+          "They keep it: they do nothing",
+          "They change it: the button opens a page with three equal lines, such as keep, pay by the month, cancel. The button under them says what it will do: “Cancel the plan”",
+          "The page says what is true now and until when it works. After a cancellation the proof comes by email within a minute, with a button to go back"
+        ],
+        "behaviour": [
+          "Yearly plans: one email 30 days before. Monthly ones: only when the price or the terms change",
+          "Price rise: the old price, the new price, the first day of the new price and the reason, at least 30 days before. The next payment at the old price is named",
+          "Cancelled: at once, with the last day it works, what is still to pay (also when that is $0.00), what happens to things and data after it, and what is kept",
+          "Ends by itself: one email about a month before. It says that nothing is charged if they do nothing, and what it costs to go on",
+          "Days are written with weekday, day and month, in the time zone of the customer. No “in 30 days”",
+          "“Until” names the last day on which it works or can be cancelled, never the day after",
+          "The day and the sum are bold in the table. No red and no warning sign, because nothing is wrong",
+          "Cancelling takes as many presses as keeping: two after the email. No phone call, no questions before it",
+          "An old email opens the page as it is now: “Your Business plan is cancelled”, with one button to keep it after all",
+          "One column, at most 600 px wide, made of tables with inline styles and a system font. No scripts, forms, web fonts or hover. Everything that matters is text, because many readers block pictures.",
+          "Sent as HTML and as plain text in one message, with the same facts in the same order.",
+          "When the reader turns it dark, no text sits on a picture, pale boxes and lines still show, and the button keeps its own colour. No fact depends on colour alone."
+        ],
+        "states": [
+          "Renews (default): same price as last year",
+          "Price goes up: both prices and the first day",
+          "Cancelled: works until, still to pay, what is collected or kept",
+          "Ends by itself: what it costs to go on",
+          "Page: keep, pay by the month, cancel",
+          "Old email opened: it is cancelled already",
+          "Inbox, plain text, dark mode"
+        ],
+        "keyboard": [
+          "Tab: goes through the links in reading order, the main one first",
+          "Enter: opens the link in the browser",
+          "The email itself has no keys of its own: the mail program has them",
+          "On the page: arrow keys choose, Enter confirms"
+        ],
+        "phone": "The headline takes two or three lines. The table keeps two columns. The button goes across. On the page the button stands right under the three lines.",
+        "a11y": [
+          "One heading in the email, then headings in order. Layout tables have role=\"presentation\"; tables of facts have real row headers",
+          "lang and a title are set. The logo has an empty alt text, because the brand name stands beside it as text",
+          "Links say what they do without the sentence around them. Buttons are links at least 44 px high",
+          "The bold rows are also row headers, so the day and the sum are found by moving through the table",
+          "The button on the page changes its words with the choice, and the choice is a radio group with a name"
+        ],
+        "copy": [
+          "“To keep it, do nothing.”",
+          "“You cancelled it today. You pay nothing more.”",
+          "“It does not renew by itself. If you do nothing, it ends.”",
+          "Not: “We’re sad to see you go”, “Good news about your plan” for a price rise, “Manage preferences” for cancelling"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "One notification with the day and the sum. It opens the same page"
+        },
+        {
+          "formFactor": "web page",
+          "ref": "billing-pages",
+          "how": "The page behind the button: plan, next payment, change or cancel"
+        },
+        {
+          "formFactor": "calendar",
+          "ref": "",
+          "how": "The last day to cancel as an entry, for contracts that are dear"
+        },
+        {
+          "formFactor": "post",
+          "ref": "",
+          "how": "A letter where the contract or the law asks for it"
+        }
+      ],
+      "alternatives": [
+        "deadline-warning-email",
+        "receipt-email",
+        "billing-pages",
+        "campaigns"
+      ],
+      "states": [
+        "default",
+        "price-goes-up",
+        "cancelled",
+        "ends-by-itself",
+        "page",
+        "old-email-opened",
+        "inbox",
+        "plain-text",
+        "dark-mode"
+      ],
+      "height": 982,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "task-assigned-email",
+      "name": "Task assigned email",
+      "usefulness": 68,
+      "idea": "Says who gave you which task and until when, shows its text, and has one button to open it.",
+      "bestFor": "Teams where people get work from others and are not in the product all day: projects, help desks, property, field work.",
+      "avoidWhen": "People work in the product all day: a notification there is enough. Or they get more than a few tasks a day: send a morning digest.",
+      "tradeoffs": {
+        "gains": [
+          "The whole task can be read on the way, without signing in",
+          "“I cannot do it by then” is one reply away, while it can still be changed",
+          "The day in the subject lets people sort their inbox by it"
+        ],
+        "costs": [
+          "One more email for each task, unless several are put together",
+          "Old as soon as the task is moved or taken by somebody else",
+          "The text of a task may hold things that should not be in an inbox"
+        ]
+      },
+      "seenIn": [
+        "Thomson Reuters HighQ: title, who made it, due day and a link; tasks given in bulk come in one email",
+        "Linear"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Inbox line. Sender: the person, then the product, “Theo Marsh, on Northside”. Subject: that it is a task, the day, the title: “Task for you, due Thu 31 Dec: check the January order”. Preview: the first words of the task",
+          "Headline: who gave it, and until when",
+          "The task in a pale box: title, then its text in full, up to about 10 lines",
+          "Facts: due with weekday and hour, what it belongs to, what is attached",
+          "One button: “Open the task”",
+          "Small line: “Can you not do it by then? Reply to this email.” and who sees the answer",
+          "Foot: why you get this, and a link to choose which task emails you get"
+        ],
+        "flow": [
+          "Somebody puts your name on a task",
+          "After a minute the email goes out, so a slip of the mouse can be taken back",
+          "You read what it is and until when. Often that is all you need",
+          "You open the task from the button. The page has the same title and text, “Mark as done” and “Ask for more time”",
+          "Or you reply: your words appear on the task, without your signature, and the person who gave it is told"
+        ],
+        "behaviour": [
+          "No email for a task you give yourself, and none if you are looking at the task at that moment",
+          "Several tasks from one person within a few minutes come in one email with a list, the first day in the subject",
+          "The day has moved: one email with the new day, the old one and the reason. Not for changes to the text or the labels",
+          "Somebody else takes it over, or it is deleted: a short email that says there is nothing left to do",
+          "No day set: say “No day set”. Never leave the line out",
+          "Long text is cut after about 10 lines with “Read the rest in the task”",
+          "Replying needs an address that belongs to this one task and person. A reply from an unknown address is not posted, and the sender is told",
+          "“Mark as done” is on the page, not in the email, because mail scanners open links",
+          "An old email opens what is true now: “Ines did this today at 2:10 pm. There is nothing left for you to do.”",
+          "One column, at most 600 px wide, made of tables with inline styles and a system font. No scripts, forms, web fonts or hover. Everything that matters is text, because many readers block pictures.",
+          "Sent as HTML and as plain text in one message, with the same facts in the same order.",
+          "When the reader turns it dark, no text sits on a picture, pale boxes and lines still show, and the button keeps its own colour. No fact depends on colour alone."
+        ],
+        "states": [
+          "One task (default)",
+          "Several tasks: a list with title, day and one fact each, one button",
+          "Date changed: new day, old day, reason",
+          "Not yours any more: one sentence and a quiet link",
+          "Page: the task, Mark as done, Ask for more time",
+          "Old email opened: somebody has done it",
+          "Inbox, plain text, dark mode"
+        ],
+        "keyboard": [
+          "Tab: goes through the links in reading order, the main one first",
+          "Enter: opens the link in the browser",
+          "The email itself has no keys of its own: the mail program has them"
+        ],
+        "phone": "The task box goes across with 16 px inside. The button goes across under the facts. On the page the two buttons stand below each other, Mark as done on top.",
+        "a11y": [
+          "One heading in the email, then headings in order. Layout tables have role=\"presentation\"; tables of facts have real row headers",
+          "lang and a title are set. The logo has an empty alt text, because the brand name stands beside it as text",
+          "Links say what they do without the sentence around them. Buttons are links at least 44 px high",
+          "The task title is a heading of its own, under the headline",
+          "In a list of tasks each title is the link, not “Open”"
+        ],
+        "copy": [
+          "“Theo gave you a task, due Thursday 31 December”",
+          "“Now due Tue 29 Dec: compare toner prices”",
+          "“Not yours any more: call the window cleaner”",
+          "Not: “You have been assigned an item”, “Action required”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "A notification with the title and the day. A long press offers Done and Later"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A message from the product with the same facts and the same button"
+        },
+        {
+          "formFactor": "web page",
+          "ref": "task-lists/a-page-for-a-task",
+          "how": "The page behind the button"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "confirmations-on-watch",
+          "how": "Title and day, with Done and Later"
+        }
+      ],
+      "alternatives": [
+        "comment-email-with-reply",
+        "approval-email",
+        "digest-email",
+        "notification-centres",
+        "task-lists/by-when"
+      ],
+      "states": [
+        "default",
+        "several-tasks",
+        "date-changed",
+        "not-yours-any-more",
+        "page",
+        "old-email-opened",
+        "inbox",
+        "plain-text",
+        "dark-mode"
+      ],
+      "height": 1000,
+      "width": "container",
+      "apps": [
+        "any",
+        "projects",
+        "crm",
+        "property",
+        "logistics"
       ]
     },
     {

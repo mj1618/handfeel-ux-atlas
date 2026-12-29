@@ -2,8 +2,8 @@
  "id": "selects",
  "name": "Selects",
  "section": "inputs",
- "job": "Let someone pick one thing from a list.",
- "summary": "Native select, select with descriptions, inline select, cascading select and tree select.",
+ "job": "Let someone pick one thing, or a few, from a list.",
+ "summary": "Native select, select with descriptions, inline select, list box, cascading select and tree select.",
  "usefulness": 92,
  "aka": [
   "dropdown",
@@ -13,7 +13,11 @@
   "listbox",
   "single select",
   "option list",
-  "choice field"
+  "choice field",
+  "list box",
+  "multi-select list",
+  "scrolling list",
+  "option box"
  ],
  "tags": [
   "form",
@@ -32,6 +36,11 @@
    "if": "People compare a price, a date or a limit before choosing",
    "use": "rich-rows",
    "because": "The fact that decides stands beside the name, so nobody has to try options one by one"
+  },
+  {
+   "if": "There is room, and people read through the list or pick several from it",
+   "use": "list-box",
+   "because": "Everything is in view and one press chooses. With four options or fewer, radio buttons or checkboxes do the same with less."
   },
   {
    "if": "One value on a details page changes now and then, such as a status or an owner",
@@ -88,6 +97,14 @@
     "Sheet from the bottom",
     "List, saving, undo, refusal"
    ],
+   "list-box": [
+    "1, it is always open",
+    "Name, detail, price",
+    "1, with group headings",
+    "When the form is saved",
+    "Same box, taller rows",
+    "List, keyboard, picking several"
+   ],
    "column-by-column": [
     "2 to 4, phone up to 6",
     "Name and count, level by level",
@@ -132,7 +149,8 @@
   "A home-made list that ignores typing, Home, End and Escape",
   "Changing the options of a second field without saying so when the first one changes",
   "In a tree, a branch name that chooses the whole branch and closes the list, when people only wanted to look inside",
-  "A list so tall that it covers its own field on a low window"
+  "A list so tall that it covers its own field on a low window",
+  "A list box for several where a plain click drops everything chosen before, unless Ctrl is held"
  ],
  "usedIn": [
   "form-layouts",
@@ -263,6 +281,22 @@
    "publisher": "W3C WAI",
    "howUsed": "Items that have children open and close; arrow keys move, open and close; a visible mark shows where the keyboard is",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Listbox Pattern",
+   "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+   "publisher": "W3C",
+   "howUsed": "Keys for one and for several choices; for several, the model in which no key has to be held is the recommended one.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "ListBox",
+   "url": "https://react-aria.adobe.com/ListBox.md",
+   "publisher": "Adobe",
+   "howUsed": "Sections with headings, disabled items, and selection that toggles or replaces; no buttons inside an option.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -563,6 +597,10 @@
     {
      "ref": "selects/quiet-in-the-sentence",
      "as": "alternative"
+    },
+    {
+     "ref": "selects/list-box",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -721,6 +759,144 @@
     500
    ],
    "previewPhone": "web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg"
+  },
+  {
+   "id": "list-box",
+   "name": "List box",
+   "usefulness": 56,
+   "idea": "The list is always open in a box of fixed height; pick one row, or tick several.",
+   "bestFor": "5 to 50 options that people read through, on desk screens with room, for one answer or several",
+   "avoidWhen": "Room is short, or there are four options or fewer: use a select, or radio buttons and checkboxes",
+   "tradeoffs": {
+    "gains": [
+     "One press, not two: there is nothing to open",
+     "People see what there is, and what is chosen, all the time",
+     "Fast with the keyboard: arrows, letters, Shift for a stretch"
+    ],
+    "costs": [
+     "Takes 200 to 320 px of the form for one question",
+     "A scrolling box inside a scrolling page: a finger can get stuck in it",
+     "Picks further down are out of sight, so the count has to say how many"
+    ]
+   },
+   "seenIn": [
+    "React Aria"
+   ],
+   "spec": {
+    "anatomy": [
+     "Label. For several, the count at the right end of the same line: \"3 of 13 selected\"",
+     "The box: the line of a text field, 316 px high at most, a row cut in half at the lower edge when there is more",
+     "Rows: name, a second line and a price if they help. For several, a checkbox in front of each",
+     "Group headings that stay at the top of the box while their group scrolls by",
+     "Under the box: help, what the choice means, or the error. For several also Clear"
+    ],
+    "flow": [
+     "Pick one: press a row. It is filled with the accent colour, and the row before it is let go",
+     "Pick several: press rows on and off. No key has to be held",
+     "Press one, then hold Shift and press another: everything in between gets the same tick",
+     "The choice counts when the form is saved"
+    ],
+    "behaviour": [
+     "Pick one: the arrow keys choose as they move, as with radio buttons. Pick several: they only move, and Space ticks",
+     "Nothing scrolls or is sorted when you pick. Ticked rows stay where they are",
+     "It opens at the current choice, not at the top",
+     "An option that cannot be chosen today stays in the list with its reason. It can be reached, but not chosen, and the choice before it stays",
+     "Clear needs no question: it can be undone",
+     "Nothing is chosen in advance, unless one answer is right for nearly everybody",
+     "Up to seven rows: make the box as tall as the list, so it does not scroll. From about fifty rows on, put a search field above it or use another component"
+    ],
+    "states": [
+     "Pick one and pick several, side by side",
+     "Nothing chosen",
+     "Error: red line and \"Choose a shipping method\"",
+     "Disabled: grey, the choice still readable, with the reason below",
+     "All chosen: \"13 of 13 selected\"",
+     "Failed to load: a sentence and Try again in the place of the box"
+    ],
+    "keyboard": [
+     "Tab: into the box, to the current choice. The box is one stop, whatever its length",
+     "Up, Down, Home, End, Page Up, Page Down: move",
+     "Letters: jump to the next name that starts with them. The same letter again goes to the one after",
+     "Space: ticks or unticks (several)",
+     "Shift with Up or Down: ticks on the way. Shift with Space: ticks everything from the last tick to here",
+     "Ctrl or Command with A: ticks all, and again: none"
+    ],
+    "phone": "The same box with rows of 44 px or more. Keep it under half the screen, so there is always page left to scroll with. For one answer, the system list is better.",
+    "a11y": [
+     "Role listbox with options, named by the label. For several it says that more than one can be chosen",
+     "The focus stays on the box, which names the current row; that row has a clear ring, also when it is filled",
+     "Groups are named by their heading",
+     "Chosen is a tick or a full fill, never a pale tint alone",
+     "No buttons or links inside a row: a list box cannot hold them"
+    ],
+    "copy": [
+     "\"3 of 13 selected\"",
+     "The reason beside the option: \"Closed for today. Next one is tomorrow at 9 am.\"",
+     "Say what Shift does, once, under the box, and not on a phone"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "choice-lists/plain-list",
+     "how": "Radio buttons or checkboxes in the page itself, so that only one thing scrolls."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same box with 44 px rows, beside what it changes."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The usual list there: always open, up and down move, OK chooses."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "selects-on-terminal",
+     "how": "A list under the question. Space ticks, Enter goes on."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "selects-on-kiosk",
+     "how": "Large buttons on the whole screen, without scrolling."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "selects-on-watch",
+     "how": "The whole screen is the list, turned with the crown."
+    }
+   ],
+   "alternatives": [
+    "system-list",
+    "rich-rows",
+    "choice-lists/plain-list",
+    "multi-selects/ticks-with-a-count",
+    "multi-selects/two-lists",
+    "stacked-lists"
+   ],
+   "states": [
+    "default",
+    "nothing-chosen",
+    "error",
+    "disabled",
+    "all-chosen",
+    "failed-to-load"
+   ],
+   "height": 480,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/inputs/selects/list-box.html",
+   "preview": "web/inputs/selects/previews/list-box.jpg",
+   "previewSize": [
+    840,
+    504
+   ],
+   "previewPhone": "web/inputs/selects/previews/list-box-phone.jpg"
   },
   {
    "id": "column-by-column",
@@ -1035,11 +1211,11 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "text-fields",
+  "field-labels",
   "address-fields",
   "segmented-controls",
-  "language-region-pickers",
-  "file-managers",
-  "tree-tables"
+  "product-option-pickers",
+  "language-region-pickers"
  ],
  "path": "web/inputs/selects",
  "doc": "index/types/selects.md",

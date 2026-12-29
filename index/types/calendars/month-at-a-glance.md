@@ -96,8 +96,8 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- Alternative to [Event block](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
 - Alternative to [Editorial content calendar](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-content-calendar.md) in Content management pages: Four weeks of articles on their go-live days. Empty days are marked and can be filled.
-- Alternative to [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 
 ## Tested by agents, not by people
 

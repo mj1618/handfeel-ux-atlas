@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch comparison table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.grid { --max: calc(100vh - 230px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.cmp { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1200px; table-layout: fixed; font-size: var(--fs-13); }
+.cmp th, .cmp td { padding: 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; background: var(--surface); height: 1px; }
+.cmp tbody tr:last-child > * { border-bottom: 0; }
+.cmp thead th { position: sticky; top: 0; z-index: 2; padding: 10px 12px; font-weight: 600; vertical-align: bottom; line-height: 18px; }
+.cmp thead small { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-12); }
+.cmp .set { position: sticky; left: 0; z-index: 1; width: 172px; padding: 6px 12px; font-weight: 500; }
+.cmp .base { position: sticky; left: 172px; z-index: 1; width: 148px; border-right: 1px solid var(--line-press); background: color-mix(in oklab, var(--surface-2) 60%, var(--surface)); }
+.cmp thead .set, .cmp thead .base { z-index: 3; padding: 10px 12px; }
+.cell { display: flex; align-items: center; gap: 6px; width: 100%; height: 100%; min-height: 44px; padding: 6px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.cell:hover { background: var(--wash-1); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cell[aria-expanded="true"] { background: var(--wash-accent); }
+.cell--same { color: var(--text-muted); } .cell--own { font-weight: 600; background: color-mix(in oklab, var(--accent) 9%, transparent); } .cell--own:hover { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+.cell--lock { cursor: default; color: var(--text-muted); }
+.key { display: flex; gap: var(--sp-4); flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); margin: 0; align-items: center; }
+.key i { font-style: normal; font-weight: 600; color: var(--text); background: color-mix(in oklab, var(--accent) 9%, transparent); padding: 2px 8px; border-radius: var(--r-sm); }
+.pop { width: 320px; } .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .pop .acts { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.pop .own { padding-left: 28px; }
+.pick { display: none; }
+@media (max-width: 860px) {
+  .pick { display: grid; } .cmp { min-width: 0; table-layout: fixed; } .grid { --max: none; overflow: visible; }
+  .cmp .set, .cmp .base { position: static; width: auto; min-width: 0; } .cmp thead th { top: 0; }
+  .cmp [data-b]:not(.is-shown) { display: none; } .cell { padding: 8px; min-height: 52px; } .cmp .set { padding: 8px; } .cmp thead th { padding: 8px; }
+  .cmp th, .cmp td { overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Branch settings</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Branch settings</h1></div>
+    <p class="ui-pagehead__lead">Every branch uses the main settings unless its cell says something else.</p>
+  </header>
+  <div class="ui-stack">
+    <div class="ui-field pick"><label class="ui-label" for="branch">Compare with the main settings</label><span class="ui-select"><select id="branch"></select></span></div>
+    <div class="ui-spread"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only settings that differ</span></label><p class="key" id="key"></p></div>
+    <div class="ui-tablewrap ui-tablewrap--scroll grid" id="scroll"><table class="cmp" role="grid" aria-label="Settings by branch"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+    <div id="none" hidden></div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-labelledby="pop-t"><form id="form" class="ui-stack" novalidate></form></div>
+<script>
+const BRANCHES = [
+  { id: 'mel', name: 'Port Melbourne', main: true, street: '120 Wharf Road', suburb: 'Port Melbourne', state: 'VIC', post: '3207', phone: '(03) 5550 0140', mgr: 'Priya Nair', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-37.8, 144.9], orders: 38 },
+  { id: 'gee', name: 'Geelong', street: '14 Foundry Lane', suburb: 'North Geelong', state: 'VIC', post: '3215', phone: '(03) 5550 0162', mgr: 'Tom Okafor', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-38.1, 144.35], orders: 14 },
+  { id: 'bal', name: 'Ballarat', street: '7 Tannery Street', suburb: 'Ballarat Central', state: 'VIC', post: '3350', phone: '(03) 5550 0175', mgr: 'Mei Lindqvist', open: '8:30 am', shut: '5:00 pm', sat: 'Closed', at: [-37.55, 143.85], orders: 9 },
+  { id: 'par', name: 'Parramatta', street: 'Unit 3, 61 Mill Street', suburb: 'Parramatta', state: 'NSW', post: '2150', phone: '(02) 5550 0118', mgr: 'Daniel Haddad', open: '8:00 am', shut: '5:30 pm', sat: '9:00 am to 1:00 pm', at: [-33.8, 151], orders: 27 },
+  { id: 'new', name: 'Newcastle and Hunter Valley Trade Counter', street: '205 Industrial Drive', suburb: 'Mayfield West', state: 'NSW', post: '2304', phone: '(02) 5550 0131', mgr: 'Alexandra Papadopoulos', open: '7:00 am', shut: '4:00 pm', sat: 'Closed', at: [-32.9, 151.75], orders: 11 },
+  { id: 'can', name: 'Canberra', street: '33 Printers Way', suburb: 'Fyshwick', state: 'ACT', post: '2609', phone: '(02) 5550 0149', mgr: 'Ruth Callaghan', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-35.3, 149.15], orders: 16 },
+  { id: 'bri', name: 'Brisbane', street: '88 Ferry Road', suburb: 'West End', state: 'QLD', post: '4101', phone: '(07) 5550 0126', mgr: 'Jack Tauiliili', open: '7:30 am', shut: '5:00 pm', sat: '9:00 am to 1:00 pm', at: [-27.5, 153], orders: 22 },
+  { id: 'ade', name: 'Adelaide', street: '19 Chandler Street', suburb: 'Thebarton', state: 'SA', post: '5031', phone: '(08) 5550 0153', mgr: 'Sofia Marchetti', open: '8:00 am', shut: '5:30 pm', sat: 'Closed', at: [-34.9, 138.6], orders: 13 },
+  { id: 'per', name: 'Perth', street: '5 Railway Parade', suburb: 'Welshpool', state: 'WA', post: '6106', phone: '(08) 5550 0187', mgr: '', open: '8:00 am', shut: '5:00 pm', sat: 'Closed', at: [-32, 115.95], opens: '18 Jan', orders: 0 },
+  { id: 'hob', name: 'Hobart', street: '2 Cooper Street', suburb: 'Moonah', state: 'TAS', post: '7009', phone: '(03) 5550 0191', mgr: 'Tom Okafor', open: '8:30 am', shut: '4:30 pm', sat: 'Closed', at: [-42.85, 147.3], closed: '30 Sep 2026', orders: 0 },
+];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, el = (i) => document.getElementById(i);
+const B = BRANCHES.filter((b) => !b.closed), SHORT = { new: 'Newcastle and Hunter Valley' };
+const nm = (b) => SHORT[b.id] || b.name;
+const S = [
+  { id: 'week', name: 'Monday to Friday', base: '8 am to 5:30 pm', opts: ['7 am to 4 pm', '7:30 am to 5 pm', '8 am to 5 pm', '8 am to 5:30 pm', '8:30 am to 5 pm'], own: { gee: '8 am to 5 pm', bal: '8:30 am to 5 pm', new: '7 am to 4 pm', bri: '7:30 am to 5 pm', per: '8 am to 5 pm' } },
+  { id: 'sat', name: 'Saturday', base: 'Closed', opts: ['Closed', '9 am to 1 pm', '9 am to 4 pm'], own: { mel: '9 am to 1 pm', par: '9 am to 1 pm', bri: '9 am to 1 pm' } },
+  { id: 'mail', name: 'Email for invoices', base: 'accounts@marlowe.example', text: 'email', own: { per: 'perth@marlowe.example' } },
+  { id: 'terms', name: 'Payment terms', base: '30 days', opts: ['On receipt', '7 days', '14 days', '30 days', '60 days'], own: { new: '14 days' } },
+  { id: 'price', name: 'Price list', base: 'Standard', opts: ['Standard', 'Trade', 'Remote delivery'], own: { new: 'Trade', per: 'Remote delivery' } },
+  { id: 'returns', name: 'Returns accepted for', base: '30 days', lock: true, own: {} },
+  { id: 'stock', name: 'Low stock warning at', base: '10 units', opts: ['5 units', '10 units', '20 units', '50 units'], own: {} },
+  { id: 'approve', name: 'Orders need approval over', base: '$5,000', opts: ['$1,000', '$2,500', '$5,000', '$10,000'], own: { bal: '$2,500', per: '$1,000' } },
+  { id: 'zone', name: 'Time zone', base: 'Melbourne', opts: ['Melbourne', 'Brisbane', 'Adelaide', 'Perth'], own: { bri: 'Brisbane', ade: 'Adelaide', per: 'Perth' } },
+];
+let data, only = false, phone = 'new', at = null;
+const narrow = () => matchMedia('(max-width: 860px)').matches;
+const count = (b) => data.filter((s) => b in s.own).length;
+function draw() {
+  const rows = data.filter((s) => !only || (narrow() ? phone in s.own : Object.keys(s.own).length));
+  el('head').innerHTML = `<th class="set" scope="col">Setting</th><th class="base" scope="col">Main settings</th>` + B.map((b) => { const n = count(b.id); return `<th scope="col" data-b="${b.id}" class="${b.id === phone ? 'is-shown' : ''}">${esc(nm(b))}<small>${n ? `${n} different` : 'All the same'}</small></th>`; }).join('');
+  el('body').innerHTML = rows.map((s) => `<tr><th class="set" scope="row">${s.name}</th><td class="base">${cell(s, null)}</td>${B.map((b) => `<td data-b="${b.id}" class="${b.id === phone ? 'is-shown' : ''}">${cell(s, b)}</td>`).join('')}</tr>`).join('');
+  const n = data.reduce((a, s) => a + Object.keys(s.own).length, 0);
+  el('scroll').hidden = !rows.length; el('none').hidden = !!rows.length;
+  el('none').innerHTML = rows.length ? '' : `<div class="ui-empty"><h3>${n ? `${esc(nm(B.find((b) => b.id === phone)))} does not differ` : 'No branch differs'}</h3><p>${n ? 'It uses the main settings for everything.' : `All ${B.length} branches use the main settings.`}</p><div class="ui-empty__actions"><button class="ui-btn" id="showall">Show all settings</button></div></div>`;
+  el('key').innerHTML = n ? `<span><i>Shaded</i> differs from the main settings</span>${narrow() ? '' : `<span>${n} in all</span>`}` : '';
+  el('branch').innerHTML = B.map((b) => `<option value="${b.id}"${b.id === phone ? ' selected' : ''}>${esc(b.name)}, ${count(b.id) ? count(b.id) + ' different' : 'all the same'}</option>`).join('');
+  tab();
+}
+function cell(s, b) {
+  const own = b && b.id in s.own, v = own ? s.own[b.id] : s.base, who = b ? nm(b) : 'Main settings';
+  if (s.lock && b) return `<span class="cell cell--lock" role="gridcell" tabindex="-1" data-s="${s.id}" data-c="${b.id}" aria-label="${esc(who)}, ${s.name}: same as main, locked">${ui.icon('lock', 'sm')}Same</span>`;
+  return `<button class="cell ${own ? 'cell--own' : b ? 'cell--same' : ''}" tabindex="-1" data-s="${s.id}" data-c="${b ? b.id : ''}" aria-label="${esc(who)}, ${s.name}: ${own || !b ? esc(v) : `same as main, ${esc(v)}`}">${own || !b ? esc(v).replace('@', '<wbr>@') : 'Same'}${!b && s.lock ? ui.icon('lock', 'sm') : ''}</button>`;
+}
+const cells = () => $$('.cell').filter((c) => c.offsetParent !== null), find = (s, c) => $(`.cell[data-s="${s}"][data-c="${c}"]`);
+function tab() { const c = (at && find(...at)) || cells()[0]; if (c) c.tabIndex = 0; }
+function focusCell(c) { $$('.cell').forEach((x) => { x.tabIndex = -1; }); c.tabIndex = 0; at = [c.dataset.s, c.dataset.c]; c.focus(); }
+el('body').addEventListener('focusin', (e) => { const c = e.target.closest('.cell'); if (c) { $$('.cell').forEach((x) => { x.tabIndex = -1; }); c.tabIndex = 0; at = [c.dataset.s, c.dataset.c]; } });
+el('body').addEventListener('keydown', (e) => {
+  const c = e.target.closest('.cell'); if (!c) return; const row = $$('.cell', c.closest('tr')).filter((x) => x.offsetParent), i = row.indexOf(c), trs = $$('#body tr'), r = trs.indexOf(c.closest('tr')); let to;
+  if (e.key === 'ArrowRight') to = row[i + 1]; if (e.key === 'ArrowLeft') to = row[i - 1]; if (e.key === 'Home') to = row[0]; if (e.key === 'End') to = row.at(-1);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const t = trs[r + (e.key === 'ArrowDown' ? 1 : -1)]; to = t && $$('.cell', t).filter((x) => x.offsetParent)[i]; }
+  if (to) { e.preventDefault(); focusCell(to); } else if (/^Arrow|Home|End/.test(e.key)) e.preventDefault();
+  if (e.key === 'Delete' || e.key === 'Backspace') { const s = data.find((x) => x.id === c.dataset.s); if (c.dataset.c in s.own) { e.preventDefault(); set(s, c.dataset.c, null); } }
+});
+const names = (l) => l.length < 3 ? l.join(' and ') : `${l.slice(0, 2).join(', ')} and ${l.length - 2} more`;
+function open(c) {
+  const s = data.find((x) => x.id === c.dataset.s), b = B.find((x) => x.id === c.dataset.c), own = b && b.id in s.own, v = own ? s.own[b.id] : s.base;
+  at = [c.dataset.s, c.dataset.c]; $$('.cell[aria-expanded]').forEach((x) => x.removeAttribute('aria-expanded')); c.setAttribute('aria-expanded', 'true');
+  const input = `<div class="ui-field ${b ? 'own' : ''}" id="ownbox"${b && !own ? ' hidden' : ''}><label class="ui-label ${b ? 'ui-sr' : ''}" for="v">${b ? `${s.name} in ${esc(nm(b))}` : 'Main setting'}</label>${s.text ? `<input class="ui-input" id="v" type="email" value="${esc(v)}">` : `<span class="ui-select"><select id="v">${(s.opts || [s.base]).map((o) => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`}<p class="ui-error" id="v-e" hidden></p></div>`;
+  const others = B.filter((x) => x.id in s.own).map(nm);
+  el('form').innerHTML = b ? `<h2 id="pop-t">${s.name}<br><span class="ui-muted" style="font-weight:400">${esc(b.name)}</span></h2><div class="ui-choices" role="radiogroup" aria-labelledby="pop-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="same"${own ? '' : ' checked'}><span class="ui-choice__text"><span>Same as the main settings</span><span class="ui-small ui-muted">${esc(s.base)}</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="own"${own ? ' checked' : ''}><span>Different here</span></label></div>${input}<div class="acts"><button class="ui-btn ui-btn--primary">Save for ${esc(nm(b).split(' and ')[0])}</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div>`
+    : `<h2 id="pop-t">${s.name}<br><span class="ui-muted" style="font-weight:400">Main settings</span></h2>${s.lock ? `<p class="ui-small" style="margin:0">Locked by the owner so that it is the same everywhere: ${esc(s.base)}. Ask Priya Nair to change it.</p><div class="acts"><button class="ui-btn" type="button" data-ui-close>Close</button></div>` : `${input}<p class="ui-small ui-muted" style="margin:0">Changes ${B.length - others.length} of ${B.length} branches. ${others.length ? `${esc(names(others))} ${others.length === 1 ? 'keeps its' : 'keep their'} own.` : ''}</p><div class="acts"><button class="ui-btn ui-btn--primary">Save main setting</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div>`}`;
+  el('pop').dataset.for = at.join('|'); ui.show(el('pop'), c, { align: 'start' });
+  if (!hf.preview) ($('[name=k]:checked', el('form')) || el('v') || $('[data-ui-close]', el('form'))).focus({ preventScroll: true });
+}
+el('body').addEventListener('click', (e) => { const c = e.target.closest('button.cell'); if (c) open(c); });
+el('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed') { const c = $('.cell[aria-expanded]'); c?.removeAttribute('aria-expanded'); if (c && (document.activeElement === document.body || el('pop').contains(document.activeElement))) c.focus({ preventScroll: true }); } });
+el('form').addEventListener('change', (e) => { if (e.target.name === 'k') { el('ownbox').hidden = e.target.value !== 'own'; if (e.target.value === 'own' && e.detail !== 0) ui.say('Choose the value below'); } });
+el('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const [sid, bid] = el('pop').dataset.for.split('|'), s = data.find((x) => x.id === sid), k = $('[name=k]:checked', el('form'))?.value, v = el('v')?.value.trim();
+  if (k !== 'same' && s.text && !/^\S+@\S+\.\S+$/.test(v)) { el('v-e').hidden = false; el('v-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Write the whole address, such as name@company.com</span>`; el('v').setAttribute('aria-invalid', 'true'); el('v').focus(); return; }
+  ui.hide(el('pop')); set(s, bid, k === 'same' || (bid && v === s.base) ? null : v);
+});
+function set(s, b, v) {
+  const before = structuredClone(data); let text;
+  if (b) { const n = nm(B.find((x) => x.id === b)), had = b in s.own; if (v === null) { delete s.own[b]; text = had ? `${n} uses the main setting again: ${s.base}.` : ''; } else if (s.own[b] !== v) { s.own[b] = v; text = `${n}: ${s.name.toLowerCase()} is ${v}.`; } }
+  else if (v !== s.base) { s.base = v; const k = Object.keys(s.own).length; text = `Changed for ${B.length - k} branches.${k ? ` ${k} ${k === 1 ? 'keeps its' : 'keep their'} own.` : ''}`; }
+  draw(); const c = find(s.id, b || ''); if (c) focusCell(c); else tabFirst();
+  if (text) ui.toast(text, { kind: 'good', action: 'Undo', onAction() { data = before; draw(); find(s.id, b || '')?.focus(); } });
+}
+function tabFirst() { at = null; draw(); (cells()[0] || el('diff')).focus(); }
+el('diff').addEventListener('change', () => { only = el('diff').checked; at = null; draw(); });
+el('branch').addEventListener('change', () => { phone = el('branch').value; at = null; draw(); });
+el('none').addEventListener('click', (e) => { if (e.target.id === 'showall') { only = false; el('diff').checked = false; draw(); el('diff').focus(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('[href="#settings"]')) e.preventDefault(); });
+matchMedia('(max-width: 860px)').addEventListener('change', () => { ui.hide(el('pop')); draw(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; ui.hide(el('pop')); data = structuredClone(S); only = s === 'only-different' || s === 'nothing-differs'; at = null; phone = 'new';
+  if (s === 'nothing-differs') data.forEach((x) => { x.own = {}; });
+  el('diff').checked = only; draw();
+  if (s === 'edit-branch') open(find('terms', innerWidth < 861 ? 'new' : 'par')); if (s === 'edit-main') open(find('week', ''));
+}));
+</script>
+</body>
+</html>

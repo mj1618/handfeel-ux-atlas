@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input with a button or menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  .ui-label { justify-content: flex-start; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  /* One row, one outline: neighbours share a border, and the part in use lies on top */
+  .join { display: flex; isolation: isolate; min-width: 0; }
+  .join > * { min-width: 0; border-radius: 0; position: relative; }
+  .join > * + * { margin-left: -1px; }
+  .join > .ui-select > select { border-radius: 0; }
+  .join > :is(.ui-input, .ui-control) { flex: 1 1 0; width: 0; }
+  .join > :is(.ui-btn, .ui-select) { flex: none; }
+  .join > .ui-select { width: auto; } .join > .ui-select > select { width: auto; background-color: var(--bg); }
+  .join > .ui-btn { border-color: var(--line-field); }
+  .join > :first-child, .join > .ui-select:first-child > select { border-start-start-radius: var(--r-md); border-end-start-radius: var(--r-md); }
+  .join > :last-child, .join > .ui-select:last-child > select { border-start-end-radius: var(--r-md); border-end-end-radius: var(--r-md); }
+  .join > :hover { z-index: 1; } .join > [aria-invalid="true"] { z-index: 2; } .join > :is(:focus, :focus-within) { z-index: 3; }
+  .ok { display: flex; gap: 6px; align-items: flex-start; } .ok .ui-icon { color: var(--good); flex: none; margin-top: 2px; }
+  .sum { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .done { margin: 0; min-height: 20px; }
+  @media (max-width: 640px) { .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Input with a button or menu</h1>
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Button at the end</h2>
+    <div class="ui-field" data-code><label class="ui-label" for="a-code">Discount code</label><div class="join"><input class="ui-input" id="a-code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="a-code-m" value="SPRING10"><button class="ui-btn ui-btn--lg" type="button">Apply</button></div><p class="ui-help" id="a-code-m">One code for each order.</p></div></section>
+  <section><h2 class="cap">Unit menu at the end</h2>
+    <div class="ui-field" data-weight><label class="ui-label" for="a-w">Parcel weight</label><div class="join"><input class="ui-input" id="a-w" inputmode="decimal" autocomplete="off" aria-describedby="a-w-m" value="2.5"><span class="ui-select"><select aria-label="Unit of weight"><option>kg</option><option>g</option><option>lb</option></select></span></div><p class="ui-help" id="a-w-m"></p></div></section>
+  <section><h2 class="cap">Menu in front</h2>
+    <div class="ui-field"><label class="ui-label" for="a-amt">Amount</label><div class="join"><span class="ui-select"><select aria-label="Currency"><option>AUD</option><option>NZD</option><option>USD</option><option>EUR</option></select></span><input class="ui-input ui-input--num" id="a-amt" inputmode="decimal" autocomplete="off" value="2,850.00"></div></div></section>
+
+  <section><h2 class="cap">Menu and button</h2>
+    <form class="ui-field" id="find"><label class="ui-label" for="a-find">Search</label><div class="join"><span class="ui-select"><select id="a-in" aria-label="Search in"><option>Orders</option><option>Customers</option><option>Products</option></select></span><input class="ui-input" id="a-find" autocomplete="off" spellcheck="false" aria-describedby="a-find-m" value="Bellbird"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Search"><i data-ui-icon="search"></i></button></div><p class="ui-help" id="a-find-m">Enter searches too.</p></form></section>
+  <section><h2 class="cap">Copy button on a fixed text</h2>
+    <div class="ui-field"><label class="ui-label" for="a-link">Payment link</label><div class="join"><input class="ui-input" id="a-link" readonly value="pay.example/inv-2046"><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#a-link">Copy</button></div></div></section>
+  <section><h2 class="cap">Two fields that share a border</h2>
+    <div class="ui-field" role="group" aria-labelledby="a-r"><span class="ui-label" id="a-r">Price</span><div class="join"><label class="ui-control"><span class="ui-control__affix">From $</span><input class="ui-input" id="a-from" inputmode="numeric" autocomplete="off" value="20" aria-describedby="a-r-m"></label><label class="ui-control"><span class="ui-control__affix">to $</span><input class="ui-input" id="a-to" inputmode="numeric" autocomplete="off" value="150" aria-describedby="a-r-m"></label></div><p class="ui-help" id="a-r-m">Leave one empty for no limit.</p></div></section>
+
+  <section><h2 class="cap">Working</h2>
+    <div class="ui-field"><label class="ui-label" for="a-inv">Invite by email</label><div class="join"><input class="ui-input" id="a-inv" type="email" autocomplete="off" readonly value="priya@bellbird.example"><button class="ui-btn ui-btn--lg" type="button" aria-busy="true">Invite</button></div></div></section>
+  <section><h2 class="cap">Error: one line under both</h2>
+    <div class="ui-field" data-code="refused"><label class="ui-label" for="a-bad">Discount code</label><div class="join"><input class="ui-input" id="a-bad" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="a-bad-m" value="SUMMER25"><button class="ui-btn ui-btn--lg" type="button">Apply</button></div><p class="ui-help" id="a-bad-m">One code for each order.</p></div></section>
+  <section><h2 class="cap">Disabled</h2>
+    <div class="ui-field"><label class="ui-label" for="a-off">Discount code</label><div class="join"><input class="ui-input" id="a-off" disabled aria-describedby="a-off-m"><button class="ui-btn ui-btn--lg" type="button" disabled>Apply</button></div><p class="ui-help" id="a-off-m">Add a product first.</p></div></section>
+</div>
+
+<form class="one" id="order" data-ui-when="in-a-form applied refused" hidden novalidate aria-label="New order">
+  <div class="ui-field"><label class="ui-label" for="o-comp">Customer</label><input class="ui-input" id="o-comp" autocomplete="off" spellcheck="false" value="Bellbird Trading"></div>
+  <div class="ui-field" data-weight><label class="ui-label" for="o-w">Parcel weight</label><div class="join"><input class="ui-input" id="o-w" inputmode="decimal" autocomplete="off" aria-describedby="o-w-m" value="2.5"><span class="ui-select"><select aria-label="Unit of weight"><option>kg</option><option>g</option><option>lb</option></select></span></div><p class="ui-help" id="o-w-m"></p></div>
+  <div class="ui-field" data-code id="o-field"><label class="ui-label" for="o-code"><span>Discount code <span class="opt">(optional)</span></span></label><div class="join"><input class="ui-input" id="o-code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="o-code-m"><button class="ui-btn ui-btn--lg" type="button">Apply</button></div><p class="ui-help" id="o-code-m">SPRING10 works, SUMMER25 has ended.</p></div>
+  <p class="sum"><span>Total</span><span class="ui-num" id="total">$420.00</span></p>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Create order</button>
+  <p class="done" id="done" role="status"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* A code: Apply reads it, the answer comes in the line below, and Remove takes it out again */
+const CODES = { SPRING10: '', SUMMER25: 'SUMMER25 ended on 30 November. Try another code.' };
+const codes = new Map([...document.querySelectorAll('[data-code]')].map((box) => {
+  const input = box.querySelector('input'), button = box.querySelector('button'), msg = box.querySelector('p'), hint = msg.textContent, me = { on: false, input };
+  const tell = (kind, text) => {
+    msg.className = kind === 'bad' ? 'ui-error' : 'ui-help';
+    if (kind === 'bad') msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`;
+    else if (kind === 'ok') msg.innerHTML = `<span class="ok">${ui.icon('check', 'sm')}<span>${ui.escape(text)}</span></span>`;
+    else msg.textContent = hint;
+    if (kind === 'bad') input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  };
+  const paint = () => { if (box.id === 'o-field') $('total').textContent = me.on ? '$378.00' : '$420.00'; };
+  me.judge = () => {
+    const code = input.value.trim().toUpperCase(); if (code !== input.value) ui.write(input, code);
+    const error = code ? CODES[code] ?? `We do not know the code ${code}. Check the spelling.` : 'Enter a code first.';
+    if (error) { tell('bad', error); return false; }
+    me.on = true; input.readOnly = true; button.textContent = 'Remove'; tell('ok', 'SPRING10 takes 10% off: $42.00 less.'); paint(); return true;
+  };
+  me.apply = async () => {
+    if (button.getAttribute('aria-busy')) return false;
+    if (input.value.trim()) { button.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 500)); button.removeAttribute('aria-busy'); }
+    const good = me.judge(); if (!good) input.focus(); else ui.settle(button); ui.say(msg.textContent); return good;
+  };
+  button.onclick = () => {
+    if (!me.on) return me.apply();
+    me.on = false; input.readOnly = false; button.textContent = 'Apply'; ui.write(input, ''); tell('', ''); paint(); input.focus(); ui.say('Code removed');
+  };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (!me.on) me.apply(); } }; // Enter belongs to the button beside it, not to the form
+  input.oninput = () => tell('', '');
+  if (box.dataset.code === 'refused') me.judge();
+  return [box.id || input.id, me];
+}));
+
+/* A unit: another unit never changes the number. The line below says what it comes to. */
+const KG = { kg: 1, g: 0.001, lb: 0.45359237 };
+for (const box of document.querySelectorAll('[data-weight]')) {
+  const input = box.querySelector('input'), unit = box.querySelector('select'), msg = box.querySelector('p');
+  const show = () => {
+    const text = input.value.trim().replace(',', '.'), n = Number(text), bad = text && !(n > 0), to = unit.value === 'kg' ? 'g' : 'kg';
+    msg.className = bad ? 'ui-error' : 'ui-help';
+    if (bad) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>Enter a number, such as 2.5</span>`; input.setAttribute('aria-invalid', 'true'); return; }
+    input.removeAttribute('aria-invalid');
+    msg.textContent = text ? `Same as ${(n * KG[unit.value] / KG[to]).toLocaleString('en-AU', { maximumFractionDigits: to === 'g' ? 0 : 3 })} ${to}` : 'With the packaging.';
+  };
+  input.onblur = show; unit.onchange = show; input.oninput = () => { if (input.hasAttribute('aria-invalid')) show(); }; show();
+}
+$('find').onsubmit = (e) => { e.preventDefault(); const q = $('a-find').value.trim(), m = $('a-find-m'); m.textContent = q ? `3 results for ${q} in ${$('a-in').value.toLowerCase()}.` : 'Type what you are looking for.'; ui.say(m.textContent); };
+for (const id of ['a-from', 'a-to']) $(id).onblur = () => {
+  const a = $('a-from').value.trim(), b = $('a-to').value.trim(), m = $('a-r-m'), bad = a && b && Number(a) > Number(b);
+  m.className = bad ? 'ui-error' : 'ui-help'; if (bad) m.innerHTML = `${ui.icon('alert', 'sm')}<span>The second price is lower than the first.</span>`; else m.textContent = 'Leave one empty for no limit.';
+  if (bad) $('a-to').setAttribute('aria-invalid', 'true'); else $('a-to').removeAttribute('aria-invalid');
+};
+/* A code that was typed but not applied is applied before the order goes */
+$('order').onsubmit = async (e) => {
+  e.preventDefault(); const c = codes.get('o-field'); if (c.input.value.trim() && !c.on && !(await c.apply())) return;
+  $('done').innerHTML = `<span class="ok">${ui.icon('check-circle')}<span>Order #1048 was created: ${$('total').textContent}.</span></span>`;
+};
+$('order').addEventListener('input', () => { $('done').textContent = ''; });
+document.addEventListener('ui:state', () => { const c = codes.get('o-field'); if (ui.state === 'applied') { c.input.value = 'SPRING10'; c.judge(); } if (ui.state === 'refused') { c.input.value = 'SUMMER25'; c.judge(); } });
+</script>
+</body>
+</html>

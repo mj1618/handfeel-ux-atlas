@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating licences</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.top { display: grid; gap: var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; } .top .lead { margin-top: 4px; text-wrap: pretty; }
+.slots { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line-press); } .slots li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: var(--sp-3) var(--sp-4); align-items: center; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.slots .no { font-variant-numeric: tabular-nums; color: var(--text-muted); } .slots .free { color: var(--text-muted); } .slots .st { text-align: right; } .slots .st small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .slots li { grid-template-columns: 16px minmax(0, 1fr) auto; } .slots li > .ui-btn { grid-column: 2 / -1; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="top"><div><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></div><div class="ui-row ui-row--wrap" id="act"></div></header>
+<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Report builder: 5 licences, shared by 13 people</h2></div><ol class="slots" id="slots"></ol><p class="ui-small ui-muted">A licence goes back when somebody closes the report builder, or after 60 minutes without any activity.</p></section>
+<section id="own" hidden class="ui-stack"><div class="ui-heading ui-heading--rule"><h2>Most in use at the same time</h2></div><figure class="ui-chart" id="ch"></figure><p>All 5 were in use on 4 of 19 working days, and 6 people had to wait, 14 minutes on average. A sixth licence costs $60.00 a month.</p><div><button class="ui-btn" id="six">Add a sixth licence</button></div></section></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// name, email, seat, days since the last sign-in
+const P = [['Imogen Kaur', 'imogen', 1, 0], ['Malik Osei', 'malik', 1, 0], ['Priya Raghunathan', 'priya', 1, 0], ['Oluwaseun Adebayo-Fitzgerald', 'oluwaseun', 1, 1], ['Aiko Tanaka', 'aiko', 1, 2], ['Chloe Nguyen', 'chloe', 1, 4], ['Tom Whitfield', 'tom', 1, 34], ['Daniela Moreau', 'daniela', 1, 63], ['Jonas Lindqvist', 'jonas', 1, 74], ['Ruth Tanner', 'ruth', 1, 96], ['Sam Delgado', 'sam', 0, 0], ['Bettina Krause', 'bettina', 0, 3], ['Ravi Menon', 'ravi', 0, 12]].map((p, i) => ({ i, n: p[0], e: p[1] + '@harrow.example', seat: !!p[2], d: p[3] }));
+const ago = d => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago';
+const avatar = p => '<span class="ui-avatar ui-avatar--' + (p.i % 6 + 1) + '">' + p.n.split(' ').map(w => w[0]).slice(0, 2).join('') + '</span>';
+const person = (p, sub) => '<span class="ui-person">' + avatar(p) + '<span class="ui-two"><span>' + p.n + '</span><small>' + (sub || p.e) + '</small></span></span>';
+let hold = [[1, '8:40 am', 0], [2, '9:05 am', 2], [6, '9:12 am', 48], [5, '10:30 am', 0], [4, '10:52 am', 6]].map(h => ({ p: P[h[0]], from: h[1], idle: h[2] })), st = { 'one-free': 'free', 'in-line': 'line', 'your-turn': 'turn', using: 'using' }[S] || 'full', asked = false, timer;
+const ME = P[0]; if (st === 'free' || st === 'turn') hold.splice(2, 1); if (st === 'using') hold[2] = { p: ME, from: '11:04 am', idle: 0, me: 1 };
+const T = { full: ['All 5 licences are in use', 'You can still open and read finished reports. Tom has done nothing for 48 minutes, so his may be free soon.'], free: ['1 licence is free', 'Take it to make or change reports. It goes back when you close the report builder.'], line: ['You are next in line', 'We tell you here and by email. Nobody else is waiting before you.'], turn: ['A licence is yours for 10 minutes', 'Tom has finished. Start before 11:14 am, or it goes to the next person.'], using: ['You have a licence', 'You can make and change reports. Give it back when you are done, so that others can start.'] };
+const A = { full: '<button class="ui-btn ui-btn--primary" data-a="line">Tell me when one is free</button>', free: '<button class="ui-btn ui-btn--primary" data-a="take">Start with this licence</button>', line: '<button class="ui-btn" data-a="leave">Leave the line</button>', turn: '<button class="ui-btn ui-btn--primary" data-a="take">Start now</button><button class="ui-btn" data-a="pass">Let the next person go</button>', using: '<button class="ui-btn" data-a="give">Give it back</button>' };
+function draw() { $('#h').textContent = T[st][0]; $('#lead').textContent = T[st][1]; $('#act').innerHTML = A[st];
+  $('#slots').innerHTML = Array.from({ length: 5 }, (_, i) => { const h = hold[i]; if (!h) return '<li><span class="no">' + (i + 1) + '</span><span class="free">' + (st === 'turn' ? 'Held for you' : 'Free') + '</span><span></span></li>'; const idle = h.idle >= 15; return '<li><span class="no">' + (i + 1) + '</span>' + person(h.p, (h.me ? 'You, since ' : 'Since ') + h.from) + '<span class="st">' + (idle ? 'Quiet for ' + h.idle + ' min' : 'Working') + '</span>' + (idle && S !== 'owner' && (st === 'full' || st === 'line') ? '<button class="ui-btn ui-btn--sm" data-a="nudge"' + (asked ? ' aria-disabled="true"' : '') + '>' + (asked ? 'Tom was asked' : 'Ask Tom to finish') + '</button>' : '') + '</li>'; }).join(''); }
+draw(); const h1 = () => $('#h').focus();
+const tomDone = () => { if (st !== 'line') return; hold = hold.filter(h => h.p.i !== 6); st = 'turn'; draw(); ui.toast('Tom has finished. A licence is yours', { kind: 'good' }); ui.settle($('#act')); };
+const wait = () => { clearTimeout(timer); if (asked && st === 'line') timer = setTimeout(tomDone, 2500); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const a = b.dataset.a;
+  if (a === 'line') { st = 'line'; draw(); h1(); wait(); } if (a === 'leave') { st = 'full'; draw(); h1(); }
+  if (a === 'nudge') { asked = true; const joined = st === 'full'; st = 'line'; draw(); h1(); ui.toast('Tom was asked' + (joined ? ', and you are next in line' : '')); wait(); }
+  if (a === 'take') { hold.push({ p: ME, from: '11:04 am', idle: 0, me: 1 }); st = 'using'; draw(); h1(); ui.settle($('#act')); }
+  if (a === 'give' || a === 'pass') { hold = hold.filter(h => !h.me); st = 'free'; draw(); h1(); if (a === 'give') ui.toast('You gave the licence back. Your report is saved'); ui.settle($('#act')); } });
+if (S === 'owner') { $('#own').hidden = false; $('#own').parentNode.prepend($('#own')); document.querySelector('.top').hidden = true; addEventListener('load', () => ui.chart($('#ch'), { type: 'bar', format: 'number', height: 200, labels: ['1 Dec', '2', '3', '4', '7', '8', '9', '10', '11', '14', '15', '16', '17', '18', '21', '22', '23', '24', '28'], series: [{ name: 'Licences in use', values: [3, 4, 5, 2, 3, 4, 4, 5, 3, 4, 5, 3, 4, 2, 3, 5, 2, 1, 4] }] }));
+  $('#six').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) { b.outerHTML = '<p tabindex="-1" id="ok6"><b>You have 6 licences.</b> You paid $32.90 today for 17 days, then $60.00 a month from 14 January.</p>'; $('#ok6').focus(); } else { b.dataset.sure = 1; b.textContent = 'Pay $32.90 today, then $60.00 a month'; } }; }
+</script>
+</body>
+</html>

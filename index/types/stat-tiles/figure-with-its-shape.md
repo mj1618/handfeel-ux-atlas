@@ -77,6 +77,7 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 - watch: One figure and its line per page; turning the crown moves the day, with a tick at each week.
 - tablet: The same grid; a finger on one line marks the day in all.
 - e-ink: The lines without reading a day: peak and lowest day are printed beside them.
+- Equivalent to [Big number with chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
 
 ## Also consider
 
@@ -84,7 +85,7 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Alternative to [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- Alternative to [Change with direction](https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text/change-with-direction.md) in Numbers, money and changes as text: An arrow says up or down, then by how much and from what. Colour only marks what needs a look.
 
 ## Tested by agents, not by people
 

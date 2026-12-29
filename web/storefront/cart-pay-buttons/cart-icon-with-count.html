@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart icon with count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .cartb { position: relative; flex: none; } .n { position: absolute; top: -7px; right: -7px; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); line-height: 22px; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--surface); } .n[hidden] { display: none; }
+  .n.is-new { animation: pop var(--dur-3) var(--ease-spring); } @keyframes pop { 40% { scale: 1.3; } }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .bar > * { min-width: 0; }
+  .mini { width: min(360px, calc(100vw - 32px)); padding: 0; } .mini header, .mini footer { padding: 14px 16px; } .mini h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .mini header { display: flex; justify-content: space-between; align-items: center; }
+  .mini ul { list-style: none; margin: 0; padding: 0; max-height: min(330px, 50vh); overflow-y: auto; } .mini li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: start; } .mini li .pic { grid-row: 1 / 3; } .mini li b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mini li .line, .mini li .ui-btn--link { justify-self: end; margin-right: 0; }
+  .mini footer { display: grid; gap: 12px; border-top: 1px solid var(--line); } .mini footer p { display: flex; justify-content: space-between; margin: 0; } .mini .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mini .none { margin: 0; padding: 20px 16px 24px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  .big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .big figure { margin: 0; display: grid; justify-items: center; gap: 14px; text-align: center; } .big figcaption { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .big i, .big .ui-icon { width: 56px; height: 56px; stroke-width: 1.3; } .on { position: relative; display: inline-flex; padding: 14px 18px 4px; } .on .n { top: 2px; right: 4px; min-width: 30px; height: 30px; border-radius: 15px; font-size: var(--fs-16); padding: 0 8px; }
+  .shop { display: flex; align-items: center; gap: 12px 24px; padding: 12px 16px 12px 20px; } .shop > b { margin-right: auto; } .shop a { padding-block: 6px; color: var(--text); text-decoration: none; }
+  .adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .adds .ui-btn { max-width: 100%; }
+  .cell .ui-btn { position: relative; } .still { pointer-events: none; } .cell .tell { margin-top: 10px; } .grow .cartb { width: auto; padding: 0 14px; }
+  html[data-mini] #tryit { min-height: 396px; }
+  @media (max-width: 640px) { .shop a { display: none; } .big i, .big .ui-icon { width: 40px; height: 40px; } .big { gap: 8px; } .on { padding-inline: 12px; } .on .n { min-width: 26px; height: 26px; padding: 0 6px; font-size: var(--fs-14); right: 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-stand" viewBox="0 0 64 64"><rect class="k" x="14" y="9" width="36" height="25" rx="2"/><rect class="a" x="16.5" y="11.5" width="31" height="20" rx="1"/><path class="k" d="M10 35h44l-1.5 3h-41z"/><path class="v" d="M12 38.500h40V41H12zM18 41h5l-3.5 11h-5zM41 41h5l3.5 11h-5z"/><path class="v" d="M12 51.500h40V55H12z"/></symbol>
+  <symbol id="p-mouse" viewBox="0 0 64 64"><rect class="k" x="20" y="12" width="24" height="40" rx="12"/><path class="m" d="M31.3 12h1.400v15h-1.400z"/><rect class="q" x="30" y="17" width="4" height="8" rx="2"/><path class="m" d="M20 27h24v1.200H20z"/></symbol>
+  <symbol id="p-books" viewBox="0 0 64 64"><rect class="b" x="11" y="41" width="42" height="9" rx="1.5"/><path class="l" d="M15 47.500h38v1.300H15z"/><rect class="a" x="13" y="31" width="40" height="9" rx="1.5"/><path class="l" d="M17 37.500h36v1.300H17z"/><g transform="rotate(-6 32 24)"><rect class="y" x="12" y="19" width="40" height="9" rx="1.5"/><path class="l" d="M16 25.500h36v1.300H16z"/><path class="k" d="M44 19h2.500v9H44z"/></g></symbol>
+  <symbol id="p-pens" viewBox="0 0 64 64"><g transform="rotate(-9 24 30)"><rect class="a" x="21" y="11" width="5" height="30" rx="2"/><rect class="k" x="21" y="11" width="5" height="9" rx="2"/></g><rect class="a" x="30" y="8" width="5" height="32" rx="2"/><rect class="k" x="30" y="8" width="5" height="9" rx="2"/><g transform="rotate(10 41 30)"><rect class="a" x="38" y="11" width="5" height="30" rx="2"/><rect class="k" x="38" y="11" width="5" height="9" rx="2"/></g><path class="m" d="M18 31h28l-2.5 23h-23z"/><path class="l" d="M23 37h18l-.7 7H23.700z"/></symbol>
+  <symbol id="p-paper" viewBox="0 0 64 64"><path class="y" d="M12 24h40v29H12z"/><path class="q" d="M12 24l5-8h30l5 8z"/><path class="l" d="M18 13h28v11H18z"/><path class="q" d="M18 16h28v1H18zM18 19h28v1H18z"/><rect class="l" x="24" y="33" width="16" height="9" rx="1"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Cart icon with count</h1>
+<section class="big" aria-label="The four forms">
+<figure><span class="on" role="img" aria-label="Cart, empty"><i data-ui-icon="cart"></i></span><figcaption>Empty: no number, never 0</figcaption></figure>
+<figure><span class="on" role="img" aria-label="Cart, 1 item"><i data-ui-icon="cart"></i><span class="n">1</span></span><figcaption>One thing</figcaption></figure>
+<figure><span class="on" role="img" aria-label="Cart, 12 items"><i data-ui-icon="cart"></i><span class="n">12</span></span><figcaption>Pieces, not kinds</figcaption></figure>
+<figure><span class="on" role="img" aria-label="Cart, more than 99 items"><i data-ui-icon="cart"></i><span class="n">99+</span></span><figcaption>100 or more: 99+</figcaption></figure>
+</section>
+<section id="tryit" aria-label="Try it"><h2 class="cap">Try it: press the cart to look inside</h2>
+<div class="ui-card shop"><b>Pennant Office</b><a href="#desk">Desk</a><a href="#paper">Paper and pens</a><a href="#tech">Technology</a><button type="button" class="ui-btn ui-btn--xl ui-btn--icon cartb" id="cart" data-ui-popover="mini" data-ui-align="end" aria-label="Cart"><i data-ui-icon="cart"></i><span class="n" id="n" aria-hidden="true">3</span></button></div>
+<div class="adds"><button type="button" class="ui-btn" data-add="mouse"><i data-ui-icon="plus"></i>Add a wireless mouse</button><button type="button" class="ui-btn" data-add="pens"><i data-ui-icon="plus"></i>Add gel pens</button></div></section>
+<div class="row">
+<section class="cell"><h2 class="cap">With the word</h2><span class="ui-btn ui-btn--xl still"><i data-ui-icon="cart"></i>Cart<span class="ui-count">3</span></span><p class="tell">Clearest. Use it when there is room.</p></section>
+<section class="cell"><h2 class="cap">With the total</h2><span class="ui-btn ui-btn--xl still ui-num"><i data-ui-icon="cart"></i>$107.00</span><p class="tell">For food and large orders.</p></section>
+<section class="cell"><h2 class="cap">Something to look at</h2><span class="ui-btn ui-btn--xl ui-btn--icon still" role="img" aria-label="Cart, 3 items, one is sold out"><i data-ui-icon="cart"></i><span class="n" style="background:var(--bad);color:var(--surface)">3</span></span><p class="tell">One thing in it is sold out.</p></section>
+<section class="cell"><h2 class="cap">Not known yet</h2><span class="ui-btn ui-btn--xl ui-btn--icon still" role="img" aria-label="Cart, still loading"><i data-ui-icon="cart"></i></span><p class="tell">No number until it is right.</p></section>
+</div>
+</main>
+<div class="ui-popover mini" id="mini" popover aria-label="Cart"><header><h2>Cart</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></header><ul id="lines"></ul><p class="none" id="none">Nothing in it yet. What you add shows up here.</p><footer id="foot"><p><span>Before delivery</span><b class="ui-num" id="sum"></b></p><div class="two"><button type="button" class="ui-btn" data-go="cart page">View cart</button><button type="button" class="ui-btn ui-btn--primary" data-go="checkout">Checkout</button></div></footer></div>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const P = { stand: ['Laptop stand', 59], mouse: ['Wireless mouse', 39], books: ['A5 notebooks, pack of 3', 24], pens: ['Gel pens, pack of 12', 18.5], paper: ['Copy paper, 500 sheets', 8.9] };
+  const cart = new Map(ui.state === 'empty' ? [] : ui.state === 'many' ? [['stand', 2], ['mouse', 4], ['books', 36], ['pens', 40], ['paper', 60]] : [['stand', 1], ['books', 2]]);
+  const count = () => [...cart.values()].reduce((a, b) => a + b, 0), total = () => [...cart].reduce((a, [id, q]) => a + P[id][1] * q, 0);
+  function draw(grew) {
+    const n = count(), badge = $('#n');
+    badge.hidden = !n; badge.textContent = n > 99 ? '99+' : n;
+    if (grew) { badge.classList.remove('is-new'); void badge.offsetWidth; badge.classList.add('is-new'); }
+    $('#cart').setAttribute('aria-label', n ? 'Cart, ' + n + (n === 1 ? ' item, ' : ' items, ') + ui.money(total()) : 'Cart, empty');
+    $$('#lines li').forEach((li) => { if (!cart.get(li.dataset.id)) li.remove(); });
+    for (const [id, q] of cart) {
+      let li = $('#lines [data-id="' + id + '"]');
+      if (!li) { li = document.createElement('li'); li.dataset.id = id; li.innerHTML = '<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-' + id + '"/></svg><b>' + P[id][0] + '</b><span class="ui-num line"></span><span class="ui-small ui-muted q"></span><button type="button" class="ui-btn ui-btn--link ui-small" data-out="' + id + '" aria-label="Remove ' + P[id][0] + '">Remove</button>'; $('#lines').append(li); }
+      $('.line', li).textContent = ui.money(P[id][1] * q); $('.q', li).textContent = q + ' × ' + ui.money(P[id][1]);
+    }
+    $('#none').hidden = !!n; $('#foot').hidden = !n; $('#sum').textContent = ui.money(total());
+    document.dispatchEvent(new Event('cart'));
+  }
+  $('#lines').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-out]'); if (!b) return;
+    const id = b.dataset.out, was = [...cart]; cart.delete(id); draw(); ($('#lines [data-out]') || $('#shut')).focus();
+    ui.toast(P[id][0] + ' removed', { action: 'Undo', onAction() { cart.clear(); was.forEach(([k, v]) => cart.set(k, v)); draw(); } });
+  });
+  $('#shut').onclick = () => ui.hide($('#mini'));
+  document.addEventListener('click', (e) => { const go = e.target.closest('[data-go]'); if (go) { ui.hide($('#mini')); ui.toast('The ' + go.dataset.go + ' opens here'); } if (e.target.closest('[data-cart]')) $('#cart').click(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const id = b.dataset.add; cart.set(id, (cart.get(id) || 0) + 1); draw(true); ui.say('Added. ' + $('#cart').getAttribute('aria-label')); if (!$('#mini').matches(':popover-open')) ui.toast(P[id][0] + ' added', { kind: 'good' }); });
+  $$('.shop a').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+  draw();
+  if (hf.preview && ui.state === 'default') document.documentElement.dataset.mini = '';
+  if (ui.state !== 'default' || hf.preview) requestAnimationFrame(() => setTimeout(() => ui.show($('#mini'), $('#cart'), { align: 'end' }), 60));
+})();
+</script>
+</body>
+</html>

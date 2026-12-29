@@ -3,7 +3,7 @@
 
 All answers on one page, each with a Change button, before you send.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers.
@@ -91,8 +91,8 @@ Label above the answer, Change at the right with a 44 px target. The open row ta
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 - Alternative to [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
 - Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
-- Alternative to [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 
 ## Tested by agents, not by people
 

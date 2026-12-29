@@ -76,7 +76,7 @@ On a screen that hangs upright the type is larger and the classes stand in two c
 - watch: Minutes to the next class and how many are here, on the watch face.
 - Equivalent to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - Equivalent to [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Equivalent to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Equivalent to [Chart tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/tooltip-at-the-point.md) in Chart legends, tooltips and goal lines: Point at a line and a small box over the point gives the month, name and value.
 
 ## Also consider
 

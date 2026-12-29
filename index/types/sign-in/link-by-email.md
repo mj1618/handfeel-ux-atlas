@@ -3,7 +3,7 @@
 
 No password: we email a link and a code that sign you in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come now and then: bookings, invoices, newsletters, public services.
@@ -92,7 +92,7 @@ The same. The mail app is on the phone, so the link is the main way and the code
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
 - Alternative to [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
-- Alternative to [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
+- Alternative to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Check your email, link expired and account locked: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Tested by agents, not by people
 

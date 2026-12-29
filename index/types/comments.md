@@ -3,13 +3,14 @@
 
 Say something about one thing, get an answer, and close the matter.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comments/comment-box.
+8 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion, comment form, comment box, leave a comment, guest comments, blog comments, comment moderation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people talk about an order, a customer, a task or an article (or you are not sure): **Comment thread** (`under-the-record`). One list at the foot of the page. Everybody finds it, and it works everywhere.
+- If you only need the place to write, or people from outside comment without an account: **Comment box, for members and guests** (`comment-box`). One line that opens. Guests give a name with the first comment. The list above it is under-the-record.
 - If they review a picture, a design, a plan or a PDF: **Pinned annotations** (`on-the-exact-spot`). Nobody has to describe where: the pin shows it.
 - If they review a text and want to ask or discuss: **Comments beside the text** (`margin-comments`). The remark stands level with the words it is about.
 - If they know the better wording already: **Suggested edits** (`suggested-edits`). One press puts it in. A comment would have to be typed over by somebody else.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What it hangs on | Knows the exact place | How the matter ends | With 80 comments | On a phone | Biggest risk |
 |---|---|---|---|---|---|---|
 | Comment thread | The whole record | No, people describe it | Resolve folds it | Old ones fold away | Best: the same list | Which part do you mean? |
+| Comment box, for members and guests | Any page or record | No | It is sent, or waits | Not its part | Best: one field, two buttons | Spam from guests |
 | Comments beside the text | Words in a text | Yes, to the word | Resolve hides it | Margin gets longer than text | Counts, then a sheet | Words get deleted |
 | Pinned annotations | A point on a picture | Yes, to the pixel | Resolve hides the pin | Pins crowd, use the list | Pins, then a sheet | Pins cover the design |
 | Suggested edits | A paragraph | Yes, word by word | Accept or decline | Accept all helps | Card under the paragraph | Accepted without reading |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A list of comments under the page, oldest first, with one level of replies. Best for: Any record people talk about: orders, customers, tasks, invoices, articles. Avoid when: Most comments are about one spot in a picture or a text. People then write "the second line on the left". In the test: Nothing to learn: read down, reply, resolve. The only effort is writing which part of the page you mean.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/under-the-record.html)
 
-### 2. Comments beside the text (`margin-comments`)
+### 2. Comment box, for members and guests (`comment-box`)
+
+One line that opens into a text box with Comment and Cancel. Guests add their name below it. Best for: Articles, shared pages, orders and tasks: every place where somebody may add a remark, also people without an account. Avoid when: People chat back and forth in minutes: take a chat line. Or the remark is about one word or one spot: take margin-comments or on-the-exact-spot.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/comment-box.html)
+
+### 3. Comments beside the text (`margin-comments`)
 
 Select words and comment. The comment stands beside them in the margin. Best for: Reviewing documents, articles, contracts, help pages, quotes. Avoid when: The text is short, or you know the better wording: then suggest it. In the test: Reading and discussing happen in one place. Cards glide aside when one opens, which takes a moment to get used to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/margin-comments.html)
 
-### 3. Pinned annotations (`on-the-exact-spot`)
+### 4. Pinned annotations (`on-the-exact-spot`)
 
 Click a spot on a picture or page to leave a numbered pin with a comment. Best for: Designs, photos, floor plans, PDFs and web pages that several people review. Avoid when: The thing under review is a list or a long text. In the test: Pointing replaces explaining. The list at the side keeps the pins manageable, but an open talk hides part of the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/on-the-exact-spot.html)
 
-### 4. Suggested edits (`suggested-edits`)
+### 5. Suggested edits (`suggested-edits`)
 
 Change the text yourself. The owner accepts or declines each change. Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations. Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner. In the test: The quickest way from a mistake to the right words. It is a tool for wording only, and goes quiet when you want to talk.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/suggested-edits.html)
 
-### 5. Assigned comments (`comment-with-a-job`)
+### 6. Assigned comments (`comment-with-a-job`)
 
 Name a person and a day in a comment; it stays on their list until it is done. Best for: Reviews with a deadline, handovers, month end: comments that ask for something. Avoid when: You already have a task list people live in. Then turn the comment into a task there. In the test: Clear about who has to do what. After sending you see the job in the list, with the name and the day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/comment-with-a-job.html)
 
-### 6. Reactions and quick poll (`quick-voices`)
+### 7. Reactions and quick poll (`quick-voices`)
 
 One press answers: a thumb under a comment, or a vote in a small poll. Best for: Thanks, "seen", "I agree", and small choices in a team. Avoid when: The answer has to count later: approvals, prices, contracts. A thumb is no signature. Not alone either: add it to a comment thread. In the test: Answering takes no thought and one press. It is an addition to comments, not a way to finish something.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/quick-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/quick-voices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/quick-voices.html)
 
-### 7. Before and after for each comment (`before-and-after-check`)
+### 8. Before and after for each comment (`before-and-after-check`)
 
 New idea, not seen in a product yet. A new version comes back: each comment shows its spot before and after. Say right or not yet. Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations. Avoid when: There are no versions, or the person who does the work also decides if it is right. In the test: Like going down a checklist with the evidence beside it. Good for checking, no use for talking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/before-and-after-check.html)
@@ -78,6 +85,8 @@ New idea, not seen in a product yet. A new version comes back: each comment show
 - A comment that asks for something, with nobody named. It is read by five people and done by none.
 - Telling everybody about every comment. Tell those who are named, those who wrote in the thread, and the owner.
 - Mixing notes for the team with comments a customer can read. If both exist, say at the box who will see it.
+- Asking guests for a name and an email before they can write. Text first, then the name, and the email is optional.
+- A guest’s comment that vanishes because it waits for approval. Show it to them, and say that it waits.
 
 ## Test results
 
@@ -110,6 +119,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=comments. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/comments.json

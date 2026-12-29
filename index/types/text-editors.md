@@ -3,13 +3,14 @@
 
 Let someone write and format text, from a short field to a long page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If the text is one field in a form, up to a few paragraphs: **Basic rich text field** (`rich-text-field`). Five tools cover it, and nobody has to learn anything.
+- If texts link to other pages of your site: **Add or edit a link** (`add-a-link`). Pages are found by name, and a link to a draft shows. Add it to any of these editors.
 - If office staff write documents of several pages: **Document editor with toolbar** (`document-editor`). It works like the word processor they already know.
 - If pages mix text with tables, pictures and notes, and get rearranged: **Block editor** (`block-editor`). Every part can be moved or turned into something else.
 - If mostly running text on a clean page, such as posts and news: **Floating toolbar on selection** (`selection-toolbar`). Tools appear only when words are selected.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Tools are | Good length | Clear to newcomers | Rearranging parts | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Basic rich text field | Always on top of the box | Up to a few paragraphs | High: five known icons | Cut and paste | Good, same five tools | Low: any editor library |
+| Add or edit a link | In a bubble at the words | Any: it is one tool | High: page names, not addresses | Does not apply | Good, bubble at the bottom | Medium: needs a page search |
 | Document editor with toolbar | In one bar, always visible | One to forty pages | High: like a word processor | Cut and paste, with contents | Works, tools move to bottom | Medium: mostly library features |
 | Block editor | Behind / and a handle | One to ten screens | Medium: / and handle are learned | Best: choose blocks, then drag | Works, moving takes many presses | High: blocks, menus, dragging |
 | Floating toolbar on selection | Hidden until words are selected | One to ten screens | Medium: tools show on selection | Cut and paste | Works, bar at the bottom | Medium: placing the toolbar |
@@ -38,37 +40,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A text box with five buttons on top: bold, italic, two lists and link. Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs. Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field. Take toolbars/basic-toolbar when the tools act on a record or a list; this one when people write formatted text in a form. In the test: Like every other field: select, press, done. It says plainly what happened to pasted text.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/rich-text-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/rich-text-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/rich-text-field.html)
 
-### 2. Document editor with toolbar (`document-editor`)
+### 2. Add or edit a link (`add-a-link`)
+
+Mark words, then find a page by name or paste an address. A small bubble shows where a link goes. Best for: Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements. Avoid when: The text cannot hold links, or a button or picture is linked. That gets a normal field in its settings.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/add-a-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/add-a-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/add-a-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/add-a-link.html)
+
+### 3. Document editor with toolbar (`document-editor`)
 
 A sheet of paper under one bar with every tool, and a list of contents at the left. Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor. Avoid when: The page is short, or is rebuilt from many different parts each week. Then blocks move more easily. In the test: The known word processor without fonts and colours. Nothing had to be looked for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/document-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/document-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/document-editor.html)
 
-### 3. Block editor (`block-editor`)
+### 4. Block editor (`block-editor`)
 
 Every paragraph, list point and picture is a block you can add with /, move or change. Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged. Avoid when: People write letters or long running text, or often select across paragraphs. In the test: Quick once / and the handle are known. A blue line shows exactly where a block will land.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/block-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/block-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/block-editor.html)
 
-### 4. Floating toolbar on selection (`selection-toolbar`)
+### 5. Floating toolbar on selection (`selection-toolbar`)
 
 A clean page with no toolbar. Select words and a small one appears above them. Best for: Posts, news, announcements and simple pages where the page should look as it will be published. Avoid when: People format a lot, or rarely write here: they look for buttons and find none. Take toolbars/appears-at-the-selection when you only add the small bar to a page that people read, mark or comment on; this one when you need the whole writing page. In the test: The calmest page of the ordinary editors. For a selected word the tools are right there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/selection-toolbar.html)
 
-### 5. Placeholder check before publishing (`placeholder-check`)
+### 6. Placeholder check before publishing (`placeholder-check`)
 
 Mark what is still missing while you write. Publish then names every gap that is left. Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else. Avoid when: Short texts written in one go, or texts that are full of square brackets, such as code and legal quotes. In the test: An ordinary editor that remembers what you still owe it. Pressing Publish feels safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/placeholder-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/placeholder-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/placeholder-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/placeholder-check.html)
 
-### 6. Guided template editor (`guided-template`)
+### 7. Guided template editor (`guided-template`)
 
 The headings are there; each asks a question, and your answer becomes the text. Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures. Avoid when: Every text is different, or the writer knows the form by heart. In the test: You answer questions, and suddenly the article is there. What is missing is always in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/guided-template.html)
 
-### 7. Markdown editor with preview (`markdown-with-preview`)
+### 8. Markdown editor with preview (`markdown-with-preview`)
 
 Type plain text with symbols such as ## on the left, and see the page on the right. Best for: Developers and technical writers, and text that is stored in files and compared line by line. Avoid when: Anybody else writes here now and then. Symbols look like mistakes to them. In the test: Fewest presses of all, for those who know the symbols. The page beside it removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/markdown-with-preview.html)
 
-### 8. Distraction-free editor (`distraction-free-editor`)
+### 9. Distraction-free editor (`distraction-free-editor`)
 
 All buttons fade away while you type, and only the current paragraph stays dark. Best for: Long texts written in long sittings: articles, reports, chapters, course material. Avoid when: The text is short, or layout, tables and pictures are most of the work. In the test: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/distraction-free-editor.html)
@@ -86,6 +93,7 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 - Losing words when the connection drops. Keep a copy on the device and say plainly that it is not saved yet.
 - Text that moves when it gets the focus, because a hint or a toolbar opens above it. The second press of a double click then lands on other words.
 - A help list that keeps the focus after it closes. People look up a shortcut, press it, and nothing happens.
+- A press on a link that leaves the page while someone is writing. In an editor it only puts the cursor there.
 
 ## Test results
 
@@ -121,6 +129,6 @@ Goals:
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Colour pickers](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md)
+[Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md), [Text styles and lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Colour pickers](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=text-editors. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.json

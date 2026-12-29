@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A part that stays while you scroll</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  body { height: 100dvh; display: flex; flex-direction: column; } .bar { width: 100%; }
+  .win { --win: calc(100dvh - 88px); position: relative; flex: 1; min-height: 0; overflow-y: auto; width: calc(100% - 48px); max-width: 1080px; margin: 0 auto var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); max-width: 1080px; margin: 0 auto; padding: var(--sp-4) var(--sp-6); }
+  .page { max-width: 1080px; margin: 0 auto; padding: var(--sp-2) var(--sp-6) var(--sp-16); } .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .page p { margin: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); margin-top: var(--sp-5); } .cols.one { grid-template-columns: minmax(0, 1fr); }
+  /* the whole trick: sticky, a distance from the top, and not taller than the window */
+  .stay { position: sticky; top: var(--sp-5); align-self: start; } .panel { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); max-height: calc(var(--win) - 2 * var(--sp-5)); } .panel > * { flex: none; } .panel #extra { flex: 0 1 auto; min-height: 60px; overflow-y: auto; }
+  .head { z-index: 4; top: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; background: var(--surface); border-bottom: 1px solid transparent; } .head > div { flex: 1; min-width: 0; } .head.stuck { border-color: var(--line); box-shadow: 0 6px 10px -8px color-mix(in oklab, var(--text) 40%, transparent); } .head h1 { transition: font-size var(--dur-2); } .head.stuck h1 { font-size: var(--fs-16); line-height: 24px; } .head.stuck .ui-muted { display: none; }
+  .day { position: sticky; top: 0; z-index: 2; padding: var(--sp-2) 0; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-14); } .day span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-4); padding: var(--sp-3) 0; padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .lines { list-style: none; margin: 0; padding: 0; } .lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: var(--sp-4); min-height: 60px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .lines li > .ui-num { text-align: right; } .plain li { grid-template-columns: minmax(0, 1fr) auto !important; } .plain li > :first-child { grid-column: 1 !important; } .qty { display: flex; align-items: center; gap: 2px; } .qty output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .after { margin-top: var(--sp-10); padding-top: var(--sp-5); border-top: 2px solid var(--text); } .after ul { list-style: none; margin: var(--sp-3) 0 0; padding: 0; } .after li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  html:has(.foot:not([hidden])) { --bar-bottom: 100px; } .win:has(.foot:not([hidden])) { scroll-padding-bottom: 76px; } .win:has(.head.stay, .day) { scroll-padding-top: 72px; }
+  @media (max-width: 859px) { .bar { padding: var(--sp-3) var(--sp-4); } .bar .cap { display: none; } .win { --win: calc(100dvh - 64px); width: 100%; margin: 0; border-width: 1px 0 0; border-radius: 0; } .page { padding-inline: var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .panel { display: none; } .lines li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0; } .lines li > :first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="bar"><span class="cap" id="q">What stays</span><span class="ui-segment" role="group" aria-labelledby="q" id="kind"><button aria-pressed="true" data-value="side">Side panel</button><button aria-pressed="false" data-value="head">Top bar</button><button aria-pressed="false" data-value="days">Headings</button><button aria-pressed="false" data-value="foot">Bottom bar</button></span></div>
+<div class="win" id="win" tabindex="0" role="region" aria-label="Page that scrolls"><main class="page">
+  <div class="stay head" id="head"><div><h1 id="h1">New order</h1><p class="ui-muted">Harbour Bakery, delivery on Wednesday 30 December</p></div><button class="ui-btn ui-btn--primary" id="head-go">Place order</button></div>
+  <div class="cols" id="cols"><div id="work"></div>
+    <aside class="stay panel" id="panel" aria-label="Order summary"><h2>Summary</h2><p class="ui-small ui-muted" id="extra" hidden></p><dl class="ui-totals"><dt id="count"></dt><dd id="sub"></dd><dt>Delivery</dt><dd>$24.00</dd><dt>GST</dt><dd id="gst"></dd><div class="ui-totals__sum"><dt>Total</dt><dd id="total"></dd></div></dl><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Place order</button><p class="ui-small ui-muted">On account, due 27 January 2027</p></aside></div>
+  <div class="foot" id="foot"><div><b class="ui-num" id="total2"></b><p class="ui-small ui-muted" id="count2"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="foot-go">Place order</button></div>
+  <section class="after" id="after"><h2>Earlier orders</h2><ul id="old"></ul></section>
+</main></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const GOODS = [['Copy paper, A4, carton of 5 reams', 34.9, 12], ['Ballpoint pens, blue, box of 50', 18.5, 4], ['Shelf labels, 40 x 60 mm, roll of 500', 22, 6], ['Packing tape, clear, 48 mm, 36 rolls', 64.8, 2], ['Thermal receipt rolls, 80 mm, 24 rolls', 41.25, 3], ['Lever arch files, assorted, pack of 10', 39, 2], ['Whiteboard markers, 4 colours', 12.4, 5], ['Archive boxes with lids, 25 pack', 58.5, 1], ['Sticky notes, 76 mm, 12 pads', 16.2, 6], ['Desk lamp, folding, warm white', 79, 1], ['Envelopes, C5, self-seal, 500', 44.9, 2], ['Highlighters, yellow, box of 12', 15.6, 3], ['Hand towels, folded, 16 packs', 52, 2], ['Coffee beans, medium roast, 1 kg', 31, 4]];
+  const win = $('win');
+  const q = GOODS.map((g) => g[2]); let kind = 'side';
+  const lines = `<ul class="lines">${GOODS.map(([n, p], i) => `<li><span class="ui-two ui-two--wrap"><span>${n}</span><small class="ui-num">${ui.money(p)} each</small></span><span class="qty"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-i="${i}" data-d="-1" aria-label="One less: ${n}"><i data-ui-icon="minus sm"></i></button><output data-q="${i}"></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-i="${i}" data-d="1" aria-label="One more: ${n}"><i data-ui-icon="plus sm"></i></button></span><span class="ui-num" data-a="${i}"></span></li>`).join('')}</ul>`;
+  const WHO = ['Harbour Bakery', 'Coastline Physiotherapy', 'Bellbird Primary School', 'Marchetti Accounting', 'Tern Street Dental', 'Red Gum Property', 'Lakeside Motel', 'Okafor Freight'];
+  const days = ['Today', 'Yesterday', 'Saturday 26 December', 'Thursday 24 December', 'Wednesday 23 December'].map((d, k) => { const rows = WHO.slice(k % 3, k % 3 + 6).map((w, i) => [w, 180 + k * 61 + i * 137.35, 4182 - k * 6 - i]); return `<section><h2 class="day">${d}<span class="ui-num">${ui.money(rows.reduce((s, r) => s + r[1], 0))}</span></h2><ul class="lines plain">${rows.map(([w, m, no]) => `<li><span class="ui-two ui-two--wrap"><span>${w}</span><small>#${no}</small></span><span class="ui-num">${ui.money(m)}</span></li>`).join('')}</ul></section>`; }).join('');
+  $('old').innerHTML = [['#4131', 640.2], ['#4088', 1204.5], ['#4012', 318.4], ['#3977', 992.1]].map(([n, m]) => `<li><span>${n}</span><span class="ui-num">${ui.money(m)}</span></li>`).join('');
+  const sum = () => { const n = q.reduce((a, b) => a + b, 0), s = q.reduce((a, x, i) => a + x * GOODS[i][1], 0), t = (s + 24) * 1.1; document.querySelectorAll('[data-q]').forEach((o) => { o.textContent = q[o.dataset.q]; }); document.querySelectorAll('[data-a]').forEach((o) => { o.textContent = ui.money(q[o.dataset.a] * GOODS[o.dataset.a][1]); }); $('count').textContent = $('count2').textContent = `${n} items`; $('sub').textContent = ui.money(s); $('gst').textContent = ui.money(t - s - 24); $('total').textContent = $('total2').textContent = ui.money(t); };
+  $('work').addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; q[b.dataset.i] = Math.max(0, q[b.dataset.i] + Number(b.dataset.d)); sum(); ui.say(`Total ${$('total').textContent}`); });
+  ['go', 'head-go', 'foot-go'].forEach((id) => $(id).addEventListener('click', () => ui.toast(`Order placed for ${$('total').textContent}.`, { kind: 'good', action: 'Undo', onAction() {} })));
+  const phone = matchMedia('(max-width: 859px)');
+  const set = (k) => { kind = k; const list = k === 'days'; $('h1').textContent = list ? 'Orders by day' : 'New order'; $('work').innerHTML = list ? days : lines; $('cols').classList.toggle('one', k !== 'side'); $('panel').hidden = k !== 'side'; $('head').classList.toggle('stay', k === 'head'); $('head-go').hidden = k !== 'head'; $('head').querySelector('p').hidden = list; $('foot').hidden = !(k === 'foot' || k === 'side' && phone.matches); $('after').hidden = list; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); sum(); stuck(); };
+  // A line under the bar only while something is behind it
+  const stuck = () => $('head').classList.toggle('stuck', kind === 'head' && win.scrollTop > 8);
+  win.addEventListener('scroll', stuck, { passive: true }); phone.addEventListener('change', () => set(kind));
+  $('kind').addEventListener('ui:change', (ev) => { set(ev.detail.value); win.scrollTo(0, 260); });
+  set({ 'top-bar': 'head', 'headings-that-stay': 'days', 'bottom-bar': 'foot' }[ui.state] || 'side');
+  if (ui.state === 'taller-than-window') { $('extra').hidden = false; $('extra').innerHTML = [...GOODS, ...GOODS.slice(0, 10).map(([n]) => [n.replace(',', ' (second office),')])].map(([n], i) => `${q[i % 14]} x ${n}`).join('<br>'); $('extra').tabIndex = 0; $('extra').setAttribute('role', 'region'); $('extra').setAttribute('aria-label', 'Items in this order'); }
+  // Opens a little way down, so that you see what stays
+  requestAnimationFrame(() => win.scrollTo(0, ui.state === 'end-of-section' ? 1e5 : ui.state === 'headings-that-stay' ? 300 : 260));
+</script>
+</body>
+</html>

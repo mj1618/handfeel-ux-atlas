@@ -4,7 +4,7 @@
  "section": "auth",
  "usefulness": 97,
  "job": "Let someone get back into their account.",
- "summary": "Password, magic link, social, passkey, SSO, account chooser and QR code sign-in, with their errors.",
+ "summary": "Password, magic link, social, passkey, SSO, account chooser, QR code, and staying signed in on a device.",
  "aka": [
   "login",
   "log in",
@@ -20,7 +20,19 @@
   "log in with Google button",
   "PIN login",
   "switch user",
-  "phone number login"
+  "phone number login",
+  "remember me",
+  "keep me signed in",
+  "stay signed in",
+  "trust this device",
+  "remember this browser",
+  "trusted device",
+  "don't ask again on this device",
+  "create a passkey",
+  "passkey setup",
+  "passkey enrolment",
+  "passkey prompt",
+  "add a passkey"
  ],
  "tags": [
   "password manager",
@@ -40,6 +52,11 @@
    "because": "Nobody has to remember which way they chose. It also leaves room for new ways later."
   },
   {
+   "if": "People come back on their own device, and a password or code each time is a nuisance",
+   "use": "remember-this-device",
+   "because": "It is an addition to any way of signing in. Say how long it lasts, and do not ask on shared computers."
+  },
+  {
    "if": "People come back often, on their own phone or laptop",
    "use": "passkey-first",
    "because": "One press and a touch, and nothing is typed. Keep another way in: a colleague without a passkey on the device needed eight presses in the test."
@@ -53,6 +70,11 @@
    "if": "You want as many sign-ups as possible",
    "use": "providers-first",
    "because": "Signing up and signing in are the same press."
+  },
+  {
+   "if": "People sign in with a password today, and you want them on passkeys",
+   "use": "create-a-passkey",
+   "because": "Right after signing in they remember the effort, and you know who they are. Ask once, and once more a month later."
   },
   {
    "if": "You sell to companies with an IT department",
@@ -152,13 +174,31 @@
     "Best, nothing is typed",
     "Code ran out",
     "High, needs an app"
+   ],
+   "remember-this-device": [
+    "Nothing to do for 30 days",
+    "The full sign-in once more",
+    "No",
+    "Password and code, as before",
+    "Risky, so it says so",
+    "Ticked on a shared computer",
+    "Low, plus a device list"
+   ],
+   "create-a-passkey": [
+    "One touch from next time",
+    "Good on the same device",
+    "No",
+    "Password still works",
+    "Do not offer it there",
+    "Not now, or stopped halfway",
+    "Medium"
    ]
   }
  },
  "smallVariations": [
   "Form in a card, beside a picture, or in a dialog over the page that was open",
   "Phone number and a text message instead of the email address: same steps as a link by email, with the code in front",
-  "Keep me signed in: ticked, unticked or left out",
+  "Keep me signed in: the words of the tick and the number of days, see sign-in/remember-this-device",
   "Which providers, and in what order; two or three are enough",
   "A company address of its own, such as northfield.your-product.example, which skips the question",
   "The code as one field or drawn as six boxes, see extra-checks/one-code-field",
@@ -176,7 +216,9 @@
   "Two accounts for one person because they pressed another provider. Say which was used last time before you make a new one.",
   "Treating a cancelled passkey or provider window as an error in red. It was a choice.",
   "Links that sign in as soon as they are opened: mail scanners open them first. Let the page ask for one press, or accept only the browser that asked.",
-  "Browser Back that leaves the whole page from a later step. Give the later steps a history entry, so Back returns to the first one."
+  "Browser Back that leaves the whole page from a later step. Give the later steps a history entry, so Back returns to the first one.",
+  "\"Remember me\" without saying what is remembered or for how long. Name the device and the last day.",
+  "Asking about a passkey at every sign-in. A second \"Not now\" is an answer: after it, leave it under Security."
  ],
  "usedIn": [
   "customer-account-pages",
@@ -189,7 +231,8 @@
   "extra-checks",
   "account-recovery",
   "profile-security",
-  "switchers"
+  "switchers",
+  "checkboxes-switches"
  ],
  "sources": [
   {
@@ -278,6 +321,38 @@
    "publisher": "shadcn/ui",
    "howUsed": "Which sign-in layouts ship as ready blocks; they differ mostly in looks, which is why those are small variations here.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage the 'Stay signed in' prompt",
+   "url": "https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-stay-signed-in-prompt",
+   "publisher": "Microsoft",
+   "howUsed": "A question after sign-in sets a lasting cookie; without it the sign-in ends after 24 hours or with the browser. Not shown at a high risk or on a shared device. Basis for remember-this-device.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Add or remove trusted computers",
+   "url": "https://support.google.com/accounts/answer/2544838",
+   "publisher": "Google",
+   "howUsed": "A tick beside the code, \"Don't ask again on this computer\", skips the second step there; devices are signed out from a list. Basis for remember-this-device.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Passkeys user journeys",
+   "url": "https://developers.google.com/identity/passkeys/ux/user-journeys",
+   "publisher": "Google",
+   "howUsed": "When to offer a passkey, the word \"create\", letting people move on, confirming it, and what to say when it was cancelled. Basis for create-a-passkey.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Create a passkey for passwordless logins",
+   "url": "https://web.dev/articles/passkey-registration",
+   "publisher": "Google",
+   "howUsed": "Offer it after sign-in or on a management page, and treat a cancelled window and a passkey that already exists as normal. Basis for create-a-passkey.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -412,11 +487,11 @@
      "as": "alternative"
     },
     {
-     "ref": "sign-in-page-designs/split-picture-sign-in",
+     "ref": "sign-in-walls/message-in-place-of-content",
      "as": "alternative"
     },
     {
-     "ref": "sign-in-page-designs/colour-field-sign-in",
+     "ref": "sign-in-page-designs/split-picture-sign-in",
      "as": "alternative"
     }
    ],
@@ -544,6 +619,10 @@
    "origin": "sourced",
    "linkedFrom": [
     {
+     "ref": "sign-in-walls/sign-in-dialog",
+     "as": "alternative"
+    },
+    {
      "ref": "sign-in/providers-first",
      "as": "alternative"
     }
@@ -555,6 +634,149 @@
     468
    ],
    "previewPhone": "web/auth/sign-in/previews/email-first-phone.jpg"
+  },
+  {
+   "id": "remember-this-device",
+   "name": "Keep me signed in on this device",
+   "usefulness": 82,
+   "idea": "After sign-in it asks: stay signed in here for 30 days, or only this time?",
+   "bestFor": "Every product people open often on their own laptop or phone, above all when sign-in has a second step.",
+   "avoidWhen": "The device is shared by its nature (a till, a front desk, a library), or the product shows money or health records and rules ask for a short session. Then sign people out after a pause.",
+   "tradeoffs": {
+    "gains": [
+     "No password and no code for 30 days on this device",
+     "People decide when they know they are in, and read one question instead of a small tick",
+     "The last day is named, so the next full sign-in is no surprise",
+     "Can be taken back from the menu or the list of devices"
+    ],
+    "costs": [
+     "Whoever holds the unlocked device is in",
+     "One more press at the first sign-in on each device",
+     "People say yes without reading, also on a shared computer",
+     "You must keep a list of remembered devices, and be able to end each one"
+    ]
+   },
+   "seenIn": [
+    "Microsoft (\"Stay signed in?\" after sign-in)",
+    "Google (a tick beside the code of the second step)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Card with the product mark, the same as the sign-in form before it",
+     "Title as a question that names the device: \"Stay signed in on this laptop?\"",
+     "One line with the last day in strong text and what is skipped: \"Until 27 Jan 2027 you come straight in here, without a password or a code.\"",
+     "Two full-width buttons, one below the other: Stay signed in (filled), Only this time (plain)",
+     "Below a line, with a small icon of two people: \"Does somebody else use this laptop? Choose Only this time. You are signed out when the browser closes.\"",
+     "The other form, for products that prefer a tick: in the password form a bordered row, \"Keep me signed in on this laptop\", with \"For 30 days, until 27 Jan 2027. Leave it off on a shared computer.\" And in the code step its own tick, \"Skip the code on this laptop\", with \"For 30 days. You still type your password.\"",
+     "After sign-in one quiet line above the page: \"This laptop stays signed in until 27 Jan 2027.\"",
+     "In the account menu: \"Forget this laptop\" with \"Remembered until 27 Jan 2027\" under it"
+    ],
+    "flow": [
+     "Type the password, then the code.",
+     "The question appears. The person is signed in already.",
+     "Stay signed in: the page that was asked for opens. For 30 days this device opens it without a sign-in.",
+     "Only this time: the same page opens. Closing the browser ends the sign-in, and the next one asks for everything and then puts the question again.",
+     "After 30 days: the password form with \"Your 30 days on this laptop are over\", then the code, then the question.",
+     "Forget this laptop, in the menu: works at once, with Undo. The person stays signed in until the browser closes."
+    ],
+    "behaviour": [
+     "Use the question or the ticks, never both. One question covers password and code together. The ticks split them: one for staying signed in, one for skipping the code.",
+     "A tick starts empty. Neither button of the question is pressed by Enter from the step before: the focus lands on the title, and presses in the first half second are ignored.",
+     "30 days counted from the answer. It does not grow with every visit, so the date shown stays true. 14 to 90 days is usual, less for money.",
+     "Sign out ends the sign-in on this device. The next time the password is needed and the code is not, until the same last day.",
+     "Risky things still ask for the password: a new bank account, a changed email, a new password. See extra-checks/just-before-it-matters.",
+     "A changed password, or \"Sign out everywhere\", ends it on all devices.",
+     "A sign-in from a place or a device that looks unusual is not remembered and gets no question. The code step says why.",
+     "The question is asked once per person and device. It is not asked on a computer marked as shared, or when the company sets the length of a session.",
+     "What is stored is a random value for this device, listed under the account with device, place and last use, where each one can be ended.",
+     "Clearing cookies ends it without a message. That is normal: ask again."
+    ],
+    "states": [
+     "ask: the question after the code",
+     "tick: the password form with the tick instead",
+     "code-tick: the code step with its own tick",
+     "kept: signed in, the last day in a line and Forget in the menu",
+     "only-once: signed in until the browser closes",
+     "ended: 30 days are over, said above the form",
+     "new-place: an unusual place, no question and the reason"
+    ],
+    "keyboard": [
+     "Tab: from the title to Stay signed in, then Only this time",
+     "Enter or Space: answers",
+     "Space: sets the tick",
+     "Enter in the password or code field: sends the form with the tick as it is"
+    ],
+    "phone": "\"This phone\" in the title. The card fills the screen, the two buttons are full width. In an app do not ask: stay signed in, and use the phone's own lock when the app opens.",
+    "a11y": [
+     "The focus goes to the title, so a screen reader reads the question before the buttons",
+     "The help of a tick is part of its label",
+     "The device is named in words, not by an icon",
+     "The last day is text, not only \"30 days\""
+    ],
+    "copy": [
+     "\"Stay signed in on this laptop?\" and not \"Remember me\": it says what happens and where",
+     "Two answers that both sound right: \"Stay signed in\", \"Only this time\". Not Yes and No",
+     "\"Forget this laptop\" for taking it back",
+     "\"Your 30 days on this laptop are over.\" It is not an error"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "An app stays signed in, and asks for the phone's own lock instead"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "sign-in/scan-with-your-phone",
+     "how": "Always remembered. The list of devices on the phone is where it ends"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Never offered. The session ends after a minute without a touch"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "profile-security/where-you-are-signed-in",
+     "how": "The list where each remembered device can be signed out"
+    }
+   ],
+   "alternatives": [
+    "sign-in/passkey-first",
+    "sign-in/pick-your-account",
+    "profile-security/where-you-are-signed-in",
+    "extra-checks/one-code-field",
+    "sign-in/create-a-passkey"
+   ],
+   "states": [
+    "ask",
+    "tick",
+    "code-tick",
+    "kept",
+    "only-once",
+    "ended",
+    "new-place"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "sign-in-messages/signed-out",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/auth/sign-in/remember-this-device.html",
+   "preview": "web/auth/sign-in/previews/remember-this-device.jpg",
+   "previewSize": [
+    480,
+    471
+   ],
+   "previewPhone": "web/auth/sign-in/previews/remember-this-device-phone.jpg"
   },
   {
    "id": "link-by-email",
@@ -679,7 +901,7 @@
      "as": "alternative"
     },
     {
-     "ref": "account-recovery/code-on-the-same-page",
+     "ref": "sign-in-messages/check-your-email",
      "as": "alternative"
     }
    ],
@@ -953,11 +1175,11 @@
      "as": "alternative"
     },
     {
-     "ref": "extra-checks/one-code-field",
+     "ref": "sign-in/remember-this-device",
      "as": "alternative"
     },
     {
-     "ref": "sign-in/providers-first",
+     "ref": "extra-checks/one-code-field",
      "as": "alternative"
     }
    ],
@@ -1090,6 +1312,10 @@
    "origin": "sourced",
    "linkedFrom": [
     {
+     "ref": "connect-and-verify/single-sign-on-setup",
+     "as": "equivalent"
+    },
+    {
      "ref": "team-members/directory-groups",
      "as": "alternative"
     }
@@ -1101,6 +1327,140 @@
     468
    ],
    "previewPhone": "web/auth/sign-in/previews/company-sign-in-phone.jpg"
+  },
+  {
+   "id": "create-a-passkey",
+   "name": "Create a passkey after sign-in",
+   "usefulness": 60,
+   "idea": "Right after signing in, one offer: replace password and code with one touch next time.",
+   "bestFor": "Products where most people still sign in with a password and you want fewer forgotten passwords and codes.",
+   "avoidWhen": "The computer is shared, or people have to get into the product in a hurry. Then offer it only under Security. If most people have a passkey already, start with sign-in/passkey-first.",
+   "tradeoffs": {
+    "gains": [
+     "Asked at the moment when the long way was just felt",
+     "No new account and no new page: two presses in all",
+     "The password stays, so nothing can go wrong",
+     "\"Not now\" is counted, so nobody is asked for ever"
+    ],
+    "costs": [
+     "Stands between people and what they came for",
+     "\"Passkey\" is still a new word for many",
+     "Each kind of device needs its own, unless they share one keychain",
+     "Support has to explain lost devices"
+    ]
+   },
+   "seenIn": [
+    "Google (advice for its own passkey journeys)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The card of the sign-in form, so that it reads as its last step",
+     "Title: \"Create a passkey for this laptop?\" Under it: \"You are signed in. A passkey makes the next time shorter.\"",
+     "A box with two rows. Until now: \"Password, then a code by text message\". Next time, in strong text with a fingerprint: \"One touch or a look\"",
+     "Two full-width buttons: Create a passkey (filled), Not now (plain, not a small link)",
+     "\"What is a passkey?\" folded: the device signs you in after fingerprint, face or screen lock, the fingerprint never leaves it, the password keeps working, not on a shared computer",
+     "The device's own window: the name of the site, the account, the sensor, Cancel",
+     "Afterwards: \"Passkey created\", a row with this device, \"Created just now\" and Remove, and one button that names the page people came for",
+     "Under Security: password, code and passkey as rows, with Create a passkey or Remove"
+    ],
+    "flow": [
+     "Sign in with the password and the code. The offer appears before the page that was asked for.",
+     "Create a passkey: the device opens its window. Touch the sensor.",
+     "\"Passkey created\" says how the next sign-in works. One press leads to the page.",
+     "Not now: straight to the page, with one line that says when the question comes again and where to find it until then.",
+     "Cancel in the window, or no answer: \"No passkey was created. You are signed in either way.\" with Try again and Go on without one.",
+     "The next sign-in: Sign in with a passkey, a touch, in. \"Use my password\" stays below."
+    ],
+    "behaviour": [
+     "Offered only after a sign-in with password, code or link, on a device that can hold a passkey and has none for this account. Ask the browser before you draw the page.",
+     "The device window opens only after a press, never by itself.",
+     "After the first Not now: not before 30 days. After the second: never again. Security always has the button.",
+     "Not offered on a shared computer, during a purchase or on the way from an urgent link, such as an approval.",
+     "The box says what this person really does today: only \"Password\" for somebody without a second step.",
+     "The device reports that it has a passkey already: no error, but \"This laptop already has a passkey\" and how to use it.",
+     "Cancelled and timed out look the same to a website. One message covers both.",
+     "Remove, right after creating, takes it back and shows the offer again. Removed on the website, it still lies on the device: say so in help, not here.",
+     "Creating one sends an email: which device, when, and how to remove it.",
+     "The focus lands on the title and presses in the first half second are ignored, so the Enter that sent the code does not answer the offer."
+    ],
+    "states": [
+     "offer: after sign-in",
+     "stopped: cancelled or timed out, still signed in",
+     "created: this device and the way on",
+     "have-one: this device has a passkey already",
+     "not-now: the page, with one line about when it is asked again",
+     "security: all ways to sign in, with Create a passkey"
+    ],
+    "keyboard": [
+     "Tab: Create a passkey, Not now, What is a passkey?",
+     "Enter: presses the button that has the focus",
+     "Escape in the device window: cancels it",
+     "After creating, the way on has the focus: Enter goes to the page"
+    ],
+    "phone": "\"This phone\" in the title, and the finger is on the sensor already: the best place to offer it. The card fills the screen. The device window comes up from the bottom.",
+    "a11y": [
+     "The title has the focus and is read first",
+     "Fingerprint, face and screen lock are all named, so people without a sensor know that a PIN works",
+     "Until now and Next time are a list of terms, not two pictures",
+     "The result is a new title, so it is announced"
+    ],
+    "copy": [
+     "\"Create a passkey\", not \"Set up\" or \"Switch\": the password stays",
+     "\"Not now\", never \"No, keep signing in the slow way\"",
+     "\"You are signed in either way.\" People fear that cancelling throws them out",
+     "\"We ask about a passkey once more, not before 27 Jan 2027. Until then it is under Security.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same offer. In an app it is a sheet over the first page"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Not created there. The watch can confirm the touch for a computer beside it"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "sign-in/scan-with-your-phone",
+     "how": "No sensor: sign in with the passkey on the phone"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "profile-security/sign-in-methods",
+     "how": "The place where passkeys are listed, added and removed later"
+    }
+   ],
+   "alternatives": [
+    "sign-in/passkey-first",
+    "profile-security/sign-in-methods",
+    "extra-checks/set-it-up",
+    "sign-in/remember-this-device"
+   ],
+   "states": [
+    "offer",
+    "stopped",
+    "created",
+    "have-one",
+    "not-now",
+    "security"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/sign-in/create-a-passkey.html",
+   "preview": "web/auth/sign-in/previews/create-a-passkey.jpg",
+   "previewSize": [
+    480,
+    577
+   ],
+   "previewPhone": "web/auth/sign-in/previews/create-a-passkey-phone.jpg"
   },
   {
    "id": "pick-your-account",
@@ -1223,15 +1583,15 @@
    "origin": "sourced",
    "linkedFrom": [
     {
+     "ref": "sign-in/remember-this-device",
+     "as": "alternative"
+    },
+    {
      "ref": "error-pages/not-allowed-ask",
      "as": "alternative"
     },
     {
      "ref": "extra-checks/choose-another-way",
-     "as": "alternative"
-    },
-    {
-     "ref": "sign-in/company-sign-in",
      "as": "alternative"
     }
    ],
@@ -1368,11 +1728,11 @@
      "as": "equivalent"
     },
     {
-     "ref": "sign-in/providers-first",
+     "ref": "sign-in/remember-this-device",
      "as": "equivalent"
     },
     {
-     "ref": "profile-security/sign-in-methods",
+     "ref": "sign-in/providers-first",
      "as": "equivalent"
     }
    ],
@@ -1387,8 +1747,12 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "icons-logos",
   "sign-in-page-designs",
-  "dividers"
+  "sign-in-walls",
+  "dividers",
+  "connect-and-verify",
+  "sign-in-messages"
  ],
  "path": "web/auth/sign-in",
  "doc": "index/types/sign-in.md",

@@ -3,7 +3,7 @@
 
 After you confirm your work email, it lists the teams you can join.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Work products where several people from one company sign up on their own

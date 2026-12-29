@@ -3,7 +3,7 @@
 
 Changes are collected and marked, reviewed as old and new, then applied together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together.

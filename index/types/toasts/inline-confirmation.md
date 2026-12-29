@@ -86,6 +86,7 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
 - Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 - Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
 
 ## Tested by agents, not by people
 

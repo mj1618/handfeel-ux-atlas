@@ -3,7 +3,7 @@
 
 Scroll through one page: promise, how it works, features, proof, price, questions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A product or service that visitors have not heard of and compare with doing nothing
@@ -98,7 +98,7 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
 - Alternative to [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
 - Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Full-picture landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- Alternative to [Full-width sections (bands)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/full-width-sections.md) in Page layouts, grids and sections: Bands with their own background run edge to edge, the content keeps one width.
 
 ## Tested by agents, not by people
 

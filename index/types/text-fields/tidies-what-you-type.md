@@ -3,7 +3,7 @@
 
 Type or paste it any way you like. When you leave the box, it is written neatly.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways.
@@ -87,7 +87,8 @@ Telephone keyboard for the number. The result takes the place of the hint under 
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - [Phone field with country code](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
 - Alternative to [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
-- Alternative to [Type or paste hours](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/typed-hours.md) in Opening hours and booking rules: Write the hours in one text, as on a door sign, and check the week it makes.
+- Alternative to [Web address field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/web-address-field.md) in Name, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
+- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/measure-with-its-unit.md) in Number, money and slider fields: A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
 ## Tested by agents, not by people
 

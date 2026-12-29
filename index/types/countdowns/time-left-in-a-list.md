@@ -79,4 +79,4 @@ Each row becomes a card: the ticket on top, the time left below it and the butto
 
 - [Deadline as text](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Watch status with review date](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md) in Status badges: Says what is watched and until when. Then it changes to Decide now.
+- [Watch status with review date](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.

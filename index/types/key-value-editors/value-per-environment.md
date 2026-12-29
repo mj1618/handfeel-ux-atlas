@@ -76,5 +76,5 @@ A switch at the top chooses Default, Test or Live, and each name has one box. A 
 ## Also consider
 
 - [Key and value rows](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.

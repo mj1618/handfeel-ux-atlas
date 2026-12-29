@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to top button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  body { background: var(--surface); } .page { max-width: 860px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); outline: 0; } h1:focus-visible, .list li:focus-visible { outline: 0; } .tools { display: flex; gap: var(--sp-2); margin: var(--sp-4) 0; } .tools .ui-control { flex: 0 1 320px; }
+  .list { list-style: none; margin: 0; padding: 0; } .list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .list small { color: var(--text-muted); font-size: var(--fs-13); } .list .here { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-5); color: var(--text-muted); }
+  /* bottom right, above the page, clear of the last row */
+  .up { position: fixed; z-index: 20; right: max(var(--sp-6), calc(50vw - 430px)); bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)); display: flex; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .up .ui-btn { background: var(--surface-float); }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) 96px; } .tools .ui-control { flex: 1; } .list li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; } .list small { grid-row: 2; } .list li > :last-child { grid-row: 1; grid-column: 2; } .up { right: var(--sp-4); bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="top-of-page" tabindex="-1">Orders</h1>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an order" placeholder="Find an order" autocomplete="off"></div></div>
+  <ul class="list" id="list"></ul>
+  <div class="end"><span id="n"></span><a class="ui-link" href="#top-of-page" id="link">Back to top</a></div>
+</main>
+<div class="up" id="up" hidden><button class="ui-btn ui-btn--lg" id="go"></button></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const WHO = ['Harbour Bakery', 'Coastline Physiotherapy', 'Bellbird Primary School', 'Osei & Daughters Joinery', 'Marchetti Accounting', 'The Royal Australasian Society of Occupational Hygienists', 'Tern Street Dental', 'Red Gum Property', 'Kingsford Medical Centre', 'Lakeside Motel', 'Okafor Freight'];
+  const N = ui.state === 'short-page' ? 6 : 120, glide = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const fill = () => { const f = $('find').value, rows = Array.from({ length: N }, (_, i) => ({ no: 4182 - i, who: WHO[i * 4 % 11], m: 992.37 - i * 3.1 + i * 137 % 640 })).filter((r) => ui.matches(`#${r.no} ${r.who}`, f)); $('list').innerHTML = rows.map((r) => `<li id="o${r.no}"><small class="ui-num">#${r.no}</small><span>${ui.escape(r.who)}</span><span class="ui-num">${ui.money(r.m)}</span></li>`).join(''); $('n').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'order' : 'orders'}` : `No order fits "${f}"`; look(); };
+  // up: offer the top. back: just jumped, offer the way back to the row that was on top
+  let mode = 'up', from = null, timer, busy = false;
+  const label = () => { $('go').innerHTML = mode === 'up' ? `${ui.icon('arrow-up')}Back to top` : `${ui.icon('arrow-down')}Return to #${from}`; };
+  const look = () => { if (mode === 'back' || busy) return; const far = scrollY > innerHeight * 2; if ($('up').hidden === far) { $('up').hidden = !far; } };
+  const toTop = () => { const row = [...$('list').children].find((li) => li.getBoundingClientRect().top >= 8); from = row?.id.slice(1); busy = true; scrollTo({ top: 0, behavior: scrollY > innerHeight * 8 ? 'auto' : glide() }); $('top-of-page').focus({ preventScroll: true }); if (!from) { busy = false; return; } mode = 'back'; label(); $('up').hidden = false; ui.settle($('up')); clearTimeout(timer); timer = setTimeout(leave, 10000); setTimeout(() => { busy = false; }, 900); };
+  const leave = () => { clearTimeout(timer); mode = 'up'; label(); busy = false; $('up').hidden = true; look(); };
+  const back = () => { const row = document.getElementById(`o${from}`); leave(); if (!row) return; scrollTo({ top: row.getBoundingClientRect().top + scrollY - 24, behavior: 'auto' }); row.classList.add('here'); row.tabIndex = -1; row.focus({ preventScroll: true }); setTimeout(() => row.classList.remove('here'), 1600); ui.settle($('up')); look(); };
+  $('go').addEventListener('click', () => (mode === 'up' ? toTop() : back()));
+  $('link').addEventListener('click', (ev) => { ev.preventDefault(); toTop(); });
+  $('find').addEventListener('input', () => { if (mode === 'back') leave(); fill(); });
+  addEventListener('scroll', () => { if (mode === 'back' && !busy && scrollY > innerHeight) leave(); look(); }, { passive: true });
+  label(); fill();
+  requestAnimationFrame(() => { if (ui.state === 'default') scrollTo(0, innerHeight * 2.4); if (ui.state === 'end-of-page') scrollTo(0, 1e6); if (ui.state === 'after-the-jump') { scrollTo(0, innerHeight * 2.4); requestAnimationFrame(() => { toTop(); scrollTo({ top: 0, behavior: 'auto' }); }); } });
+</script>
+</body>
+</html>

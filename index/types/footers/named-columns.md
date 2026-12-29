@@ -87,8 +87,8 @@ Under 640 px of its own width: one column. Contact comes first and is always ope
 - [Slim footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - Alternative to [CTA banner](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- Alternative to [Social links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
 - Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
-- Alternative to [Sidebar footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/side-column.md): The footer links stand in the sidebar, in sight while the list keeps loading.
 
 ## Tested by agents, not by people
 

@@ -90,9 +90,9 @@ One column. The range stands directly under the cards, what happens next follows
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+- Alternative to [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
 - Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
-- Alternative to [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
-- Alternative to [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
+- Alternative to [Quote request form on one page](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/quote-request-form.md) in Enquiry and quote request forms: All details on one page, and beside it what you get back for them: questions, a range or a price.
 
 ## Tested by agents, not by people
 

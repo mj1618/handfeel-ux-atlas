@@ -3,7 +3,7 @@
 
 Notes above the line mark what happened; press one to compare before and after.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns.
@@ -88,9 +88,9 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 - Alternative to [Log histogram with drill-in](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/log-histogram.md) in Logs, errors and traces: Bars show lines per minute. Drag over the peak to read just those, and what was new.
 - Alternative to [Conversion rate over time](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/conversion-over-time.md) in Funnels and retention: Each step as a line by week, with a grey band for the usual ups and downs.
-- Alternative to [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
 
 ## Tested by agents, not by people
 

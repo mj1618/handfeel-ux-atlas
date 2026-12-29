@@ -3,7 +3,7 @@
 
 The headings are there; each asks a question, and your answer becomes the text.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures.

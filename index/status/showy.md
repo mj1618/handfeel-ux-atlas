@@ -21,7 +21,7 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Menu icon that turns into a cross `animated-menu-icon` (for show) | element | 28 | mapped |  | 0 of 3 | Three lines become a cross when the menu opens |
 | Glass surface `glass-surface` (for show) | element | 28 | mapped |  | 0 of 6 | A panel that blurs or bends what lies behind it |
 | Mascot `mascot` (for show) | component | 28 | mapped |  | 0 of 8 | A drawn character that greets, comments and fills empty moments |
-| Scroll image sequence `scroll-image-sequence` (for show) | section | 28 | mapped |  | 0 of 5 | Scrolling plays a film frame by frame, often a turning product |
+| Scroll image sequence `scroll-image-sequence` (for show) | section | 28 | built | `videos-in-pages` | 1 of 5 | Scrolling plays a film frame by frame, often a turning product |
 | Image reveal `image-reveal` (for show) | element | 27 | mapped |  | 0 of 5 | A picture uncovers with a mask, blinds or pixels instead of just appearing |
 | Text that lights up as you scroll `scroll-lit-text` (for show) | section | 27 | mapped |  | 0 of 3 | A paragraph starts pale and each word darkens as one scrolls |
 | Drawn mark on words `hand-drawn-text-mark` (for show) | element | 26 | mapped |  | 0 of 5 | A scribble, circle or marker stroke draws itself on key words |

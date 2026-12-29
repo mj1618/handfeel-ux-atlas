@@ -78,3 +78,4 @@ The picture stays at the top, half the screen high, while the choices scroll bel
 
 - [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [360-degree spin](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.
+- Alternative to [Size picker with fit advice](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-picker-with-fit-help.md) in Size, colour and option pickers: Give your height and usual size; one size is marked "For you", with the reason.

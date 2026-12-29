@@ -3,14 +3,16 @@
 
 Let someone type text, with help and clear errors.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response, phone input, international phone number, country code picker, dial code.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-fields/field-with-attached-button, text-fields/clear-button.
+10 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response, phone input, international phone number, country code picker, dial code, input with button, input addon, input with dropdown, unit select, joined fields, clearable input, clear button, reset input, x in input.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If it is an ordinary question on a form: **Text field** (`hint-then-error`). Everybody knows it, and the label stays visible. A floating label saves only 6 to 14 px per field.
 - If the answer is longer than a line, or has a limit: **Textarea with counter** (`grows-and-counts`). A long paste stays whole and can be shortened on the spot.
+- If the text means nothing without a unit, or one button acts on this field alone, such as Apply or Copy: **Input with a button or menu** (`field-with-attached-button`). What belongs together looks like one thing, and Enter presses the button beside it.
+- If people empty the field again and again: a filter, a lookup, a value they try out: **Input with a clear button** (`clear-button`). One press or Escape, and they can type the next one at once.
 - If people mostly read the value and change it now and then: **Inline edit** (`edits-in-place`). One press and Enter instead of a trip to an edit page.
 - If it has a fixed shape that everybody writes differently, such as an invoice number or a phone number in one country: **Auto-formatting field** (`tidies-what-you-type`). Accept every form, then show what you understood. Masks fight with paste and autofill.
 - If phone numbers come from several countries, and you call or text them: **Phone field with country code** (`phone-with-country-code`). A country is found by name, and a wrong one is corrected in 2 presses. For one country, or a public service, keep one plain box.
@@ -24,6 +26,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Text field | Above the box | After you leave the box | Kept exactly | One short answer | Low |
 | Textarea with counter | Above the box | While you type | Kept whole, extra marked | 1 to 20 lines | Medium |
+| Input with a button or menu | Above the group | When you press or Enter | Kept, capitals for codes | Codes, units, copy, invite | Low to medium |
+| Input with a clear button | Above the box | At once, if it filters | Emptied by cross, undo works | Filters, lookups, tries | Low |
 | Inline edit | Beside the text | On Enter or leaving | Kept, with Undo | Records, one change | Medium |
 | Auto-formatting field | Above the box | After you leave the box | Rewritten, with Undo | Phone numbers and codes | High: rules per kind |
 | Live availability check | Above the box | After a pause of 0.4 s | Only wrong characters changed | Names that must be free | High: needs a server |
@@ -43,32 +47,42 @@ A label, a box and a hint. If the answer is wrong, the error replaces the hint. 
 The box grows as you type and counts. Text over the limit is marked, not cut off. Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste. Avoid when: The text needs headings or bold (use a text editor), or the answer is always one line. In the test: Pasting too much is no accident here: you see all of it, and exactly where it stops fitting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/grows-and-counts.html)
 
-### 3. Inline edit (`edits-in-place`)
+### 3. Input with a button or menu (`field-with-attached-button`)
+
+A button or a small menu is joined to the box, so both look and work as one thing. Best for: Discount codes, invitations, links to copy, amounts with a currency, weights with a unit, searches in one area. Avoid when: The button does something else with the item, such as delete a line; or the unit never changes (print it in the box as fixed text).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/field-with-attached-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/field-with-attached-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/field-with-attached-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/field-with-attached-button.html)
+
+### 4. Input with a clear button (`clear-button`)
+
+A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box. Best for: Filters, lookups and search boxes, and values that people try one after the other. Avoid when: The text took effort to write (a message, an address), or the form is filled in once: a cross on every box is noise.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/clear-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/clear-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/clear-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/clear-button.html)
+
+### 5. Inline edit (`edits-in-place`)
 
 Looks like text. Click it and it becomes a box, with Save and Cancel beside it. Best for: Records that are read many times and changed now and then: customers, products, tasks, settings. Avoid when: Somebody fills in many fields in one go, or several values must be saved together. Then a form is faster and safer. In the test: Like correcting a word on paper. The row says it is saved, and Undo is there when it was the wrong row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html)
 
-### 4. Auto-formatting field (`tidies-what-you-type`)
+### 6. Auto-formatting field (`tidies-what-you-type`)
 
 Type or paste it any way you like. When you leave the box, it is written neatly. Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways. Avoid when: The exact text matters (passwords, names, free text), or you cannot tell the kind with certainty. In the test: You stop thinking about spaces and brackets. Seeing your own words beside the result keeps it trustworthy.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html)
 
-### 5. Live availability check (`checks-while-you-type`)
+### 7. Live availability check (`checks-while-you-type`)
 
 Pause typing and the field says "free" or "taken", and offers free ones. Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes. Avoid when: The rule can be told in a hint, or the answer would reveal who has an account, as with email addresses at sign-up. In the test: Being told no costs nothing, because the way out stands right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html)
 
-### 6. Phone field with country code (`phone-with-country-code`)
+### 8. Phone field with country code (`phone-with-country-code`)
 
 A country menu with its dial code sits in front of the number. Typing + changes it. Best for: Contacts, sign-ups, deliveries and text messages in products with customers in several countries. Avoid when: Nearly all numbers are from one country, or the form is a public service: one plain box that accepts any format is easier. In the test: Like an ordinary box with one extra button. Paste anything with a + and it sorts itself out. The full number below is the proof.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/phone-with-country-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/phone-with-country-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/phone-with-country-code.html)
 
-### 7. Floating label (`floating-label`)
+### 9. Floating label (`floating-label`)
 
 The label sits in the empty box and moves to its top edge when you type. Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way. Avoid when: Labels are long, forms are long, or many people use the form once. The label above the box is easier to read. In the test: The same as a plain field once you type. Before that, empty and filled boxes look alike at a glance.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/floating-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/floating-label.html)
 
-### 8. Textarea with templates (`filled-from-a-template`)
+### 10. Textarea with templates (`filled-from-a-template`)
 
 Pick a ready-made text, then press Tab to jump from blank to blank. Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers. Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing. In the test: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html)
@@ -88,6 +102,8 @@ Pick a ready-made text, then press Tab to jump from blank to blank. Best for: Th
 - Boxes all of one width, so a postcode looks as if a sentence were expected
 - A flag as the only sign of the country: many look alike, and Windows shows letters instead of flag emoji
 - Emptying the phone number when the country is changed
+- A button beside a field that Enter does not press: Enter sends the whole form instead
+- A cross that takes the focus with it, so the keyboard of a phone closes
 
 ## Test results
 
@@ -129,6 +145,6 @@ Goals:
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=text-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.json

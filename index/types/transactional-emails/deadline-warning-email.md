@@ -3,7 +3,7 @@
 
 Says what stops and on which day, what keeps working, and the one way to fix it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full.
@@ -89,6 +89,8 @@ The headline may take three lines. The table keeps two columns: the day wraps af
 - web page: The page behind the button. See [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - web page: The same message across the product until it is solved. See [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - post: A letter for the last step when emails bounce or the contract asks for it.
+- Equivalent to [Updated terms prompt](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
+- Equivalent to [Account suspended](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/account-suspended.md) in Check your email, link expired and account locked: Says which bill or rule is behind it, what still works, until when, and how to object.
 
 ## Also consider
 
@@ -96,6 +98,7 @@ The headline may take three lines. The table keeps two columns: the day wraps af
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - [Payment reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Renewal or cancelled email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
 
 ## Tested by agents, not by people
 

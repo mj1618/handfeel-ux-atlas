@@ -110,7 +110,7 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
 - Alternative to [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- Alternative to [Payout history list](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payout-history-list.md) in Payouts: All payouts in one table with status and bank reference; search by the amount you see.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
 
 ## Tested by agents, not by people
 

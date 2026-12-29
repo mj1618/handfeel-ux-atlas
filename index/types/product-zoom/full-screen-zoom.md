@@ -81,3 +81,5 @@ The same, without the side arrows: swipe instead. Name and buttons on top, small
 
 - [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Hover zoom](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
+- Alternative to [Main picture with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ui-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.

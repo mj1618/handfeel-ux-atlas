@@ -3,7 +3,7 @@
 
 Somebody invites you by name; answer Yes, Maybe or No with one press.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free events for people you know: members, customers, staff, partners, friends
@@ -98,6 +98,7 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md): Sign up with name and email; the same page later plays the stream and the recording.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 
 ## Tested by agents, not by people
 

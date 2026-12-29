@@ -83,3 +83,4 @@ The strip stands on top of the form, and its button takes the full width under t
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/floating-licences.md) in Seats and licences: A few licences shared by many: see who has one, take a free one or wait in line.

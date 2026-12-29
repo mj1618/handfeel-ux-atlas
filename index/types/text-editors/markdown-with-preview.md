@@ -3,7 +3,7 @@
 
 Type plain text with symbols such as ## on the left, and see the page on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Developers and technical writers, and text that is stored in files and compared line by line.
@@ -81,6 +81,7 @@ One side at a time: Write or Preview. The buttons sit at the bottom above the ke
 - [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
 - Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
 - Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md): All buttons fade away while you type, and only the current paragraph stays dark.
 

@@ -3,7 +3,7 @@
 
 A title bar with an action on top, and a foot for Save, a total or the main button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings and records where each part is edited and saved by itself

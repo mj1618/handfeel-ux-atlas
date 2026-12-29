@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star and a Favourites group in the sidebar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .shell { flex: 1; min-height: 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+  .side { min-height: 0; overflow: hidden auto; padding: 12px; border-right: 1px solid var(--line); background: var(--bg); } .side .bar__brand { padding: 4px 6px 12px; }
+  .favs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .favs li { position: relative; display: flex; align-items: center; border-radius: var(--r-md); } .favs li > a, .favs li > .gone { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 2px 8px; border-radius: var(--r-md); color: inherit; text-decoration: none; } .favs a > span, .gone > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .favs li:hover, .favs li:has([aria-expanded="true"]) { background: var(--wash-1); } .favs a[aria-current] { font-weight: var(--fw-strong); } .favs .ui-icon { flex: none; } .gone { color: var(--text-muted); }
+  .favs .dots { flex: none; width: 28px; opacity: 0; } .favs li:is(:hover, :focus-within) .dots, .favs .dots[aria-expanded="true"] { opacity: 1; }
+  .favs input { min-width: 0; flex: 1; margin: 1px; } .favs .hint, .favs + .hint { margin: 0; padding: 4px 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .more { width: 100%; justify-content: flex-start; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; } .forms > div { display: grid; align-content: start; justify-items: start; gap: 8px; } .forms p { margin: 0; } .bar { display: none; }
+  @media (min-width: 768px) { .frame { height: 500px; } }
+  @media (max-width: 767px) { .shell { display: block; } .side { display: none; } .bar { display: flex; flex-wrap: nowrap; padding: 0 4px 0 16px; justify-content: space-between; } .favs li > a, .favs li > .gone { min-height: 44px; } .favs .dots { opacity: 1; width: 44px; } .forms { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 0 16px; } #drawer .ui-nav__item { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="stagebox">
+  <div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span><button class="ui-btn ui-btn--ghost" type="button" data-ui-dialog="drawer"><i data-ui-icon="menu"></i>Menu</button></header>
+    <div class="shell">
+      <aside class="side"><div class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</div><nav aria-label="Main"><ul class="ui-nav" data-nav></ul><p class="ui-nav__label" id="fl">Favourites</p><ul class="favs" aria-labelledby="fl"></ul></nav></aside>
+      <div class="body"><main class="pg" id="pg"></main></div>
+    </div>
+  </div>
+  <section class="forms" aria-label="The star in all its states">
+    <div><p class="ui-small ui-muted">Not marked</p><button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-ui-press aria-pressed="false" aria-label="Favourite, example 1"><i data-ui-icon="star"></i></button></div>
+    <div><p class="ui-small ui-muted">Marked</p><button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-ui-press aria-pressed="true" aria-label="Favourite, example 2"><i data-ui-icon="star"></i></button></div>
+    <div><p class="ui-small ui-muted">With a word</p><button class="ui-btn mk" type="button" data-ui-press aria-pressed="true"><i data-ui-icon="star"></i>Favourite</button></div>
+    <div><p class="ui-small ui-muted">As a menu row</p><button class="ui-btn" type="button" data-ui-menu="asrow">Actions<i data-ui-icon="chevron-down sm"></i></button></div>
+    <div><p class="ui-small ui-muted">Cannot be kept</p><button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" aria-disabled="true" aria-label="Favourite, not available" aria-describedby="nokeep"><i data-ui-icon="star"></i></button><p class="ui-small" id="nokeep">Save the draft first.</p></div>
+  </section>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="drawer" aria-label="Menu"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><nav aria-label="Main on a phone"><p class="ui-nav__label" id="fl2">Favourites</p><ul class="favs" aria-labelledby="fl2"></ul><p class="ui-nav__label">Pages</p><ul class="ui-nav" data-nav></ul></nav></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="fm" popover aria-label="Favourite"><button class="ui-menu__item" type="button" data-do="rename"><i data-ui-icon="edit"></i><span>Rename for me</span></button><button class="ui-menu__item" type="button" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" type="button" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-do="off"><i data-ui-icon="star"></i><span>Remove from favourites</span></button></div>
+<div class="ui-menu" id="asrow" popover aria-label="Actions"><button class="ui-menu__item" type="button"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" type="button"><i data-ui-icon="star"></i><span>Add to favourites</span></button></div>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+let favs = ['harbour', 'overdue', 'rebrand', 'welcome'], fresh = '', wide = false, target = '', naming = '', fromUl = null; const gone = new Set(), SHOWN = 8;
+$$('[data-nav]').forEach((n) => { n.innerHTML = Object.entries(KIND).map(([k, x]) => `<li><a class="ui-nav__item" href="#${k}" data-go="${k}">${icon(x[1])}<span>${x[0]}</span></a></li>`).join(''); });
+mark = (id, row) => { const on = favs.includes(id); return `<button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-star="${id}" aria-pressed="${on}" aria-label="Favourite: ${esc(T[id].name)}" ${row ? '' : `data-ui-tip="${on ? 'Remove from favourites' : 'Add to favourites'}" data-ui-key="s"`}>${icon('star')}</button>`; };
+function draw() {
+  $$('.favs').forEach((ul) => {
+    const list = wide ? favs : favs.slice(0, SHOWN);
+    ul.innerHTML = favs.length ? list.map((id) => `<li data-id="${id}"${id === fresh ? ' class="is-fresh"' : ''}>${gone.has(id) ? `<span class="gone">${icon('x-circle')}<span>${esc(nameOf(id))}, deleted</span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-drop="${id}">Remove</button>` : naming === id ? `<input class="ui-input ui-input--sm" aria-label="Your name for ${esc(T[id].name)}" value="${esc(nameOf(id))}">` : `<a href="#${id}" data-go="${id}" draggable="false"${app.page === id ? ' aria-current="true"' : ''} title="${esc(T[id].name)}">${iconOf(id)}<span>${esc(nameOf(id))}</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm dots" type="button" data-ui-menu="fm" data-of="${id}" aria-label="Change ${esc(nameOf(id))}">${icon('more', 'sm')}</button>`}</li>`).join('') + (favs.length > SHOWN ? `<li><button class="ui-btn ui-btn--ghost ui-btn--sm more" type="button" data-wide>${wide ? 'Show fewer' : `Show ${favs.length - SHOWN} more`}</button></li>` : '') : '<li class="hint">Press the star on a page and it stays here.</li>';
+  });
+  $$('[data-star]').forEach((b) => { const on = favs.includes(b.dataset.star); b.setAttribute('aria-pressed', on); if (b.dataset.uiTip) b.dataset.uiTip = on ? 'Remove from favourites' : 'Add to favourites'; });
+  if (fresh) { $(`.side [data-id="${fresh}"]`)?.scrollIntoView({ block: 'nearest' }); fresh = ''; }
+}
+/* On: last in the group, so nothing that was there moves. Off: with a way back to the same place. */
+function star(id) {
+  const i = favs.indexOf(id);
+  if (i < 0) { favs.push(id); fresh = id; if (favs.length > SHOWN) wide = true; draw(); ui.say(`${nameOf(id)} added to favourites`); if (matchMedia('(max-width: 767px)').matches) ui.toast('In your favourites, at the top of Menu', { kind: 'good' }); return; }
+  favs.splice(i, 1); draw(); ui.toast(`${nameOf(id)} is no longer a favourite`, { action: 'Undo', onAction: () => { favs.splice(i, 0, id); draw(); } });
+}
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-star]'), of = e.target.closest('[data-of]'), d = e.target.closest('[data-do]'), drop = e.target.closest('[data-drop]');
+  if (s) star(s.dataset.star); if (of) { target = of.dataset.of; $('[data-do=up]').setAttribute('aria-disabled', favs[0] === target); $('[data-do=down]').setAttribute('aria-disabled', favs.at(-1) === target); fromUl = of.closest('.favs'); }
+  if (e.target.closest('[data-wide]')) { wide = !wide; draw(); } if (drop) { favs = favs.filter((x) => x !== drop.dataset.drop); draw(); }
+  if (!d || d.getAttribute('aria-disabled') === 'true') return; const w = d.dataset.do, ul = fromUl; ui.hide($('#fm'));
+  if (w === 'off') star(target); if (w === 'up' || w === 'down') { shift(favs, target, w === 'up' ? -1 : 1); draw(); ui.say(`${nameOf(target)}, ${favs.indexOf(target) + 1} of ${favs.length}`); setTimeout(() => $(`[data-id="${target}"] .dots`, ul)?.focus(), 30); }
+  if (w === 'rename') { naming = target; draw(); setTimeout(() => { const i = $(`[data-id="${target}"] input`, ul); i.focus(); i.select(); }, 30); }
+});
+document.addEventListener('keydown', (e) => { const i = e.target.closest?.('.favs input'); if (!i || e.isComposing) return; if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') named(i); naming = ''; const ul = i.closest('.favs'), id = target; draw(); $(`[data-id="${id}"] a`, ul)?.focus(); } }, true);
+const named = (i) => { const v = i.value.trim(); if (v && v !== T[naming].name) names[naming] = v; else delete names[naming]; };
+document.addEventListener('focusout', (e) => { if (naming && e.target.matches?.('.favs input') && e.target.isConnected && e.relatedTarget) { named(e.target); naming = ''; setTimeout(draw, 0); } });
+$$('.favs').forEach((ul) => sortable(ul, 'li[data-id]', (ids) => { favs = [...ids, ...favs.filter((x) => !ids.includes(x))]; draw(); }));
+document.addEventListener('went', draw);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') favs = []; if (s === 'many') favs = ['harbour', 'overdue', 'rebrand', 'welcome', 'eastern', 'i2046', 'sales', 'openday', 'labels', 'hours', 'signs']; if (s === 'deleted') gone.add('welcome');
+  go('rebrand', false);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1008px; margin-inline: auto; padding: 28px 24px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ask { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask > legend { padding: 0; margin-bottom: 12px; } .ask > legend b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ask > legend small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); }
+  .ask > .ui-error { margin: -4px 0 10px; }
+  .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .pic { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; cursor: pointer; }
+  .pic > .art { aspect-ratio: 8 / 5; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .pic svg.draw { display: block; width: 100%; height: 100%; }
+  .pic > .name { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; line-height: 20px; font-weight: var(--fw-medium); min-width: 0; overflow-wrap: anywhere; } .pic input { flex: none; margin-top: 2px; }
+  .pic .why { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); }
+  @media (hover: hover) { .pic:not(:has(:disabled)):hover { border-color: var(--text-muted); } }
+  .pic:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .pic:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; } .pic input:focus-visible { outline: 0; }
+  .pic:has(:disabled) { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); cursor: default; } .pic:has(:disabled) .art { filter: grayscale(1); }
+  .is-bad .pic, .is-bad .pic input { border-color: var(--bad); }
+  .none { margin-top: 12px; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; } .go p { margin: 0; }
+  .miss { display: grid; place-items: center; height: 100%; color: var(--text-muted); }
+  /* the drawings */
+  .draw .sky { fill: color-mix(in oklab, var(--info) 10%, var(--surface)); } .draw .wall { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); } .draw .ground { fill: color-mix(in oklab, var(--text) 20%, var(--surface)); }
+  .draw .dark { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); } .draw .mid { fill: color-mix(in oklab, var(--text) 38%, var(--surface)); } .draw .light { fill: var(--surface); } .draw .green { fill: color-mix(in oklab, var(--good) 45%, var(--surface)); }
+  .draw .card { fill: color-mix(in oklab, var(--warn) 48%, var(--surface)); } .draw .card2 { fill: color-mix(in oklab, var(--warn) 68%, var(--surface)); } .draw .card3 { fill: color-mix(in oklab, var(--warn) 28%, var(--surface)); } .draw .blue { fill: color-mix(in oklab, var(--info) 60%, var(--surface)); }
+  .draw .line { fill: none; stroke: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 760px) { .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 32px; } .pics { gap: 10px; } .pic > .name { padding: 10px; gap: 8px; } .pic input { margin-top: 0; } .none { min-height: 44px; align-items: center; margin-top: 8px; } .go > .ui-btn { width: 100%; } .go { margin-top: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<form id="one-form" novalidate><fieldset class="ask" id="one" aria-describedby="one-e"><legend><b>Where should we leave it?</b><small>Select one</small></legend>
+  <p class="ui-error" id="one-e" hidden><i data-ui-icon="alert sm"></i><span>Select a place</span></p>
+  <div class="pics" id="places"></div></fieldset>
+  <div class="go"><button class="ui-btn ui-btn--primary">Continue</button><p id="one-said" role="status"></p></div></form>
+<form id="many-form" novalidate><fieldset class="ask" id="many" aria-describedby="many-e"><legend><b>What is wrong with the parcel?</b><small>Select all that apply</small></legend>
+  <p class="ui-error" id="many-e" hidden><i data-ui-icon="alert sm"></i><span>Select what is wrong, or None of these</span></p>
+  <div class="pics" id="faults"></div>
+  <label class="ui-choice none"><input class="ui-check" type="checkbox" id="none"><span>None of these</span></label></fieldset>
+  <div class="go"><button class="ui-btn">Report it</button><p id="many-said" class="ui-muted" role="status"></p></div></form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (id) => document.getElementById(id);
+  const box = (x, y, w = 44, h = 32) => `<path class="card" d="M${x} ${y}h${w}v${h}h-${w}z"/><path class="card2" d="M${x + w / 2 - 4} ${y}h8v${h}h-8z"/>`;
+  const draw = (inner) => `<svg class="draw" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+  const house = '<path class="wall" d="M0 0h240v150H0z"/><path class="ground" d="M0 126h240v24H0z"/>';
+  const yard = '<path class="sky" d="M0 0h240v150H0z"/><path class="green" d="M0 122h240v28H0z"/>';
+  const pickets = (from, to) => Array.from({ length: Math.round((to - from) / 18) }, (_, i) => `<path class="light" d="M${from + i * 18} 58l7-9 7 9v66h-14z"/>`).join('');
+  const PLACES = [
+    ['Front door', house + '<path class="dark" d="M84 22h72v104H84z"/><path class="mid" d="M94 32h22v38H94zM124 32h22v38h-22zM94 80h22v36H94zM124 80h22v36h-22z"/><circle class="card" cx="148" cy="76" r="4"/><path class="light" d="M72 126h96v8H72z"/><path class="green" d="M196 88c14 0 20 12 14 22h-28c-6-10 0-22 14-22z"/><path class="mid" d="M184 108h24l-3 18h-18z"/>' + box(26, 94)],
+    ['Behind the side gate', yard + '<path class="wall" d="M0 20h52v106H0z"/>' + box(150, 88, 50, 36) + '<path class="mid" d="M54 66h186v7H54zM54 104h186v7H54z"/>' + pickets(56, 128) + '<path class="dark" d="M128 42h7v84h-7zM214 42h7v84h-7z"/>' + pickets(222, 240) + '<path class="line" d="M136 70l76 38"/>'],
+    ['Garage', house + '<path class="mid" d="M34 30h172v96H34z"/>' + [38, 55, 72, 89, 106].map((y) => `<path class="light" d="M42 ${y}h156v13H42z"/>`).join('') + '<path class="dark" d="M108 112h24v4h-24z"/>' + box(172, 96, 46, 34)],
+    ['Parcel box', yard + '<path class="dark" d="M112 96h16v34h-16z"/><path class="mid" d="M64 28h112v72H64z"/><path class="dark" d="M58 20h124v10H58z"/><path class="dark" d="M76 42h88v46H76z"/>' + box(92, 50, 56, 38)],
+  ];
+  const floor = '<path class="wall" d="M0 0h240v150H0z"/><path class="ground" d="M0 112h240v38H0z"/>';
+  const FAULTS = [
+    ['Box crushed', floor + '<path class="card" d="M62 70l34 8 22-18 28 14 34-12-6 68H70z"/><path class="card2" d="M62 70l34 8 22-18 28 14 34-12-2 14-34 10-26-12-22 16-32-6z"/><path class="line" d="M96 96l16 10-6 12M150 92l-10 14 8 10"/>'],
+    ['Box wet', floor + box(66, 46, 108, 84) + '<path class="card2" d="M66 96c14-10 24 6 38-2s22-12 36-2 20 6 34-2v40H66z"/><path class="blue" d="M48 134c20-8 124-8 146 0 6 8-10 10-73 10s-80-2-73-10zM40 30c8 11 10 15 10 19a10 10 0 0 1-20 0c0-4 2-8 10-19zM120 8c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17zM204 34c8 11 10 15 10 19a10 10 0 0 1-20 0c0-4 2-8 10-19z"/>'],
+    ['Torn open', floor + '<path class="card" d="M66 62h108v68H66z"/><path class="dark" d="M66 62h108l-10 16-14-6-12 14-16-10-14 12-14-14-16 6z"/><path class="card3" d="M66 62L40 38l54-4 18 28zM174 62l28-20-50-12-24 32z"/><path class="line" d="M108 88l6 14-8 10 6 14"/>'],
+    ['Item broken', floor + '<path class="blue" d="M66 54h64l-10 22 12 14-10 40H78a12 12 0 0 1-12-12z"/><path class="line" d="M66 70H52a10 10 0 0 0-10 10v16a10 10 0 0 0 10 10h14"/><path class="blue" d="M146 62l22-6-4 40-14 8 6-18zM150 116l30-8 8 22h-40z"/><path class="line" d="M192 92l8-6M196 104h10M188 80l4-10"/>'],
+  ];
+  const s = ui.state, off = s === 'one-unavailable';
+  const art = (d, i) => (s === 'pictures-missing' && i % 2 ? `<span class="miss">${ui.icon('image')}</span>` : draw(d));
+  const tile = (kind, name, [label, d], i) => { const no = off && label === 'Parcel box'; return `<label class="pic"><span class="art">${art(d, i)}</span><span class="name"><input class="ui-${kind === 'radio' ? 'radio' : 'check'}" type="${kind}" name="${name}" value="${label}"${no ? ' disabled' : ''}><span>${label}${no ? '<span class="why">Too small for this order</span>' : ''}</span></span></label>`; };
+  $('places').innerHTML = PLACES.map((p, i) => tile('radio', 'place', p, i)).join('');
+  $('faults').innerHTML = FAULTS.map((p, i) => tile('checkbox', 'fault', p, i + 1)).join('');
+
+  const one = $('one'), many = $('many'), none = $('none');
+  const picked = () => [...$('faults').querySelectorAll(':checked')];
+  const bad = (set, on) => { const e = set.querySelector('.ui-error'); e.hidden = !on; e.style.visibility = ''; set.classList.toggle('is-bad', on); };
+  const solved = (set) => { set.querySelector('.ui-error').style.visibility = 'hidden'; set.classList.remove('is-bad'); };
+  const count = () => { const n = picked().length; $('many-said').textContent = n ? `${n} selected` : ''; };
+
+  one.addEventListener('change', () => { solved(one); $('one-said').textContent = ''; });
+  many.addEventListener('change', (e) => { if (e.target === none) { if (none.checked) picked().forEach((c) => { c.checked = false; }); } else none.checked = false; solved(many); count(); });
+  $('one-form').addEventListener('submit', (e) => { e.preventDefault(); const c = one.querySelector(':checked'); bad(one, !c); if (c) $('one-said').textContent = `Saved: ${c.value}`; else { ui.say('Select a place'); one.querySelector('input').focus(); } });
+  $('many-form').addEventListener('submit', (e) => { e.preventDefault(); const n = picked(), ok = n.length || none.checked; bad(many, !ok); if (ok) $('many-said').textContent = `Reported: ${n.map((c) => c.value).join(', ') || 'none of these'}`; else { ui.say('Select what is wrong, or None of these'); many.querySelector('input').focus(); } });
+
+  const put = (set, ...v) => set.querySelectorAll('input').forEach((i) => { if (v.includes(i.value)) i.checked = true; });
+  if (s === 'error') { bad(one, true); bad(many, true); } else if (s === 'none-of-these') { put(one, 'Garage'); none.checked = true; }
+  else if (s !== 'empty') { put(one, 'Front door'); put(many, 'Box crushed', 'Item broken'); }
+  count();
+</script>
+</body>
+</html>

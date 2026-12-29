@@ -3,7 +3,7 @@
 
 Fill in a short form on the left and watch the finished invoice on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Small businesses and freelancers who send now and then and want to be sure of what the customer will see.
@@ -86,6 +86,7 @@ Only the form. A bar at the bottom holds the amount due, Preview and Review and 
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Product editor with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 - Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
 - Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 

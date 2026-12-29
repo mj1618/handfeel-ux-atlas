@@ -82,7 +82,7 @@ One column. The list of companies is a sheet from the bottom, and Save, with the
 
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 
 ## Tested by agents, not by people

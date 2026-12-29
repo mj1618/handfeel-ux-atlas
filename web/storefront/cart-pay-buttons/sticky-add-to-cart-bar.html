@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky add to cart bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  /* All labels lie in one cell, so the button is as wide as the longest and never moves */
+  .says { display: grid; justify-items: center; align-items: center; } .says > [data-s] { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; visibility: hidden; } .says > .is-on { visibility: visible; }
+  .turn { width: 15px; height: 15px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-spin .7s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .turn { animation-duration: 1.6s !important; } }
+  .ui-btn[data-now="working"], .ui-btn[data-now="working"]:hover { cursor: progress; background: color-mix(in oklab, var(--primary) 86%, var(--primary-mix)); color: var(--on-primary); }
+  .ui-btn[data-now="done"], .ui-btn[data-now="done"]:hover { cursor: default; background: color-mix(in oklab, var(--good) 12%, var(--surface)); border-color: transparent; color: var(--good); }
+  .two-up { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 32px; align-items: start; }
+  .frame { position: relative; height: 520px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: flex; flex-direction: column; }
+  .stick { position: sticky; z-index: 2; flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .stick[hidden] { display: none; } .stick .pic { width: 40px; flex: none; } .who { flex: 1; min-width: 0; display: grid; } .who b, .who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .who b { font-weight: var(--fw-strong); } .who small { color: var(--text-muted); font-size: var(--fs-13); }
+  [data-k="wide"] .stick { top: 0; margin-bottom: -60px; min-height: 60px; } [data-k="phone"] .stick { bottom: 0; order: 9; margin-top: auto; } [data-k="phone"] .stick .pic { display: none; }
+  .stick:not([hidden]) { animation: ui-fade var(--dur-2) var(--ease-out); } @keyframes ui-fade { from { opacity: 0; } }
+  .buy { display: grid; gap: 20px; padding: 20px; flex: none; } [data-k="wide"] .buy { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; } [data-k="phone"] .buy .pic { aspect-ratio: 4 / 3; } .right .tell { min-height: 18px; }
+  .ui-segment.is-bad { box-shadow: 0 0 0 2px var(--bad); }
+  .about { padding: 0 20px 24px; max-width: 64ch; } .about h4 { margin: 20px 0 4px; font-size: var(--fs-14); } .about p { margin: 0 0 8px; color: var(--text-muted); }
+  @media (max-width: 860px) { .two-up { grid-template-columns: minmax(0, 1fr); } .is-wide { display: none; } .frame { height: min(620px, calc(100dvh - 72px)); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-mouse" viewBox="0 0 64 64"><rect class="k" x="20" y="12" width="24" height="40" rx="12"/><path class="m" d="M31.3 12h1.400v15h-1.400z"/><rect class="q" x="30" y="17" width="4" height="8" rx="2"/><path class="m" d="M20 27h24v1.200H20z"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Sticky add to cart bar</h1>
+<div class="two-up"><section class="is-wide"><h2 class="cap">Computer: scroll down, a slim bar stays at the top</h2><div class="frame" data-k="wide" tabindex="0" role="region" aria-label="Product page, computer"><div class="stick" hidden><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div class="who"><b>Wireless mouse</b><small><span data-c>No colour yet</span> · <span class="ui-num">$39.00</span></small></div><button type="button" class="ui-btn ui-btn--lg ui-btn--primary two" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Add to cart</span><span data-s="working"><i class="turn"></i>Adding</span><span data-s="done"><i data-ui-icon="check"></i>Added</span><span data-s="again">Add another</span></span></button></div>
+<div class="buy"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div class="right"><h3>Wireless mouse</h3><p class="ui-strong ui-num">$39.00</p><div class="ui-field"><span class="ui-label" id="c-wide">Colour</span><span class="ui-segment" role="group" aria-labelledby="c-wide"><button type="button" aria-pressed="false">Black</button><button type="button" aria-pressed="false">White</button><button type="button" aria-pressed="false">Grey</button></span></div><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block one" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Add to cart</span><span data-s="working"><i class="turn"></i>Adding</span><span data-s="done"><i data-ui-icon="check"></i>Added</span><span data-s="again">Add another</span></span></button><p class="tell" role="status"></p></div></div><div class="about"><h4>What it is</h4><p>A quiet mouse for all-day work. It fits small and large hands and works on glass.</p><h4>In the box</h4><p>Mouse, charging cable of 1.2 metres, small receiver for computers without Bluetooth.</p><h4>Details</h4><p>Weight 92 grams. One charge lasts about 70 days. Works with Windows, macOS, Linux and Chrome OS.</p><h4>Delivery and returns</h4><p>$9.50 anywhere in Australia, at your door in 2 to 4 days. Send it back within 30 days if it does not suit you.</p><h4>Guarantee</h4><p>Two years. If a button stops working we send a new one and you keep the old one until it arrives.</p><h4>What buyers say</h4><p>4.6 out of 5 from 218 buyers. “Finally one that does not click through the whole meeting.”</p><p>“Second one for the home office. Same shape, same price.”</p><p>“Charged it twice since September. The small receiver is easy to lose, so keep it in the slot under the lid.”</p></div></div></section><section class="is-phone"><h2 class="cap">Phone: it stays at the bottom, under the thumb</h2><div class="frame" data-k="phone" tabindex="0" role="region" aria-label="Product page, phone"><div class="stick" hidden><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div class="who"><b>Wireless mouse</b><small><span data-c>No colour yet</span> · <span class="ui-num">$39.00</span></small></div><button type="button" class="ui-btn ui-btn--lg ui-btn--primary two" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Add to cart</span><span data-s="working"><i class="turn"></i>Adding</span><span data-s="done"><i data-ui-icon="check"></i>Added</span><span data-s="again">Add another</span></span></button></div>
+<div class="buy"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div class="right"><h3>Wireless mouse</h3><p class="ui-strong ui-num">$39.00</p><div class="ui-field"><span class="ui-label" id="c-phone">Colour</span><span class="ui-segment" role="group" aria-labelledby="c-phone"><button type="button" aria-pressed="false">Black</button><button type="button" aria-pressed="false">White</button><button type="button" aria-pressed="false">Grey</button></span></div><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block one" data-now="idle"><span class="says"><span data-s="idle" class="is-on">Add to cart</span><span data-s="working"><i class="turn"></i>Adding</span><span data-s="done"><i data-ui-icon="check"></i>Added</span><span data-s="again">Add another</span></span></button><p class="tell" role="status"></p></div></div><div class="about"><h4>What it is</h4><p>A quiet mouse for all-day work. It fits small and large hands and works on glass.</p><h4>In the box</h4><p>Mouse, charging cable of 1.2 metres, small receiver for computers without Bluetooth.</p><h4>Details</h4><p>Weight 92 grams. One charge lasts about 70 days. Works with Windows, macOS, Linux and Chrome OS.</p><h4>Delivery and returns</h4><p>$9.50 anywhere in Australia, at your door in 2 to 4 days. Send it back within 30 days if it does not suit you.</p><h4>Guarantee</h4><p>Two years. If a button stops working we send a new one and you keep the old one until it arrives.</p><h4>What buyers say</h4><p>4.6 out of 5 from 218 buyers. “Finally one that does not click through the whole meeting.”</p><p>“Second one for the home office. Same shape, same price.”</p><p>“Charged it twice since September. The small receiver is easy to lose, so keep it in the slot under the lid.”</p></div></div></section></div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /** Shows one of the button's labels. It keeps the focus: aria-disabled, never disabled. */
+  const now = (b, s) => { b.dataset.now = s; $$('[data-s]', b).forEach((x) => x.classList.toggle('is-on', x.dataset.s === s)); if (/working|done|bank|check/.test(s)) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); };
+  const tell = (el, html = '', kind = '') => { el.innerHTML = html; el.className = 'tell' + (kind ? ' is-' + kind : ''); };
+  $$('.frame').forEach((f) => {
+    const bar = $('.stick', f), one = $('.one', f), two = $('.two', f), t = $('.tell', f), seg = $('.ui-segment', f), kind = $('[data-c]', f); let q = 0, timer;
+    const both = (s) => { now(one, s); now(two, s); };
+    const picked = () => $('[aria-pressed="true"]', seg);
+    new IntersectionObserver(([e]) => {
+      const show = !e.isIntersecting && e.boundingClientRect.top < e.rootBounds.top + 20 || !e.isIntersecting && f.dataset.k === 'phone' && f.scrollTop > 40;
+      const had = bar.contains(document.activeElement); bar.hidden = !show; if (!show && had) one.focus({ preventScroll: true });
+    }, { root: f, threshold: 0 }).observe(one);
+    const press = async (e) => {
+      if (one.getAttribute('aria-disabled') === 'true') return;
+      if (!picked()) { seg.classList.add('is-bad'); tell(t, 'Choose a colour first.', 'bad'); f.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('button', seg).focus({ preventScroll: true }); return; }
+      clearTimeout(timer); both('working'); await wait(700); q++; both('done'); tell(t, q + ' in your cart.'); ui.say('Added. ' + q + ' in your cart'); timer = setTimeout(() => both('again'), 2000);
+    };
+    one.onclick = two.onclick = press;
+    seg.addEventListener('ui:change', () => { seg.classList.remove('is-bad'); kind.textContent = picked()?.textContent || 'No colour yet'; if (t.classList.contains('is-bad')) tell(t); });
+    const set = () => { $('button', seg).setAttribute('aria-pressed', 'true'); kind.textContent = 'Black'; };
+    if (ui.state === 'bar-showing' || ui.state === 'in-cart' || hf.preview) { set(); requestAnimationFrame(() => { f.scrollTop = one.getBoundingClientRect().bottom - f.getBoundingClientRect().top + 34; }); }
+    if (ui.state === 'in-cart') { q = 1; both('again'); tell(t, '1 in your cart.'); }
+    if (ui.state === 'choose-first') { seg.classList.add('is-bad'); tell(t, 'Choose a colour first.', 'bad'); }
+  });
+})();
+</script>
+</body>
+</html>

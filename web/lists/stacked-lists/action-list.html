@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .back { justify-self: start; margin-left: -10px; }
+  h1:focus { outline: 0; }
+  .group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); margin: 0 0 var(--sp-2); }
+  .group h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .group p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+
+  /* One grid for every row: icon, words, state, arrow. The same thing stands in the same place in each. */
+  .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 16px; gap: 2px var(--sp-4); align-items: center; min-height: 68px; padding-block: var(--sp-3); }
+  .row > .ui-icon { color: var(--text-muted); }
+  .row a { color: inherit; text-decoration: none; }
+  .row a::after { content: ""; position: absolute; inset: 0; }
+  .row a:focus-visible { outline: 0; }
+  .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .what { font-weight: var(--fw-medium); }
+  .what, .why, .state { overflow-wrap: anywhere; }
+  .why { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .state { max-width: 200px; text-align: right; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .state.is-quiet { color: var(--text-muted); }
+  .state.is-soon { color: var(--warn); font-weight: var(--fw-medium); }
+  .state .ui-icon { display: inline-block; margin-right: 4px; vertical-align: -3px; }
+  .is-done .what, .is-shut .what { color: var(--text-muted); font-weight: var(--fw-regular); }
+
+  .task { display: grid; gap: var(--sp-5); justify-items: start; }
+  .task > * { width: 100%; }
+  .task > .ui-btn { width: auto; }
+  .task .ui-choice__text { flex: 1; }
+  .task textarea { min-height: 76px; }
+  .ask { display: grid; gap: var(--sp-2); } .ask p { margin: 0; }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-12); }
+    #groups .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+    /* The state goes under the words, so neither is squeezed */
+    .row { grid-template-columns: 20px minmax(0, 1fr) 16px; }
+    .row > .end { grid-area: 1 / 3 / span 2; }
+    .row > .ui-icon:first-child { grid-row: 1 / span 2; }
+    .state { grid-area: 2 / 2; max-width: none; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" id="list-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Packing and delivery</h1></div></header>
+  <div class="ui-alert ui-alert--warn" id="nocount" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">We could not load what is left to do</p><p>You can still open every task.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+  <div class="ui-stack ui-stack--lg" id="groups"></div>
+</main>
+<main class="ui-page ui-page--narrow" id="task-page" hidden></main>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+const few = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+/* The orders for today, the same as in the other lists of this type */
+const ORDERS = [['Adams Accounting', 1043, 5, 'leave at reception'], ['Maple Street Physiotherapy', 1044, 4, 'call before delivery, use the side door'], ['Parker Architects', 1045, 7], ['Tran Family Pharmacy', 1046, 1], ['Westside Gym', 1047, 4], ['Nolan Interiors', 1048, 2, 'signature needed']]
+  .map(([name, id, items, note]) => ({ name, id, items, note, packed: false }));
+const ASKED = [{ who: 'Emma Lindgren', text: 'Can the parcel go to my neighbour at number 14?' }, { who: 'Kirby Printing', text: 'Is Thursday still on? We close at noon that day.' }];
+
+/* Each task: what it is, what it is for, its state in words, and the page it opens.
+   left() gives the state; done is the time it was finished. */
+const TASKS = [
+  { id: 'pack', icon: 'box', name: 'Pack today’s orders', why: 'Print the slips, pack the boxes and tick them off', left: () => { const n = ORDERS.filter((o) => !o.packed).length; return n && `${n} to pack`; },
+    page: () => { const l = ORDERS.filter((o) => !o.packed); return { lead: 'Untick an order that is not ready. It stays on the list.', none: 'Every order for today is packed.',
+      body: l.length ? `<fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Orders to pack</legend>${l.map((o) => `<label class="ui-choice"><input class="ui-check" type="checkbox" checked value="${o.id}"><span class="ui-choice__text"><span>${esc(o.name)}</span><span class="ui-small ui-muted">#${o.id}, ${few(o.items, 'item')}${o.note ? `, ${o.note}` : ''}</span></span></label>`).join('')}</fieldset>` : '',
+      button: (f) => { const n = f.querySelectorAll(':checked').length; return n ? `Mark ${few(n, 'order')} as packed` : 'Mark as packed'; },
+      check: (f) => f.querySelector(':checked') ? null : 'Tick at least one order.',
+      save: (f) => { const ids = [...f.querySelectorAll(':checked')].map((c) => +c.value), set = (v) => ORDERS.forEach((o) => { if (ids.includes(o.id)) o.packed = v; }); set(true); return { say: `${few(ids.length, 'order')} packed`, undo: () => set(false) }; } }; } },
+  { id: 'questions', icon: 'chat', name: 'Answer delivery questions', why: 'Customers who asked when or where it arrives', left: () => { const n = ASKED.filter((q) => !q.sent).length; return n && `${n} waiting`; },
+    page: () => { const l = ASKED.filter((q) => !q.sent); return { lead: 'Your reply goes out by email.', none: 'Every question has been answered.',
+      body: l.map((q) => { const i = ASKED.indexOf(q); return `<div class="ask"><p><b>${q.who}</b></p><p>${q.text}</p><textarea class="ui-textarea" data-i="${i}" aria-label="Reply to ${q.who}" placeholder="Write a reply"></textarea></div>`; }).join(''),
+      button: (f) => { const n = [...f.querySelectorAll('textarea')].filter((t) => t.value.trim()).length; return n > 1 ? `Send ${n} replies` : 'Send reply'; },
+      check: (f) => [...f.querySelectorAll('textarea')].some((t) => t.value.trim()) ? null : 'Write at least one reply.',
+      save: (f) => { const l = [...f.querySelectorAll('textarea')].filter((t) => t.value.trim()).map((t) => ASKED[t.dataset.i]); l.forEach((q) => { q.sent = true; }); return { say: `${few(l.length, 'reply', 'replies')} sent` }; } }; } },
+  { id: 'address', icon: 'map-pin', name: 'Fix an address', why: 'Orders the courier would not accept as they are', left: () => '1 to fix',
+    page: () => ({ lead: 'Order #1051 for Daniel Osei has no street number.', none: 'Every address is complete.', body: '<div class="ui-field"><label class="ui-label" for="addr">Street and number</label><input class="ui-input" id="addr" value="Banksia Avenue" autocomplete="off"></div>', button: () => 'Save address', check: (f) => /\d/.test(f.querySelector('input').value) ? null : 'Add the street number.', save: () => ({ say: 'Address saved for order #1051' }) }) },
+  { id: 'courier', icon: 'truck', name: 'Book the courier', why: 'Collects the same day', left: () => 'Book by 12 noon', soon: true,
+    page: () => ({ lead: 'The van comes to the back door.', none: 'The courier is booked.', body: `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Collection time">${['2 to 3 pm', '3 to 4 pm', '4 to 5 pm'].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${t}"${i ? '' : ' checked'}><span>Today, ${t}</span></label>`).join('')}</div>`, button: () => 'Book collection', save: (f) => { const t = f.querySelector(':checked').value; return { say: `Courier booked for ${t}`, state: `Booked, ${t}` }; } }) },
+  { id: 'returns', icon: 'undo', name: 'Check in returns', why: 'Put them back in stock or send them on', left: () => '3 to check', done: 'Done 8:40 am', page: () => ({ none: 'All 3 returns were checked in by Sarah at 8:40 am.' }) },
+];
+const ANY = [
+  { id: 'add', icon: 'plus', name: 'Add an order by hand', why: 'For orders that came by phone or email', page: () => ({ lead: 'You can add the items on the next page.', body: '<div class="ui-field"><label class="ui-label" for="cust">Customer</label><input class="ui-input" id="cust" autocomplete="off"></div>', button: () => 'Add order', check: (f) => f.querySelector('input').value.trim() ? null : 'Enter the customer’s name.', save: (f) => ({ say: `Order added for ${f.querySelector('input').value.trim()}` }) }) },
+  { id: 'days', icon: 'calendar', name: 'Change delivery days', why: 'The days customers can choose in the shop', now: 'Mon to Sat, not Wed', page: () => ({ lead: 'Orders already placed keep their day.', body: `<fieldset class="ui-choices"><legend>We deliver on</legend>${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox"${(DAYS ?? [0, 1, 3, 4, 5]).includes(i) ? ' checked' : ''}><span>${d}</span></label>`).join('')}</fieldset>`, button: () => 'Save delivery days', check: (f) => f.querySelector(':checked') ? null : 'Choose at least one day.', save: (f) => { const was = [DAYS, ANY[1].now]; DAYS = [...f.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []); ANY[1].now = few(DAYS.length, 'day') + ' a week'; return { say: 'Delivery days saved', undo: () => { [DAYS, ANY[1].now] = was; } }; } }) },
+  { id: 'slip', icon: 'printer', name: 'Change the packing slip', why: 'The note that is printed under the items', page: () => ({ lead: 'It is printed on every slip from now on.', body: `<div class="ui-field"><label class="ui-label" for="note">Note to the customer</label><textarea class="ui-textarea" id="note">${esc(NOTE)}</textarea></div>`, button: () => 'Save note', save: (f) => { const was = NOTE; NOTE = f.querySelector('textarea').value; return { say: 'Packing slip saved', undo: () => { NOTE = was; } }; } }) },
+  { id: 'refund', icon: 'cash', name: 'Refund an order', why: 'Only the owner can do this. Ask Imogen Kerr.', shut: true },
+];
+let DAYS = null, NOTE = 'Thank you for your order. Something not right? Reply to your order email within 30 days.';
+const ALL = [...TASKS, ...ANY];
+if (state === 'all-done') { ORDERS.forEach((o) => { o.packed = true; }); ASKED.forEach((q) => { q.sent = true; }); [['pack', 'Done 11:15 am'], ['questions', 'Done 9:20 am'], ['address', 'Done 9:05 am'], ['courier', 'Booked, 2 to 3 pm']].forEach(([id, t]) => { ALL.find((x) => x.id === id).done = t; }); }
+if (state === 'long') { Object.assign(TASKS[0], { name: 'Pack today’s orders, including the ones that were held over from Wednesday when the warehouse was closed', why: 'Print the slips, pack the boxes, tick them off and put the ones that need a signature on the shelf next to the back door' }); ORDERS.length = 1; for (let i = 0; i < 1284; i++) ORDERS.push({ ...ORDERS[0], id: 2000 + i }); ALL.find((x) => x.id === 'days').now = 'Mon, Tue, Thu, Fri and every second Sat'; }
+
+let counts = state === 'loading' ? 'wait' : state === 'no-counts' ? 'lost' : 'here';
+function stateOf(t) {
+  if (t.shut) return `<span class="state is-quiet">${ui.icon('lock', 'sm')}No access</span>`;
+  const today = TASKS.includes(t);
+  if (counts !== 'here') return today || t.now ? `<span class="state is-quiet">${counts === 'wait' ? '<span class="ui-skel" style="width:72px;display:inline-block"></span>' : 'Not known'}</span>` : '';
+  if (t.done) return `<span class="state is-quiet">${ui.icon('check', 'sm')}${t.done}</span>`;
+  const text = today ? t.left() : t.now;
+  return text ? `<span class="state${t.soon ? ' is-soon' : today ? '' : ' is-quiet'}">${text.replace(/\d{4,}/, (n) => (+n).toLocaleString('en-AU'))}</span>` : '';
+}
+const row = (t) => `<li class="ui-list__row row${t.shut ? ' is-shut' : ' ui-list__row--link'}${t.done && counts === 'here' ? ' is-done' : ''}">${ui.icon(t.icon)}
+  <span>${t.shut ? `<span class="what">${t.name}</span>` : `<a class="what" href="#${t.id}" aria-describedby="why-${t.id} state-${t.id}">${t.name}</a>`}<span class="why" id="why-${t.id}">${t.why}</span></span>
+  ${stateOf(t).replace('<span ', `<span id="state-${t.id}" `) || '<span></span>'}${t.shut ? '<span></span>' : ui.icon('chevron-right', 'sm').replace('class="', 'class="end ')}</li>`;
+function paint() {
+  const left = TASKS.filter((t) => !t.done).length;
+  $('nocount').hidden = counts !== 'lost';
+  const sum = counts !== 'here' ? '' : left ? `${left} of ${TASKS.length} left` : 'All done for today';
+  $('groups').innerHTML = [['Today', sum, TASKS], ['Any time', '', ANY]].map(([name, note, l]) => `<section><div class="group"><h2>${name}</h2>${note ? `<p>${note}</p>` : ''}</div><div class="ui-card"><ul class="ui-list" role="list">${l.map(row).join('')}</ul></div></section>`).join('');
+}
+$('again').onclick = () => { counts = 'wait'; paint(); setTimeout(() => { counts = 'here'; paint(); $('list-page').querySelector('h1').focus({ preventScroll: true }); ui.say('Loaded'); }, 900); };
+
+/* A row is a real link. The task has its own page; when it is finished you are back on its row, and the row says so. */
+let place = 0, last = null; history.scrollRestoration = 'manual';
+function route() {
+  const t = ALL.find((x) => `#${x.id}` === location.hash && !x.shut), list = $('list-page'), page = $('task-page');
+  if (!t) {
+    if (page.hidden) return;
+    page.hidden = true; list.hidden = false; paint(); scrollTo(0, place);
+    list.querySelector(`a[href="#${last}"]`)?.focus({ preventScroll: true }); ui.settle($('groups')); return;
+  }
+  if (page.hidden) place = scrollY; last = t.id;
+  const p = t.page(), open = p.body && !t.done;
+  page.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}Packing and delivery</a>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${t.name}</h1></div><p class="ui-pagehead__lead">${open ? p.lead : p.none}</p></header>
+    ${open ? `<form class="task" novalidate>${p.body}<p class="ui-error" id="wrong" role="alert" hidden></p><button class="ui-btn ui-btn--primary"></button></form>` : ''}`;
+  list.hidden = true; page.hidden = false; scrollTo(0, 0); page.querySelector('h1').focus({ preventScroll: true });
+  const f = page.querySelector('form'); if (!f) return;
+  f.querySelector('.ui-btn--primary').textContent = p.button(f);
+  f.oninput = () => { f.querySelector('.ui-btn--primary').textContent = p.button(f); $('wrong').hidden = true; };
+  f.onsubmit = (e) => {
+    e.preventDefault(); const wrong = p.check?.(f);
+    if (wrong) { $('wrong').textContent = wrong; $('wrong').hidden = false; f.querySelector('input, textarea').focus(); return; }
+    const r = p.save(f), was = t.done;
+    if (TASKS.includes(t) && (r.state || t.id === 'address' || !t.left())) t.done = r.state ?? 'Done just now';
+    location.hash = 'list';
+    ui.toast(r.say, r.undo ? { action: 'Undo', onAction() { r.undo(); t.done = was; if ($('list-page').hidden) route(); else { paint(); $('list-page').querySelector(`a[href="#${t.id}"]`)?.focus({ preventScroll: true }); } } } : {});
+  };
+}
+addEventListener('hashchange', route);
+paint(); route();
+</script>
+</body>
+</html>

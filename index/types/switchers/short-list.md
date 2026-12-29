@@ -82,6 +82,7 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 - watch: Long press on the first screen, then turn the crown to the other company.
 - tv: Large pictures side by side, chosen with the remote.
 - terminal: A command such as switch, with the names as a list, and the current name in the prompt.
+- Equivalent to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-dialog.md) in Create a workspace or company account: Create workspace in the switcher opens a small dialog, then the new space.
 
 ## Also consider
 
@@ -91,8 +92,7 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 - [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
 - [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumb-dropdowns.md) in Breadcrumbs and page contents: Each level has a menu, so you can switch customer and stay on the same page.
 - Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
-- Alternative to [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md): A coloured band and edge say you are in test mode or viewing as a customer.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/who-are-you-first.md) in Sign-up and joining: Three large cards ask what you want to do, and the form and first page follow from it.
 
 ## Tested by agents, not by people
 

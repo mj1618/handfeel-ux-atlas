@@ -100,9 +100,9 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 - [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 - Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
 - Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
-- Alternative to [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 
 ## Tested by agents, not by people
 

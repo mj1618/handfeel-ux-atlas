@@ -80,6 +80,7 @@ The bar takes two lines, with the three buttons in a row. Hidden menu items show
 - phone: The same bar in two lines. Useful for seeing what staff see on their phones.
 - tablet: As on a desktop.
 - terminal: A command that takes a person and an action, and prints allowed or refused with the rule that decided it.
+- Equivalent to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
 
 ## Also consider
 

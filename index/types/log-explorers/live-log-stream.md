@@ -90,6 +90,7 @@ Time, level and part on the first line, the text under it in at most two lines. 
 - [Log histogram with drill-in](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/log-histogram.md): Bars show lines per minute. Drag over the peak to read just those, and what was new.
 - [Request log with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/request-log.md): One line per request. Press one to see beside it what was sent, what came back and why.
 - [Job log with folding steps](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
+- Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
 
 ## Tested by agents, not by people
 

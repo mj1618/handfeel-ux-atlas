@@ -3,7 +3,7 @@
 
 Each row shows what a setting is set to now. Press it to change that one thing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, tools for people who are not experts, and settings that are read more often than changed.
@@ -87,7 +87,7 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
 - Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
-- Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- Alternative to [Organisation details page](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
 
 ## Tested by agents, not by people
 

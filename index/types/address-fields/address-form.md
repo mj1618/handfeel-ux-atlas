@@ -3,7 +3,7 @@
 
 One field per part. The country decides which fields there are and what they are called.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any form that needs an address, and the fallback behind every other option here
@@ -92,8 +92,8 @@ One column, fields 44 px high with 16 px text. The postcode field stays short. N
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - Alternative to [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
 - Alternative to [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md) in Language and region pickers: Three choices in one dialog, with a real price and delivery date before you save.
-- Alternative to [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md): Paste a whole address from an email. It is split into the fields for you.
 
 ## Tested by agents, not by people
 

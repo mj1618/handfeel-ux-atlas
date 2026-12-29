@@ -3,7 +3,7 @@
 
 Hover or press a name to see a small card with role, local time and contact buttons.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Comments, messages and documents in companies where people do not all know each other
@@ -86,6 +86,7 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 - [Link preview hover card](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Contact card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-card.md): Picture, name, role and every way to reach one person, always in view.
 - Alternative to [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 
 ## Tested by agents, not by people

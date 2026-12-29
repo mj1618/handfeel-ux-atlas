@@ -83,6 +83,7 @@ Shares and list stand under the text. The card stands at the bottom edge, and th
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
 - Alternative to [Review and share the recap](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/review-and-share.md) in Meeting notes and action items: The host answers a few questions, keeps private lines out and chooses who gets it.
 - Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
 

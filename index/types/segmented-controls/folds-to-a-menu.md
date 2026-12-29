@@ -81,7 +81,7 @@ Go by the width of the words, not by the device. At 390 px two choices like thes
 ## Also consider
 
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
 - [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
 

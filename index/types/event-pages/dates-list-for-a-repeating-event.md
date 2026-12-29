@@ -3,7 +3,7 @@
 
 One description and a row for every date, each with places left and its own button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Courses, tours, shows and trainings that run again with the same content
@@ -96,6 +96,7 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md) in Event listing pages: The next three events as rows on your home page, with place, ticket button and a link to all.
 
 ## Tested by agents, not by people
 

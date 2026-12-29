@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: stretch; } .top > section { display: grid; grid-template-rows: auto 1fr; }
+  .buybox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding: 20px; align-items: start; } .buybox .pic { height: 100%; min-height: 220px; } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .right .tell { min-height: 18px; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; } .price b, .price strong { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .price s, .price .was { color: var(--text-muted); font-size: var(--fs-16); } .price .ui-badge { align-self: center; } .price small { font-size: var(--fs-14); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .card { padding: 14px; display: grid; gap: 10px; align-content: start; } .card .pic { aspect-ratio: 4 / 3; } .card h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card p { margin: 0; } .card .price b, .cell .price b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .card .price s, .cell .price s, .cell .price .was { font-size: var(--fs-14); } .card .price, .cell .price { gap: 2px 8px; }
+  .cell .tell { margin-top: 6px; } .buybox .ui-field { gap: 6px; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .top > section + section { max-width: 260px; } }
+  @media (max-width: 640px) { .buybox { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .buybox .pic { min-height: 0; height: auto; aspect-ratio: 16 / 9; } }
+  .price small { font-size: var(--fs-16); } .opts .ui-choice > span { white-space: nowrap; } #sizes .ui-choice > .ui-num, #tops .ui-choice > .ui-num { margin-left: auto; color: var(--text-muted); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .opts > * { min-width: 0; } .opts legend, .opts .ui-label { padding: 0; } @media (max-width: 420px) { .opts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-desk" viewBox="0 0 64 64"><path class="y" d="M6 24h52v5H6z"/><path class="k" d="M11 29h3.500v24H11zM49.500 29H53v24h-3.500z"/><path class="m" d="M14.500 46h35v2h-35z"/><rect class="q" x="32" y="29" width="15" height="9"/><path class="k" d="M37 32.500h5v1.500h-5z"/><path class="k" d="M9 52h7.500v2.500H9zM47.500 52H55v2.500h-7.500z"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">From price</h1>
+<div class="top"><section aria-label="Beside the buy button"><h2 class="cap">Beside the buy button</h2><div class="ui-card buybox"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-desk"/></svg><div class="right"><h3>Standing desk</h3><p class="price" id="price" aria-live="polite"></p>
+<div class="opts"><div class="ui-field"><span class="ui-label" id="sL">Width</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="sL" id="sizes"></div></div><div class="ui-field"><span class="ui-label" id="tL">Top</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="tL" id="tops"></div></div></div><p class="tell" id="tell" role="status"></p><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add">Add to cart</button></div></div></section><section aria-label="On a product card"><h2 class="cap">On a product card</h2><article class="ui-card card"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-desk"/></svg><h3>Standing desk</h3><p class="price"><b><small>From</small> $289.00</b></p><p class="tell">3 widths, 3 tops</p></article></section></div>
+<div class="row">
+<section class="cell"><h2 class="cap">Lowest price first</h2><p class="price"><b><small>From</small> $289.00</b></p><p class="tell">Somebody can really buy it for this.</p></section>
+<section class="cell"><h2 class="cap">Both ends, when they are close</h2><p class="price"><b>$24.00 to $32.00</b></p></section>
+<section class="cell"><h2 class="cap">Every version costs the same</h2><p class="price"><b>$39.00</b></p><p class="tell">No “From”.</p></section>
+<section class="cell"><h2 class="cap">A service, priced by size</h2><p class="price"><b><small>From</small> $120.00</b><small>per visit</small></p><p class="tell">The exact price comes before you book.</p></section>
+</div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $('#add').addEventListener('click', () => { if ($('#add').getAttribute('aria-disabled') !== 'true') ui.toast('Added to your cart', { kind: 'good' }); });
+  const W = [['120 cm', 0], ['140 cm', 60], ['160 cm', 120]], O = [['White', 0], ['Oak', 45], ['Walnut', 90]], pick = { w: null, o: null }, gone = (w, o) => w === 2 && o === 2;
+  const draw = (box, name, set, k) => { box.innerHTML = set.map((x, i) => '<label class="ui-choice"><input class="ui-radio" type="radio" name="' + name + '" value="' + i + '"' + (pick[k] === i ? ' checked' : '') + '><span>' + x[0] + '</span><span class="ui-num ui-small">' + (x[1] ? '+$' + x[1] : '') + '</span></label>').join(''); box.addEventListener('change', (e) => { pick[k] = +e.target.value; $('#sizes').removeAttribute('aria-invalid'); show(); }); };
+  const show = () => {
+    const { w, o } = pick, part = 289 + (w === null ? 0 : W[w][1]) + (o === null ? 0 : O[o][1]), all = w !== null && o !== null, out = all && gone(w, o), p = $('#price'), t = $('#tell');
+    p.innerHTML = '<b>' + (all ? '' : '<small>From</small> ') + ui.money(part) + '</b>'; t.className = 'tell';
+    t.textContent = out ? '160 cm in walnut is sold out. Expected 12 January.' : all ? W[w][0] + ', ' + O[o][0].toLowerCase() + '. This is the price you pay.' : w === null && o === null ? 'Choose a width and a top to see the exact price.' : w === null ? 'Choose a width to see the exact price.' : 'Choose a top to see the exact price.';
+    const a = $('#add'); a.textContent = out ? 'Tell me when it is back' : 'Add to cart'; a.classList.toggle('ui-btn--primary', !out);
+  };
+  if (ui.state === 'half-chosen') pick.w = 1; if (ui.state === 'exact') { pick.w = 1; pick.o = 1; } if (ui.state === 'sold-out') { pick.w = 2; pick.o = 2; }
+  draw($('#sizes'), 'w', W, 'w'); draw($('#tops'), 'o', O, 'o'); show();
+  $('#add').addEventListener('click', (e) => { if (pick.w !== null && pick.o !== null) { if (gone(pick.w, pick.o)) { e.stopImmediatePropagation(); $('#add').textContent = 'We will email you'; } return; } e.stopImmediatePropagation(); $('#tell').className = 'tell is-bad'; (pick.w === null ? $('#sizes input') : $('#tops input')).focus(); }, true);
+})();
+</script>
+</body>
+</html>

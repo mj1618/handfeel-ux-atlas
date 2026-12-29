@@ -86,7 +86,7 @@ The same block at full width. The form opens as a sheet from the bottom.
 - [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 - Alternative to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
 - Alternative to [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md) in Error and no-access pages: One heading, one line of help and a button back to the dashboard.
-- Alternative to [All caught up state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md): Says that everything is done, and asks for nothing.
+- Alternative to [Spot illustration and pictogram](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/spot-illustration.md) in Icons, logos and illustrations: One drawing on an empty page, or a small one for each topic or step.
 
 ## Tested by agents, not by people
 

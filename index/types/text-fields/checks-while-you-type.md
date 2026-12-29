@@ -3,7 +3,7 @@
 
 Pause typing and the field says "free" or "taken", and offers free ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes.
@@ -83,6 +83,8 @@ The same at full width. Free names wrap, each 36 px high with a 44 px target. No
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [Username field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/username-field.md) in Name, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
+- Alternative to [Short address made from the title](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/short-address-field.md) in Name, email, username and web address fields: The address writes itself from the title until you change it (also called a slug).
 
 ## Tested by agents, not by people
 

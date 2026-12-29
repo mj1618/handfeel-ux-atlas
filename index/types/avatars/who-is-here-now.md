@@ -3,7 +3,7 @@
 
 Shows who has the page open right now; press an avatar to follow them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, sheets, boards and plans that several people change at the same time

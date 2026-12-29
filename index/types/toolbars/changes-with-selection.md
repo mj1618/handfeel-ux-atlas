@@ -89,9 +89,11 @@ The bar is fixed at the bottom, above the keyboard. The name of the selection is
 ## Also consider
 
 - [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md): Select words or a picture and a small bar of tools appears right above.
-- [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
+- Alternative to [Toolbar that turns into bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/turns-into-bulk-actions.md) in Toolbars over tables and lists: Tick a row and the search row becomes a dark bar with the count and the actions.
+- Alternative to [Properties panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/properties-panel.md) in Properties and side panels: A panel at the side shows the settings of whatever you select.
 - Alternative to [Tool palette](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
 
 ## Tested by agents, not by people

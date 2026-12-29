@@ -3,7 +3,7 @@
 
 One sentence says what happened, and one button does the next step.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page.
@@ -83,6 +83,8 @@ The sheet fills the width with 20 px at the sides, text stays 16 px, and the but
 - phone: A notification with the same sentence. Pressing it opens the page in the app, already signed in. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
 - watch: Shows who wrote and what about. The button waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
 - web page: The page before and after the reset email. See [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- Equivalent to [Page with a reference](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
+- Equivalent to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Check your email, link expired and account locked: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Also consider
 

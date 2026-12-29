@@ -88,6 +88,7 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 - [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Horizontal scroll area](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sideways-scroll-area.md) in Scroll areas, sticky parts and back to top: Wide content moves left and right inside its frame, the page stays still.
 - Alternative to [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
 - Alternative to [Table as stacked cards](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
 

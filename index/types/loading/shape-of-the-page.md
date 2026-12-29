@@ -79,6 +79,8 @@ The outline is made of the phone rows: name and total on the first line, number 
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- Alternative to [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
+- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ui-library/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
 
 ## Tested by agents, not by people
 

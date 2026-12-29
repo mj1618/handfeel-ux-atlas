@@ -3,8 +3,8 @@
 
 Let someone scan a list, spot the right item, and open it or deal with it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-4 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stacked-lists/first-few-then-all, stacked-lists/action-list, stacked-lists/media-rows.
+7 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list, action list, task list, list of tasks, navigation list, show all, show more list, view all, collapsed list, preview list, media list, media object, song list, track list, playlist, video list, thumbnail list, product list with pictures.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the list is long and people know the day or the first letter: **Grouped list with sticky headings** (`under-headings`). One press on Thu 31 Dec showed that day and its 16 orders. The plain list took two presses and counting by eye.
 - If people read what others wrote, and new posts keep arriving: **Feed with new-posts button** (`stream-with-an-end`). It was the only one that showed what was new and said when everything had been seen.
 - If the same one or two decisions are made on every row, often on a phone: **Swipe actions list** (`swipe-for-the-usual`). Done and taken back in two presses, with a count of what is left. The lists took three.
+- If the list is one part of a page and most visits need only the newest few: **First few, then show all** (`first-few-then-all`). Five rows leave room for the rest of the page, and one press opens the others in the same place.
+- If the rows are different jobs, not records of one kind: **Action list** (`action-list`). Each row says what the job is for and what is left of it, so people start at the right one.
+- If things are known by their picture, and are played or added straight from the list: **Media list** (`media-rows`). Pressing the picture does it without leaving the list. The words still open the item.
 - If you are unsure: **Two-line list** (`two-line-rows`). Headings or swiping can be added later without teaching people a new list.
 
 ## Compare
@@ -21,6 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Two-line list | 1 to 50, more with search | Read down, or search | Through a menu on the row | 9 rows | Same row, wraps | Small |
 | Grouped list with sticky headings | 30 to 1,000 | Jump to a day or letter | No, only on the record | About 11 rows, 2 headings | Pinned days, or letter strip | Medium |
+| First few, then show all | 8 to 50, inside a page | Newest at once, rest one press | No, only on the record | 5 rows, beside other lists | Good: closes from anywhere | Small |
+| Action list | 5 to 12 different jobs | Read down, fixed places | No, each has its page | 9 rows, 2 headings | State moves under the words | Small, plus the counts |
+| Media list | 5 to 100 | By its picture | Yes: play or add | About 7 videos, 9 songs | Same row, smaller picture | Medium: the player |
 | Feed with new-posts button | 10 to 30 posts a visit | Read in order | Like or reply | 2 to 3 posts | Posts edge to edge | Large |
 | Swipe actions list | 5 to 40, cleared daily | Read down | Yes, in one move | About 9 rows | Best here | Large |
 
@@ -36,12 +42,27 @@ A name, a quiet second line and a fact at the end. Press the row to open it. Bes
 Rows sit under day or letter headings that stay in view, with a list to jump by. Best for: Agendas, contacts and histories that people enter by date or by name. Avoid when: There are fewer than about 15 rows, or most groups would hold a single row. In the test: You always know which day you are in, and any day is one press away. Half a name is no help here.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html)
 
-### 3. Feed with new-posts button (`stream-with-an-end`)
+### 3. First few, then show all (`first-few-then-all`)
+
+Five rows and a button, Show all 23 orders. The rest opens in the same place. Best for: Lists inside a larger page: the orders, files and people of a customer, recent items on a home page. Avoid when: The list is the page itself: use the two-line list. Take pagination/load-more when rows come in portions without an end in sight, and description-lists/few-then-all for the facts of one record.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/first-few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/first-few-then-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/first-few-then-all.html)
+
+### 4. Action list (`action-list`)
+
+Each row is a job: what it is for, what is left of it, and an arrow to do it. Best for: The start page of an area with five to twelve different jobs: packing, settings, month end, an account. Avoid when: The rows are records of one kind: use the two-line list. Take setup-checklists/card-with-one-open for steps done once, and multi-step-forms/any-order when the jobs are parts of one form.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/action-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/action-list.html)
+
+### 5. Media list (`media-rows`)
+
+Rows led by a picture. Press the picture to play or add, the words to open. Best for: Songs, videos, podcasts and lessons, and products that are picked one after another. Avoid when: The picture tells nothing (initials, the same icon): use the two-line list. When people choose by the picture alone, use card-grids/even-grid.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/media-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/media-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/media-rows.html)
+
+### 6. Feed with new-posts button (`stream-with-an-end`)
 
 New posts wait behind a button, and the end tells you that you are up to date. Best for: Team news, announcements and class or customer updates that are read, not worked off. Avoid when: Every item must be handled by somebody: use a list with owners and a status. Take social-feeds/single-column-feed when members write posts themselves and need groups, order and mute; this one when a few people post news and the others read. In the test: Calm. Nothing jumps while you read, and there is a real end. Useless for looking something up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html)
 
-### 4. Swipe actions list (`swipe-for-the-usual`)
+### 7. Swipe actions list (`swipe-for-the-usual`)
 
 Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row. Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages. Avoid when: Rows already scroll sideways, or the action cannot be undone. At a desk the swipe adds nothing to the buttons. In the test: Made for getting to zero. One move per row, Undo right there, and the number at the top goes down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html)
@@ -60,6 +81,10 @@ Swipe a row right or left to deal with it. Buttons do the same, and Undo stays i
 - Dropping the jump list on the phone, or letting it scroll away there, where the way back is longest.
 - Showing 'nothing here' when loading failed.
 - Muting a row without saying why. A finished row needs its word, in every grouping.
+- "Show more" without a number. People cannot tell whether three rows or three hundred will come.
+- A button to show one last row. Show the row.
+- An arrow at the end of a row that does something at once. People expect a page and press without care.
+- A play button that appears on hover only, or that is the only small spot on a large picture that works.
 
 ## Test results
 
@@ -90,6 +115,6 @@ Goals:
 
 ## Often used with it
 
-[List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md)
+[List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=stacked-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.json

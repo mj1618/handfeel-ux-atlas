@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark mode schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<script>
+  /* Before the first paint: which two looks there are, and which one this page opens in. */
+  const opened = hf.theme, openedDark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  const LOOKS = { light: openedDark ? 'plain' : opened, dark: openedDark ? opened : 'plain-dark' };
+  let byUs = false; const setLook = (look) => { byUs = true; hf.setTheme(LOOKS[look]); byUs = false; };
+  const lookNow = () => getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light';
+  if (/[?&]state=night/.test(location.search)) setLook('dark'); if (/[?&]state=put-off/.test(location.search)) setLook('light');
+</script>
+<style>
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1000px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+  .win { border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 2px); background: var(--surface); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+  .bar b { margin-right: 20px; font-weight: var(--fw-strong); } .bar .link { padding: 6px 10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; font-weight: var(--fw-medium); } .bar .link:hover { background: var(--wash-1); color: var(--text); } .bar .link[aria-current] { color: var(--text); } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .inside { padding: 20px 24px 8px; } .inside h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .inv { display: grid; grid-template-columns: minmax(0, 1fr) 96px 112px; gap: 4px 16px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .inv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .inv > .ui-num { text-align: right; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .bar { padding: 8px 12px 8px 16px; } .bar .link { display: none; } .inside { padding: 16px 16px 4px; } .inv { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; } }
+  .wrap { max-width: 1120px; } .cols { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 32px; align-items: start; } .set { display: grid; gap: 20px; } .set h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .day { position: relative; height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .day .as-light, .day .as-dark { position: absolute; inset-block: 0; display: grid; place-items: center; background: var(--surface); overflow: hidden; } .day .ui-icon { width: 20px; height: 20px; }
+  .now { position: absolute; inset-block: -1px; width: 3px; margin-left: -1.5px; background: var(--accent-2); }
+  .hours { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-12); } .next { font-weight: var(--fw-medium); }
+  .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sim { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px 10px 20px; background: var(--surface-2); border-bottom: 1px solid var(--line); } .note p { flex: 1 1 180px; } .win { min-height: 420px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .win { min-height: 0; } .cols .win { order: -1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="cols">
+  <section class="set" aria-labelledby="t"><h1 id="t">Theme</h1>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Theme" id="mode">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="mode" value="light"><span class="ui-choice__text"><span>Light</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="mode" value="dark"><span class="ui-choice__text"><span>Dark</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="mode" value="sun"><span class="ui-choice__text"><span>Dark from sunset to sunrise</span><span class="ui-small ui-muted" id="sun-t"></span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="mode" value="own"><span class="ui-choice__text"><span>Dark at set hours</span><span class="ui-small ui-muted" id="own-t"></span></span></label>
+    </div>
+    <div class="ui-field" id="city-f" hidden><label class="ui-label" for="city">City, for the time of sunset</label><span class="ui-select"><select id="city"></select></span></div>
+    <div id="own-f" hidden><div class="own"><div class="ui-field"><label class="ui-label" for="from">Dark from</label><div class="ui-combo" data-ui-time="15" id="from-c"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="from" data-value="7:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="to">Until</label><div class="ui-combo" data-ui-time="15" id="to-c"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="to" data-value="7:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div><p class="ui-error" id="same" style="margin-top:8px" hidden><i data-ui-icon="alert sm"></i><span>Choose two different times.</span></p></div>
+    <div id="plan"><div class="day" id="day" role="img"></div><div class="hours" aria-hidden="true"><span>Midnight</span><span>6 am</span><span>Midday</span><span>6 pm</span><span>Midnight</span></div></div>
+    <p class="next" id="next" role="status"></p>
+    <div class="sim"><label for="clock">Try it: move the clock. It is <b id="clock-t"></b></label><input class="ui-range" type="range" id="clock" min="0" max="1435" step="5"></div>
+  </section>
+  <section class="win" aria-label="The product at that time"><div class="bar"><b>Harrow Street</b><a class="link" href="#x" aria-current="page">Invoices</a><a class="link" href="#x">Customers</a><a class="link" href="#x">Reports</a><div class="end"><span class="ui-avatar ui-avatar--5">PR</span></div></div><div class="note" id="note" hidden><p id="note-t"></p><button class="ui-btn ui-btn--sm" id="put-off"></button></div><div class="inside" data-invoices="5"></div></section>
+</div></main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], I = ui.icon;
+  const INV = [['Bellbird Primary School', 'Sent', '$4,290.00'], ['Okafor and Daughters', 'Late', '$1,860.50'], ['Marlow Street Dental', 'Sent', '$742.00'], ['Fernhill Property Management', 'Paid', '$12,480.00'], ['Castellano Catering', 'Paid', '$318.40']];
+  $$('[data-invoices]').forEach((el) => { el.innerHTML = '<h2>Invoices</h2>' + INV.slice(0, +el.dataset.invoices).map(([n, s, m]) => `<div class="inv"><span>${n}</span><span>${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : `<span class="ui-muted">${s}</span>`}</span><span class="ui-num">${m}</span></div>`).join(''); });
+  /* Lets one part of the page wear a look that the page itself does not have now. */
+  const rules = [...document.styleSheets].flatMap((s) => [...s.cssRules]), decl = (sel) => rules.filter((r) => r.selectorText?.replaceAll("'", '"') === sel).map((r) => r.style.cssText).join(';');
+  document.head.append(Object.assign(document.createElement('style'), { textContent: ['light', 'dark'].map((l) => `.as-${l} { ${decl(':root')}; ${decl(`html[data-theme="${LOOKS[l]}"]`)}; color: var(--text); }`).join('\n') }));
+
+  /* Sunrise and sunset on 28 December, in minutes after midnight, local time. */
+  const CITY = { Melbourne: [359, 1244], Sydney: [345, 1208], Brisbane: [293, 1125], Adelaide: [362, 1232], Perth: [311, 1165], Auckland: [362, 1242] };
+  const time = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const mins = (t) => { const x = /^(\d+):(\d+)\s*([ap])m$/i.exec(t ?? ''); return x ? (x[1] % 12) * 60 + +x[2] + (x[3].toLowerCase() === 'p' ? 720 : 0) : null; };
+  let mode = 'sun', city = 'Melbourne', own = [1140, 420], now = openedDark ? 1290 : 1000, off = null;
+  if (ui.state === 'night' || ui.state === 'put-off') now = 1290;
+  if (ui.state === 'put-off') off = { look: 'light' };
+  if (ui.state === 'set-hours') mode = 'own';
+  if (openedDark && ui.state === 'set-hours') now = 1290;
+  $('#city').innerHTML = Object.keys(CITY).map((c) => `<option>${c}</option>`).join('');
+  const span = () => mode === 'sun' ? [CITY[city][1], CITY[city][0]] : own, inSpan = (m, [a, b]) => a < b ? m >= a && m < b : m >= a || m < b;
+  const planned = () => mode === 'light' || mode === 'dark' ? mode : inSpan(now, span()) ? 'dark' : 'light';
+
+  function draw(quiet) {
+    const clock = mode === 'sun' || mode === 'own', [a, b] = span(), plan = planned(), look = off?.look ?? plan; if (!quiet) setLook(look);
+    $$('#mode input').forEach((r) => { r.checked = r.value === mode; });
+    $('#sun-t').textContent = `${time(CITY[city][1])} to ${time(CITY[city][0])} today in ${city}`; $('#own-t').textContent = `${time(own[0])} to ${time(own[1])}`;
+    $('#city-f').hidden = mode !== 'sun'; $('#own-f').hidden = mode !== 'own'; $('#plan').hidden = !clock; $('#city').value = city; $('#clock').value = now; $('#clock').setAttribute('aria-valuetext', time(now)); $('#clock-t').textContent = time(now);
+    const part = (l, x, y) => y > x ? `<span class="as-${l}" style="left:${x / 14.4}%;width:${(y - x) / 14.4}%">${y - x > 100 ? I(l === 'dark' ? 'moon' : 'sun') : ''}</span>` : '';
+    $('#day').innerHTML = (a < b ? part('light', 0, a) + part('dark', a, b) + part('light', b, 1440) : part('dark', 0, b) + part('light', b, a) + part('dark', a, 1440)) + `<span class="now" style="left:${now / 14.4}%"></span>`; $('#day').setAttribute('aria-label', `Dark from ${time(a)} to ${time(b)}. It is ${time(now)}`);
+    $('#next').textContent = !clock ? `Always ${mode}` : off ? `Light until ${time(b)}. Dark again at ${time(a)}` : plan === 'dark' ? `Dark now, light again at ${time(b)}` : `Light now, dark at ${time(a)}`;
+    $('#note').hidden = !clock || plan !== 'dark'; $('#note-t').textContent = off ? `Light for tonight. Dark again tomorrow at ${time(a)}.` : `Dark since ${time(a)}.`; $('#put-off').textContent = off ? 'Go dark now' : 'Keep light tonight';
+  }
+  $('#mode').addEventListener('change', (e) => { if (e.target.name === 'mode') { mode = e.target.value; off = null; draw(); } });
+  $('#city').onchange = (e) => { city = e.target.value; off = null; draw(); };
+  $('#clock').oninput = (e) => { now = +e.target.value; if (planned() !== 'dark') off = null; draw(); };
+  $('#put-off').onclick = () => { off = off ? null : { look: 'light' }; draw(); ui.say($('#next').textContent); };
+  ['from', 'to'].forEach((id, i) => $(`#${id}-c`).addEventListener('ui:change', () => { const m = mins($(`#${id}`).value); if (m === null) return; const next = [...own]; next[i] = m; $('#same').hidden = next[0] !== next[1]; if (next[0] !== next[1]) { own = next; off = null; draw(); } }));
+  hf.on('theme', () => { if (byUs) return; now = lookNow() === 'dark' ? 1290 : 1000; mode = 'sun'; off = null; draw(true); });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product grid with subcategory chips</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: 32px; } main:focus, h1:focus { outline: none; }
+.bar { position: sticky; top: 0; z-index: 6; border-bottom: 1px solid var(--line); background: var(--surface); } .bar .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; } .brand svg { width: 22px; height: 22px; fill: var(--accent); }
+.bar nav { flex: 1; min-width: 0; } .bar nav ul { display: flex; gap: 4px; } .bar nav a { display: block; padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .bar nav a:hover { background: var(--wash-1); } .bar nav a[aria-current] { font-weight: var(--fw-strong); } .bar__end { display: flex; gap: 4px; margin-left: auto; }
+.page { display: grid; gap: 40px; padding-block: 20px 64px; } .page > *, .head > * { min-width: 0; } .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { margin-top: 8px; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .head p { margin-top: 4px; max-width: 62ch; color: var(--text-muted); }
+.sec { display: grid; gap: 16px; } .sec > * { min-width: 0; } .sec__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; } .sec h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .sec__head .end { margin-left: auto; } .go { display: inline-flex; align-items: center; min-height: 28px; }
+.pic { display: block; aspect-ratio: 1; border-radius: var(--r-lg); background: oklch(.945 .007 85); overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; transition: transform var(--dur-3) var(--ease-out); } @media (hover: hover) { a:hover > .pic svg { transform: scale(1.035); } }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; } .card { display: block; color: var(--text); text-decoration: none; border-radius: var(--r-lg); } .card b { display: block; margin-top: 10px; font-weight: var(--fw-medium); text-wrap: pretty; } .card:hover b { text-decoration: underline; text-underline-offset: 3px; } .card small { display: block; font-size: var(--fs-14); line-height: 20px; }
+.near { display: flex; flex-wrap: wrap; gap: 8px; } .pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; text-decoration: none; cursor: pointer; } .pill:hover { background: var(--wash-1); } .pill:is([aria-current], [aria-pressed="true"]) { border-color: var(--strong); background: var(--strong); color: var(--on-strong); }
+.one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .one .pic { max-width: 520px; width: 100%; } .one div { display: grid; gap: 16px; justify-items: start; } .one h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .one .ui-field { width: 100%; max-width: 260px; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bar nav.main { display: none; } }
+@media (max-width: 640px) { .wrap { padding-inline: 16px; } .bar .wrap { height: 56px; gap: 8px; } .page { gap: 32px; padding-block: 12px 48px; } .head h1 { font-size: 26px; line-height: 32px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .one { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pill { min-height: 44px; } .go { min-height: 44px; } }
+/* This option */
+.chips { display: flex; gap: 8px; margin: -4px -32px; padding: 4px 32px; overflow-x: auto; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } .chip { flex: none; display: grid; justify-items: center; gap: 6px; width: 118px; padding: 8px 6px 10px; border: 1px solid transparent; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: center; text-decoration: none; } .chip .pic { width: 72px; border-radius: 50%; } .chip:hover { background: var(--wash-1); } .chip[aria-current] { border-color: var(--text); font-weight: var(--fw-strong); } .chip--all .pic { display: grid; place-items: center; background: var(--surface-2); } .chip--all .pic svg { width: 24px; height: 24px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .tools .near:empty { display: none; } .tools label { display: flex; align-items: center; gap: 8px; margin-left: auto; } .page { gap: 20px; } .more { display: grid; justify-items: center; gap: 12px; padding-top: 16px; }
+@media (max-width: 640px) { .chips { margin-inline: -16px; padding-inline: 16px; gap: 4px; } .chip { width: 92px; } .chip .pic { width: 60px; } .tools .near { order: 3; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg>Fernmill</a><nav class="main" aria-label="Shop"><ul><li><a href="#other-Women">Women</a></li><li><a href="#other-Men">Men</a></li><li><a href="#other-Kids">Kids</a></li><li><a href="#bedding" aria-current="true">Home</a></li><li><a href="#other-Sale">Sale</a></li></ul></nav><div class="bar__end"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-soon aria-label="Search"><i data-ui-icon="search"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-soon id="cart" aria-label="Cart, 0"><i data-ui-icon="cart"></i><span class="ui-num" id="cartn">0</span></button></div></div></header>
+<main class="wrap page" id="view"></main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  /* ---- Pictures, drawn. A photo keeps its colours in every theme. ---- */
+  const C = { white: '.985 .003 90', oat: '.88 .025 80', sage: '.74 .045 145', clay: '.66 .085 45', navy: '.38 .06 260', sky: '.81 .045 235', coal: '.45 .01 260', blush: '.85 .045 25', gold: '.8 .1 85', wood: '.72 .06 65' };
+  let uid = 0; const ok = (c, l = 0) => { const [a, b, h] = C[c].split(' '); return 'oklch(' + Math.min(1, Math.max(0, +a + l)).toFixed(3) + ' ' + b + ' ' + h + ')'; };
+  const PAT = { stripe: (c) => ['<path d="M0 0v12" stroke="' + c + '" stroke-width="2.4"/>', 9, 12], check: (c) => ['<path d="M0 5h20M5 0v20" stroke="' + c + '" stroke-width="5" opacity=".55"/>', 20, 20], dots: (c) => ['<circle cx="5" cy="5" r="2.6" fill="' + c + '"/><circle cx="14" cy="14" r="2.6" fill="' + c + '"/>', 18, 18], stars: (c) => ['<path d="M8 2l1.700 4 4.300.3-3.300 2.800 1 4.200L8 11l-3.700 2.300 1-4.200L2 6.300 6.300 6z" fill="' + c + '"/>', 20, 19], leaf: (c) => ['<path d="M4 18Q6 9 13 4M7 12q-5 0-5-5 5 0 5 5zM10 8q5 2 8-2-5-3-8 2z" fill="' + c + '" stroke="' + c + '" stroke-width=".8"/>', 22, 22] };
+  function art(kind, c = 'white', pat = '', pc = 'navy') {
+    const id = 'pt' + (++uid), A = ok(c), S = ok(c, -.07), T = ok(c, -.14), H = ok(c, .035), p = pat && PAT[pat](ok(pc)), P = p ? 'url(#' + id + ')' : A;
+    const defs = p ? '<defs><pattern id="' + id + '" width="' + p[1] + '" height="' + p[2] + '" patternUnits="userSpaceOnUse"><rect width="' + p[1] + '" height="' + p[2] + '" fill="' + A + '"/>' + p[0] + '</pattern></defs>' : '';
+    const floor = (y, rx = 78) => '<ellipse cx="100" cy="' + y + '" rx="' + rx + '" ry="7" fill="oklch(.88 .01 80)"/>', pillow = (x, y, w, h, f, s) => '<path d="M' + (x + 8) + ' ' + (y + 3) + 'q' + (w / 2 - 8) + '-7 ' + (w - 16) + ' 0 9 1 7 9-5 ' + (h / 2 - 9) + ' 0 ' + (h - 18) + ' 2 9-8 9-' + (w / 2 - 8) + ' 6-' + (w - 14) + ' 0-10 0-8-9 5-' + (h / 2 - 9) + ' 0-' + (h - 18) + '-2-8 8-9z" fill="' + f + '" stroke="' + s + '" stroke-width="1.200"/>';
+    const bed = (kid) => floor(174) + '<rect x="' + (kid ? 44 : 26) + '" y="44" width="' + (kid ? 112 : 148) + '" height="112" rx="' + (kid ? 26 : 9) + '" fill="' + ok('wood') + '"/><rect x="' + (kid ? 52 : 34) + '" y="52" width="' + (kid ? 96 : 132) + '" height="80" rx="' + (kid ? 19 : 4) + '" fill="' + ok('wood', .05) + '"/><rect x="' + (kid ? 40 : 22) + '" y="156" width="' + (kid ? 120 : 156) + '" height="8" rx="2" fill="' + ok('wood', -.08) + '"/><path d="M' + (kid ? '46 164h7v10h-7zM147 164h7v10h-7z' : '30 164h8v10h-8zM162 164h8v10h-8z') + '" fill="' + ok('wood', -.14) + '"/>' + (kid ? pillow(66, 74, 68, 38, P, T) : pillow(38, 72, 62, 40, P, T) + pillow(100, 72, 62, 40, P, T)) + '<path d="' + (kid ? 'M42 112q58-10 116 0l3 46H39z' : 'M24 112q76-11 152 0l4 46H20z') + '" fill="' + P + '"/><path d="' + (kid ? 'M42 112q58-10 116 0l.8 13q-58-9-117.600 0z' : 'M24 112q76-11 152 0l1 13q-77-10-154 0z') + '" fill="' + H + '"/><path d="' + (kid ? 'M41 125q58-9 118 0M39 158q12-9 8-32M161 158q-12-9-8-32' : 'M23 125q77-10 154 0M20 158q14-9 9-32M180 158q-14-9-9-32M74 157q6-14 2-34M128 157q-5-14-1-34') + '" fill="none" stroke="' + T + '" stroke-width="1.300" opacity=".8"/>';
+    const layer = (y, h, x = 34, w = 132) => '<path d="M' + x + ' ' + y + 'q-17 ' + h / 2 + ' 0 ' + h + 'h' + w + 'q17-' + h / 2 + ' 0-' + h + 'z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M' + (x - 6) + ' ' + (y + h * .72) + 'q' + (w / 2 + 6) + ' 7 ' + (w + 12) + ' 0l-6 ' + h * .28 + 'H' + x + 'z" fill="' + S + '" opacity=".7"/>';
+    const K = {
+      duvet: () => floor(163) + [128, 96, 62].map((y, i) => layer(y, 34) + '<path d="M' + [60, 86, 114, 140].map((x) => x + ' ' + (y + 1) + 'q5 16 0 32').join('M') + '" fill="none" stroke="' + T + '" stroke-width="1.100"/>').join('') + '<path d="M36 63q64-11 128 0" fill="none" stroke="' + H + '" stroke-width="3"/>',
+      pillow: () => floor(160) + '<g transform="rotate(-7 100 90)">' + pillow(40, 40, 122, 76, S, T) + '</g>' + pillow(34, 76, 134, 80, P, T) + '<path d="M48 90q14 6 18 16M154 90q-14 6-18 16M50 144q12-5 18-13M152 144q-12-5-18-13" fill="none" stroke="' + T + '" stroke-width="1.200"/>',
+      bed: () => bed(false), kid: () => bed(true),
+      sheets: () => floor(160) + [142, 124, 106].map((y) => layer(y, 17, 38, 124)).join('') + '<g transform="translate(0 -4)">' + layer(88, 20, 50, 100) + '</g><path d="M94 82h12v77H94z" fill="' + ok('oat', -.1) + '" opacity=".85"/><path d="M100 82q-22-16-24-4t24 4q22-16 24-4t-24 4" fill="none" stroke="' + ok('oat', -.18) + '" stroke-width="3"/>',
+      throw: () => floor(171, 62) + '<path d="M48 40q52-8 104 0l4 112H44z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M100 37l3 115h53L152 40q-26-4-52-3z" fill="' + T + '" opacity=".28"/><path d="M45 128q55 7 110 0" fill="none" stroke="' + T + '" stroke-width="1.200"/><path d="' + Array.from({ length: 19 }, (_, i) => 'M' + (46 + i * 6) + ' 152l' + (i % 2 ? 1 : -1) + ' 15').join('') + '" stroke="' + S + '" stroke-width="2.600" stroke-linecap="round"/>',
+      mattress: () => floor(160) + '<path d="M44 78h112l24 44H20z" fill="' + H + '" stroke="' + T + '" stroke-width="1.200"/><path d="M20 122h160v28q0 6-6 6H26q-6 0-6-6z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M36 93h128M28 108h144M72 78l-14 44M100 78v44M128 78l14 44M20 133q80 5 160 0" fill="none" stroke="' + T + '" stroke-width="1.100"/><path d="M20 122h160" stroke="' + S + '" stroke-width="4"/>',
+      set: () => bed(false) + '<g transform="translate(96 104) scale(.48)">' + [128, 96].map((y) => layer(y, 34)).join('') + '</g>' };
+    return '<span class="pic" aria-hidden="true"><svg viewBox="0 0 200 200">' + defs + (K[kind] || K.bed)() + '</svg></span>';
+  }
+  /* ---- The shelves ---- */
+  const SUB = [['duvets', 'Duvets', ['duvet', 'white']], ['pillows', 'Pillows', ['pillow', 'white']], ['covers', 'Duvet covers', ['bed', 'sage']], ['sheets', 'Sheets and pillowcases', ['sheets', 'sky']], ['blankets', 'Blankets and throws', ['throw', 'clay']], ['protectors', 'Mattress and pillow protectors', ['mattress', 'white']], ['kids', 'Kids’ bedding', ['kid', 'sky', 'stars', 'white']], ['sets', 'Complete bed sets', ['set', 'oat']]];
+  const LIST = `duvets|Cotton duvet, light|119|duvet white|hot
+duvets|Goose down duvet, all year|329|duvet white|down
+duvets|Duck feather duvet, warm|189|duvet oat|down cold
+duvets|Wool duvet, all year|279|duvet oat|wool hot
+duvets|Wool duvet, warm|319|duvet blush|wool cold
+duvets|Microfibre duvet, light|89|duvet white|micro allergy hot
+duvets|Microfibre duvet, all year|109|duvet sky|micro allergy guest first
+pillows|Microfibre pillow, washable at 60 degrees|29|pillow white|micro allergy guest first
+pillows|Feather pillow, soft|49|pillow oat|down
+pillows|Wool pillow, medium|79|pillow blush|wool cold
+pillows|Memory foam pillow, firm|89|pillow white|allergy
+pillows|Cooling pillow|69|pillow sky|hot
+pillows|Low pillow for children|35|pillow sage|child
+covers|Percale duvet cover, white|79|bed white|percale hot first
+covers|Percale duvet cover, fine stripe|89|bed white stripe sky|percale hot
+covers|Percale duvet cover, small leaf|95|bed white leaf sage|percale
+covers|Linen duvet cover, sage|219|bed sage|linen hot
+covers|Linen duvet cover, clay|219|bed clay|linen hot
+covers|Linen duvet cover, oat|199|bed oat|linen
+covers|Flannel duvet cover, navy check|99|bed white check navy|flannel cold
+covers|Flannel duvet cover, charcoal|95|bed coal|flannel cold
+covers|Sateen duvet cover, blush|109|bed blush|
+sheets|Percale fitted sheet, white|49|sheets white|percale hot first
+sheets|Percale sheet set, sky|99|sheets sky|percale guest
+sheets|Linen fitted sheet, sage|129|sheets sage|linen hot
+sheets|Linen pillowcases, pair|59|pillow oat|linen
+sheets|Flannel sheet set, clay|89|sheets clay|flannel cold
+sheets|Jersey fitted sheet|39|sheets coal|guest
+sheets|Percale pillowcases, pair|24|pillow white stripe sky|percale first
+blankets|Merino throw, clay|149|throw clay|cold sofa
+blankets|Chunky knit throw, oat|129|throw oat|cold sofa
+blankets|Cotton waffle blanket, sage|89|throw sage|hot sofa
+blankets|Checked wool blanket|119|throw white check navy|cold sofa
+blankets|Fleece blanket|39|throw sky|guest child
+blankets|Quilted bedspread|139|bed gold|guest
+protectors|Waterproof mattress protector|59|mattress white|child
+protectors|Anti-allergy mattress protector|79|mattress sky|allergy
+protectors|Anti-allergy pillow protectors, pair|35|pillow sky|allergy
+protectors|Mattress topper, soft|149|mattress oat|guest
+protectors|Cotton mattress protector|45|mattress white|first
+kids|Duvet cover set, dots|59|kid white dots clay|child
+kids|Duvet cover set, stars|59|kid sky stars white|child
+kids|Duvet cover set, stripes|55|kid white stripe sage|child
+kids|Cot sheets, pair|35|sheets sage|child
+kids|Light duvet for children|69|duvet sage|child
+kids|Bunk bed fitted sheet|29|sheets gold|child
+sets|First home set: duvet, two pillows, cover|149|set oat|first
+sets|Guest room set|169|set sage|guest
+sets|Winter set with flannel cover|229|set white check navy|cold
+sets|First big bed set|139|set white dots clay|child`.split('\n').map((l, i) => { const [sub, name, price, a, tags] = l.split('|'); return { id: 'item-' + (i + 1), sub, name, price: +price, art: a.split(' '), tags: tags.split(' ') }; });
+  const inSub = (s) => LIST.filter((p) => p.sub === s), tagged = (t) => LIST.filter((p) => p.tags.includes(t)), from = (l) => '$' + Math.min(...l.map((p) => p.price)), subName = (s) => (SUB.find((x) => x[0] === s) || [])[1];
+  const card = (p) => '<a class="card" href="#' + p.id + '">' + art(...p.art) + '<b>' + p.name + '</b><small class="ui-num">$' + p.price + '</small></a>';
+  const crumbs = (...m) => '<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#start">Home</a></li>' + m.map(([t, h]) => h ? '<li><a href="' + h + '">' + t + '</a></li>' : '<li aria-current="page">' + t + '</li>').join('') + '</ol></nav>';
+  const head = (c, t, p = '', end = '') => '<header class="head"><div>' + c + '<h1 tabindex="-1">' + t + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + end + '</header>';
+  const near = '<section class="sec"><h2>More for the home</h2><div class="near">' + ['Bath and towels', 'Bedroom furniture', 'Curtains and blinds', 'Rugs', 'Lighting', 'Kitchen'].map((t) => '<a class="pill" href="#other-' + encodeURIComponent(t) + '">' + t + '</a>').join('') + '</div></section>';
+  const count = (n) => n + (n === 1 ? ' product' : ' products');
+  /** A plain list page: where every entrance leads to. */
+  const shelf = (t, list, p) => head(crumbs(['Bedding', '#bedding'], [t]), t, (p ? p + ' ' : '') + count(list.length) + '.') + '<div class="grid">' + list.map(card).join('') + '</div>';
+  const KIND = { percale: ['Cotton percale', 'Crisp and cool.'], linen: ['Linen', 'Airy, soft and a little creased.'], flannel: ['Flannel', 'Brushed cotton, warm from the first minute.'], down: ['Feather and down', 'Very light for its warmth.'], wool: ['Wool', 'Evens out hot and cold.'], micro: ['Microfibre', 'Washes at home and dries fast.'] };
+  function other(h) { // pages that every option shares; an option may answer an address itself first
+    const p = LIST.find((x) => x.id === h);
+    if (p) return crumbs(['Bedding', '#bedding'], [subName(p.sub), '#' + p.sub], [p.name]) + '<div class="one">' + art(...p.art) + '<div><h1 tabindex="-1">' + p.name + '</h1><p class="ui-title ui-num">$' + p.price + '</p><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-add>Add to cart</button><a class="ui-link go" href="#' + p.sub + '">All ' + subName(p.sub).toLowerCase() + '</a></div></div>';
+    if (h === 'all') return shelf('All bedding', LIST); if (subName(h)) return shelf(subName(h), inSub(h)); if (KIND[h]) return shelf(KIND[h][0], tagged(h), KIND[h][1]);
+    if (h.startsWith('other-')) { const t = ui.escape(decodeURIComponent(h.slice(6))); return head(crumbs([t]), t, 'The products of this category would be listed here. This demo holds the bedding shelves only.') + '<p><a class="ui-btn" href="#bedding">Back to bedding</a></p>'; }
+    return null; }
+  let cart = 0; const view = document.getElementById('view');
+  function route(first) { const h = location.hash.slice(1), html = (window.answer && window.answer(h)) || other(h) || HOME(); view.innerHTML = html; view.dataset.at = h; document.dispatchEvent(new CustomEvent('drawn', { detail: h })); if (first !== true) { scrollTo(0, pressed ? 0 : place[h] || 0); pressed = false; const t = $('h1', view); if (t) t.focus({ preventScroll: true }); } }
+  // Going back returns to where the person was on the page.
+  const place = {}; let pressed = false; document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { place[view.dataset.at] = scrollY; pressed = true; } }, true);
+  addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-add]')) { cart++; $('#cartn').textContent = cart; $('#cart').setAttribute('aria-label', 'Cart, ' + cart); ui.toast('Added to your cart'); } if (e.target.closest('[data-soon]')) ui.toast('Not part of this demo'); });
+  let sort = 'popular', shown = 12, kind = '';
+  const KINDS = { duvets: ['down', 'wool', 'micro'], covers: ['percale', 'linen', 'flannel'], sheets: ['percale', 'linen', 'flannel'], pillows: ['down', 'wool', 'micro'] };
+  const spread = LIST.map((p, i) => ({ p, k: inSub(p.sub).indexOf(p) * 10 + SUB.findIndex((s) => s[0] === p.sub) })).sort((a, b) => a.k - b.k).map((x) => x.p); // all shelves take turns, so the first screen shows every kind
+  const parts = (h) => { const [s, k] = h.split('/'); return subName(s) ? [s, KIND[k] ? k : ''] : ['', '']; };
+  const list = (s, k) => { const l = (s ? inSub(s) : spread).filter((p) => !k || p.tags.includes(k)); return sort === 'popular' ? l : [...l].sort((a, b) => sort === 'low' ? a.price - b.price : b.price - a.price); };
+  const grid = (l) => '<div class="grid" id="grid">' + l.slice(0, shown).map(card).join('') + '</div>' + (l.length > shown ? '<div class="more"><p class="ui-muted">' + shown + ' of ' + l.length + ' shown</p><button type="button" class="ui-btn ui-btn--lg" id="more">Show ' + Math.min(12, l.length - shown) + ' more</button></div>' : '');
+  function draw(h) { const [s, k] = parts(h), l = list(s, k), t = s ? subName(s) : 'Bedding', c = (id, n, a) => '<a class="chip' + (id ? '' : ' chip--all') + '" href="#' + (id || 'bedding') + '"' + (id === s ? ' aria-current="page"' : '') + '>' + a + '<span>' + n + '</span></a>';
+    return head(crumbs(...(s ? [['Bedding', '#bedding'], [t]] : [['Bedding']])), t) + '<nav class="chips" aria-label="Kinds of bedding">' + c('', 'All', '<span class="pic">' + ui.icon('grid') + '</span>') + SUB.map(([id, n, a]) => c(id, n, art(...a))).join('') + '</nav><div class="tools"><p class="ui-muted" id="n">' + count(l.length) + '</p><div class="near">' + (KINDS[s] || []).map((x) => '<a class="pill" href="#' + s + (x === k ? '' : '/' + x) + '"' + (x === k ? ' aria-current="true"' : '') + '>' + KIND[x][0] + '</a>').join('') + '</div><label><span>Sort</span><span class="ui-select"><select id="sort"><option value="popular">Bought most</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></span></label></div><div id="list">' + grid(l) + '</div>'; }
+  const HOME = () => draw('');
+  let from0 = null; window.answer = (h) => { if (!h && ui.state === 'one-kind') h = 'duvets'; if (LIST.some((p) => p.id === h) || h.startsWith('other-')) return null; if (h !== from0) { shown = 12; from0 = h; } return draw(h); };
+  // Choosing a chip changes the page in place: the strip, the focus and the scroll position stay where they were.
+  let strip = 0, stay = null; document.addEventListener('click', (e) => { const a = e.target.closest('.chip, .tools .pill'); if (a) { strip = $('.chips').scrollLeft; stay = a.matches('.chip') ? ['.chip', $$('.chip').indexOf(a)] : ['.tools .pill', $$('.tools .pill').indexOf(a)]; stay.y = scrollY; }
+    if (e.target.closest('#more')) { const at = shown; shown += 12; const [s, k] = parts(view.dataset.at || (ui.state === 'one-kind' ? 'duvets' : '')); $('#list').innerHTML = grid(list(s, k)); $$('#grid .card')[at].focus({ preventScroll: true }); } });
+  document.addEventListener('drawn', () => { const so = $('#sort'); if (!so) return; so.value = sort; so.addEventListener('change', () => { sort = so.value; const [s, k] = parts(view.dataset.at || (ui.state === 'one-kind' ? 'duvets' : '')); $('#list').innerHTML = grid(list(s, k)); });
+    const now = $('.chip[aria-current]'), box = $('.chips'); box.scrollLeft = strip; if (now && (now.offsetLeft < box.scrollLeft || now.offsetLeft + now.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = now.offsetLeft - 32;
+    if (stay) { const [q, i] = stay, y = stay.y; stay = null; setTimeout(() => { const el = $$(q)[i]; if (el) el.focus({ preventScroll: true }); scrollTo(0, Math.min(y, 140)); ui.say($('#view h1').textContent + ', ' + $('#n').textContent); }); } });
+  document.addEventListener('ui:state', () => { if (window.onState) window.onState(ui.state); route(true); });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Open one person, set what they may do in each location, then save.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.
@@ -90,6 +90,7 @@ The list first, with the search always in view, then the person as a page of its
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/user-groups.md): Choose a group, set what its members may do, and see who is in by hand or by a rule.
 - Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
 - Alternative to [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
 

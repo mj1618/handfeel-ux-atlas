@@ -3,14 +3,15 @@
 
 Let someone create an account and start using the product quickly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, guest to account, join a workspace, account application, short sign-up form, registration form, email and password sign-up, join by invite link, team invite page, guest mode, delayed sign-up, lazy registration, save to continue, join an existing workspace, domain matching, find your workspace, apply for an account, verification and review, multi-step registration, waitlist sign-up, apply for access, step-by-step sign-up, sign-up wizard, multi-step sign-up, passwordless sign-up, magic link sign-up, email link registration.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-up/who-are-you-first.
+8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, guest to account, join a workspace, account application, short sign-up form, registration form, email and password sign-up, join by invite link, team invite page, guest mode, delayed sign-up, lazy registration, save to continue, join an existing workspace, domain matching, find your workspace, apply for an account, verification and review, multi-step registration, waitlist sign-up, apply for access, step-by-step sign-up, sign-up wizard, multi-step sign-up, passwordless sign-up, magic link sign-up, email link registration, account type selection, choose account type, role selection, user type selection, buyer or seller sign-up, client or freelancer, personal or business account, persona selection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If anyone can join and needs an account to start: **Single-page sign-up** (`one-short-form`). Two or three presses to the first screen. Everybody knows it. Build this first.
 - If you need the company and a plan before anyone can start: **Step-by-step sign-up** (`step-by-step`). One small question per screen, and the account is saved after the first. Ask only what changes the product.
+- If two or three kinds of people join, and they need different forms and first pages: **Account type first** (`who-are-you-first`). One press, and nobody answers questions meant for somebody else. With one kind of customer, leave it out.
 - If a colleague already invited this person: **Invitation sign-up** (`by-invitation`). Two presses, and they land in the team. Only a password is missing.
 - If visitors can make something useful within a minute: **Try first, sign up later** (`after-the-first-use`). You ask when there is something to save, so the reason is obvious.
 - If people come now and then, and a password would be forgotten: **Email-only sign-up** (`email-only`). One field, and the address is proven before the account exists. Every way in depends on the mailbox.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Single-page sign-up | Email and password | Seconds | Later, within 7 days | Email already in use | One screen |
 | Invitation sign-up | A password | Seconds | By opening the invitation | Expired, or signed in elsewhere | Just over one screen |
 | Step-by-step sign-up | Email, password, company, country, plan | About a minute | Later, within 7 days | People stop before the last step | One question per screen |
+| Account type first | What for, then 2 to 4 fields | Seconds | Later, or by link for payers | Picked the wrong card | Three cards fill one screen |
 | Try first, sign up later | Nothing | None, already using it | Later, by a link | Unsaved work lives in one browser | The email question is a sheet |
 | Email-only sign-up | Email | As fast as the email | First, by the link | Email late, filtered or elsewhere | One field, then the mail app |
 | Sign-up with team discovery | Email and a code | A minute, or a wait | First, with a code | A personal address finds nothing | Long list, button under each team |
@@ -46,22 +48,27 @@ Shows who invited you and to what. You only choose a password. Best for: Team pr
 One question per screen: account, company, then plan, with Back and what is left. Best for: Business products that need the company, the country or a plan before the first screen makes sense. Avoid when: Email and password are enough to start. Ask the rest later, where it is used. In the test: Calm. Each screen asks one easy thing and says what it is for, and you always see what is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/step-by-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/step-by-step.html)
 
-### 4. Try first, sign up later (`after-the-first-use`)
+### 4. Account type first (`who-are-you-first`)
+
+Three large cards ask what you want to do, and the form and first page follow from it. Best for: Marketplaces and products with two sides: buyers and sellers, clients and freelancers, businesses and their accountants, teachers and students. Avoid when: All kinds get the same form and the same first page. Then the question is only for your statistics: use one-short-form and ask inside. When the link they came by already tells you, skip the cards.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/who-are-you-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/who-are-you-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/who-are-you-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/who-are-you-first.html)
+
+### 5. Try first, sign up later (`after-the-first-use`)
 
 Use the product without an account. Enter an email to save your work. Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute. Avoid when: Nothing works without the person's own data, or each try costs you real money. In the test: You are working before you notice there was no form. The email question comes when you ask to save, so it feels fair.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/after-the-first-use.html)
 
-### 5. Email-only sign-up (`email-only`)
+### 6. Email-only sign-up (`email-only`)
 
 Type your email, open the link we send, and you are in. No password. Best for: Products people open now and then, and audiences who forget passwords: newsletters, bookings, client portals, small tools. Avoid when: People sign in several times a day, or work where filters hold back or open their mail. In the test: Very little to do and nothing to invent. All the doubt is in the wait for the email, and the page answers most of it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/email-only.html)
 
-### 6. Sign-up with team discovery (`finds-your-team`)
+### 7. Sign-up with team discovery (`finds-your-team`)
 
 After you confirm your work email, it lists the teams you can join. Best for: Work products where several people from one company sign up on their own. Avoid when: Accounts are private, or most people come with a personal address. In the test: The code slows you down for a moment. Then the list answers what other sign-ups never ask: is my team here?.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/finds-your-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/finds-your-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/finds-your-team.html)
 
-### 7. Application with approval (`steps-with-approval`)
+### 8. Application with approval (`steps-with-approval`)
 
 Apply in steps, then follow a status page until someone approves you. Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join. Avoid when: A plain account. If you would say yes to everybody, do not make them apply. In the test: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html)
@@ -84,6 +91,7 @@ Apply in steps, then follow a status page until someone approves you. Best for: 
 - A link that creates the account as soon as it is opened anywhere. Mail filters open links too: ask for one press outside the browser that asked.
 - A message that appears when a field loses focus and pushes the button down. The press then lands beside it and nothing happens. Hold the layout until the press is over.
 - "I will send it later", and then a page that says all is well. Ask for the missing thing right after sending, at the top.
+- An account type that cannot be changed, or needs a second email. People are often both: let one login hold several, and switch in the menu.
 
 ## Test results
 
@@ -117,6 +125,6 @@ Goals:
 
 ## Often used with it
 
-[Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Sign-in page designs](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md)
+[Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-up. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.json

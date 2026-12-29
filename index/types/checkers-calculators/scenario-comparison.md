@@ -85,6 +85,7 @@ The table becomes one block per figure: label, A and B side by side, and the dif
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Alternative to [Ask several firms at once](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people

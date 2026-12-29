@@ -3,18 +3,21 @@
 
 Let someone answer from a few options, with all of them in view.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: radio button, radio group, option group, single select, option cards, selectable cards, selectable tiles, choice cards, radio cards, conditional radios, conditional reveal, payment accordion, auto-advance, one question at a time, tap to continue, colour swatches, swatch picker, colour picker, brand colour, matrix question, likert scale, question grid, ranking question, rank order, survey question.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: choice-lists/yes-or-no, choice-lists/picture-choice, choice-lists/agree-or-disagree-scale.
+10 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: radio button, radio group, option group, single select, option cards, selectable cards, selectable tiles, choice cards, radio cards, conditional radios, conditional reveal, payment accordion, auto-advance, one question at a time, tap to continue, colour swatches, swatch picker, colour picker, brand colour, matrix question, likert scale, question grid, ranking question, rank order, survey question, yes no question, yes/no buttons, boolean question, binary choice, yes no toggle, picture choice, image choice, image picker, image radio buttons, photo cards, visual select, agree disagree scale, linear scale, opinion scale, agreement scale, 5-point scale, semantic differential.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If the labels explain themselves: **Radio button list** (`plain-list`). Fastest to read, and the browser does the work. Start here.
 - If some people will want something that is not listed: **Radio button list** (`plain-list`). Other as the last option opens a text field under it.
+- If the question can be answered with yes or no: **Yes or no question** (`yes-or-no`). Two equal boxes side by side. Neither is selected, so a skipped question is noticed.
 - If people need price, date or limits to decide: **Radio cards** (`cards-with-facts`). The same facts sit on the same line in every card.
 - If an option needs a detail the others do not: **Radio with conditional fields** (`opens-its-own-questions`). The extra fields open right under it, and only when they apply.
 - If there are two to five short questions in a row: **Auto-advance choices** (`answer-moves-on`). One click per question instead of two, with one question on screen.
+- If people recognise the answer faster than they can read it: **Picture choice** (`picture-choice`). A drawing of a place, a product or a fault needs no explaining. It also takes several answers.
 - If the difference is something you see, such as a colour: **Swatch picker with live preview** (`see-it-as-you-choose`). A live preview shows the result before anything is saved.
+- If you want to know how much people agree with one statement: **Agree or disagree scale** (`agree-or-disagree-scale`). One press on a row of points. From four statements on, use the question grid.
 - If four to eight questions share the same answers: **Question grid (matrix)** (`question-grid`). The answers are read once, then it is one click per question.
 - If you need to know what people would give up first: **Ranking question** (`rank-the-answers`). An order forces a decision. Asked one by one, everything is important.
 
@@ -24,10 +27,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Radio button list | A label, perhaps a hint | 1, then Continue | 2 to 7 | Click another | Same list, taller rows | Least |
 | Radio cards | Name, price, three facts | 1, then Continue | 2 to 4 | Click another | Cards stack, button stays visible | Medium: facts must line up |
+| Yes or no question | One word, two or three boxes | 1, then Continue | 2, or 3 with Not sure | Press the other one | Stays side by side | Low: what follows each answer |
 | Radio with conditional fields | Label, hint, price | 1, its fields, then Continue | 2 to 5 | Click another, details are kept | Same list, fields indented | Medium: hidden fields and errors |
+| Picture choice | A picture and its name | 1 or more, then Continue | 4 to 12 | Press another, or press again | Two in a row | Medium: pictures in one style |
 | Auto-advance choices | A label, perhaps a price | 1 per question | 2 to 7 per question | Back, or Change | Full-width rows, one question | Medium: focus and going back |
 | Swatch picker with live preview | A colour and its name | 0 to preview, 1 to select | 4 to 12, plus custom | Click another | Preview sticks to the top | Most: preview, custom colour |
 | Question grid (matrix) | A word, shared by all questions | 1 per question, then Save | 3 to 5, plus Not sure | Click another in the row | One question open, others folded | Medium: two forms, one state |
+| Agree or disagree scale | A number, words at the ends | 1, then Save | 5 or 7 points | Press another point | Same row, larger boxes | Low |
 | Ranking question | A label and its place | 1 per answer, then Save | 3 to 7 | Drag, arrows or leave out | Tap in order, drag by handle | Most: drag, keys, undo |
 
 ## Options
@@ -42,27 +48,42 @@ Labels under a question, one line each. Click a line to select it. Best for: Two
 Each option is a card with its price and details, side by side. Best for: Delivery, plans, rooms and account types: two to four options that differ in two to four facts. Avoid when: The facts are the same for all, there are more than five options, or people compare more than five facts. In the test: I knew price and date of all four before I pressed anything, and the grey card told me what to take instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html)
 
-### 3. Radio with conditional fields (`opens-its-own-questions`)
+### 3. Yes or no question (`yes-or-no`)
+
+Yes and No as two equal boxes side by side, with neither selected at the start. Best for: Short questions with two honest answers: is it a gift, will someone be home, are you 18 or over. Avoid when: It switches a setting on or off (use a switch), or it asks for a consent (use a checkbox).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/yes-or-no.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/yes-or-no-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/yes-or-no.html)
+
+### 4. Radio with conditional fields (`opens-its-own-questions`)
 
 Selecting an option opens the extra fields it needs, right under it. Best for: Payment, delivery and contact methods, where each option needs a different detail. Avoid when: An option needs more than three details: make them the next step. In the test: Only the fields I needed opened, right where I had pressed, and what I typed was still there when I came back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html)
 
-### 4. Auto-advance choices (`answer-moves-on`)
+### 5. Picture choice (`picture-choice`)
+
+Each answer is a picture with its name below. Select one, or several. Best for: Places, products, styles, rooms, faults: things people know when they see them. Avoid when: The pictures would only decorate words that are already clear, or people decide on price and dates.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/picture-choice.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/picture-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/picture-choice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/picture-choice.html)
+
+### 6. Auto-advance choices (`answer-moves-on`)
 
 Click an answer and the next question appears. No Continue button. Best for: A short run of easy questions: first set-up, triage, surveys, finding a product. Avoid when: The answer costs money, cannot be undone, needs typing, or stands on a page with other fields. In the test: Fast, like a short conversation. My answers stayed below with Change beside them, so a wrong press did not worry me.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html)
 
-### 5. Swatch picker with live preview (`see-it-as-you-choose`)
+### 7. Swatch picker with live preview (`see-it-as-you-choose`)
 
 Click a colour and a preview of the real thing changes at once. Best for: Colours, themes and layouts: brand settings, email design, product colours. Avoid when: The difference cannot be seen, or the preview would need seconds to load. In the test: I looked at the email, not at the swatches. The warning came as soon as white text got hard to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/see-it-as-you-choose.html)
 
-### 6. Question grid (matrix) (`question-grid`)
+### 8. Question grid (matrix) (`question-grid`)
 
 Questions down the side, the same answers across the top, one mark per row. Best for: Surveys, reviews, health and intake forms: four to eight short statements on one scale of words. Avoid when: The questions need different answers, there are only two of them, or you want scores from 1 to 5 with an average. In the test: I read the four words once and then only pressed. On the phone each question folded away and the next one opened by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/question-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/question-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/question-grid.html)
 
-### 7. Ranking question (`rank-the-answers`)
+### 9. Agree or disagree scale (`agree-or-disagree-scale`)
+
+One statement and a row of points from Strongly disagree to Strongly agree. Press one. Best for: One to three statements after an order, a call, a course or a new feature. Avoid when: There are four or more statements (use the question grid), or you ask for a mark for a product (use stars).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/agree-or-disagree-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/agree-or-disagree-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/agree-or-disagree-scale.html)
+
+### 10. Ranking question (`rank-the-answers`)
 
 Click answers in the order you like them, or drag them. A number shows the place. Best for: Finding out what matters most: wishes, priorities, preferred days or places, three to seven answers. Avoid when: One answer is enough, the answers do not compete, or there are more than seven. In the test: Three presses gave me a first, second and third, and I could stop there. The rows moved, but never the one I was about to press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/rank-the-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/rank-the-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/rank-the-answers.html)
@@ -82,6 +103,10 @@ Click answers in the order you like them, or drag them. A number shows the place
 - More than seven options. Use a select or a search field.
 - A question grid that scrolls sideways on a phone. Turn each row into a question of its own.
 - Asking for a full ranking of many things. The lower places are guesses, so let people leave answers out.
+- Yes looks like the main button and No like a way out. That pushes people. Give both the same size and weight.
+- A yes or no question with a not in it: Do you not want updates? Nobody knows what Yes means.
+- Pictures without names, or pictures of different sizes. People guess, and the largest one wins.
+- A scale without words at its ends. Some people read 1 as the best.
 
 ## Test results
 
@@ -117,6 +142,6 @@ Goals:
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Colour pickers](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md)
+[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=choice-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.json

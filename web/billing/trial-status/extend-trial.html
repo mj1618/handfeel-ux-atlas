@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend trial button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.box { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-6); }
+.box h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; } .box .lead { margin-top: 4px; }
+.days { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px 4px; }
+.days li { height: 32px; border-radius: 5px; background: var(--wash-3); display: grid; place-items: center; font-size: var(--fs-12); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.days li.left { background: var(--primary); color: var(--on-primary); } .days li.today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); } .days li.more { background: none; border: 1px dashed var(--line-field); } .days li.new { background: color-mix(in oklab, var(--good) 18%, var(--surface)); color: var(--text); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin-top: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--wash-3); } .key .l i { background: var(--primary); } .key .m i { background: none; border: 1px dashed var(--line-field); } .key .n i { background: color-mix(in oklab, var(--good) 18%, var(--surface)); }
+.why { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+@media (max-width: 640px) { .box { padding: var(--sp-4); } .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="box" id="box" aria-label="Your trial"></section></main><dialog class="ui-dialog ui-dialog--sheet" id="pay" data-ui-strict><form id="payf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Choose a plan</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Studio" checked><span class="ui-choice__text"><span><b>Studio</b>, $48.00 a month</span><span class="ui-small ui-muted">What you are trying now. Up to 5 people, unlimited invoices</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Business"><span class="ui-choice__text"><span><b>Business</b>, $78.00 a month</span><span class="ui-small ui-muted">Up to 15 people, approvals and job costs</span></span></label></div>
+    <div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="cn">Card number</label><input class="ui-input" id="cn" inputmode="numeric" autocomplete="cc-number" aria-describedby="cn-e"><p class="ui-error" id="cn-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="ce">Expiry</label><input class="ui-input" id="ce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-describedby="ce-e"><p class="ui-error" id="ce-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cc">Security code</label><input class="ui-input" id="cc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cc-e"><p class="ui-error" id="cc-e" hidden></p></div>
+    </div>
+    <p id="paysum"></p>
+  </div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="paygo"></button></div>
+</form></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// choosing a plan: the same dialog in every option. when: '' = pays today
+const PRICE = { Studio: 48, Business: 78 };
+let payWhen = '', payDone = null;
+const digits = s => s.replace(/\D/g, '');
+const RULES = { cn: v => digits(v).length >= 13 ? '' : 'Enter all the numbers on the front of the card', ce: v => /^(0[1-9]|1[0-2])\/?\d\d$/.test(v.replace(/\s/g, '')) ? '' : 'Write it like 04/29', cc: v => /^\d{3,4}$/.test(v.trim()) ? '' : 'The 3 or 4 numbers on the back' };
+const checkField = id => { const f = document.getElementById(id), e = document.getElementById(id + '-e'), t = RULES[id](f.value); e.textContent = t; e.hidden = !t; f.setAttribute('aria-invalid', !!t); return !t; };
+function paySum() { const p = $('#payf').plan.value, c = m(PRICE[p]);
+  $('#paysum').innerHTML = payWhen ? '<b>$0.00 today.</b> First payment ' + c + ' on ' + payWhen + ', then every month. Cancel before then and nothing is charged.' : '<b>' + c + ' today</b>, then on the 28th of every month.';
+  $('#paygo').textContent = payWhen ? 'Choose ' + p : 'Pay ' + c; }
+function choosePlan(when, done, by) { payWhen = when; payDone = done; $('#payf').reset(); Object.keys(RULES).forEach(id => { document.getElementById(id).removeAttribute('aria-invalid'); document.getElementById(id + '-e').hidden = true; }); paySum(); ui.open('pay', by); }
+$('#payf').addEventListener('change', e => { if (e.target.name === 'plan') paySum(); });
+$('#payf').addEventListener('focusout', e => { if (RULES[e.target.id] && e.target.value) checkField(e.target.id); });
+$('#payf').addEventListener('submit', e => { e.preventDefault(); const bad = Object.keys(RULES).filter(id => !checkField(id)); if (bad.length) return document.getElementById(bad[0]).focus();
+  const plan = $('#payf').plan.value, card = digits($('#cn').value).slice(-4); ui.close('pay', 'done'); payDone({ plan, card, price: m(PRICE[plan]) }); });
+const box = $('#box'), START = ui.date.fromIso('2026-12-17');
+let plan = null;
+function strip(total, offer, end) { let h = ''; for (let i = 0; i < 28; i++) { const d = ui.date.addDays(START, i); if (i >= total && !offer) break; h += '<li class="' + (i >= total ? 'more' : i >= 14 ? 'new' : i >= 11 && !end ? 'left' : '') + (i === 11 && !end ? ' today' : '') + '">' + d.getDate() + '</li>'; }
+  return '<div><ol class="days" aria-hidden="true">' + h + '</ol><p class="key">' + (end ? '<span><i></i>Your 14 days</span>' : '<span><i></i>Used</span><span class="l"><i></i>Left</span>') + (total > 14 ? '<span class="n"><i></i>Added</span>' : offer ? '<span class="m"><i></i>14 more, to Thursday 14 January</span>' : '') + '</p></div>'; }
+const head = (t, d) => '<div><h1 tabindex="-1">' + t + '</h1><p class="lead">' + d + '</p></div>';
+const V = {
+  default() { box.innerHTML = head('3 days left. Need more time?', 'Your Studio trial ends Thursday 31 December. You can add 14 days once, for free.') + strip(14, 1) + '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="add">Add 14 days</button><button class="ui-btn" id="buy">Choose a plan</button></div>'; },
+  ended() { box.innerHTML = head('Your trial has ended. Need more time?', 'It ended Sunday 27 December. Add 14 days once, for free, and everything opens again until Monday 11 January.') + '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="add">Add 14 days</button><button class="ui-btn" id="buy">Choose a plan</button></div>'; },
+  added(end) { box.innerHTML = head('14 days added. You have ' + (end ? 14 : 17) + ' days left', 'Your trial now ends <b>' + (end ? 'Monday 11 January' : 'Thursday 14 January') + '</b>. Nothing is charged.') + (end ? '' : strip(28)) + '<div class="why" id="why"><form class="ui-stack ui-stack--sm" id="wf"><label class="ui-label" for="w">What do you still want to try? <span class="ui-label__hint">Optional</span></label><div class="ui-row"><input class="ui-input ui-input--lg" id="w" placeholder="Importing our customers"><button class="ui-btn ui-btn--lg">Send</button></div></form></div>'; },
+  'used-up'() { box.innerHTML = head('3 days left', 'You already added 14 days. If you need more, write one line and a person decides, usually within one working day.') + '<form id="af" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="a">What do you still need to try, and until when?</label><textarea class="ui-textarea" id="a" rows="3" aria-describedby="a-e"></textarea><p class="ui-error" id="a-e" hidden>Write a few words, so we can say yes</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Ask for more time</button><button type="button" class="ui-btn" id="buy">Choose a plan</button></div></form>'; },
+  asked(t = 'Our bookkeeper is back on 11 January and has to try the import.') { box.innerHTML = head('You asked for more time', 'We answer by Tuesday 29 December, 5:00 pm. Your trial does not end before you have an answer.') + '<blockquote style="margin:0;padding:var(--sp-3) var(--sp-4);background:var(--surface-2);border-radius:var(--r-md)">' + ui.escape(t) + '</blockquote><div><button class="ui-btn" id="back">Take back the request</button></div>'; }
+};
+(V[S] || V.default)(); const focus = () => box.querySelector('h1').focus();
+box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'add' && !b.hasAttribute('aria-busy')) { b.setAttribute('aria-busy', 'true'); const end = S === 'ended'; setTimeout(() => { V.added(end); focus(); ui.settle(box); }, 450); }
+  if (b.id === 'back') { V['used-up'](); focus(); }
+  if (b.id === 'buy') choosePlan(S === 'ended' ? '' : 'Thursday 31 December', r => { box.innerHTML = head(r.plan + (S === 'ended' ? ' is on' : ' starts Thursday 31 December'), r.price + (S === 'ended' ? ' was paid with' : ' goes that day to') + ' the card ending ' + r.card + '.'); requestAnimationFrame(focus); }, b); });
+box.addEventListener('submit', e => { e.preventDefault();
+  if (e.target.id === 'wf') { const t = $('#w').value.trim(); if (!t) return $('#w').focus(); $('#why').innerHTML = '<p tabindex="-1" id="th">Thank you. We send you a short guide about this today.</p>'; $('#th').focus(); }
+  if (e.target.id === 'af') { const t = $('#a').value.trim(); if (t.length < 4) { $('#a-e').hidden = false; $('#a').setAttribute('aria-invalid', 'true'); return $('#a').focus(); } V.asked(t); focus(); } });
+</script>
+</body>
+</html>

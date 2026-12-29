@@ -88,7 +88,7 @@ The dialog fills the screen. Pictures stand two in a row, the button to use one 
 
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - Alternative to [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.

@@ -3,7 +3,7 @@
 
 Build it from parts. The picture and price change with every choice.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts.
@@ -91,6 +91,7 @@ The picture stays at the top, about a third of the screen, and the choices scrol
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
+- Alternative to [From price](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/from-price.md) in Prices and sale badges: Shows the lowest price until you have chosen, then the exact one.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
 - Alternative to [Build your own box](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/build-your-own-box.md) in Storefront: finding and buying: Choose a box size and fill its places. The price is fixed from the start.
 

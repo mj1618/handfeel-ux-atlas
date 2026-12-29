@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery date by postcode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1120px; margin-inline: auto; padding: 36px 24px 48px; display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 40px; align-items: start; }
+main > *, .box > *, .cells > *, .msg > * { min-width: 0; } h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; }
+.thing { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; } .thing h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .thing p { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; }
+.chair { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: oklch(.94 .005 230); } /* a photo keeps its colours in every theme */
+symbol .v { fill: var(--v); } symbol .w { fill: color-mix(in oklab, var(--v) 84%, oklch(1 0 0)); } symbol .k { fill: oklch(.36 .01 240); } symbol .m { fill: oklch(.62 .01 240); } symbol .f { fill: oklch(.88 .005 230); } symbol .n { fill: none; stroke: oklch(.62 .01 240); stroke-width: 7; stroke-linecap: round; }
+.black { --v: oklch(.27 .01 240); } .grey { --v: oklch(.67 .008 240); } .green { --v: oklch(.47 .07 150); } .blue { --v: oklch(.48 .09 240); }
+.colours legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .colours legend span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.colours div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.colour { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .colour > span { min-width: 0; } .colour small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+.colour input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .colour i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--v); box-shadow: 0 0 0 1px var(--line-press); }
+.colour:hover { background: var(--wash-1); } .colour:has(:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); } .colour:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .colour.is-out { border-style: dashed; } .colour.is-out:has(:checked) { border-style: solid; }
+.msg { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 0 10px; } .msg::before { content: ""; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--good); } .msg--few::before { background: var(--warn); } .msg--later::before { background: none; box-shadow: inset 0 0 0 2.5px var(--accent); } .msg--out::before { background: none; box-shadow: inset 0 0 0 2.5px var(--text-muted); }
+.msg__a { font-weight: var(--fw-medium); } .msg__b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg__c { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.box .msg__b { font-size: 22px; line-height: 30px; letter-spacing: -.01em; } .box .msg__c { margin-top: 4px; font-size: var(--fs-14); }
+.note { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .note:empty { display: none; } .note.is-good { color: var(--good); } .note.is-bad { color: var(--bad); }
+.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .cell { border-top: 1px solid var(--line); padding-top: 10px; } .cell .ui-btn { margin-top: 10px; }
+@media (max-width: 940px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 640px) { main { padding: 16px 16px 40px; } .box { padding: 16px; } .thing { grid-template-columns: 84px minmax(0, 1fr); } .colour { padding-inline: 10px; } .box .msg__b { font-size: var(--fs-20); line-height: 28px; } }
+@media (max-width: 480px) { .cells { grid-template-columns: minmax(0, 1fr); gap: 20px; } .colour { flex-wrap: wrap; gap: 4px 8px; } }
+/* This option */
+.ask { display: grid; gap: 6px; } .ask__row { display: flex; gap: 8px; } .ask__row .ui-input { flex: 1; min-width: 0; } .to { margin: 14px 0 8px; }
+.way { width: 100%; } .way .ui-choice__text { flex: 1; min-width: 0; } .way b { font-weight: var(--fw-strong); } .way .ui-num { margin-left: auto; } .cell .ui-choices { margin-top: 4px; } [hidden] { display: none !important; } .cell .ui-input { width: 100%; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="0 0 240 240"><ellipse class="f" cx="120" cy="215" rx="82" ry="11"/><path class="n" d="M120 188 58 208M120 188 88 217M120 188 152 217M120 188 182 208"/><path class="k" d="M114 152h12v38h-12z"/><g class="k"><circle cx="57" cy="211" r="7"/><circle cx="87" cy="219" r="7"/><circle cx="153" cy="219" r="7"/><circle cx="183" cy="211" r="7"/></g><path class="m" d="M112 96h16v46h-16z"/><path class="v" d="M88 22q32-9 64 0 11 3 12 15l4 58q0 13-13 15-35 6-70 0-13-2-13-15l4-58q1-12 12-15z"/><path class="w" d="M93 32q27-7 54 0 7 2 8 9l1 14q-36 8-72 0l1-14q1-7 8-9z"/><path class="k" d="M54 116h7v36h-7zM179 116h7v36h-7z"/><rect class="k" x="44" y="108" width="30" height="10" rx="5"/><rect class="k" x="166" y="108" width="30" height="10" rx="5"/><path class="k" d="M58 146h124v10H58z"/><path class="v" d="M72 126q48-7 96 0 14 3 14 15 0 13-14 14H72q-14-1-14-14 0-12 14-15z"/><path class="w" d="M76 130q44-5 88 0 9 2 9 6-53 6-106 0 0-4 9-6z"/></symbol></svg>
+<main>
+<h1 class="ui-sr">Delivery date by postcode</h1>
+<section aria-label="Try it"><h2 class="cap">Beside the buy button</h2><div class="ui-card box"><div class="thing"><svg id="pic" class="chair black" viewBox="0 0 240 240" aria-hidden="true"><use href="#chair"/></svg><div><h3>Desk chair with armrests</h3><p class="ui-num">$249.00</p></div></div><div class="msg" id="msg" hidden role="status"><div><p class="msg__a">In stock</p><p class="msg__b">Arrives 31 December to 6 January</p><p class="msg__c">That is for most places. Type your postcode for the exact day.</p></div></div><div><form class="ask" id="ask" novalidate><label class="ui-label" for="pc">Your postcode</label><div class="ask__row"><input class="ui-input ui-input--xl" id="pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" aria-describedby="pcn"><button class="ui-btn ui-btn--xl" id="go">Show dates</button></div><p class="note" id="pcn" role="status"></p></form>
+<div id="answer" hidden><p class="to ui-strong" id="place"></p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="place" id="ways"></div></div></div><div class="ui-stack ui-stack--sm"><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add">Add to cart</button><p class="note" id="after" role="status"></p></div></div></section>
+<div class="cells"><section class="cell"><h2 class="cap">First visit, before anybody types</h2><div class="msg"><div><p class="msg__a">In stock</p><p class="msg__b">Arrives 31 December to 6 January</p><p class="msg__c">That is for most places. Type your postcode for the exact day.</p></div></div><button type="button" class="ui-btn ui-btn--sm" onclick="ui.setState('first-visit')">Start empty</button></section>
+<section class="cell"><h2 class="cap">Remembered, in one line</h2><p>To 3121 Richmond: <b>Thu 31 Dec, $9.95</b></p><p class="note">On every other product, and in the cart.</p></section>
+<section class="cell"><h2 class="cap">Far away: the same list, later days</h2><div class="msg"><div><p class="msg__a">To 6000 Perth</p><p class="msg__b">Wednesday 6 January, $14.95</p><p class="msg__c">Or Thursday 31 December, $29.00.</p></div></div><button type="button" class="ui-btn ui-btn--sm" data-put="6000">Try 6000</button></section>
+<section class="cell"><h2 class="cap">We do not deliver there</h2><div class="msg msg--out"><div><p class="msg__a">Not to 6798 Christmas Island</p><p class="msg__c">This chair is too large for the island post. Collect it in Perth, or send it to another postcode.</p></div></div><button type="button" class="ui-btn ui-btn--sm" data-put="6798">Try 6798</button></section>
+<section class="cell"><h2 class="cap">Too short</h2><label class="ui-label" for="x1">Your postcode</label><input class="ui-input" id="x1" value="312" readonly aria-invalid="true" style="margin:6px 0"><p class="ui-error"><i data-ui-icon="alert sm"></i><span>A postcode has 4 numbers.</span></p></section>
+<section class="cell"><h2 class="cap">No connection</h2><label class="ui-label" for="x2">Your postcode</label><input class="ui-input" id="x2" value="3121" readonly style="margin:6px 0"><p class="note is-bad">We could not get the dates. Try again, or see them at checkout.</p></section></div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, today = D.today(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const off = (d) => [0, 6].includes(d.getDay()) || D.iso(d) === '2027-01-01'; // weekends and New Year's Day: nothing is delivered
+  const work = (d, n) => { while (n > 0) { d = D.addDays(d, 1); if (!off(d)) n--; } return d; };
+  const LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const day = (d) => LONG[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()], brief = (d) => d.getDate() + ' ' + MON[d.getMonth()];
+  /** Changes the words in place; the live region reads the new sentence once. */
+  const tell = (kind, a, b, c = '') => { const m = $('#msg'); m.className = 'msg' + (kind ? ' msg--' + kind : ''); $('.msg__a', m).innerHTML = a; $('.msg__b', m).innerHTML = b; $('.msg__c', m).innerHTML = c; };
+  const colour = () => $('[name=colour]:checked').value, paint = () => { $('#pic').setAttribute('class', 'chair ' + colour()); $('#cname').textContent = colour()[0].toUpperCase() + colour().slice(1); };
+  const pick = (c) => { $('[name=colour][value=' + c + ']').checked = true; paint(); };
+  const TOWN = { 3121: 'Richmond', 3000: 'Melbourne', 2000: 'Sydney', 2010: 'Surry Hills', 4000: 'Brisbane', 5000: 'Adelaide', 6000: 'Perth', 7000: 'Hobart', '0800': 'Darwin', 2600: 'Canberra', 3550: 'Bendigo' };
+  const STATE = { 0: 'Northern Territory', 2: 'New South Wales', 3: 'Victoria', 4: 'Queensland', 5: 'South Australia', 6: 'Western Australia', 7: 'Tasmania' };
+  const note = (t, bad) => { if (bad) clear(); $('#pcn').textContent = t; $('#pcn').classList.toggle('is-bad', !!bad); $('#pc').toggleAttribute('aria-invalid', !!bad); if (bad) $('#pc').setAttribute('aria-invalid', 'true'); };
+  let failOnce = false, picked = null;
+  function ways(pc) { const z = +pc[0], far = [0, 6, 7].includes(z), near = z === 3;
+    const std = work(today, near ? 3 : far ? 6 : 4), exp = work(today, near ? 1 : far ? 3 : 2);
+    return [['Standard', std, far ? 14.95 : 9.95, ''], ['Express', exp, near ? 18 : far ? 29 : 22, ''], ...(far ? [] : [['A day you choose', work(today, near ? 4 : 5), 25, 'from ']])]; }
+  const said = () => { $('#after').textContent = picked && $('#add').dataset.in ? '1 in your cart, ' + (picked[3] ? 'on a day you choose at checkout.' : 'arrives ' + day(picked[1]) + '.') : ''; };
+  function answer(pc) {
+    const list = ways(pc); picked = list[0];
+    $('#place').textContent = 'In stock. To ' + pc + ' ' + (TOWN[pc] || STATE[pc[0]]);
+    $('#ways').innerHTML = list.map(([n, d, c, f], i) => '<label class="ui-choice way"><input class="ui-radio" type="radio" name="way" value="' + i + '"' + (i ? '' : ' checked') + '><span class="ui-choice__text"><b>' + (f ? 'From ' : '') + day(d) + '</b><span class="ui-small ui-muted">' + n + '</span></span><span class="ui-num">' + ui.money(c) + '</span></label>').join('');
+    $$('[name=way]').forEach((r) => r.addEventListener('change', () => { picked = list[r.value]; said(); }));
+    $('#answer').hidden = false; $('#msg').hidden = true; ui.say('To ' + pc + ': ' + list.map(([n, d, c, f]) => n + ' ' + f + day(d) + ', ' + ui.money(c)).join('. ')); said();
+  }
+  /** No dates to show: back to what is true for most places. */
+  const clear = () => { picked = null; $('#answer').hidden = true; $('#msg').hidden = false; said(); };
+  async function check() { const pc = $('#pc').value.trim();
+    if (!/^\d{4}$/.test(pc)) { note(pc ? 'A postcode has 4 numbers.' : 'Type your postcode first.', true); $('#pc').focus(); return; }
+    if (!STATE[pc[0]]) { note(pc[0] === '1' ? pc + ' is for PO boxes. Type the postcode of a street address.' : 'There is no postcode ' + pc + '. Check the numbers.', true); $('#pc').focus(); return; }
+    $('#go').setAttribute('aria-busy', 'true'); note(''); await wait(450); $('#go').removeAttribute('aria-busy');
+    if (failOnce) { failOnce = false; note('We could not get the dates. Try again, or see them at checkout.', true); $('#pc').removeAttribute('aria-invalid'); return; }
+    if (pc === '6798' || pc === '6799') { note('We do not deliver this chair to ' + pc + ' ' + (pc === '6798' ? 'Christmas Island' : 'Cocos Islands') + '. Collect it in Perth, or try another postcode.', true); clear(); return; }
+    answer(pc); }
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); check(); });
+  $('#pc').addEventListener('input', () => { if ($('#pcn').textContent) note(''); });
+  $$('[data-put]').forEach((b) => b.addEventListener('click', () => { $('#pc').value = b.dataset.put; check(); $('.box').scrollIntoView({ block: 'nearest' }); }));
+  $('#add').addEventListener('click', async (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(450); b.removeAttribute('aria-busy'); b.textContent = 'Add another'; b.dataset.in = 1; if (picked) said(); else $('#after').textContent = '1 in your cart. You choose the delivery at checkout.'; });
+  document.addEventListener('ui:state', () => { const s = ui.state; clear(); note(''); $('#pc').value = '';
+    if (s === 'default') { $('#pc').value = '3121'; answer('3121'); }
+    if (s === 'not-delivered') { $('#pc').value = '6798'; note('We do not deliver this chair to 6798 Christmas Island. Collect it in Perth, or try another postcode.', true); }
+    if (s === 'no-connection') { $('#pc').value = '3121'; note('We could not get the dates. Try again, or see them at checkout.', true); $('#pc').removeAttribute('aria-invalid'); } });
+})();
+</script>
+</body>
+</html>

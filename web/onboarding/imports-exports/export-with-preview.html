@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export with preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, fieldset { margin: 0; } .ui-page { max-width: 1120px; margin: 0 auto; min-height: 860px; } .sheet-of { padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .sheet-of svg { display: block; width: 100%; height: auto; }
+  #tone { display: none; }
+
+  /* ---- This option: the finished file on the left, everything that changes it on the right ---- */
+  #ex { width: min(1080px, calc(100vw - 48px)); max-width: none; } #ex form { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: minmax(0, 1fr) auto; height: min(660px, calc(100dvh - 130px)); }
+  #ex .ui-dialog__head { padding-bottom: var(--sp-3); }
+  .stage { position: relative; min-width: 0; min-height: 0; background: var(--surface-2); border-top: 1px solid var(--line); grid-row: 1 / -1; } .view { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; padding: 32px 32px 64px; } .view.is-full { place-items: start; padding: 0; }
+  .view:focus-visible { outline-offset: -3px; } .shot { display: block; max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--line-press); } .view:not(.is-full) .shot { min-height: 0; } .is-full .shot { max-width: none; max-height: none; box-shadow: none; } .is-page .shot { padding: 4%; background: white; box-shadow: var(--shadow), 0 0 0 1px var(--line-press); box-sizing: border-box; }
+  .is-clear .shot { background: repeating-conic-gradient(var(--line) 0 25%, var(--surface) 0 50%) 0 0 / 20px 20px; }
+  .zoom { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow); }
+  .set { display: grid; gap: 20px; align-content: start; padding: 20px; overflow-y: auto; border-top: 1px solid var(--line); border-left: 1px solid var(--line); } .set > * { min-width: 0; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; } .set .ui-help { margin-top: 4px; }
+  .pre { display: grid; gap: 4px; } .pre .ui-btn[data-ui-menu] { width: 100%; } .pre .ui-btn[data-ui-menu] > .ui-icon { margin-left: auto; } .pre .ui-link { justify-self: start; font-size: var(--fs-13); line-height: 20px; }
+  .wide { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px 12px; align-items: center; } .wide output { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .out { display: grid; gap: 12px; padding: 16px 20px 20px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); } .sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-variant-numeric: tabular-nums; } .sum b { font-weight: var(--fw-strong); } .sum span { color: var(--text-muted); }
+  @media (max-width: 760px) {
+    #ex { width: 100vw; } #ex form { display: flex; flex-direction: column; height: calc(100dvh - 64px); } .stage { flex: none; height: 226px; } .view { padding: 14px 14px 52px; } .view.is-full { padding: 0; } .zoom { bottom: 6px; } .set { flex: 1; min-height: 0; border-left: 0; padding: 16px; } .out { border-left: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } .pre .ui-link { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#reports">Reports</a></li></ol></nav><div class="ui-pagehead__title"><h1>New customers by month</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="go" data-ui-dialog="ex"><i data-ui-icon="download"></i>Export</button></div></header>
+  <div class="sheet-of" id="report"></div>
+</main>
+<span class="ui-paper" id="tone" aria-hidden="true"></span>
+<!-- handfeel:component:start -->
+<dialog class="ui-dialog ui-dialog--full" id="ex" aria-labelledby="ex-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ex-t">Export report</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="f" novalidate>
+    <div class="stage"><div class="view" id="view" tabindex="0" role="region" aria-label="Preview of the file"><img class="shot" id="shot" alt="The report as it will be in the file"></div>
+      <span class="ui-segment zoom" id="zoom" role="group" aria-label="Preview size"><button type="button" aria-pressed="true" data-value="fit">Fit</button><button type="button" aria-pressed="false" data-value="full">Real size</button></span></div>
+    <div class="set">
+      <div class="pre"><span class="ui-label" id="pre-l">Preset</span><button class="ui-btn" type="button" data-ui-menu="presets" id="pre" autofocus aria-describedby="pre-l"><span id="pre-t"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-link" type="button" id="keep" data-ui-popover="name-it" hidden>Save these settings as a preset</button><button class="ui-link" type="button" id="drop" hidden>Delete this preset</button></div>
+      <div class="ui-field"><span class="ui-label" id="k-l">File type</span><span class="ui-segment" id="kind" role="group" aria-labelledby="k-l"><button type="button" data-value="png">PNG</button><button type="button" data-value="jpg">JPG</button><button type="button" data-value="pdf">PDF</button><button type="button" data-value="svg">SVG</button></span><p class="ui-help" id="kind-h"></p></div>
+      <div class="ui-field" id="s-size"><label class="ui-label" for="w">Width</label><div class="wide"><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="numeric" aria-describedby="w-e"><span class="ui-control__affix">px</span></div><output for="w" id="h"></output></div><p class="ui-error" id="w-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <span class="ui-segment" id="quick" role="group" aria-label="Usual sizes"><button type="button" data-value="960">960</button><button type="button" data-value="1920">1920</button><button type="button" data-value="3840">3840</button></span></div>
+      <div class="ui-field" id="s-q"><label class="ui-label" for="q">Quality <output for="q" id="q-o" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="q" min="10" max="100" step="5"></div>
+      <label class="ui-choice" id="s-clear"><input class="ui-check" type="checkbox" id="clear"><span>See-through background</span></label>
+      <div class="ui-field" id="s-paper"><label class="ui-label" for="paper">Paper</label><span class="ui-select"><select id="paper"><option value="a4">A4, landscape</option><option value="a3">A3, landscape</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="name">File name</label><div class="ui-control"><input class="ui-input" id="name" value="new-customers-2026" autocomplete="off"><span class="ui-control__addon ui-control__addon--end" id="ext"></span></div></div>
+    </div>
+    <div class="out"><p class="sum" id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button></div>
+  </form>
+</dialog>
+<div class="ui-menu" id="presets" popover aria-label="Preset"></div>
+<div class="ui-popover ui-stack" id="name-it" popover><div class="ui-field"><label class="ui-label" for="p-name">Name of the preset</label><input class="ui-input" id="p-name" placeholder="Newsletter" maxlength="30" autocomplete="off"></div><button class="ui-btn" type="button" id="p-save">Save preset</button></div>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], n0 = (n) => Math.round(n).toLocaleString('en-AU'), RATIO = 9 / 16, MAX = 8000;
+  const size = (b) => (b > 999500 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1000))} KB`);
+  /* ---- The report, drawn once. Page, preview and files all come from this. Always in light colours, as paper is. ---- */
+  const tone = (v) => { const e = $('#tone'); e.style.color = v; return getComputedStyle(e).color; };
+  function art(w, h, clear) {
+    const C = { text: tone('var(--text)'), dim: tone('var(--text-muted)'), line: tone('var(--border)'), a: tone('var(--c1)'), b: tone('var(--c2)'), c: tone('var(--c3)'), page: tone('white') };
+    const M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), D = [[28, 9, 3], [24, 11, 2], [31, 14, 4], [26, 10, 3], [35, 12, 5], [30, 16, 4], [27, 13, 3], [38, 15, 6], [41, 17, 5], [36, 19, 7], [47, 21, 6], [29, 12, 4]], y = (v) => 440 - v * 3.6, T = [['Geelong', 148], ['Brunswick', 121], ['Ballarat', 96], ['Bendigo', 83], ['Footscray', 71], ['Other suburbs', 94]];
+    const t = (x, yy, s, o = {}) => `<text x="${x}" y="${yy}" font-size="${o.z ?? 13}" fill="${o.f ?? C.text}" font-weight="${o.b ? 600 : 400}" text-anchor="${o.e ?? 'start'}">${s}</text>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="${w}" height="${h}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${clear ? '' : `<rect width="960" height="540" fill="${C.page}"/>`}
+      ${t(40, 56, 'New customers by month', { z: 24, b: 1 })}${t(40, 82, '613 new customers in 2026, 112 more than in 2025', { z: 15, f: C.dim })}
+      ${[[C.a, 'Retail'], [C.b, 'Trade'], [C.c, 'Wholesale']].map(([f, s], i) => `<rect x="${40 + i * 90}" y="104" width="12" height="12" rx="2" fill="${f}"/>${t(58 + i * 90, 115, s)}`).join('')}
+      ${[0, 20, 40, 60, 80].map((v) => `<path d="M72 ${y(v)}H640" stroke="${C.line}"/>${t(60, y(v) + 4, v, { e: 'end', f: C.dim, z: 12 })}`).join('')}
+      ${D.map((d, i) => { let at = 0; return d.map((v, k) => { const r = `<rect x="${80 + i * 47}" y="${y(at + v)}" width="30" height="${v * 3.6 - 1}" fill="${[C.a, C.b, C.c][k]}"/>`; at += v; return r; }).join('') + t(95 + i * 47, y(at) - 8, at, { e: 'middle', z: 12 }) + t(95 + i * 47, 462, M[i], { e: 'middle', f: C.dim, z: 12 }); }).join('')}
+      ${t(700, 115, 'Where they are from', { b: 1, z: 15 })}${T.map(([s, v], i) => `<path d="M700 ${132 + i * 52}H920" stroke="${C.line}"/>${t(700, 158 + i * 52, s)}${t(920, 158 + i * 52, v, { e: 'end' })}<rect x="700" y="${168 + i * 52}" width="${v * 1.35}" height="4" rx="2" fill="${C.a}"/>`).join('')}
+      ${t(40, 508, 'Report made on 28 December 2026. December is not finished.', { f: C.dim, z: 12 })}</svg>`;
+  }
+  /* ---- A real file for every setting: what you see and the size below are the file itself ---- */
+  const PAPER = { a4: [842, 595], a3: [1191, 842] };
+  async function raster(w, type, q, clear) {
+    const h = Math.round(w * RATIO), img = new Image(); img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(art(w, h, clear))}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h); return new Promise((ok) => c.toBlob(ok, type, q));
+  }
+  async function pdf(paper) {
+    const jpg = new Uint8Array(await (await raster(paper === 'a3' ? 3200 : 2400, 'image/jpeg', 0.92)).arrayBuffer()), W = paper === 'a3' ? 3200 : 2400, [pw, ph] = PAPER[paper], m = 36, iw = pw - 2 * m, ih = iw * RATIO, body = `q ${iw} 0 0 ${ih} ${m} ${(ph - ih) / 2} cm /I Do Q`;
+    const parts = [], at = []; let n = 0; const put = (p) => { const b = typeof p === 'string' ? new TextEncoder().encode(p) : p; parts.push(b); n += b.length; }, obj = (s) => { at.push(n); put(`${at.length} 0 obj\n${s}`); };
+    put('%PDF-1.4\n'); obj('<</Type/Catalog/Pages 2 0 R>>\nendobj\n'); obj('<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n'); obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>\nendobj\n`); obj(`<</Length ${body.length}>>\nstream\n${body}\nendstream\nendobj\n`);
+    obj(`<</Type/XObject/Subtype/Image/Width ${W}/Height ${W * RATIO}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`); put(jpg); put('\nendstream\nendobj\n'); const x = n;
+    put(`xref\n0 6\n0000000000 65535 f \n${at.map((a) => `${String(a).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`); return new Blob(parts, { type: 'application/pdf' });
+  }
+  const KIND = { png: ['PNG', 'Sharp text and lines. Right for charts.'], jpg: ['JPG', 'Right for photos. Small text gets blurry.'], pdf: ['PDF', 'One page, ready to print or attach.'], svg: ['SVG', 'Stays sharp at any size. For designers.'] };
+  const presets = [['For slides', { kind: 'png', w: 1920, q: 80, clear: false, paper: 'a4' }], ['For the website', { kind: 'jpg', w: 1200, q: 80, clear: false, paper: 'a4' }], ['To print', { kind: 'pdf', w: 1920, q: 80, clear: false, paper: 'a4' }]].map(([name, set]) => ({ name, set }));
+  let set = { ...presets[0].set }, blob = null, turn = 0, wait = 0, zoom = 'fit', shown = '';
+  const same = (a) => a.kind === set.kind && (/pdf|svg/.test(set.kind) || a.w === set.w) && (set.kind !== 'jpg' || a.q === set.q) && (!/png|svg/.test(set.kind) || a.clear === set.clear) && (set.kind !== 'pdf' || a.paper === set.paper);
+  const bad = () => !(set.w >= 100 && set.w <= MAX);
+  const url = (b) => { if (shown) URL.revokeObjectURL(shown); return (shown = URL.createObjectURL(b)); };
+  async function make() {
+    if (bad() && /png|jpg/.test(set.kind)) return; const me = ++turn, s = { ...set }; let b, look;
+    if (s.kind === 'pdf') { b = await pdf(s.paper); look = await raster(1600, 'image/jpeg', 0.92); }
+    else if (s.kind === 'svg') { b = new Blob([art(960, 540, s.clear)], { type: 'image/svg+xml' }); look = b; }
+    else look = b = await raster(s.w, s.kind === 'png' ? 'image/png' : 'image/jpeg', s.q / 100, s.kind === 'png' && s.clear);
+    if (me !== turn) return; blob = b; const i = $('#shot'); i.src = url(look); await i.decode().catch(() => {}); if (me === turn) sum();
+  }
+  function sum() { const p = set.kind === 'pdf' ? `1 page, ${set.paper.toUpperCase()}` : set.kind === 'svg' ? 'Any size' : `${n0(set.w)} × ${n0(set.w * RATIO)} px`; $('#sum').innerHTML = bad() && /png|jpg/.test(set.kind) ? '<span>Change the width first</span>' : `<span>${p}</span><b>${blob ? size(blob.size) : ''}</b>`; }
+  /* The form follows the settings, but the field somebody types in is left alone */
+  function draw(from) {
+    const k = set.kind, px = /png|jpg/.test(k), p = presets.find((x) => same(x.set)), wrong = px && bad();
+    $('#pre-t').textContent = p ? p.name : 'Own settings'; $('#keep').hidden = !!p || wrong; $('#drop').hidden = !p?.own;
+    $('#presets').innerHTML = presets.map((x, i) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${x === p}" data-p="${i}">${ui.icon('check')}<span class="ui-two"><span>${ui.escape(x.name)}</span><small>${KIND[x.set.kind][0]}${/png|jpg/.test(x.set.kind) ? `, ${n0(x.set.w)} px wide` : x.set.kind === 'pdf' ? `, ${x.set.paper.toUpperCase()}` : ''}${x.set.kind === 'jpg' ? `, quality ${x.set.q}` : ''}</small></span></button>`).join('');
+    $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); $$('#quick button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === set.w));
+    $('#kind-h').textContent = KIND[k][1]; $('#s-size').hidden = !px; $('#s-q').hidden = k !== 'jpg'; $('#s-clear').hidden = !/png|svg/.test(k); $('#s-paper').hidden = k !== 'pdf';
+    if (from !== 'w') $('#w').value = set.w || ''; $('#h').textContent = wrong ? '' : `× ${n0(set.w * RATIO)} px high`; $('#w-e').hidden = !wrong; $('#w-e span').textContent = set.w > MAX ? `At most ${n0(MAX)} px. For a poster, choose SVG` : 'At least 100 px'; if (wrong) $('#w').setAttribute('aria-invalid', 'true'); else $('#w').removeAttribute('aria-invalid');
+    $('#q').value = set.q; $('#q-o').textContent = `${set.q}%`; $('#clear').checked = set.clear; $('#paper').value = set.paper; $('#ext').textContent = `.${k}`; $('#save').textContent = `Export ${KIND[k][0]}`; $('#save').disabled = wrong; $('#zoom').hidden = !px;
+    const v = $('#view'), full = px && zoom === 'full'; v.classList.toggle('is-full', full); v.classList.toggle('is-page', k === 'pdf'); v.classList.toggle('is-clear', /png|svg/.test(k) && set.clear); $('#shot').style.width = full ? `${set.w}px` : ''; $('#shot').style.aspectRatio = k === 'pdf' ? `${PAPER[set.paper][0]} / ${PAPER[set.paper][1]}` : ''; $('#shot').style.objectFit = k === 'pdf' ? 'contain' : '';
+    sum(); clearTimeout(wait); wait = setTimeout(make, from ? 120 : 0);
+  }
+  const change = (o, from) => { Object.assign(set, o); draw(from ?? 'x'); };
+  $('#kind').addEventListener('ui:change', (e) => change({ kind: e.detail.value })); $('#quick').addEventListener('ui:change', (e) => change({ w: +e.detail.value })); $('#zoom').addEventListener('ui:change', (e) => { zoom = e.detail.value; draw('x'); });
+  $('#w').addEventListener('input', (e) => change({ w: Math.round(+e.target.value.replace(/[^\d.]/g, '')) || 0 }, 'w')); $('#q').addEventListener('input', (e) => change({ q: +e.target.value })); $('#clear').addEventListener('change', (e) => change({ clear: e.target.checked })); $('#paper').addEventListener('change', (e) => change({ paper: e.target.value }));
+  $('#presets').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { ui.hide($('#presets')); change({ ...presets[b.dataset.p].set }); } });
+  const keep = () => { const n = $('#p-name').value.trim(); if (!n) return $('#p-name').focus(); const old = presets.findIndex((p) => p.own && p.name === n); if (old >= 0) presets.splice(old, 1); presets.push({ name: n, set: { ...set }, own: true }); $('#p-name').value = ''; ui.hide($('#name-it')); draw('x'); $('#pre').focus(); ui.toast(`Preset “${n}” saved`, { at: 'top' }); };
+  $('#p-save').addEventListener('click', keep); $('#p-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); keep(); } });
+  $('#drop').addEventListener('click', () => { const i = presets.findIndex((p) => p.own && same(p.set)), [p] = presets.splice(i, 1); draw('x'); $('#pre').focus(); ui.toast(`Preset “${p.name}” deleted`, { at: 'top', action: 'Undo', onAction() { presets.push(p); draw('x'); } }); });
+  $('#f').addEventListener('submit', async (e) => { e.preventDefault(); if ($('#save').disabled) return; clearTimeout(wait); const b = $('#save'); b.setAttribute('aria-busy', 'true'); await make(); b.removeAttribute('aria-busy'); const name = `${$('#name').value.trim().replace(/[\\/:*?"<>|]+/g, '-') || 'report'}.${set.kind}`, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); ui.close('ex'); ui.toast(`${name} is saved, ${size(blob.size)}`, { kind: 'good' }); });
+  addEventListener('DOMContentLoaded', () => {
+    $('#report').innerHTML = art(960, 540); $('#report svg').setAttribute('role', 'img'); $('#report svg').setAttribute('aria-label', 'Bar chart of new customers for each month of 2026'); ['width', 'height'].forEach((x) => $('#report svg').removeAttribute(x));
+    const s = ui.state; if (s === 'low-quality') { Object.assign(set, { kind: 'jpg', q: 15, w: 1200 }); zoom = 'full'; $$('#zoom button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'full')); } if (s === 'print') set = { ...presets[2].set }; if (s === 'see-through') set.clear = true; if (s === 'own-preset') { set = { kind: 'jpg', w: 600, q: 70, clear: false, paper: 'a4' }; presets.push({ name: 'Newsletter', set: { ...set }, own: true }); } draw(); if (s === 'too-wide') setTimeout(() => change({ w: 12000 }), 400); if (s !== 'closed') ui.open('ex', $('#go'));
+  });
+})();
+</script>
+</body>
+</html>

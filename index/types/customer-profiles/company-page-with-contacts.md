@@ -3,7 +3,7 @@
 
 One page per company: who to contact for what, filtered by location.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling to companies: wholesale, services, software, property and trade accounts
@@ -78,7 +78,9 @@ Locations become a row of buttons that scrolls sideways. Order below: roles, acc
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
+- Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/account-with-actions.md) in Admin panels and customer accounts: Everything about one firm, with Give credit, Change plan and Suspend at the side.
 - Alternative to [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+- Alternative to [Companies list by owner](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
 
 ## Tested by agents, not by people
 

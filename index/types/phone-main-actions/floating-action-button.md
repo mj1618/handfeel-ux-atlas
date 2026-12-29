@@ -76,6 +76,7 @@ This is the phone form.
 - desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
 - phone: The plus can be dragged into the list to add at that place. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/)
 - watch: A button at the end or at the top of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Also consider
 

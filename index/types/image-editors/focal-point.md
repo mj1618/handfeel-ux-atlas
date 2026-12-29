@@ -77,3 +77,5 @@ The photo stays at the top in a small size while the places scroll below it, so 
 
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
+- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ui-library/index/types/images/crop-per-screen.md) in Images and captions: Wide on a computer, close-up on a phone, so the main thing stays large.

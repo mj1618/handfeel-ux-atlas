@@ -3,7 +3,7 @@
 
 A map with the number of events at each place, and beside it a list of what the map shows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Regions, festivals over a whole city, markets, open studios: when the way there decides

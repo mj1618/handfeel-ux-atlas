@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); max-width: 1080px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
+  .st { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-5); min-height: 208px; overflow-wrap: anywhere; }
+  .st h2 { margin: 0; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); outline-offset: 4px; }
+  .st .state { display: flex; gap: 8px; margin-bottom: 2px; color: var(--text); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .st .state .ui-icon { width: 20px; height: 20px; margin-top: 4px; flex: none; color: var(--text-muted); }
+  .is-bad .state, .is-bad .state .ui-icon { color: var(--bad); } .is-warn .state, .is-warn .state .ui-icon { color: var(--warn); } .is-good .state .ui-icon { color: var(--good); }
+  .st p { margin: var(--sp-3) 0 var(--sp-4); }
+  .st .ui-btn, .st .free { margin-top: auto; } .free { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .cards { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .st { padding: var(--sp-4); min-height: 0; } .st .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Status cards</h1>
+<ul class="cards" id="cards"></ul>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* Each card: the state in words, whose state it is, what it means, one action or "Nothing to do" */
+const ALL = [
+  { of: 'Invoice INV-2051, Harbour Supplies', now: 'late', late: ['bad', 'alert', '12 days late', '$2,090.00 was due on 16 December. No reminder has gone out yet.', 'Send reminder', 'sent'], sent: ['', 'send', 'Reminder sent', 'It went to accounts@harbour.example today. If nothing is paid by 4 January, this card asks again.'] },
+  { of: 'Bank feed, business account', now: 'off', off: ['bad', 'plug', 'Disconnected', 'No transactions since Thursday 24 December. None are lost: they arrive when you reconnect.', 'Reconnect', 'on'], failed: ['bad', 'plug', 'Still disconnected', 'The bank did not answer at 2:41 pm. Nothing has changed, and none of your data is lost.', 'Try again', 'on'], on: ['good', 'check-circle', 'Connected', 'Up to date at 2:41 pm. 6 new transactions came in.'] },
+  { of: 'Credit application, Lakeside Property Management', now: 'missing', missing: ['warn', 'file', 'One document missing', 'We need a proof of address by 4 January. After that the application closes.', 'Ask Lakeside for it', 'asked'], asked: ['', 'clock', 'Waiting for Lakeside', 'We asked for the proof of address today. You will hear from us when it arrives.'] },
+  { of: 'Courier booking', now: 'unknown', unknown: ['', 'help', 'Status unknown', 'We could not reach the courier at 2:38 pm. At 2:20 pm everything worked.', 'Check again', 'fine'], fine: ['good', 'check-circle', 'Working', 'Checked at 2:41 pm. Your 3 bookings for today went through.'] },
+  { of: 'Order #1048, Harbour Bakery', now: 'way', way: ['', 'truck', 'On its way', 'Arrives on Wednesday 30 December, before 5 pm. Harbour Bakery has been told.'] },
+  { of: 'Online payments', now: 'ok', ok: ['good', 'check-circle', 'Working', 'No payment has failed in the last 7 days.'] },
+];
+const box = document.getElementById('cards');
+const paint = (li, c) => {
+  const [kind, icon, state, means, act] = c[c.now];
+  li.innerHTML = `<article class="ui-card st${kind ? ` is-${kind}` : ''}"><h2 tabindex="-1"><span class="state">${ui.icon(icon)}<span>${state}</span></span>${c.of}</h2><p>${means}</p>${act ? `<button class="ui-btn">${act}</button>` : '<span class="free">Nothing to do</span>'}</article>`;
+};
+const draw = () => box.replaceChildren(...ALL.map((c) => { const li = document.createElement('li'); li.style.display = 'grid'; paint(li, c); return li; }));
+/* The answer comes in the same card, in the same three lines. The cards keep their places. */
+box.onclick = (e) => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('aria-busy')) return;
+  const li = b.closest('li'), c = ALL[[...box.children].indexOf(li)]; b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { c.now = c[c.now][5]; paint(li, c); li.querySelector('h2').focus({ focusVisible: false }); ui.say(`${c.of}: ${c[c.now][2]}`); }, 800);
+};
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'action-failed') ALL[1].now = 'failed';
+  if (ui.state === 'nothing-to-do') { ALL[0].now = 'sent'; ALL[1].now = 'on'; ALL[2].now = 'asked'; ALL[3].now = 'fine'; }
+  draw();
+});
+</script>
+</body>
+</html>

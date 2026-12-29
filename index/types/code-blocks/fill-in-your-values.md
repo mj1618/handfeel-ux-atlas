@@ -78,5 +78,5 @@ Rebuild it with the product's own components. Not tested yet.
 ## Also consider
 
 - [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md): Prove that a domain, bank account or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
 - [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.

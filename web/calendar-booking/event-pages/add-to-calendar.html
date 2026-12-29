@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add to calendar button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; } h1, h2, h3, p, ul, dl, dd, figure { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1040px, 100% - 64px); margin-inline: auto; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .topline { border-bottom: 1px solid var(--line); } .topline .wrap { display: flex; align-items: center; height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: var(--text); } .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .page { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 10fr); gap: 32px 72px; align-items: start; padding: 40px 0 64px; } #note { grid-column: 1 / -1; } #note:empty { display: none; }
+  .mine { display: grid; gap: 20px; } .mine h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  .booked { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); } .booked .ui-icon { color: var(--good); }
+  .facts { display: grid; gap: 14px; } .fact { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .fact .ui-icon { color: var(--text-muted); } .fact b { font-weight: var(--fw-strong); font-size: var(--fs-16); } .fact s { color: var(--text-muted); } .fact p + p { color: var(--text-muted); }
+  .act { display: grid; justify-items: start; gap: 10px; } .act .ui-btn { min-width: 220px; } .act .ui-btn > .ui-icon:last-child { margin-left: auto; }
+  .done { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+  .places { display: grid; gap: 28px; } .places h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .places figcaption { margin-bottom: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .dates { padding: 0; list-style: none; border-top: 1px solid var(--line); } .dates li { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .dates .ui-two { flex: 1; min-width: 0; }
+  .day { display: grid; justify-items: center; align-content: center; width: 48px; height: 52px; flex: none; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-12); line-height: 16px; } .day b { font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-strong); }
+  .mail { padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .mail p { line-height: 24px; } .mail p + p { margin-top: 8px; }
+  .cal-menu { width: 312px; } .cal-menu .ui-menu__item { min-height: 48px; } .mk { width: 20px; height: 20px; flex: none; }
+  .tab { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .tab .ui-icon { color: var(--text-muted); }
+  .feed { display: flex; gap: 8px; } .feed .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 860px) {
+    .wrap { width: calc(100% - 32px); } .page { grid-template-columns: minmax(0, 1fr); padding: 24px 0 48px; gap: 32px; } .mine h1 { font-size: 24px; line-height: 32px; } .act, .act .ui-btn { width: 100%; } .cal-menu { width: auto; } .places { padding-top: 24px; border-top: 1px solid var(--line); }
+    .done .ui-link, .mail .ui-link { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<header class="topline"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20V9.500a4.500 4.500 0 0 1 9 0V20H8.500V9.800a1 1 0 0 0-2 0V20zM12 20V9.500a4.500 4.500 0 0 1 9 0V20h-3.500V9.800a1 1 0 0 0-2 0V20z"/></svg>Merri Business Network</span></div></header>
+<main class="wrap page">
+  <div id="note"></div>
+  <!-- handfeel:component:start -->
+  <section class="mine" aria-labelledby="t">
+    <p class="booked" id="booked"></p>
+    <h1 id="t" tabindex="-1">Small Business Day 2027</h1>
+    <div class="facts" id="facts"></div>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="add" data-ui-menu="cal" data-ev="main"><i data-ui-icon="calendar"></i><span id="add-t">Add to calendar</span><i data-ui-icon="chevron-down sm"></i></button><p class="fine done" id="done" role="status"></p></div>
+  </section>
+  <div class="ui-menu ui-menu--sheet cal-menu" id="cal" popover aria-label="Add to calendar"></div>
+  <!-- handfeel:component:end -->
+  <section class="places" aria-labelledby="p-t"><h2 id="p-t">The same choice in other places</h2>
+    <figure><figcaption>In a list of dates: an icon with the same menu</figcaption><ul class="dates" id="dates"></ul></figure>
+    <figure><figcaption>In an email: links, because a menu cannot open there</figcaption><div class="mail"><p>You are booked for Thursday 18 February, 9:00 am at Tannery Hall.</p><p id="links"></p></div></figure>
+  </section>
+</main>
+
+<dialog class="ui-dialog" id="tab" aria-labelledby="tab-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tab-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the tab"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="tab" id="tab-u"></p><dl class="ui-dl ui-dl--start" id="tab-d"></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close="saved" autofocus>Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="follow" aria-labelledby="f-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">Follow all our events</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>Your calendar gets every date of the Merri Business Network, now 9. New dates, moved dates and cancelled ones follow by themselves.</p>
+    <div class="ui-field"><label class="ui-label" for="feed">Calendar address</label><div class="feed"><input class="ui-input" id="feed" readonly value="https://merri.example/events.ics"><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#feed">Copy</button></div><p class="ui-help">In a web calendar, paste it under “Add calendar from address”.</p></div>
+    <p class="fine">Calendars look for changes on their own, every few hours or once a day. For a change on the same day we also send an email.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close="follow" autofocus>Open in my calendar app</button></div></dialog>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), ic = ui.icon, phone = matchMedia('(max-width: 860px), (pointer: coarse)');
+  /* Start and end in UTC, so that every calendar shows the right hour. n goes up with every change of a date. */
+  const EVENTS = {
+    main: { title: 'Small Business Day 2027', short: 'Melbourne', dow: 'Thu', d: 18, mon: 'Feb', day: 'Thursday 18 February 2027', time: '9:00 am to 5:00 pm', place: 'Tannery Hall', street: '62 Weir Street, Brunswick', from: '20270217T220000Z', to: '20270218T060000Z', n: 0 },
+    geelong: { title: 'Small Business Day 2027', short: 'Geelong', dow: 'Tue', d: 2, mon: 'Mar', day: 'Tuesday 2 March 2027', time: '9:00 am to 5:00 pm', place: 'Cunningham Rooms', street: '5 Quay Lane, Geelong', from: '20270301T220000Z', to: '20270302T060000Z', n: 0 },
+    bendigo: { title: 'Small Business Day 2027', short: 'Bendigo', dow: 'Wed', d: 24, mon: 'Mar', day: 'Wednesday 24 March 2027', time: '9:00 am to 5:00 pm', place: 'Foundry Room', street: '90 Hollow Street, Bendigo', from: '20270323T220000Z', to: '20270324T060000Z', n: 0 },
+  };
+  /* Invented calendar companies. A real product lists the two or three that its people use, by name. */
+  const mk = (d) => `<svg class="mk" viewBox="0 0 22 22" aria-hidden="true">${d}</svg>`;
+  const WAYS = {
+    postbox: { name: 'Postbox Calendar', note: 'Opens in a new tab', site: 'calendar.postbox.example/new', mark: mk('<path d="M2 5.500h18v11.500H2z" fill="var(--c1)"/><path d="m3 6.500 8 6 8-6" fill="none" stroke="var(--surface)" stroke-width="2"/>') },
+    cobalt: { name: 'Cobalt Work', note: 'Opens in a new tab', site: 'calendar.cobalt.example/compose', mark: mk('<circle cx="11" cy="11" r="7.500" fill="none" stroke="var(--c2)" stroke-width="3.500"/><circle cx="11" cy="11" r="2.250" fill="var(--c2)"/>') },
+    file: { note: 'Saves a calendar file (.ics)', mark: '' },
+  };
+  const device = () => (phone.matches ? 'Calendar on this phone' : 'Calendar app on this computer'), nameOf = (k) => (k === 'file' ? 'calendar file' : WAYS[k].name);
+  const S = { ev: 'main', how: null, moved: false, off: false };
+
+  function menu() {
+    const order = phone.matches ? ['file', 'postbox', 'cobalt'] : ['postbox', 'cobalt', 'file']; if (WAYS[S.how]) order.sort((a, b) => (b === S.how) - (a === S.how));
+    $('#cal').innerHTML = `<div class="ui-menu__label">${EVENTS[S.ev].dow} ${EVENTS[S.ev].d} ${EVENTS[S.ev].mon}, ${EVENTS[S.ev].short}</div>${order.map((k) => `<button class="ui-menu__item" type="button" data-way="${k}">${WAYS[k].mark || ic(phone.matches ? 'mobile' : 'laptop')}<span class="ui-two"><span>${k === 'file' ? device() : WAYS[k].name}</span><small>${WAYS[k].note}</small></span></button>`).join('')}
+      <div class="ui-menu__sep" role="separator"></div><button class="ui-menu__item" type="button" data-way="follow">${ic('refresh')}<span class="ui-two"><span>Follow all our events</span><small>New and moved dates included</small></span></button>`;
+  }
+  /* A real calendar file. The same UID with a higher SEQUENCE lets a calendar change the entry it has. */
+  function save(e) {
+    const t = (s) => s.replace(/([,;])/g, '\\$1');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Merri Business Network//Events//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:sbd-2027-${e.short.toLowerCase()}@merri.example`, `SEQUENCE:${e.n}`, 'DTSTAMP:20261228T000000Z', `DTSTART:${e.from}`, `DTEND:${e.to}`, `SUMMARY:${t(e.title)}`, `LOCATION:${t(`${e.place}, ${e.street}`)}`, `DESCRIPTION:${t('Your ticket and the way there: https://merri.example/sbd')}`, 'URL:https://merri.example/sbd', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `small-business-day-${e.short.toLowerCase()}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function go(way) {
+    const e = EVENTS[S.ev];
+    if (way === 'follow') return ui.open('follow');
+    if (way === 'file') { save(e); return tell('file'); }
+    $('#tab-t').textContent = `New event in ${WAYS[way].name}`; $('#tab-u').innerHTML = `${ic('lock', 'sm')}<span>${WAYS[way].site}</span>`;
+    $('#tab-d').innerHTML = [['Title', e.title], ['Date', e.day], ['Time', `${e.time}, Melbourne`], ['Place', `${e.place}, ${e.street}`], ['Notes', 'Your ticket and the way there: merri.example/sbd']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    S.way = way; ui.open('tab');
+  }
+  /* The page only knows what it opened, not what was saved over there. The words say no more than that. */
+  function tell(way) {
+    if (S.ev !== 'main') return ui.toast(way === 'file' ? 'Calendar file saved. Open it to add the date.' : way === 'follow' ? 'Your calendar app opens and asks to follow our events' : `Opened in ${nameOf(way)}`);
+    S.how = way; if (S.moved && way !== 'follow') S.fixed = true; draw();
+  }
+  function draw() {
+    const e = EVENTS.main, old = S.how && S.how !== 'follow';
+    $('#booked').innerHTML = S.off ? `${ic('info')}Your $95 is on its way back` : `${ic('check-circle')}You are going, 1 day ticket`; if (S.off) $('#booked .ui-icon').style.color = 'var(--text-muted)';
+    $('#facts').innerHTML = `<div class="fact">${ic('calendar')}<div><p>${S.moved ? '<s>Thursday 18 February</s><br>' : ''}<b>${S.off ? `<s>${e.day}</s>` : e.day}</b></p><p>${S.off ? 'Called off' : `${e.time}, Melbourne time`}</p></div></div><div class="fact">${ic('map-pin')}<div><p><b>${e.place}</b></p><p>${e.street}</p></div></div>`;
+    $('#add').hidden = S.off || (S.moved && S.how === 'follow'); $('#add-t').textContent = S.moved && !S.fixed ? 'Add the new date' : 'Add to calendar';
+    $('#add').classList.toggle('ui-btn--primary', !S.how || (S.moved && !S.fixed));
+    const again = `<button class="ui-link" type="button" data-way="${S.how}">${S.how === 'file' ? 'Save it again' : 'Open it again'}</button>`;
+    $('#done').innerHTML = S.off || (S.moved && !S.fixed) ? '' : !S.how ? 'With the address and a link to your ticket' : S.how === 'follow' ? 'You follow our calendar. This day is in it.' : S.how === 'file' ? `Calendar file saved. Open it to add the day. ${again}` : `Opened in ${nameOf(S.how)}. Press Save there. ${again}`;
+    $('#note').innerHTML = S.off ? `<div class="ui-alert ui-alert--bad" role="status">${ic('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Small Business Day in Melbourne is called off</p><p>${old ? S.how === 'file' ? 'If you added the day from the file, it stays in your calendar until you delete it.' : `If you saved the day in ${nameOf(S.how)}, it stays there until you delete it.` : 'The day goes from your calendar by itself.'}</p></div></div>`
+      : S.moved ? `<div class="ui-alert ui-alert--${old && !S.fixed ? 'warn' : 'info'}" role="status">${ic(old && !S.fixed ? 'alert' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">The day has moved to Thursday 25 February</p><p>${!old ? 'You follow our calendar, so the new date gets there by itself, within a day.' : S.fixed ? (S.how === 'file' ? 'Open the new file. If both dates show, delete 18 February.' : 'Delete 18 February in your calendar, if it is still there.') : S.how === 'file' ? 'If you added the day, your calendar still says 18 February. Open the new file: many apps then change the entry they have.' : `If you saved the day in ${nameOf(S.how)}, it still says 18 February there. Add the new date, then delete the old one.`} Your ticket stays valid.</p></div></div>` : '';
+    menu();
+  }
+  $('#dates').innerHTML = ['geelong', 'bendigo'].map((k) => { const e = EVENTS[k]; return `<li><span class="day"><span>${e.mon}</span><b>${e.d}</b></span><span class="ui-two ui-two--wrap"><b class="ui-strong">${e.short}</b><small>${e.dow}, ${e.time}, ${e.place}</small></span><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="cal" data-ui-align="end" data-ev="${k}" data-ui-tip="Add ${e.short} to calendar">${ic('calendar')}</button></li>`; }).join('');
+  $('#links').innerHTML = `Add to calendar: ${['postbox', 'cobalt', 'file'].map((k) => `<button class="ui-link" type="button" data-way="${k}" data-from="main">${k === 'file' ? 'Calendar file' : WAYS[k].name}</button>`).join(', ')}`;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ev]'); if (b) { S.ev = b.dataset.ev; menu(); } }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (!b) return; const inMenu = b.closest('#cal'); if (inMenu) ui.hide($('#cal')); else S.ev = 'main'; go(b.dataset.way); });
+  $('#tab').addEventListener('close', () => tell(S.way)); $('#follow').addEventListener('close', (e) => { if (e.target.returnValue === 'follow') tell('follow'); });
+  phone.addEventListener('change', menu);
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'added') S.how = 'postbox';
+    if (/moved/.test(s)) { S.moved = true; S.how = s === 'moved' ? 'postbox' : 'follow'; Object.assign(EVENTS.main, { d: 25, day: 'Thursday 25 February 2027', from: '20270224T220000Z', to: '20270225T060000Z', n: 1 }); $('.mail p').textContent = 'New date: Thursday 25 February, 9:00 am at Tannery Hall.'; }
+    if (s === 'called-off') { S.off = true; S.how = 'file'; $('.mail').closest('figure').hidden = true; }
+    draw(); if (s === 'default') setTimeout(() => $('#add').click(), 60); if (s === 'follow') ui.open('follow');
+  });
+})();
+</script>
+</body>
+</html>

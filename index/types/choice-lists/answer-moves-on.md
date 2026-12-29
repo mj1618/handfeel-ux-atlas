@@ -3,7 +3,7 @@
 
 Click an answer and the next question appears. No Continue button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A short run of easy questions: first set-up, triage, surveys, finding a product
@@ -79,8 +79,7 @@ Rows of 52 px across the full width, one question to a screen. The button at the
 - kiosk: The normal form: large tiles, a press goes on, and a Start again button for the next person in the queue.
 - watch: One question and two or three buttons, each press shows the next. More than three questions belong on the phone.
 - voice: A conversation already works like this: each reply brings the next question, and Go back is always understood.
-- Equivalent to [Question grid (matrix)](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
-- Equivalent to [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- Equivalent to [Yes or no question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/yes-or-no.md): Yes and No as two equal boxes side by side, with neither selected at the start.
 
 ## Also consider
 
@@ -90,6 +89,7 @@ Rows of 52 px across the full width, one question to a screen. The button at the
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [One question at a time](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-question-at-a-time.md) in Surveys: One large question fills the screen. Press an answer or its letter and the next one comes.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Source names stand in the text. Press one to see the exact words it came from.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, contracts, support, research, health: facts that people act on or pass on
@@ -91,9 +91,9 @@ One column. A pill opens a sheet from the bottom with the statement, the marked 
 - [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md): One question reads every document and shows how many say what. Press a number to read them.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md): A small label says what AI made. Press it for what it used, when, and who checked it.
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
-- Alternative to [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 
 ## Tested by agents, not by people
 

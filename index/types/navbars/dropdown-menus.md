@@ -3,7 +3,7 @@
 
 A few links on top. Those with an arrow open a short menu right under them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Sites and products with eight to 25 pages in two to five clear groups.
@@ -97,6 +97,7 @@ Bar with logo, short name, the most used link (Orders) with its count, and Menu.
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
 
 ## Tested by agents, not by people
 

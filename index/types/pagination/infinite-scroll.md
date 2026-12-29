@@ -87,6 +87,7 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 - [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Back to top button](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/back-to-top-button.md) in Scroll areas, sticky parts and back to top: After two screens a button appears that jumps to the top, and back again.
 
 ## Tested by agents, not by people
 

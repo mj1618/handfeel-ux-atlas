@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save and come back later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+.bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); } .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); min-width: 0; } .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); } .bar__end small { color: var(--text-muted); font-size: var(--fs-13); }
+.col { width: min(920px, 100%); margin-inline: auto; padding: var(--sp-10) var(--sp-4) var(--sp-12); } .col.is-slim { width: min(600px, 100%); }
+h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: var(--sp-1); color: var(--text-muted); max-width: 60ch; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; margin-top: var(--sp-8); align-items: start; }
+.way { display: grid; gap: 12px; padding: 20px 0 24px; border-top: 1px solid var(--line-press); } .way p { color: var(--text-muted); } .send { display: flex; gap: 8px; align-items: flex-end; } .send .ui-field { flex: 1; min-width: 0; }
+.code { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .code output { font-family: var(--font-mono); font-size: var(--fs-24); line-height: 32px; letter-spacing: .04em; font-weight: var(--fw-strong); }
+.parts { list-style: none; padding: 0; border-top: 1px solid var(--line-press); } .parts li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .parts li > span:first-child { min-width: 0; } .parts small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .parts .ui-status { flex: none; } .parts .here > span:first-child { font-weight: var(--fw-strong); } .parts .here small { font-weight: var(--fw-regular); }
+.parts-t { margin-bottom: 10px; }
+.back { margin-top: var(--sp-8); display: grid; gap: var(--sp-8); } .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.qs { display: grid; gap: var(--sp-6); max-width: 480px; margin-top: var(--sp-6); } .foot { display: flex; gap: var(--sp-2); margin-top: var(--sp-8); } .step-of { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: var(--sp-1); }
+.said { display: flex; gap: 10px; align-items: flex-start; } .said > .ui-icon { margin-top: 6px; color: var(--good); flex: none; }
+.try { margin-top: var(--sp-10); padding-top: var(--sp-4); border-top: 1px dashed var(--line-press); display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+.letter { border: 1px solid var(--line); border-radius: var(--r-lg); } .letter header { padding: 16px 24px; border-bottom: 1px solid var(--line); } .letter header p { color: var(--text-muted); font-size: var(--fs-13); } .letter > div { padding: 24px; display: grid; gap: 16px; } .letter .ui-btn { justify-self: start; }
+.sum { margin-top: var(--sp-6); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__end small { display: none; } .col { padding-top: var(--sp-6); } .send { flex-wrap: wrap; } .send .ui-field { flex-basis: 100%; } .send .ui-btn, .go .ui-btn--primary { flex: 1; } .foot .ui-btn--primary { flex: 1; } .letter > div { padding: 16px; } .letter .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span><div class="bar__end"><small id="kept" role="status"></small><button class="ui-btn" type="button" id="leave">Save and come back later</button></div></header>
+<main><div class="col" id="col"></div></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, UNTIL = 'Mon 25 January 2027', CODE = 'NB7K-4M2Q';
+const STEPS = [
+  { name: 'Details', f: [['name', 'Full name'], ['email', 'Email', 'email'], ['phone', 'Phone', 'tel']], min: 1 },
+  { name: 'Business', f: [['company', 'Business name'], ['place', 'Where is it registered?', ['Australia', 'New Zealand']]], min: 1 },
+  { name: 'Payments', lead: 'A guess is fine. It decides which plans fit you.', f: [['volume', 'How much will come in each month?', ['Up to $10,000', '$10,000 to $50,000', 'More than $50,000']], ['abroad', 'Will you send money abroad?', ['No', 'Yes', 'I am not sure yet']]], min: 1 },
+  { name: 'Plan', lead: 'You can change it at any time.', f: [['plan', 'Which plan do you want?', ['Starter, free', 'Business, $15 a month', 'Plus, $49 a month']]], min: 1 },
+  { name: 'ID check', lead: 'A video call of about 10 minutes.', need: 'Have your passport or driver licence ready', f: [['call', 'When can we call you?', ['Tue 29 December, 10:00 am', 'Wed 30 December, 9:15 am', 'Mon 4 January, 11:15 am']]], min: 2 },
+];
+const ME = { name: 'Dana Whitlock', email: 'dana@whitlockdesign.example', phone: '0491 570 156', company: 'Whitlock Design Studio', place: 'Australia', volume: 'Up to $10,000' };
+let a, at, view, mailed;
+const okMail = (m) => /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m);
+const got = (s) => s.f.filter(([k]) => a[k]).length, full = (s) => got(s) === s.f.length;
+const doneN = () => STEPS.filter(full).length, next = () => { const i = STEPS.findIndex((s) => !full(s)); return i < 0 ? STEPS.length : i; };
+const nameOf = (i) => STEPS[i]?.name ?? 'Review and send', mins = () => STEPS.reduce((n, s) => n + (full(s) ? 0 : s.min), 1);
+const show = (html, slim) => { $('col').className = `col${slim ? ' is-slim' : ''}`; $('col').innerHTML = html; $('leave').hidden = view !== 'form'; $('kept').textContent = view === 'form' ? 'Saved 2:41 pm' : ''; };
+const land = () => { scrollTo(0, 0); const h = document.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle($('col')); };
+/* What is left, in the order of the form. The same list stands on the way out and on the way back in. */
+const parts = () => `<ul class="parts">${[...STEPS, { name: 'Review and send', f: [] }].map((s, i) => { const n = got(s), last = !s.f.length, d = !last && full(s); return `<li class="${i === next() ? 'here' : ''}"><span>${s.name}${!d && n ? `<small>Still to answer: ${s.f.filter(([k]) => !a[k]).map(([, l]) => l.replace('?', '')).join(', ')}</small>` : !d && s.need ? `<small>${s.need}</small>` : ''}</span><span class="ui-status${d ? ' ui-status--done' : n ? ' ui-status--part' : ''}">${d ? 'Done' : n ? `${n} of ${s.f.length}` : 'To do'}</span></li>`; }).join('')}</ul>`;
+const VIEWS = {
+  form() {
+    if (at >= STEPS.length) return show(`<p class="step-of">Step 6 of 6</p><h1>Review and send</h1><p class="lead">Nothing has been sent yet.</p><dl class="ui-dl ui-dl--start sum">${STEPS.flatMap((s) => s.f).map(([k, l]) => `<dt>${l.replace('?', '')}</dt><dd>${esc(a[k] ?? 'Not answered')}</dd>`).join('')}</dl><div class="foot"><button class="ui-btn ui-btn--lg" data-go="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="finish">Send application</button></div>`, true);
+    const s = STEPS[at];
+    show(`<form id="form" novalidate><p class="step-of">Step ${at + 1} of 6</p><h1>${s.name}</h1>${s.lead ? `<p class="lead">${s.lead}</p>` : ''}<div class="qs">${s.f.map(([k, l, t]) => Array.isArray(t) ? `<div class="ui-field" role="radiogroup" aria-labelledby="l-${k}" aria-describedby="e-${k}" data-f="${k}"><span class="ui-label" id="l-${k}">${l}</span><div class="ui-choices">${t.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${k}" value="${o}"${a[k] === o ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div><p class="ui-error" id="e-${k}" hidden>${ui.icon('alert', 'sm')}<span>Choose one</span></p></div>` : `<div class="ui-field" data-f="${k}"><label class="ui-label" for="f-${k}">${l}</label><input class="ui-input" id="f-${k}" name="${k}" type="${t ?? 'text'}" value="${esc(a[k] ?? '')}" aria-describedby="e-${k}"><p class="ui-error" id="e-${k}" hidden>${ui.icon('alert', 'sm')}<span>Fill this in, or save and come back when you know it</span></p></div>`).join('')}</div><div class="foot">${at ? '<button class="ui-btn ui-btn--lg" type="button" data-go="back">Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg">Next: ${nameOf(at + 1)}</button></div></form>`, true);
+  },
+  leave() {
+    show(`<h1>Your answers are saved</h1><p class="lead">Come back until <b>${UNTIL}</b>, on this or any other device. Choose how you want to find your way back.</p>
+    <div class="two"><div><form class="way" id="mailform" novalidate><h2>Get a link by email</h2><div class="send"><div class="ui-field"><label class="ui-label" for="to">Email</label><input class="ui-input" id="to" type="email" autocomplete="email" value="${esc(a.email ?? '')}" aria-describedby="to-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Send the link</button></div><p class="ui-error" id="to-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></form>
+    ${a.email ? `<section class="way"><h2>Or write down a code</h2><div class="code"><output id="code">${CODE}</output><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="${CODE}">Copy</button></div><p>Enter it with your email address at northfield.example/return.</p></section>` : '<section class="way"><h2>Or write down a code</h2><p>Add your email in the form first. The code works only together with it.</p></section>'}
+    <div class="way"><button class="ui-btn" type="button" data-go="form" style="justify-self:start"><i data-ui-icon="arrow-left"></i>Back to ${nameOf(at)}</button></div></div>
+    <aside><h2 class="parts-t">${doneN()} of 6 parts done</h2>${parts()}</aside></div>`);
+  },
+  sent() {
+    show(`<div class="said">${ui.icon('check-circle')}<div><h1>We sent a link to ${esc(mailed)}</h1><p class="lead">It works until <b>${UNTIL}</b>. You can close this page now. We remind you once, three days before.</p></div></div><div class="back"><div class="go"><button class="ui-btn" data-go="leave">Use another address</button><button class="ui-btn ui-btn--ghost" data-go="form">Back to ${nameOf(at)}</button></div></div><div class="try"><span>Demo:</span><button class="ui-btn ui-btn--link" data-go="email">Open the email</button><button class="ui-btn ui-btn--link" data-go="enter">Return with the code</button></div>`, true);
+  },
+  email() {
+    show(`<article class="letter"><header><h1 style="font-size:var(--fs-16);line-height:24px;letter-spacing:0">Carry on with your Northfield account</h1><p>From Northfield Business Accounts to ${esc(mailed)}</p></header><div><p>Hello${a.name ? ` ${esc(a.name.split(' ')[0])}` : ''},</p><p>Your application is saved. ${doneN()} of 6 parts are done, and about ${mins()} minutes are left. Next is ${nameOf(next())}.</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="return">Carry on</button><p class="ui-small ui-muted">The link works on any device until ${UNTIL}. After that we delete your answers. Anybody with this link can see them, so do not forward it.</p><p class="ui-small ui-muted">Your code, if the link does not open: <b>${CODE}</b></p></div></article>`, true);
+  },
+  return() {
+    const i = next(), have = STEPS.find((s) => s.need && !full(s));
+    show(`<h1>Welcome back${a.name ? `, ${esc(a.name.split(' ')[0])}` : ''}</h1><p class="lead">You stopped at ${nameOf(i)}. About ${mins()} minutes to go.</p><div class="back"><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="resume">Carry on with ${nameOf(i)}</button></div><section><h2 class="parts-t">${doneN()} of 6 parts done</h2>${parts()}</section><p class="ui-small ui-muted">Last saved today, 2:41 pm, on another device. Kept until ${UNTIL}.</p></div>`, true);
+  },
+  enter() {
+    show(`<h1>Carry on with your application</h1><p class="lead">Use the code you wrote down. If you have our email, its link brings you straight back.</p><form id="codeform" class="qs" novalidate><div class="ui-field"><label class="ui-label" for="c1">Code</label><input class="ui-input" id="c1" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" aria-describedby="c1-e"><p class="ui-error" id="c1-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="ui-field"><label class="ui-label" for="c2">Email you gave in the form</label><input class="ui-input" id="c2" type="email" autocomplete="email" aria-describedby="c2-e"><p class="ui-error" id="c2-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Carry on</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-go="lost">I lost my code</button></div></form><div class="try"><span>Demo: the code is ${CODE}, the email dana@whitlockdesign.example</span></div>`, true);
+  },
+  expired() {
+    show(`<h1>This application has ended</h1><p class="lead">We keep answers for 28 days. Yours were deleted on ${UNTIL}, and nothing was sent.</p><div class="back"><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="new">Start a new one</button></div><p class="ui-muted">It takes about 7 minutes. Have your passport or driver licence ready.</p></div>`, true);
+  },
+  done() { show(`<div class="said">${ui.icon('check-circle')}<div><h1>We have your application</h1><p class="lead">Your number is NB-2046. The link and the code no longer work.</p></div></div>`, true); },
+};
+const go = (v, focus = true) => { view = v; VIEWS[v](); if (focus) land(); };
+function start() {
+  const st = ui.state; a = { ...ME }; at = 2; mailed = ME.email;
+  if (st === 'no-email') { a = { name: ME.name }; at = 0; }
+  go({ default: 'leave', 'way-out': 'leave', 'no-email': 'leave', form: 'form', sent: 'sent', email: 'email', return: 'return', code: 'enter', expired: 'expired' }[st] ?? 'leave', false);
+}
+const err = (id, t) => { const p = $(`${id}-e`); p.hidden = !t; p.querySelector('span').textContent = t ?? ''; t ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); };
+$('leave').onclick = () => go('leave');
+$('col').addEventListener('click', (e) => { const g = e.target.closest('[data-go]')?.dataset.go; if (!g) return;
+  if (g === 'back') { at--; return go('form'); } if (g === 'resume') { at = next(); return go('form'); } if (g === 'finish') { const i = next(); if (i < STEPS.length) { at = i; go('form'); return complain(); } return go('done'); }
+  if (g === 'new') { a = {}; at = 0; return go('form'); } if (g === 'lost') { const m = $('c2').value.trim(); if (!okMail(m)) { err('c2', 'Type your email, and we send the link again'); return $('c2').focus(); } return ui.toast(`If ${m} has an application here, the link is on its way`); }
+  go(g); });
+const complain = () => { let first; STEPS[at].f.forEach(([k]) => { if (a[k]) return; $(`e-${k}`).hidden = false; first ??= document.querySelector(`[name="${k}"]`); }); first?.focus(); return !first; };
+$('col').addEventListener('input', (e) => { const k = e.target.name; if (k && view === 'form') { a[k] = e.target.value.trim(); if (a[k]) $(`e-${k}`).hidden = true; $('kept').textContent = 'Saved just now'; } if (['to', 'c1', 'c2'].includes(e.target.id)) err(e.target.id); });
+$('col').addEventListener('submit', (e) => { e.preventDefault();
+  if (e.target.id === 'form') { if (complain()) { at++; go('form'); } }
+  if (e.target.id === 'mailform') { const m = $('to').value.trim(); if (!okMail(m)) { err('to', m ? 'The address is not complete. It should look like name@company.example' : 'Enter your email address'); return $('to').focus(); } mailed = m; a.email ||= m; go('sent'); }
+  if (e.target.id === 'codeform') { const c = $('c1').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), m = $('c2').value.trim().toLowerCase(); if (c.length !== 8) { err('c1', c ? `The code has 8 letters and digits, this has ${c.length}` : 'Enter the code'); return $('c1').focus(); } if (!okMail(m)) { err('c2', 'Enter your email address'); return $('c2').focus(); } if (c !== CODE.replace('-', '') || m !== (a.email ?? ME.email)) { err('c1', 'We have no application with this code and email. Check both, or press “I lost my code”.'); return $('c1').focus(); } go('return'); }
+});
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

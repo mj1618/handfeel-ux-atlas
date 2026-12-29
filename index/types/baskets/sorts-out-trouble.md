@@ -3,7 +3,7 @@
 
 What changed since last time stands on top, each with buttons that settle it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Carts that are kept for days: office supplies, furniture, groceries, wholesale. Put it on top of the cart page.
@@ -84,6 +84,7 @@ The box comes first and the buttons stack at full width. The bar at the bottom s
 - [Cart with a need-by date](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/by-arrival-day.md): Say when you need it. The cart shows what comes too late and what fixes it.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- Alternative to [Low stock message](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.
 
 ## Tested by agents, not by people
 

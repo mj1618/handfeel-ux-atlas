@@ -3,7 +3,7 @@
 
 Drag files anywhere over the page; a frame and one line say where they will go.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: File lists, folders, boards and chats: pages that are about one place.

@@ -94,8 +94,8 @@ The button Notes sits in the top bar with its number. The panel is a sheet over 
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
 - Alternative to [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
-- Alternative to [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
 
 ## Tested by agents, not by people
 

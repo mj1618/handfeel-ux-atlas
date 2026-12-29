@@ -82,3 +82,4 @@ The same, over the full width. The menu button stays in every row and its menu c
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Unread rows](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-row-mark.md) in Count badges, unread and new marks: Bold text and a dot mark a row until it is opened or marked as read.

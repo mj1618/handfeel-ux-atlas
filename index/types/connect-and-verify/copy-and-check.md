@@ -3,7 +3,7 @@
 
 Copy the records to your domain host, and each is checked and compared on its own.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending email or serving a website from a customer’s own domain, whoever hosts it.
@@ -86,4 +86,5 @@ Status moves to the right of each title. Type and name share a row, the value ta
 - [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
 - [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
+- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.
 - Alternative to [Failed payout repair page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/failed-payout-fix.md) in Payouts: Says why the bank sent the money back, where it is now, and asks only for what is wrong.

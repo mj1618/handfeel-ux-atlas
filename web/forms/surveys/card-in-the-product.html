@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short survey card in the product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; } .ui-page { padding-bottom: 440px; } .orders td, .orders th { white-space: nowrap; }
+  .card, .tab { position: fixed; right: 24px; bottom: 24px; z-index: 5; box-shadow: var(--shadow); background: var(--surface-float); }
+  .card { width: min(400px, calc(100vw - 48px)); box-sizing: border-box; max-height: calc(100dvh - 48px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 14px; animation: up var(--dur-3) var(--ease-out); } .card[hidden], .tab[hidden] { display: none; } @keyframes up { from { transform: translateY(16px); opacity: 0; } }
+  .card p { margin: 0; } .card h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-20); } .card h2:focus { outline: none; } .top { display: flex; align-items: center; gap: 4px; margin: -8px -8px -8px 0; } .top > span { flex: 1; }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .five button { justify-content: center; } .ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px !important; }
+  .list { display: grid; gap: 6px; } .list .ui-btn { justify-content: flex-start; text-align: left; } .card [aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); } .foot { display: flex; align-items: center; gap: 8px; } .foot .is-end { margin-left: auto; } .card .ui-textarea { min-height: 88px; }
+  @media (max-width: 640px) { .card { right: 0; bottom: 0; width: 100%; max-height: 85dvh; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); } .tab { right: 16px; bottom: 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Office</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Shop</a><a class="ui-tab" href="#x" aria-current="page">Orders</a><a class="ui-tab" href="#x">Invoices</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Office</span></div>
+<main class="ui-page"><h1 class="ui-title">Orders</h1><div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Order</th><th>Placed</th><th class="is-num">Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<button class="ui-btn ui-btn--lg tab" id="tab" type="button" hidden></button>
+<section class="card" id="card" aria-labelledby="q" hidden></section>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  /* the survey. A question with "if" is asked only when it returns true */
+  const YOU = 'imogen@pellrowe.example', PARTS = ['Your experience', 'How you order', 'Support', 'What comes next'];
+  const Q = [
+    { id: 'sat', part: 0, kind: 'scale', q: 'Overall, how satisfied are you with Harrow Office?', names: ['Very dissatisfied', 'Dissatisfied', 'Neither', 'Satisfied', 'Very satisfied'] },
+    { id: 'bad', part: 0, kind: 'many', q: 'What let you down?', opts: ['Late delivery', 'Wrong or damaged items', 'Prices', 'Hard to find things', 'Slow answers from support', 'Something else'], opt: true, if: (a) => a.sat && a.sat <= 3 },
+    { id: 'good', part: 0, kind: 'many', q: 'What works well for you?', opts: ['Fast delivery', 'The range of products', 'Prices', 'Easy to order again', 'Help from support', 'Something else'], opt: true, if: (a) => a.sat > 3 },
+    { id: 'often', part: 1, kind: 'one', q: 'How often do you order from us?', opts: ['Every week', 'Every month', 'A few times a year', 'I have ordered once'] },
+    { id: 'who', part: 1, kind: 'one', q: 'Who places the orders in your company?', opts: ['Only me', 'A few of us', 'Somebody else'] },
+    { id: 'people', part: 1, kind: 'one', q: 'How many people order?', opts: ['2 to 5', '6 to 20', 'More than 20'], if: (a) => a.who === 'A few of us' },
+    { id: 'help', part: 2, kind: 'one', q: 'Have you contacted our support in the last three months?', opts: ['Yes', 'No'] },
+    { id: 'solved', part: 2, kind: 'one', q: 'Was it solved?', opts: ['Yes', 'Partly', 'No'], if: (a) => a.help === 'Yes' },
+    { id: 'first', part: 3, kind: 'one', q: 'What should we improve first?', opts: ['Delivery times', 'Prices', 'Range of products', 'The website', 'Invoices and accounts', 'Nothing, it works for me'] },
+    { id: 'more', part: 3, kind: 'text', q: 'Is there anything else we should know?', opt: true }];
+  const asked = (a) => Q.filter((q) => !q.if || q.if(a)), has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const said = (q, a) => { const v = a[q.id]; return !has(v) ? 'No answer' : q.kind === 'scale' ? `${v}, ${q.names[v - 1]}` : Array.isArray(v) ? v.join(', ') : v; };
+  const DEMO = { sat: 4, good: ['Fast delivery', 'Easy to order again'], often: 'Every month', who: 'A few of us', people: '2 to 5', help: 'Yes', solved: 'Partly', first: 'Delivery times', more: 'Please tell us the day before when a delivery comes in two parts.' };
+  const ORDERS = [['Ergonomic office chair', '#4182', '16 Dec', 349], ['Printer paper, 10 boxes', '#4139', '2 Dec', 84.5], ['Whiteboard, 120 by 90 cm', '#4077', '18 Nov', 129], ['Desk lamp, black, 6 pieces', '#3988', '21 Oct', 234], ['Printer paper, 10 boxes', '#3920', '5 Oct', 84.5]];
+  $('rows').innerHTML = ORDERS.map(([t, id, d, m]) => `<tr><td data-m="title"><span class="ui-two"><span>${t}</span><small>${id}</small></span></td><td data-m="meta">${d}</td><td class="is-num" data-m="meta-end">${ui.money(m)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm" data-again="${t}" aria-label="Reorder ${t}, ${id}">Reorder</button></td></tr>`).join('');
+  /* three of the questions, never more: the score, one that fits it, one open */
+  const SHORT = Q.filter((q) => ['sat', 'bad', 'good', 'more'].includes(q.id)).map((q) => q.kind === 'many' ? { ...q, kind: 'one', q: q.id === 'bad' ? 'What let you down most?' : 'What works best for you?' } : q);
+  let a = {}, at = 0, ended = '', last = null, timer = 0, came = false; const path = () => SHORT.filter((q) => !q.if || q.if(a));
+  const left = () => 3 - at;
+  function draw(focus) {
+    const q = path()[at], c = $('card');
+    if (ended) { c.innerHTML = `<div class="top"><span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close"><i data-ui-icon="x"></i></button></div><h2 id="q" tabindex="-1">Thank you, that was all</h2><p>We do not ask you again before July. ${a.sat <= 3 ? 'Do you want this put right now? <a class="ui-link" href="#support">Contact support</a>' : 'What we change because of it is in the news on Monday 1 February.'}</p>`; }
+    else c.innerHTML = `<div class="top"><span class="ui-small ui-muted">Question ${at + 1} of 3</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-fold aria-label="Make small, keep for later"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close"><i data-ui-icon="x"></i></button></div><h2 id="q" tabindex="-1">${q.q}</h2>`
+      + (q.kind === 'scale' ? `<div><div class="five" role="group" aria-labelledby="q">${q.names.map((n, i) => `<button class="ui-btn ui-btn--lg" type="button" data-v="${i + 1}" aria-pressed="${a.sat === i + 1}" aria-label="${i + 1}, ${n}">${i + 1}</button>`).join('')}</div><p class="ends ui-small ui-muted"><span>${q.names[0]}</span><span>${q.names[4]}</span></p></div>`
+        : q.kind === 'one' ? `<div class="list" role="group" aria-labelledby="q">${q.opts.map((o) => `<button class="ui-btn" type="button" data-v="${o}" aria-pressed="${a[q.id] === o}">${o}</button>`).join('')}</div>` : `<textarea class="ui-textarea" id="text" aria-labelledby="q" maxlength="500"></textarea>`)
+      + (at ? `<div class="foot"><button class="ui-btn ui-btn--ghost" type="button" data-back>${ui.icon('arrow-left')}Back</button>${q.kind === 'text' ? '<button class="ui-btn ui-btn--ghost is-end" type="button" data-end>No, finish</button><button class="ui-btn ui-btn--primary" type="button" data-send>Send</button>' : '<button class="ui-btn ui-btn--ghost is-end" type="button" data-skip>Skip</button>'}</div>` : '<p class="ui-small ui-muted">Three questions, half a minute. Each answer is saved as you give it.</p>');
+    if ($('text')) $('text').value = a.more || ''; if (focus) ($('text') || $('q')).focus({ preventScroll: true });
+  }
+  const step = (d) => { at += d; draw(true); ui.settle($('card'), 300); ui.say(`Question ${at + 1} of 3`); };
+  const gone = () => { const inside = $('card').contains(document.activeElement); $('card').hidden = true; if (inside) (last || document.querySelector('[data-again]')).focus({ preventScroll: true }); };
+  const come = () => { came = true; $('card').hidden = false; $('tab').hidden = true; draw(); ui.say('A short survey is at the end of the page'); };
+  $('card').addEventListener('click', (e) => {
+    if (e.target.closest('a')) { e.preventDefault(); gone(); ui.toast('Opens the support form', { at: 'top center' }); return; }
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, q = path()[at];
+    if (d.v) { if (q.id === 'sat') { a = { ...a, sat: +d.v, bad: undefined, good: undefined }; } else a[q.id] = d.v; step(1); }
+    else if ('back' in d) { a.more = $('text')?.value ?? a.more; step(-1); } else if ('skip' in d) step(1);
+    else if ('send' in d || 'end' in d) { if ('send' in d && !$('text').value.trim()) { $('text').focus(); return; } a.more = 'send' in d ? $('text').value : ''; ended = 'yes'; draw(true); ui.settle($('card'), 300); }
+    else if ('fold' in d) { a.more = $('text')?.value ?? a.more; $('card').hidden = true; $('tab').hidden = false; $('tab').textContent = left() === 1 ? '1 question left' : `${left()} short questions`; $('tab').focus({ preventScroll: true }); }
+    else if ('shut' in d) { const n = ended; gone(); if (!n) ui.toast(at ? 'Your answers so far are saved. We do not ask again before July' : 'We do not ask again before July', { at: 'top center' }); }
+  });
+  $('card').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('card').querySelector('[data-fold], [data-shut]').click(); if (e.target.id === 'text' && ui.isKey(e, 'mod+enter')) $('card').querySelector('[data-send]').click(); });
+  $('tab').addEventListener('click', () => { $('card').hidden = false; $('tab').hidden = true; draw(true); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (b) { last = b; ui.toast(`${b.dataset.again} is in your basket`, { at: 'top center' }); if (!came) { clearTimeout(timer); timer = setTimeout(come, 1500); } } if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  const s = ui.state;
+  if (s === 'follow-up') { a = { sat: 2 }; at = 1; } if (s === 'last-question') { a = { sat: 4, good: 'Fast delivery' }; at = 2; } if (s === 'sent') { a = { sat: 2 }; ended = 'yes'; }
+  if (s === 'made-small') { a = { sat: 4 }; at = 1; came = true; $('tab').hidden = false; $('tab').textContent = '2 short questions'; } else if (s !== 'before') { came = true; $('card').hidden = false; draw(); }
+</script>
+</body>
+</html>

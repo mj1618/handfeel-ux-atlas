@@ -90,8 +90,8 @@ One step per screen with Continue and Back at the bottom. The other steps shrink
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
 - Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
+- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
 - Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
-- Alternative to [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md) in Pay an invoice online: Mark the line that is wrong, say why, and pay the rest now.
 
 ## Tested by agents, not by people
 

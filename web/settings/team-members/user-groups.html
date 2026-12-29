@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.ui-panes { height: 100dvh; }
+.list { background: var(--bg); } .list header { display: grid; gap: 12px; padding: 20px 16px 12px; } .list header > div { display: flex; align-items: center; justify-content: space-between; } .list h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.list .ui-list { border-top: 1px solid var(--line); } .list .ui-list__row { min-height: 60px; width: 100%; } .list b { font-weight: var(--fw-medium); }
+.detail { display: flex; flex-direction: column; outline: 0; scroll-padding-bottom: 90px; }
+.in { width: 100%; max-width: 800px; margin-inline: auto; padding: 24px 32px 40px; display: grid; gap: 32px; }
+.backbar { display: none; }
+.head { display: flex; align-items: flex-start; gap: 12px; } .head > div { flex: 1; min-width: 0; } .head h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .head h2:focus { outline: 0; } .head p { color: var(--text-muted); }
+.lead { color: var(--text-muted); font-size: var(--fs-13); margin: 0 0 10px; text-wrap: pretty; }
+.acc { border-top: 1px solid var(--line-press); } .acc > div { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 4px 24px; align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); } .acc label { display: grid; line-height: 20px; } .acc small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .acc .was { color: var(--accent); }
+.rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); margin-bottom: 12px; } .rule > span:not(.ui-select) { flex: none; } .rule .ui-select { flex: 0 1 220px; min-width: 150px; } .rule p { flex-basis: 100%; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.add { margin-bottom: 4px; } .ppl .ui-list__row { min-height: 56px; } .ppl .ui-list { border-top: 1px solid var(--line); margin-top: 12px; } .ppl b { font-weight: var(--fw-medium); } .ppl .by { color: var(--text-muted); font-size: var(--fs-13); }
+.bar { position: sticky; bottom: 0; margin-top: auto; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar .ui-savebar { position: static; border: 0; max-width: 800px; margin-inline: auto; padding: 10px 32px; } .bar p b { display: block; } .bar p small { color: var(--text-muted); font-size: var(--fs-13); }
+.nogroups { min-height: 80vh; align-content: center; }
+@media (max-width: 860px) {
+  [data-at="page"] .list, [data-at="list"] .detail { display: none; } .ui-panes { height: auto; min-height: 100dvh; } .ui-panes > * { overflow: visible !important; min-height: 100dvh; }
+  .backbar { display: flex; padding: 8px 8px 0; } .in { padding: 8px 16px 32px; } .bar .ui-savebar { padding-inline: 16px; }
+}
+@media (max-width: 480px) { .acc > div { grid-template-columns: minmax(0, 1fr) 136px; gap: 4px 12px; } .bar .ui-savebar { flex-wrap: wrap; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } .rule .ui-select { flex: 1 1 100%; } .ppl .ui-two > small { white-space: normal; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
+body:has(#bar:not([hidden])) .ui-toasts { bottom: 84px; } @media (max-width: 480px) { body:has(#bar:not([hidden])) .ui-toasts { bottom: 146px; } }
+</style>
+</head>
+<body>
+<div class="ui-panes" style="--list:300px" id="panes" data-at="page">
+  <nav class="list" aria-label="Groups"><header><div><h1>Groups</h1><button class="ui-btn ui-btn--sm" data-ui-dialog="d-new" id="new"><i data-ui-icon="plus sm"></i>New group</button></div></header><ul class="ui-list" id="groups"></ul></nav>
+  <main class="detail" id="detail" tabindex="-1">
+    <div class="backbar"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="chevron-left"></i>Groups</button></div>
+    <div class="in" id="in"></div>
+    <div class="bar" id="bar" hidden><div class="ui-savebar"><p role="status"><b id="bar-n"></b><small id="bar-t"></small></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></div>
+  </main>
+</div>
+<div class="ui-empty nogroups" id="nogroups" hidden><i data-ui-art="people"></i><h3>No groups yet</h3><p>Give access to a team once, instead of to every person. Start with a team that shares the same work.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="d-new">New group</button></div></div>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item ui-menu__item--danger" id="m-del"><i data-ui-icon="trash"></i><span>Delete group</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-new" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="f-new" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">New group</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="g-name">Name</label><input class="ui-input" id="g-name" autocomplete="off" autofocus aria-describedby="g-e"><p class="ui-error" id="g-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-field" role="radiogroup" aria-labelledby="g-w"><span class="ui-label" id="g-w">Who is in it</span><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="hand" checked><span class="ui-choice__text"><span>People I pick</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="rule"><span class="ui-choice__text"><span>Everybody in a team</span><span class="ui-small ui-muted">New people in that team get in by themselves.</span></span></label></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create group</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t"></h2></div><div class="ui-dialog__body"><p id="a-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="a-y"></button></div></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+const AREAS = [['orders', 'Orders', 'See, pack and refund'], ['customers', 'Customers', 'Contacts and price lists'], ['stock', 'Stock', 'Counts, moves and locations'], ['purchasing', 'Purchasing', 'Suppliers and purchase orders'], ['money', 'Invoices and payments', 'Bills, payments and bank'], ['reports', 'Reports', 'Sales, margin and stock value']];
+const LEVEL = ['No access', 'View', 'Edit'];
+const team = (p) => p.job.replace('Warehouse manager', 'Warehouse').replace('Sales lead', 'Sales');
+const TEAMS = ['Accounts', 'Customer service', 'Marketing', 'Purchasing', 'Sales', 'Warehouse'];
+const ids = (...n) => n.map((x) => byName(x).id);
+let groups, cur, draft, canEdit = true;
+const make = () => [
+  { id: 'wh', name: 'Warehouse', rule: 'Warehouse', hand: ids('Luca Moretti'), acc: { orders: 1, stock: 2, purchasing: 1 } },
+  { id: 'sales', name: 'Sales', rule: 'Sales', hand: [], acc: { orders: 2, customers: 2, stock: 1, reports: 1 } },
+  { id: 'cs', name: 'Customer service', rule: 'Customer service', hand: [], acc: { orders: 2, customers: 2, stock: 1 } },
+  { id: 'fin', name: 'Finance', rule: 'Accounts', hand: ids('Isobel Tan', 'Sam Whitaker'), acc: { orders: 1, customers: 1, purchasing: 1, money: 2, reports: 2 } },
+  { id: 'buy', name: 'Purchasing', rule: 'Purchasing', hand: [], acc: { stock: 1, purchasing: 2, reports: 1 } },
+  { id: 'peak', name: 'Peak season helpers', rule: '', hand: ids('Chloe Nguyen', 'Daniel Kim', 'Zoe Campbell'), acc: { orders: 1, stock: 2 } },
+  { id: 'board', name: 'Board', rule: '', hand: ids('Henry Doyle', 'Marcus Webb', 'Ruth Okonkwo'), acc: { reports: 1 } },
+];
+const byRule = (g, r = g.rule) => (r ? PEOPLE.filter((p) => team(p) === r).map((p) => p.id) : []);
+const inside = (g, r = g.rule) => [...new Set([...g.hand, ...byRule(g, r)])].map((i) => PEOPLE.find((p) => p.id === i)).sort((a, b) => a.name.localeCompare(b.name));
+const G = () => groups.find((g) => g.id === cur);
+const changed = () => { const g = G(); return g ? [...AREAS.filter(([k]) => (draft.acc[k] ?? 0) !== (g.acc[k] ?? 0)).map(([k]) => k), ...(draft.rule !== g.rule ? ['rule'] : [])] : []; };
+function pick(id) { cur = id; const g = G(); draft = g ? { acc: { ...g.acc }, rule: g.rule } : null; }
+function start() {
+  const st = ui.state; canEdit = st !== 'no-permission'; groups = st === 'no-groups' ? [] : make(); $('panes').dataset.at = 'page'; pick(st === 'picked-by-hand' ? 'peak' : groups[0]?.id);
+  if (st === 'new-group') { groups.push({ id: 'new', name: 'Returns desk', rule: '', hand: [], acc: {} }); pick('new'); }
+  if (st === 'changed') { draft.acc.purchasing = 0; draft.acc.reports = 1; }
+  draw();
+}
+function side() {
+  $('groups').innerHTML = groups.map((g) => `<li><button class="ui-list__row" data-g="${g.id}"${g.id === cur ? ' aria-current="true"' : ''}><span class="ui-two"><b>${esc(g.name)}</b><small>${g.rule ? `Team is ${g.rule}${g.hand.length ? `, and ${g.hand.length} by hand` : ''}` : 'Picked by hand'}</small></span><span class="ui-list__end ui-num ui-muted" aria-label="${many(inside(g).length, 'person', 'people')}">${inside(g).length}</span></button></li>`).join('');
+  $('nogroups').hidden = groups.length > 0; $('panes').hidden = !groups.length; $('new').hidden = !canEdit;
+}
+function draw() {
+  side(); const g = G(); if (!g) { $('bar').hidden = true; return; }
+  $('in').innerHTML = `${canEdit ? '' : `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Only owners and admins can change groups. Ask Isobel Tan or Marcus Webb.</p></div></div>`}
+  <div class="head"><div><h2 id="g-t" tabindex="-1">${esc(g.name)}</h2><p id="g-n"></p></div>${canEdit ? '<button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this group"><i data-ui-icon="more"></i></button>' : ''}</div>
+  <section><div class="ui-heading"><h2>What this group may do</h2></div><p class="lead">Somebody in several groups gets the most that any of them gives.</p><div class="acc">${AREAS.map(([k, n, d]) => `<div><label for="a-${k}">${n}<small id="s-${k}">${d}</small></label>${canEdit ? `<span class="ui-select"><select id="a-${k}" data-a="${k}" aria-describedby="s-${k}">${LEVEL.map((l, i) => `<option value="${i}"${(draft.acc[k] ?? 0) === i ? ' selected' : ''}>${l}</option>`).join('')}</select></span>` : `<span>${LEVEL[draft.acc[k] ?? 0]}</span>`}</div>`).join('')}</div></section>
+  <section class="ppl"><div class="ui-heading"><h2>Who is in it</h2></div>
+    <div class="rule"><span>In by rule: team is</span><span class="ui-select"><select id="rule" aria-label="In by rule: team is"${canEdit ? '' : ' disabled'}><option value="">No rule</option>${TEAMS.map((t) => `<option${t === draft.rule ? ' selected' : ''}>${t}</option>`).join('')}</select></span><p id="rule-t"></p></div>
+    ${canEdit ? '<div class="ui-field add"><div class="ui-combo" data-ui-combo id="add"><div class="ui-control"><i data-ui-icon="user-plus"></i><input class="ui-input" id="add-in" aria-label="Add somebody by hand" placeholder="Add somebody by hand"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div></div>' : ''}
+    <ul class="ui-list ui-list--flush" id="people"></ul></section>`;
+  people(); bar();
+}
+function people() {
+  const g = G(), rule = byRule(g, draft.rule), now = inside(g).map((p) => p.id), l = inside(g, draft.rule);
+  $('g-n').textContent = `${many(l.length, 'person', 'people')}${rule.length && l.length > rule.length ? `: ${rule.length} by rule, ${l.length - rule.length} by hand` : ''}`;
+  $('rule-t').textContent = draft.rule ? `New people in ${draft.rule} get in by themselves, and leave when they change team.` : 'Only people you add by hand are in.';
+  $('people').innerHTML = l.map((p) => { const other = groups.filter((x) => x !== g && inside(x).includes(p)).map((x) => x.name), r = rule.includes(p.id);
+    return `<li><div class="ui-list__row">${avatar(p.name)}<span class="ui-two"><b>${esc(p.name)}</b><small>${esc(p.job)}${other.length ? `. Also in ${other.join(', ')}` : ''}</small></span><span class="ui-list__end">${r ? `<span class="by">${now.includes(p.id) ? 'By rule' : 'Joins on Save'}</span>` : canEdit ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-out="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : '<span class="by">By hand</span>'}</span></div></li>`; }).join('') || '<li class="ui-empty"><h3>Nobody yet</h3><p>Add people by hand, or choose a team above.</p></li>';
+  const add = $('add'); if (add) { add.querySelector('.ui-listbox').innerHTML = PEOPLE.filter((p) => !l.includes(p)).sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<div class="ui-option" role="option" data-value="${p.id}" data-label="${esc(p.name)}"><span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.job)}</small></span></div>`).join(''); add.uiRefresh?.(); }
+}
+function bar() {
+  const c = changed(), g = G(); $('bar').hidden = !c.length; AREAS.forEach(([k, , d]) => { const s = $(`s-${k}`), on = c.includes(k); s.textContent = on ? `Was: ${LEVEL[g.acc[k] ?? 0]}` : d; s.className = on ? 'was' : ''; }); if (!c.length) return;
+  const was = inside(g), now = inside(g, draft.rule), inN = now.filter((p) => !was.includes(p)).length, outN = was.filter((p) => !now.includes(p)).length, a = c.filter((k) => k !== 'rule');
+  $('bar-n').textContent = c.length === 1 ? '1 change' : `${c.length} changes`;
+  /* Somebody may keep the same right through another group: count only those for whom something changes. */
+  const best = (p, k, skip) => Math.max(0, ...groups.filter((x) => x !== skip && inside(x).includes(p)).map((x) => x.acc[k] ?? 0));
+  const stay = now.filter((p) => was.includes(p)), more = stay.filter((p) => a.some((k) => Math.max(draft.acc[k] ?? 0, best(p, k, g)) > Math.max(g.acc[k] ?? 0, best(p, k, g)))).length, less = stay.filter((p) => a.some((k) => Math.max(draft.acc[k] ?? 0, best(p, k, g)) < Math.max(g.acc[k] ?? 0, best(p, k, g)))).length;
+  $('bar-t').textContent = [inN && `${many(inN, 'person joins', 'people join')}`, outN && `${many(outN, 'person leaves', 'people leave')}`, a.length && more && `${more} may do more`, a.length && less && `${less} may do less`].filter(Boolean).join(', ') || 'Nobody is affected: other groups give the same';
+}
+const go = (id) => { pick(id); $('panes').dataset.at = 'page'; draw(); $('g-t')?.focus({ preventScroll: true }); $('detail').scrollTop = 0; if (innerWidth <= 860) scrollTo(0, 0); };
+$('groups').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const g = G(), n = changed().length, old = draft; if (b.dataset.g === cur) { $('panes').dataset.at = 'page'; return; } go(b.dataset.g); if (n) ui.toast(`Changes to ${g.name} were not saved`, { action: 'Go back', onAction() { pick(g.id); draft = old; draw(); } }); });
+$('back').onclick = () => { $('panes').dataset.at = 'list'; side(); document.querySelector('[data-g][aria-current]')?.focus(); };
+$('in').addEventListener('change', (e) => { const a = e.target.dataset.a; if (a) { draft.acc[a] = +e.target.value; bar(); } if (e.target.id === 'rule') { draft.rule = e.target.value; people(); bar(); } });
+$('in').addEventListener('ui:change', (e) => { if (!e.target.closest('#add') || !e.detail.value) return; const p = PEOPLE.find((x) => x.id === +e.detail.value), g = G(); if (!p || g.hand.includes(p.id)) return; g.hand.push(p.id); people(); side(); bar(); queueMicrotask(() => { $('add').uiSet?.(''); $('add-in').value = ''; $('add-in').focus(); }); ui.toast(`${p.name} is in ${g.name}`, { action: 'Undo', onAction() { g.hand = g.hand.filter((x) => x !== p.id); if (G() === g) people(); side(); bar(); } }); });
+$('in').addEventListener('click', (e) => { const b = e.target.closest('[data-out]'); if (!b) return; const g = G(), p = PEOPLE.find((x) => x.id === +b.dataset.out), i = [...document.querySelectorAll('[data-out]')].indexOf(b); g.hand = g.hand.filter((x) => x !== p.id); people(); side(); bar(); ([...document.querySelectorAll('[data-out]')][i] ?? $('add-in')).focus({ preventScroll: true }); ui.settle($('people')); ui.toast(`${p.name} is out of ${g.name}. What other groups give stays.`, { action: 'Undo', onAction() { g.hand.push(p.id); if (G() === g) people(); side(); bar(); } }); });
+$('drop').onclick = () => { pick(cur); draw(); $('g-t').focus({ preventScroll: true }); };
+$('save').onclick = () => { const g = G(), was = { acc: g.acc, rule: g.rule }; g.acc = { ...draft.acc }; g.rule = draft.rule; draw(); $('g-t').focus({ preventScroll: true }); ui.toast(`${g.name} saved. It counts at once.`, { action: 'Undo', ms: 10000, onAction() { Object.assign(g, was); go(g.id); } }); };
+$('m-del').onclick = () => { const g = G(); $('a-t').textContent = `Delete ${g.name}?`; $('a-p').textContent = `${many(inside(g).length, 'person loses', 'people lose')} what this group gives, unless another group gives it too. Nobody is removed from the team.`; $('a-y').textContent = 'Delete group'; ui.open('d-ask', document.querySelector('[data-ui-menu="more"]')); };
+$('d-ask').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; e.target.returnValue = ''; const g = G(), i = groups.indexOf(g); groups.splice(i, 1); pick(groups[Math.min(i, groups.length - 1)]?.id); draw(); setTimeout(() => ($('g-t') ?? document.querySelector('#nogroups button')).focus()); ui.toast(`${g.name} deleted`, { action: 'Undo', ms: 10000, onAction() { groups.splice(i, 0, g); go(g.id); } }); });
+const gErr = (t) => { $('g-e').hidden = !t; $('g-e').querySelector('span').textContent = t ?? ''; t ? $('g-name').setAttribute('aria-invalid', 'true') : $('g-name').removeAttribute('aria-invalid'); if (t) $('g-name').focus(); };
+$('g-name').addEventListener('input', () => gErr()); $('d-new').addEventListener('ui:open', () => { gErr(); $('f-new').reset(); });
+$('f-new').addEventListener('submit', (e) => { e.preventDefault(); const n = $('g-name').value.trim(); if (!n) return gErr('Give the group a name'); if (groups.some((g) => g.name.toLowerCase() === n.toLowerCase())) return gErr('There is already a group with this name'); const rule = document.querySelector('[name=how]:checked').value === 'rule', id = `g${Date.now()}`; groups.push({ id, name: n, rule: '', hand: [], acc: {} }); ui.close('d-new'); go(id); setTimeout(() => (rule ? $('rule') : $('add-in')).focus(), 30); ui.toast(`${n} is made. It gives no access yet.`); });
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

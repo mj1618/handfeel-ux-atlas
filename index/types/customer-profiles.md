@@ -3,8 +3,8 @@
 
 Know who a customer is and what is going on with them, before you answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call.
+8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need the page that opens when somebody presses a customer’s name: **Customer profile with highlights** (`customer-profile-with-highlights`). It answers what is open now before it lists history and details.
 - If your customers are companies with several people or addresses: **Company page with contacts by role** (`company-page-with-contacts`). It says who to contact for orders, invoices and approvals, for each address.
 - If people answer messages or calls and must not leave them to look things up: **Customer context panel** (`customer-context-panel`). It finds the customer by itself and puts facts into the reply.
+- If your team calls or visits customers, and colleagues ask what was said: **Log a call, visit or note** (`log-a-call`). The outcome takes one press, and a missed call gets its next step at the same time.
 - If somebody noticed that two contacts are the same person: **Merge duplicate contacts** (`merge-duplicate-contacts`). They choose between the values that differ and see the result first.
 - If an import or years of web orders left dozens of duplicates: **Duplicate review list** (`duplicate-review-list`). Certain pairs go in one press, and doubtful ones take one press each.
 - If a sale depends on several people in one company: **Relationship map** (`relationship-map`). It shows who approves, who pays, and whom nobody has spoken to.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Customer profile with highlights | What is open with this person? | Any customer name | Calls and visits | A glance, then scroll | Good, one column | Medium |
 | Company page with contacts by role | Whom do I contact here? | Any company name | Companies with 5 to 500 people | Seconds, or a search | Good, locations scroll sideways | Medium |
 | Customer context panel | Who is writing, what is open? | By itself, with the message | Inboxes and calls | A glance | A line that opens a sheet | High: matching the sender |
+| Log a call, visit or note | What came of it, what next? | The customer page, after a call | Sales, account and field teams | Two presses, or a short note | Good, Save stays in reach | Medium |
 | Merge duplicate contacts | Which values do we keep? | A pair, or the profile | One pair with real differences | One page to read | Good, two narrow columns | High: moving records, undo |
 | Duplicate review list | Which contacts are there twice? | A weekly or yearly clean-up | Ten to thousands of pairs | Seconds for each pair | Good, one card each | High: matching and undo |
 | Relationship map | Who decides, and who pays? | The company page | Big sales, 3 to 20 people | Minutes to fill in | Becomes an indented list | High: map and dragging |
@@ -46,22 +48,27 @@ One page per company: who to contact for what, filtered by location. Best for: S
 A narrow panel beside the message shows who is writing and what is open. Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day. Avoid when: The work is about the customer record itself, or messages mostly come from strangers. In the test: Everything needed for the answer is beside it, and Insert saves typing it again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-context-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-context-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/customer-context-panel.html)
 
-### 4. Merge duplicate contacts (`merge-duplicate-contacts`)
+### 4. Log a call, visit or note (`log-a-call`)
+
+After a call, press how it went, write a line, and set the next step in one form. Best for: Sales, account and field teams who call or visit the same customers for months, and share them with colleagues. Avoid when: Calls are recorded and summed up by themselves, or nobody but the caller ever needs to know.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/log-a-call.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/log-a-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/log-a-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/log-a-call.html)
+
+### 5. Merge duplicate contacts (`merge-duplicate-contacts`)
 
 Two contacts side by side: choose between what differs and see the result. Best for: One pair where both sides hold something worth keeping. Avoid when: There are dozens of clear pairs: use the review list. For a supplier file against your own data, compare the sources. In the test: Calm and safe: good values are chosen already, and the finished contact is visible before the press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/merge-duplicate-contacts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/merge-duplicate-contacts.html)
 
-### 5. Duplicate review list (`duplicate-review-list`)
+### 6. Duplicate review list (`duplicate-review-list`)
 
 All suspected duplicates in one list: merge the certain ones together, check the rest. Best for: Cleaning up after an import, a takeover or years of online orders. Avoid when: Duplicates turn up now and then: a banner on the contact that leads to the merge page is enough. In the test: Quick and steady. The reason as a title makes most pairs a decision of one look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/duplicate-review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/duplicate-review-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/duplicate-review-list.html)
 
-### 6. Relationship map (`relationship-map`)
+### 7. Relationship map (`relationship-map`)
 
 A small chart of the customer’s people: who approves, who orders and who pays. Best for: Large sales, key accounts, families and care, with three to twenty people involved. Avoid when: One person orders and pays, or nobody will keep the map up to date. In the test: Clear picture of who decides. Changing it takes more presses than on the company page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/relationship-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/relationship-map.html)
 
-### 7. Customer details to confirm (`details-to-confirm`)
+### 8. Customer details to confirm (`details-to-confirm`)
 
 New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short. In the test: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/details-to-confirm.html)
@@ -79,6 +86,8 @@ New idea, not seen in a product yet. During a call, asks you to check the three 
 - Filling in the first match when two customers share an address. Ask who it is.
 - Deleting contacts who left. Keep them, mark them, and say who took over.
 - Private notes that the customer would be hurt to read. They can ask for a copy.
+- A call form with subject, purpose, type, result and duration all empty. People write “called” or nothing. Fill in who, when and how long.
+- A call that is saved without asking what happens next. The promise then lives in one person’s head.
 
 ## Test results
 
@@ -112,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md)
+[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=customer-profiles. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.json

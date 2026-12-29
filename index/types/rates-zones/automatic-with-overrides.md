@@ -85,6 +85,7 @@ Rows keep country and rate on one line, with the number of overrides below. The 
 
 - [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- Alternative to [Branch comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/branch-comparison-table.md) in Organisation and branch settings: Settings down the side, branches across. Shaded cells differ from the main setting.
 
 ## Tested by agents, not by people
 

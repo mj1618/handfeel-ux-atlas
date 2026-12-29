@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort field with a direction button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .head h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head[hidden] { display: none; }
+  .on { color: var(--text); font-weight: var(--fw-medium); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .two.is-one { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  .forms { display: grid; gap: 28px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(88px, auto); gap: 2px 16px; align-items: center; padding: 8px 0; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .rows .tot { text-align: right; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 480px) { .rows li { grid-template-columns: minmax(0, 1fr) auto; } .rows .st { grid-column: 2; grid-row: 2; justify-self: end; } .rows .tot { grid-column: 2; grid-row: 1; } .rows .who { grid-row: 1 / 3; } }
+  
+  .join { display: inline-flex; }
+  .join > :first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .join > :last-child { border-start-start-radius: 0; border-end-start-radius: 0; margin-left: -1px; }
+  .join > :is(:hover, :focus-visible) { position: relative; z-index: 1; }
+  .by { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .one { padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .one fieldset { margin: 0; padding: 0; border: 0; display: grid; } .one fieldset + fieldset { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+  .one label { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; border-radius: var(--r-sm); cursor: pointer; }
+  .one label:hover { background: var(--wash-1); } .one label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .one input { position: absolute; opacity: 0; width: 1px; height: 1px; } .one .ui-icon { width: 16px; height: 16px; visibility: hidden; } .one :checked ~ .ui-icon { visibility: visible; }
+  @media (max-width: 640px) { .one label { min-height: 44px; } .head .by, .head .join { width: 100%; } .head .join > * { flex: 1 1 auto; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two" id="two">
+  <section aria-label="Orders">
+    <div class="head"><h2>Orders <span id="n"></span></h2>
+      <div class="by" role="group" aria-label="Sort by"><span class="ui-muted" aria-hidden="true">Sort by</span><span class="join"><button class="ui-btn" data-ui-menu="menu" id="field"><span class="ui-sr">Sort by: </span><span data-field></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" data-turn id="turn"><span data-arrow></span><span data-dir></span></button></span></div></div>
+    <ul class="rows" id="list"></ul>
+  </section>
+  <div class="forms" id="forms">
+    <section><h3 class="cap">Arrow only</h3><span class="join"><button class="ui-btn" data-ui-menu="menu"><span class="ui-sr">Sort by: </span><span data-field></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--icon" data-turn data-name><span data-arrow></span></button></span></section>
+    <section><h3 class="cap">Both directions in words</h3><span class="ui-segment" role="group" aria-label="Direction" id="seg"><button data-value="up"></button><button data-value="down"></button></span></section>
+    <section><h3 class="cap">Both in one menu, open</h3><div class="one" id="one"><fieldset id="of"><legend class="ui-sr">Sort by</legend></fieldset><fieldset id="od"><legend class="ui-sr">Direction</legend></fieldset></div></section>
+  </div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Sort by"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// Orders of one wholesaler, the same in every option of this type
+const ORDERS = [
+  { no: 4190, who: 'Bellbird Primary School', at: '2026-12-28T09:05', by: '2026-12-30', total: 4290, items: 36, status: 'To pack' },
+  { no: 4189, who: 'Okafor and Daughters', at: '2026-12-28T08:12', by: '2027-01-04', total: 318.4, items: 4, status: 'To pack' },
+  { no: 4188, who: 'Harbour Bakery', at: '2026-12-27T16:40', by: '2026-12-29', total: 1204, items: 12, status: 'Packed' },
+  { no: 4187, who: 'Nguyen Dental Group', at: '2026-12-27T10:21', by: '2026-12-31', total: 86.5, items: 1, status: 'Sent' },
+  { no: 4186, who: 'Margaux Oyelaran', at: '2026-12-24T14:14', by: '2026-12-26', total: 412.5, items: 5, status: 'To pack' },
+  { no: 4185, who: 'Association of Independent Community Libraries', at: '2026-12-24T09:30', by: '2026-12-31', total: 2760, items: 48, status: 'Packed' },
+  { no: 4184, who: 'Bellbird Trading', at: '2026-12-23T11:02', by: '2026-12-28', total: 1204, items: 12, status: 'Sent' },
+  { no: 4183, who: 'Élan Studio', at: '2026-12-22T15:55', by: '2027-01-08', total: null, items: 3, status: 'To pack' },
+  { no: 4182, who: 'Dunmore Council', at: '2026-12-18T13:20', by: '2026-12-24', total: 7815.2, items: 120, status: 'To pack' },
+];
+const STEP = { 'To pack': 0, Packed: 1, Sent: 2 };
+// One fact to sort by: its name, its two directions in words, and the direction people usually want
+const FACTS = {
+  at: { name: 'Order date', up: 'Oldest first', down: 'Newest first', usual: 'down', get: (o) => o.at },
+  by: { name: 'Promised date', up: 'Soonest first', down: 'Latest first', usual: 'up', get: (o) => o.by },
+  who: { name: 'Customer', up: 'A to Z', down: 'Z to A', usual: 'up', get: (o) => o.who },
+  total: { name: 'Total', up: 'Lowest first', down: 'Highest first', usual: 'down', get: (o) => o.total },
+  items: { name: 'Items', up: 'Fewest first', down: 'Most first', usual: 'down', get: (o) => o.items },
+  status: { name: 'Status', up: 'To pack first', down: 'Sent first', usual: 'up', get: (o) => STEP[o.status] },
+};
+const byText = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare;
+// levels: [[fact, 'up' | 'down'], ...]. A missing value goes last both ways; equal ones stay newest first.
+function sorted(list, levels) {
+  return [...list].sort((a, b) => {
+    for (const [f, dir] of levels) {
+      const x = FACTS[f].get(a), y = FACTS[f].get(b);
+      if (x === y) continue;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      const c = typeof x === 'string' ? byText(x, y) : x - y;
+      if (c) return dir === 'up' ? c : -c;
+    }
+    return b.no - a.no;
+  });
+}
+const shortDay = (iso) => { const d = ui.date.fromIso(iso.slice(0, 10)), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'today' : n === 1 ? 'yesterday' : d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const upper = (t) => t[0].toUpperCase() + t.slice(1);
+const stateMark = (s) => '<span class="ui-status' + (s === 'Packed' ? ' ui-status--part' : s === 'Sent' ? ' ui-status--done' : '') + '">' + s + '</span>';
+const money = (n) => n == null ? '<span class="ui-muted">Not priced</span>' : ui.money(n);
+
+const list = document.getElementById('list');
+// The fact the list is sorted by is always on the row, so that the order can be checked
+function rowText(o, f, why) {
+  const on = (k, t) => f === k ? '<span class="on">' + t + '</span>' : t;
+  const sub = '#' + o.no + ', ' + (f === 'by' ? on('by', 'promised ' + shortDay(o.by)) : f === 'items' ? on('items', o.items + (o.items === 1 ? ' item' : ' items')) : on('at', shortDay(o.at) + ', ' + clock(o.at)));
+  return '<span class="ui-two ui-two--wrap who"><span' + (f === 'who' ? ' class="on"' : '') + '>' + ui.escape(o.who) + '</span><small>' + sub + '</small></span><span class="st">' + stateMark(o.status) + '</span><span class="ui-num tot' + (f === 'total' ? ' on' : '') + '">' + money(o.total) + '</span>';
+}
+const draw = (rows, f) => { list.innerHTML = rows.map((o) => '<li>' + rowText(o, f) + '</li>').join(''); };
+
+const $ = (id) => document.getElementById(id), all = (s) => document.querySelectorAll(s), KEYS = Object.keys(FACTS);
+let f = 'total', d = 'down';
+if (ui.state === 'customer-a-to-z') { f = 'who'; d = 'up'; }
+if (ui.state === 'default') { /* highest total first */ } else { $('forms').hidden = true; $('two').classList.add('is-one'); }
+$('menu').innerHTML = '<div class="ui-menu__label">Sort by</div>' + KEYS.map((k) => '<button class="ui-menu__item" role="menuitemradio" data-k="' + k + '">' + ui.icon('check') + '<span>' + FACTS[k].name + '</span></button>').join('');
+$('of').insertAdjacentHTML('beforeend', KEYS.map((k) => '<label><input type="radio" name="of" value="' + k + '">' + ui.icon('check') + '<span>' + FACTS[k].name + '</span></label>').join(''));
+$('od').insertAdjacentHTML('beforeend', ['up', 'down'].map((k) => '<label><input type="radio" name="od" value="' + k + '">' + ui.icon('check') + '<span></span></label>').join(''));
+function show(tell) {
+  const F = FACTS[f], other = d === 'up' ? 'down' : 'up';
+  all('[data-field]').forEach((x) => { x.textContent = F.name; });
+  all('[data-dir]').forEach((x) => { x.textContent = F[d]; });
+  all('[data-arrow]').forEach((x) => { x.innerHTML = ui.icon(d === 'up' ? 'arrow-up' : 'arrow-down', 'sm'); x.style.display = 'inline-flex'; });
+  all('[data-turn]').forEach((x) => { x.setAttribute('aria-label', F[d] + '. Turn round to ' + F[other]); });
+  all('#menu [data-k]').forEach((x) => x.setAttribute('aria-checked', x.dataset.k === f));
+  all('#seg button').forEach((x) => { x.textContent = F[x.dataset.value]; x.setAttribute('aria-pressed', x.dataset.value === d); });
+  all('#one input').forEach((x) => { x.checked = x.value === f || x.value === d; if (x.name === 'od') x.parentElement.querySelector('span').textContent = F[x.value]; });
+  draw(sorted(ORDERS, [[f, d]]), f);
+  if (tell) ui.say('Sorted by ' + F.name + ', ' + F[d]);
+}
+const field = (k) => { if (k === f) return; f = k; d = FACTS[k].usual; show(true); }, turn = (v) => { d = v ?? (d === 'up' ? 'down' : 'up'); show(true); };
+$('menu').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) field(b.dataset.k); });
+all('[data-turn]').forEach((b) => b.addEventListener('click', () => turn()));
+$('seg').addEventListener('ui:change', (e) => turn(e.detail.value));
+$('one').addEventListener('change', (e) => e.target.name === 'of' ? field(e.target.value) : turn(e.target.value));
+$('n').textContent = ORDERS.length; show();
+</script>
+</body>
+</html>

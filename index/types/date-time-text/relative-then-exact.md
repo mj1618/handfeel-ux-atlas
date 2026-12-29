@@ -73,3 +73,4 @@ The same rule. If the row is tight, drop the time from yesterday and from the da
 - [Day headings with times](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/day-headings.md): The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.

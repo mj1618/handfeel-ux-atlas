@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log a call, visit or note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .know { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: calc(var(--sp-2) * -1); } .know[hidden] { display: none; }
+  .know li { display: flex; align-items: flex-start; gap: 6px; padding: 5px 10px; border-radius: var(--r-md); background: var(--wash-1); min-width: 0; } .know .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  /* this option */
+  .main { display: grid; gap: var(--sp-8); align-content: start; min-width: 0; }
+  .log { border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; }
+  .log__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .log__head > :last-child { margin-left: auto; margin-right: -6px; }
+  .log__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); }
+  .log__when { margin-block: -6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); } .log__when p { min-width: 0; }
+  .log__more { padding-top: var(--sp-3); }
+  .log fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .log legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); }
+  .picks { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .pick { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--h-lg); padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-weight: var(--fw-medium); text-align: center; cursor: pointer; }
+  .pick:hover { background: var(--wash-1); } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .picks + .ui-error { margin-top: 6px; }
+  .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-3); }
+  .step__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.3fr); gap: var(--sp-3); align-items: start; } .step__row > * { min-width: 0; }
+  .step .ui-help .ui-link { padding: 3px 0; }
+  .away { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); color: var(--warn); font-weight: var(--fw-medium); } .away[hidden] { display: none; } .away span { min-width: 0; }
+  .log__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .log__foot .ui-small { margin-left: auto; }
+  .then { min-width: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .starts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .hist { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+  .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .ev:last-child { border: 0; }
+  .ev > .ui-icon { margin: 0 2px; color: var(--text-muted); } .ev time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .ev p { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; white-space: pre-line; } .ev b { font-weight: var(--fw-medium); } .ev .ev__next { color: var(--text); } .ev .ui-btn { grid-column: 2; justify-self: start; margin: 2px 0 0 -10px; }
+  .ev.is-new { background: linear-gradient(var(--wash-accent), var(--wash-accent)) no-repeat; margin: 0 calc(var(--sp-3) * -1); padding-inline: var(--sp-3); border-radius: var(--r-md); }
+  .side { display: grid; gap: var(--sp-6); align-content: start; } .side .ui-dl { gap: 8px var(--sp-4); } .side dd { overflow-wrap: anywhere; } .side .ui-heading { margin-bottom: var(--sp-1); }
+  .todo li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-2); padding: 6px 0; } .todo small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .todo .ui-check { margin-top: 2px; } .todo label { display: contents; cursor: pointer; } .todo :checked ~ span { color: var(--text-muted); text-decoration: line-through; }
+  @media (max-width: 860px) { .side .ui-dl { grid-template-columns: 112px minmax(0, 1fr); } .side .ui-dl dd { text-align: left; } .step__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .who { grid-template-columns: minmax(0, 1fr); } .who > .ui-avatar { display: none; } .know li + li { display: flex; } .main { gap: var(--sp-6); }
+    .log { margin: 0 calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; } .log__head .ui-segment { flex: 1; min-width: 0; } .log__head .ui-segment button { flex: 1; }
+    .picks { display: grid; grid-template-columns: 1fr 1fr; } .pick { min-height: 44px; padding: 6px 8px; }
+    .log__foot { position: sticky; bottom: 0; z-index: 3; border-radius: 0; } .log__foot .ui-btn { flex: 1 0 100%; } .then { order: -1; } .log__foot .ui-small { display: none; }
+    .starts .ui-btn { flex: 1 1 30%; } .todo .ui-check { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Customers</a></li><li aria-current="page" id="crumb">Marta Achterberg</li></ol></nav>
+  <header class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--4" aria-hidden="true">MA</span><div class="who__id"><h1>Marta Achterberg</h1><p>Practice manager at <a class="ui-link" href="#">Lindqvist Dental Group</a>, Fitzroy. Customer since March 2021.</p></div>
+    <div class="who__do"><button class="ui-btn" id="dial"><i data-ui-icon="phone"></i>Call</button><button class="ui-btn" data-demo><i data-ui-icon="mail"></i>Email</button><button class="ui-btn" data-demo>New order</button></div></header>
+  <ul class="know" aria-label="Good to know"><li><i data-ui-icon="clock sm"></i><span>Call before 8:30 am or after 4 pm</span></li><li><i data-ui-icon="calendar sm"></i><span>Away from Thu 31 December to Sun 10 January</span></li></ul>
+  <div class="ui-with-aside">
+    <div class="main">
+      <div class="starts" id="starts" hidden role="group" aria-label="Log"><button class="ui-btn ui-btn--lg" data-start="call"><i data-ui-icon="phone"></i>Log a call</button><button class="ui-btn ui-btn--lg" data-start="visit"><i data-ui-icon="users"></i>Log a visit</button><button class="ui-btn ui-btn--lg" data-start="note"><i data-ui-icon="edit"></i>Add a note</button></div>
+      <form class="log" id="log" novalidate aria-label="Log a call, visit or note">
+        <div class="log__head"><span class="ui-segment" role="group" aria-label="What to log" id="kind"><button type="button" aria-pressed="true" data-value="call">Call</button><button type="button" aria-pressed="false" data-value="visit">Visit</button><button type="button" aria-pressed="false" data-value="note">Note</button></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close without saving"><i data-ui-icon="x"></i></button></div>
+        <div class="log__body">
+          <div id="failed" class="ui-alert ui-alert--bad" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved: there is no connection</p><p>Everything you wrote is still here. Press Save call to try again.</p></div></div>
+          <div id="when"><div class="log__when"><p id="sum"></p><button type="button" class="ui-btn ui-btn--link" id="change" aria-expanded="false" aria-controls="more">Change</button></div>
+            <div class="ui-fields log__more" id="more" hidden>
+              <div class="ui-field is-half"><label class="ui-label" for="who-f">With</label><span class="ui-select"><select id="who-f"><option value="marta">Marta Achterberg</option><option value="sunita">Sunita Rao, finance</option><option value="henrik">Henrik Lindqvist, owner</option></select></span></div>
+              <div class="ui-field is-half" id="dir-box"><label class="ui-label" for="dir">Who called</label><span class="ui-select"><select id="dir"><option value="out">I called</option><option value="in">They called</option></select></span></div>
+              <div class="ui-field is-half"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+              <div class="ui-field is-half"><label class="ui-label" for="at">Time</label><div class="ui-combo" data-ui-time="15" data-min="7am" data-max="8pm" id="at-box"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="at" data-value="2:04 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+            </div></div>
+          <fieldset id="outs"><legend id="outs-t">How did it go?</legend><div class="picks" id="outs-list"></div><p class="ui-error" id="outs-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what came of it</span></p></fieldset>
+          <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-h">Optional</span></label><textarea class="ui-textarea" id="note" rows="3" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" hidden><i data-ui-icon="alert sm"></i><span>Write the note first</span></p></div>
+          <fieldset><legend>Next step</legend><div class="picks" id="nexts"></div>
+            <div class="step" id="step" hidden><div class="step__row">
+              <div class="ui-field"><label class="ui-label" for="what">What</label><input class="ui-input" id="what" autocomplete="off" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say what has to be done</span></p></div>
+              <div class="ui-field"><label class="ui-label" for="due">Day</label><div class="ui-control" data-ui-date id="due-box"><input class="ui-input" id="due" data-min="2026-12-28" placeholder="Such as fri or +14"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="due-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a day</span></p></div>
+              <div class="ui-field"><label class="ui-label" for="hour">Time</label><div class="ui-combo" data-ui-time="15" data-min="7am" data-max="6pm" id="hour-box"><div class="ui-control"><input class="ui-input" id="hour" placeholder="Any"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+              <div class="ui-field"><label class="ui-label" for="own">Who</label><span class="ui-select"><select id="own"><option>You</option><option>Malik Osei</option><option>Imogen Kerr</option></select></span></div>
+            </div><p class="away" id="away" role="status" hidden><span>Marta is away that day. She is back on Mon 11 January.</span><button type="button" class="ui-btn ui-btn--sm" id="back">Use 11 January</button></p></div></fieldset>
+        </div>
+        <div class="log__foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save call</button><p class="then" id="then" hidden></p><span class="ui-small ui-muted"><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd> saves</span></div>
+      </form>
+      <section class="hist" aria-labelledby="hist-t"><h2 id="hist-t" tabindex="-1">History</h2><div id="list"></div></section>
+    </div>
+    <aside class="side" aria-label="Details">
+      <section><div class="ui-heading"><h2>Next steps</h2></div><ul class="todo" id="todo"></ul></section>
+      <section><div class="ui-heading"><h2>Contact</h2></div><dl class="ui-dl"><dt>Mobile</dt><dd class="ui-num">0491 570 156</dd><dt>Email</dt><dd><a class="ui-link" href="mailto:marta@lindqvistdental.example">marta@lindqvistdental.example</a></dd><dt>Looked after by</dt><dd>Priya Raghunathan (you)</dd></dl></section>
+      <section><div class="ui-heading"><h2>Money</h2></div><dl class="ui-dl"><dt>Owes now</dt><dd class="ui-num">$1,284.50</dd><dt>Bought this year</dt><dd class="ui-num">$12,640.00</dd></dl></section>
+    </aside>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const el = (id) => document.getElementById(id);
+  /* outcome: [words, how the history says it, the next step it suggests: [kind, day, time]] */
+  const OUT = {
+    call: { talked: ['We talked', 'talked for 6 minutes'], none: ['No answer', 'no answer', ['call', '2026-12-28', '4:00 pm']], left: ['Left a message', 'left a message', ['call', '2026-12-30', '4:00 pm']], later: ['Call back later', 'asked to be called back', ['call', '', '']], wrong: ['Wrong number', 'wrong number', ['other', '2026-12-29', '', 'Find the right number for Marta']] },
+    visit: { met: ['We met', 'we met'], out: ['Not there', 'was not there', ['visit', '2027-01-12', '10:00 am']], moved: ['Moved to another day', 'moved to another day', ['visit', '', '']] },
+    note: {}
+  };
+  const NEXT = { none: ['Nothing', ''], call: ['Call again', 'Call Marta again', '2026-12-29', '4:00 pm'], quote: ['Send a quote', 'Send Marta a quote', '2027-01-08', ''], visit: ['Visit', 'Visit Marta in Fitzroy', '2027-01-12', '10:00 am'], other: ['Something else', '', '2026-12-29', ''] };
+  const HISTORY = [
+    { ic: 'mail', t: '<b>Marta</b> wrote by email', p: 'Do you know when the new armrest will be here? I am at the clinic until Wednesday and then away until 11 January.', when: 'Today' },
+    { ic: 'edit', t: '<b>Malik Osei</b> added a note', p: 'Sent a new left armrest. She keeps the chair, no pick-up needed.', when: '22 Dec' },
+    { ic: 'cart', t: '<b>Order 4182</b> placed online, $2,370.00', p: '6 task chairs, black. For the new treatment rooms. Henrik Lindqvist approved it.', when: '21 Dec' },
+    { ic: 'phone', t: '<b>You</b> called Marta, talked for 6 minutes', p: 'She plans two more rooms for March and would like a quote in January.', when: '30 Nov' },
+    { ic: 'users', t: '<b>You</b> visited Marta, we met', p: 'Measured the two treatment rooms. The lift is too small for the desk, it has to come in parts.', when: '14 Oct' }];
+  const TEXT = 'She got the news about the armrest. Wants the quote for two more rooms by mid January: 4 chairs and 2 desks.';
+  let kind = 'call', logged = [], steps = [], own = false, off = false, editing = null;
+  const old = [{ id: 0, t: 'Follow up on invoice INV-2046', s: 'Wed 30 December, Sunita in finance', done: false }];
+  const val = (n) => $(`[name="${n}"]:checked`)?.value || '', put = (n, v) => $$(`[name="${n}"]`).forEach((r) => { r.checked = r.value === v; });
+  const box = (id) => el(id + '-box'), get = (id) => box(id).uiValue || '', set = (id, v) => box(id).uiSet(v);
+  const pick = (n, v, t) => `<label class="pick"><input type="radio" name="${n}" value="${v}">${t}</label>`;
+  const long = (iso) => { if (!iso) return ''; const d = ui.date.fromIso(iso); return iso === '2026-12-28' ? 'today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const who = () => first(el('who-f').value), into = (s) => s.replaceAll('Marta', who());
+
+  el('nexts').innerHTML = Object.entries(NEXT).map(([k, a]) => pick('next', k, a[0])).join('');
+  function drawKind(k) {
+    kind = k; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k));
+    el('outs-list').innerHTML = Object.entries(OUT[k]).map(([v, a]) => pick('out', v, a[0])).join('');
+    el('outs').hidden = el('when').hidden = k === 'note'; el('dir-box').hidden = k !== 'call'; el('outs-e').hidden = el('note-e').hidden = true;
+    el('note').placeholder = k === 'visit' ? 'What did you see or agree?' : k === 'note' ? 'What should the team know?' : 'What did you agree?'; el('note-h').hidden = k === 'note';
+    el('save').textContent = editing ? 'Save changes' : `Save ${k}`; $('#failed p:last-child').textContent = `Everything you wrote is still here. Press ${el('save').textContent} to try again.`; drawSum();
+  }
+  function drawSum() { const d = long(get('day') || '2026-12-28'), t = get('at') || '2:04 pm', they = el('dir').value === 'in'; el('sum').textContent = `${kind === 'visit' ? `You visited ${who()} in Fitzroy` : they ? `${who()} called you` : `You called ${who()}`}, ${d} at ${t}${kind === 'call' && val('out') === 'talked' ? ', 6 minutes' : ''}`; }
+  function setNext(k, day, time, what) { const n = NEXT[k]; put('next', k); el('step').hidden = k === 'none'; el('what').value = into(what ?? n[1]); set('due', day ?? n[2] ?? ''); set('hour', time ?? n[3] ?? ''); clearStep(); drawAway(); }
+  function clearStep() { for (const [i, e] of [['what', 'what-e'], ['due', 'due-e']]) { el(i).removeAttribute('aria-invalid'); el(e).hidden = true; } }
+  function drawAway() { const d0 = { next: val('next'), what: el('what').value.trim(), due: get('due'), hour: get('hour'), own: el('own').value }, on = d0.next !== 'none' && d0.what && d0.due; el('then').hidden = !on; el('then').textContent = on ? `Then: ${d0.what}. ${stepText(d0)}` : '';
+    const d = get('due'); el('away').hidden = !(['call', 'visit'].includes(val('next')) && who() === 'Marta' && d >= '2026-12-31' && d <= '2027-01-10'); }
+  function wipe() { own = false; editing = null; put('out', ''); el('note').value = ''; el('more').hidden = true; el('change').setAttribute('aria-expanded', 'false'); el('change').textContent = 'Change'; el('who-f').value = 'marta'; el('dir').value = 'out'; el('own').value = 'You'; set('day', '2026-12-28'); set('at', '2:04 pm'); setNext('none', '', ''); el('failed').hidden = true; }
+  function openLog(k, to) { el('log').hidden = false; el('starts').hidden = true; drawKind(k); if (to) (k === 'note' ? el('note') : $('[name="out"]')).focus(); }
+  function shutLog() { el('log').hidden = true; el('starts').hidden = false; }
+  const read = () => ({ kind, out: val('out'), note: el('note').value.trim(), who: el('who-f').value, dir: el('dir').value, day: get('day'), at: get('at'), next: val('next'), what: el('what').value.trim(), due: get('due'), hour: get('hour'), own: el('own').value });
+  function fill(d) { openLog(d.kind); put('out', d.out); el('note').value = d.note; el('who-f').value = d.who; el('dir').value = d.dir; set('day', d.day); set('at', d.at); setNext(d.next, d.due, d.hour, d.what); el('own').value = d.own; own = true; drawAway(); drawSum(); }
+
+  const stepText = (d) => `${long(d.due).replace('today', 'Today')}${d.hour ? `, ${d.hour}` : ''}, ${d.own === 'You' ? 'you' : d.own}`;
+  function entry(d) { const n = first(d.who), o = OUT[d.kind][d.out]; return { d, ic: { call: 'phone', visit: 'users', note: 'edit' }[d.kind], when: d.kind === 'note' || d.day === '2026-12-28' ? 'Just now' : long(d.day), p: d.note, t: d.kind === 'note' ? '<b>You</b> added a note' : d.kind === 'visit' ? `<b>You</b> visited ${n}, ${o[1]}` : `${d.dir === 'in' ? `<b>${n}</b> called you` : `<b>You</b> called ${n}`}, ${o[1]}` }; }
+  function drawList() {
+    el('list').innerHTML = [...logged.map(entry), ...HISTORY].map((e) => `<article class="ev ${e.d ? 'is-new' : ''}" ${e.d ? `data-id="${e.d.id}" tabindex="-1"` : ''}>${icon(e.ic)}<div>${e.t}</div><time>${e.when}</time>${e.p ? `<p>${h(e.p)}</p>` : ''}${e.d && e.d.next !== 'none' ? `<p class="ev__next">Next: ${h(e.d.what)}. ${stepText(e.d)}</p>` : ''}${e.d ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${e.d.id}">Edit</button>` : ''}</article>`).join('');
+    el('todo').innerHTML = [...logged.filter((d) => d.next !== 'none').map((d) => ({ id: d.id, t: d.what, s: stepText(d), ref: d })), ...old].map((x) => `<li><label><input class="ui-check" type="checkbox" data-todo="${x.id}" ${(x.ref || x).done ? 'checked' : ''}><span>${h(x.t)}</span></label><small>${h(x.s)}</small></li>`).join('');
+  }
+  function save() {
+    const d = read(), bad = [], flag = (yes, input, e) => { el(e).hidden = !yes; if (input) yes ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); if (yes) bad.push(input || $('[name="out"]')); };
+    flag(kind !== 'note' && !d.out, null, 'outs-e'); flag(kind === 'note' && !d.note, el('note'), 'note-e');
+    if (d.next !== 'none') { flag(!d.what, el('what'), 'what-e'); const unread = el('due').getAttribute('aria-invalid') === 'true' && el('due').value; if (unread) bad.push(el('due')); else flag(!d.due, el('due'), 'due-e'); }
+    for (const i of ['at', 'day', 'hour']) if (el(i).getAttribute('aria-invalid') === 'true' && !el(i).closest('[hidden]')) bad.push(el(i));
+    if (bad.length) { bad[0].focus(); return; }
+    const b = el('save'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      b.removeAttribute('aria-busy'); if (off) { off = false; el('failed').hidden = false; return; }
+      const was = editing, before = [...logged]; d.id = was?.id || Date.now(); logged = was ? logged.map((x) => (x.id === was.id ? d : x)) : [d, ...logged]; wipe(); shutLog(); drawList(); ui.settle(el('starts')); $(`[data-id="${d.id}"]`).focus({ preventScroll: true }); $(`[data-id="${d.id}"]`).scrollIntoView({ block: 'nearest' });
+      toast(was ? 'Changes saved' : d.next === 'none' ? `${{ call: 'Call', visit: 'Visit', note: 'Note' }[d.kind]} saved` : `Saved, with the next step for ${long(d.due)}`, { action: 'Undo', ms: 10000, onAction() { logged = before; editing = null; drawList(); if (!was) { fill(d); el('note').focus(); } } });
+    }, 350);
+  }
+  el('kind').addEventListener('ui:change', (e) => { if (!own) setNext('none', '', ''); drawKind(e.detail.value); });
+  el('log').addEventListener('change', (e) => {
+    if (e.target.name === 'out') { el('outs-e').hidden = true; const s = OUT[kind][e.target.value][2]; if (!own) s ? setNext(...s) : setNext('none', '', ''); drawSum(); if (s && !own) ui.say(s[1] ? `Next step: ${el('what').value}, ${long(s[1])}` : 'Next step: choose a day'); }
+    if (e.target.name === 'next') { own = true; setNext(e.target.value); }
+    if (['who-f', 'dir'].includes(e.target.id)) { drawSum(); drawAway(); }
+  });
+  el('log').addEventListener('input', (e) => { if (['what', 'own'].includes(e.target.id)) { own = true; drawAway(); } if (e.target.id === 'note' && e.target.value.trim()) { el('note-e').hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.id === 'what' && e.target.value.trim()) { el('what-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  el('log').addEventListener('ui:change', (e) => { if (['day-box', 'at-box'].includes(e.target.id)) drawSum(); if (['due-box', 'hour-box'].includes(e.target.id)) { own = true; if (e.detail.value) el('due-e').hidden = true; drawAway(); } });
+  el('log').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+  el('log').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); save(); } });
+  el('change').addEventListener('click', () => { const on = el('more').hidden; el('more').hidden = !on; el('change').setAttribute('aria-expanded', on); el('change').textContent = on ? 'Done' : 'Change'; if (on) el('who-f').focus(); });
+  el('back').addEventListener('click', () => { own = true; set('due', '2027-01-11'); drawAway(); el('due').focus(); });
+  el('shut').addEventListener('click', () => { const d = read(), was = editing, some = d.note || d.out || d.next !== 'none'; wipe(); shutLog(); $(`[data-start="${kind}"]`).focus(); if (some) toast(was ? 'Changes thrown away' : 'Not saved', { action: 'Undo', ms: 10000, onAction() { editing = was; fill(d); el('note').focus(); } }); });
+  el('dial').addEventListener('click', () => { wipe(); openLog('call', true); toast('Calling 0491 570 156', { kind: 'info' }); });
+  document.addEventListener('click', (e) => { const s = e.target.closest('[data-start]'), ed = e.target.closest('[data-edit]'); if (s) { wipe(); openLog(s.dataset.start, true); } if (ed) { const d = logged.find((x) => x.id == ed.dataset.edit); ui.toast.clear(); editing = d; fill(d); el('note').focus(); el('log').scrollIntoView({ block: 'nearest' }); } });
+  document.addEventListener('change', (e) => { const id = e.target.dataset.todo; if (id === undefined) return; const x = [...logged, ...old].find((o) => o.id == id); x.done = e.target.checked; ui.say(x.done ? 'Done' : 'Open again'); });
+  const start = () => queueMicrotask(() => {
+    logged = []; off = false; wipe(); openLog('call'); const s = ui.state;
+    if (s === 'no-answer') { put('out', 'none'); setNext(...OUT.call.none[2]); drawSum(); }
+    if (s === 'visit') openLog('visit');
+    if (s === 'save-failed' || s === 'saved' || hf.preview) { put('out', 'talked'); el('note').value = TEXT; setNext('quote'); own = true; drawSum(); }
+    if (s === 'save-failed') el('failed').hidden = false;
+    if (s === 'saved') { logged = [{ ...read(), id: 1 }]; wipe(); shutLog(); }
+    drawList();
+  });
+  document.addEventListener('ui:state', start);
+}
+</script>
+</body>
+</html>

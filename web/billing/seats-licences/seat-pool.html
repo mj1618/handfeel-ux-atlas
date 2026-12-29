@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat pool</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.pool { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: end; }
+.pool .n { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); } .pool .n div { display: flex; flex-direction: column-reverse; } .pool .n dd { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pool .n dt { color: var(--text-muted); }
+.pool .cost { text-align: right; } .cells { grid-column: 1 / -1; display: flex; gap: 4px; }
+.cells i { flex: 1 1 0; min-width: 2px; height: 14px; border-radius: 4px; background: var(--primary); } .cells i.free { background: none; border: 1px dashed var(--line-field); }
+.ph { display: none; }
+.ui-table td:last-child { width: 1%; white-space: nowrap; }
+.sums { display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { .ph { display: inline; } .pool { grid-template-columns: minmax(0, 1fr); } .pool .cost { text-align: left; } .pool .n { gap: var(--sp-6); } }
+@media (forced-colors: active) { .cells i { background: Highlight; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Seats</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="less">Pay for fewer</button><button class="ui-btn ui-btn--primary" id="more">Buy seats</button></div></header>
+  <section class="pool" aria-label="Your seats" id="pool"></section>
+  <div id="plan" hidden></div>
+  <section class="ui-stack ui-stack--sm"><div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="with">With a seat</button><button aria-pressed="false" data-value="without">Without</button></span></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Person</th><th>Seat</th><th>Last signed in</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="buy"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt">Buy seats</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><p id="bw" hidden></p><div class="ui-field"><label class="ui-label" for="bn">How many more</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="bn" type="number" min="1" max="50" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><dl class="ui-totals" id="bs" aria-live="polite"></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bgo"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="cut"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Pay for fewer seats</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="cn">Seats from Thursday 14 January</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="cn" type="number" min="10" max="11" value="11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-help" id="ch"></p></div><dl class="ui-totals" id="cs" aria-live="polite"></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="cgo">Reduce on 14 January</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// name, email, seat, days since the last sign-in
+const P = [['Imogen Kaur', 'imogen', 1, 0], ['Malik Osei', 'malik', 1, 0], ['Priya Raghunathan', 'priya', 1, 0], ['Oluwaseun Adebayo-Fitzgerald', 'oluwaseun', 1, 1], ['Aiko Tanaka', 'aiko', 1, 2], ['Chloe Nguyen', 'chloe', 1, 4], ['Tom Whitfield', 'tom', 1, 34], ['Daniela Moreau', 'daniela', 1, 63], ['Jonas Lindqvist', 'jonas', 1, 74], ['Ruth Tanner', 'ruth', 1, 96], ['Sam Delgado', 'sam', 0, 0], ['Bettina Krause', 'bettina', 0, 3], ['Ravi Menon', 'ravi', 0, 12]].map((p, i) => ({ i, n: p[0], e: p[1] + '@harrow.example', seat: !!p[2], d: p[3] }));
+const ago = d => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago';
+const avatar = p => '<span class="ui-avatar ui-avatar--' + (p.i % 6 + 1) + '">' + p.n.split(' ').map(w => w[0]).slice(0, 2).join('') + '</span>';
+const person = (p, sub) => '<span class="ui-person">' + avatar(p) + '<span class="ui-two"><span>' + p.n + '</span><small>' + (sub || p.e) + '</small></span></span>';
+// a seat bought today is paid for 17 of the 31 days up to 14 January
+const SEAT = 24, part = x => Math.round(x * 17 / 31 * 100) / 100;
+let bought = 12, planned = null, show = 'all', giveTo = null;
+if (S === 'all-taken') { P[10].seat = P[11].seat = true; }
+if (S === 'fewer-planned') planned = 10;
+if (S === 'no-one-yet') P.forEach((p, i) => { p.seat = i === 0; });
+if (S === 'many') for (let i = 13; i < 200; i++) P.push({ i, n: 'Team member ' + (i + 1), e: 'person' + (i + 1) + '@harrow.example', seat: true, d: i % 20 }), bought = 200;
+const used = () => P.filter(p => p.seat).length, pl = n => n + (n === 1 ? ' seat' : ' seats');
+const tot = rows => rows.map((r, i) => i === rows.length - 1 ? '<div class="ui-totals__sum"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>' : '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+function draw() { const u = used(), f = bought - u;
+  $('#pool').innerHTML = '<dl class="n"><div><dt>Bought</dt><dd>' + bought + '</dd></div><div><dt>In use</dt><dd>' + u + '</dd></div><div><dt>Free</dt><dd>' + f + '</dd></div></dl><p class="cost"><b class="ui-num">' + m(bought * SEAT) + '</b> a month<br><span class="ui-small ui-muted">' + m(SEAT) + ' a seat. Next bill Thursday 14 January</span></p>' + (bought <= 60 ? '<div class="cells" aria-hidden="true">' + Array.from({ length: bought }, (_, i) => '<i' + (i >= u ? ' class="free"' : '') + '></i>').join('') + '</div>' : '<progress class="ui-progress" style="grid-column:1/-1" max="' + bought + '" value="' + u + '" aria-label="Seats in use"></progress>');
+  const pn = $('#plan'); pn.hidden = planned === null; if (planned !== null) pn.innerHTML = '<div class="ui-alert ui-alert--info">' + ui.icon('calendar') + '<div class="ui-alert__body"><p class="ui-alert__title">' + pl(planned) + ' from Thursday 14 January</p><p>Then you pay ' + m(planned * SEAT) + ' a month. Until then all ' + bought + ' are yours.</p></div><button class="ui-btn ui-btn--sm" id="keep">Keep ' + bought + '</button></div>';
+  $('#less').disabled = f === 0; $('#less').title = f === 0 ? 'Take back a seat first' : '';
+  const list = P.filter(p => show === 'all' || p.seat === (show === 'with'));
+  $('#rows').innerHTML = list.map(p => '<tr><td data-m="title">' + person(p) + '</td><td data-m="status"><span class="ui-status' + (p.seat ? ' ui-status--done' : '') + '">' + (p.seat ? 'Has a seat' : 'No seat, can read') + '</span></td><td data-m="meta" class="ui-muted"><span class="ph">Signed in: </span>' + ago(p.d) + '</td><td data-m="end">' + (p.i === 0 ? '<span class="ui-muted">Owner</span>' : '<button class="ui-btn ui-btn--sm" data-p="' + p.i + '" aria-label="' + (p.seat ? 'Take back the seat of ' : 'Give a seat to ') + p.n + '">' + (p.seat ? 'Take back' : 'Give seat') + '</button>') + '</td></tr>').join('') || '<tr><td colspan="4" class="ui-muted" data-m="title">Everybody has a seat</td></tr>'; }
+draw();
+const again = p => { const b = document.querySelector('[data-p="' + p.i + '"]'); (b || $('#show button')).focus(); };
+function give(p) { p.seat = true; let extra = ''; if (planned !== null && used() > planned) { planned = used() >= bought ? null : used(); extra = planned === null ? '. The planned reduction is off' : '. From 14 January you now pay for ' + planned; } draw(); again(p); ui.toast(p.n + ' has a seat' + extra, { kind: 'good', action: 'Undo', onAction() { p.seat = false; draw(); } }); }
+$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const p = P[b.dataset.p];
+  if (p.seat) { p.seat = false; draw(); again(p); ui.toast(p.n + ' can still sign in and read', { action: 'Undo', onAction() { p.seat = true; draw(); } }); }
+  else if (bought > used()) give(p); else { giveTo = p; openBuy(b); } });
+$('#show').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+const num = (id, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+$(id).value || lo)));
+function buySum() { const n = num('#bn', 1, 50); $('#bs').innerHTML = tot([['Each month from 14 January', m((bought + n) * SEAT)], ['Now', m(bought * SEAT)], ['Today, for 17 days', m(part(n * SEAT))]]); const t = 'Pay ' + m(part(n * SEAT)); if ($('#bgo').textContent !== t) $('#bgo').textContent = t; } // unchanged text stays: replacing it between press and release loses the press
+function openBuy(by) { $('#bt').textContent = giveTo ? 'Buy a seat for ' + giveTo.n : 'Buy seats'; const w = $('#bw'); w.hidden = !(giveTo || planned !== null); w.textContent = (giveTo ? 'All ' + bought + ' seats are in use.' : '') + (planned !== null ? ' This also calls off the planned reduction.' : ''); $('#bn').value = 1; $('#bn').dispatchEvent(new Event('input', { bubbles: true })); ui.open('buy', by); }
+$('#more').onclick = e => { giveTo = null; openBuy(e.currentTarget); };
+['input', 'change'].forEach(t => { $('#bn').addEventListener(t, buySum); $('#cn').addEventListener(t, cutSum); });
+$('#bgo').onclick = () => { const n = num('#bn', 1, 50); bought += n; planned = null; ui.close('buy', 'ok'); const paid = m(part(n * SEAT)); if (giveTo) { giveTo.seat = true; draw(); const p = giveTo; giveTo = null; requestAnimationFrame(() => again(p)); ui.toast(p.n + ' has a seat. You paid ' + paid, { kind: 'good' }); } else { draw(); ui.toast(pl(n) + ' added. You paid ' + paid, { kind: 'good' }); } };
+function cutSum() { const n = num('#cn', used(), bought - 1); $('#cs').innerHTML = tot([['Now, each month', m(bought * SEAT)], ['From 14 January', m(n * SEAT)]]); }
+$('#less').onclick = e => { const c = $('#cn'); c.min = used(); c.max = bought - 1; c.value = used(); c.dispatchEvent(new Event('input', { bubbles: true })); $('#ch').textContent = used() + ' are in use. To go lower, take back a seat first.'; cutSum(); ui.open('cut', e.currentTarget); };
+$('#cgo').onclick = () => { planned = num('#cn', used(), bought - 1); ui.close('cut', 'ok'); draw(); requestAnimationFrame(() => $('#keep').focus()); ui.say('Reduction planned for 14 January'); };
+$('#plan').addEventListener('click', e => { if (!e.target.closest('#keep')) return; planned = null; draw(); $('#less').focus(); ui.toast('You keep ' + bought + ' seats'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments received</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  /* ---- this option ---- */
+  .lead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-5); } .lead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .lead__r { display: flex; flex-wrap: wrap; gap: 8px; } .lead__r .ui-control { width: 240px; }
+  .ui-figs { margin-bottom: var(--sp-5); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--sp-6); align-items: start; } .split.is-open { grid-template-columns: minmax(0, 1fr) 372px; }
+  #t tbody tr:not(.ui-table__group) { cursor: pointer; } #t tr[aria-selected="true"] > td { background: var(--wash-accent); } #t .is-num { width: 116px; }
+  .who { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .struck { color: var(--text-muted); text-decoration: line-through; }
+  .st { display: inline-flex; align-items: center; min-height: 24px; white-space: nowrap; } .is-open .c-how, .is-open .c-day { display: none; }
+  .det { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .det__in { max-height: calc(100vh - 32px); overflow-y: auto; padding: var(--sp-5); display: grid; gap: var(--sp-5); } .det .cross { position: absolute; top: 12px; right: 12px; z-index: 1; }
+  .det__in h2 { margin: 0; padding-right: 36px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .det__in h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .det__top { display: grid; gap: 6px; } .det__top .st { justify-self: start; }
+  .reason { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 4px; } .reason b { font-weight: var(--fw-strong); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts > * { flex: 1 1 auto; } .det__in form { display: grid; gap: var(--sp-4); } .det__in :is(.ui-dl, .ui-timeline) { margin: 0; }
+  .ui-timeline small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 980px) { .split.is-open { grid-template-columns: minmax(0, 1fr); } .det { display: none; } .is-open .c-how, .is-open .c-day { display: revert; } }
+  @media (max-width: 760px) { .lead__r, .lead__r .ui-control { width: 100%; } .lead__r .ui-btn { flex: 1; } }
+  #sheet .det__in { max-height: none; padding: 0 0 var(--sp-6); } #sheet .det__in h2 { padding: 0; }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap" id="page">
+  <header class="lead"><div><h1>Payments</h1><p class="t-muted" id="sub"></p></div>
+    <div class="lead__r"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Customer, invoice or amount" aria-label="Find a payment"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn" data-ui-menu="span"><span data-ui-label>December</span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <div data-ui-when="default disputed refunding only-failed"><div class="ui-figs" role="tablist" aria-label="Show payments" id="figs"></div>
+    <div class="split" id="split"><div id="list"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><thead><tr><th>Customer</th><th>Status</th><th class="c-how">How</th><th class="c-day">Day</th><th class="is-num">Amount</th></tr></thead><tbody id="b"></tbody></table></div><p class="t-muted" id="none" hidden style="padding:24px 0;overflow-wrap:anywhere"></p></div>
+      <aside class="det" id="det" aria-label="Payment" hidden></aside></div></div>
+
+  <div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="money"></i><h3>No payments yet</h3><p>Payments by card and direct debit turn up here by themselves. A bank transfer you add on its invoice.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button">Go to invoices</button></div></div>
+</main>
+<div class="ui-menu" id="span" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-v="2026-12-01"><i data-ui-icon="check"></i><span>December</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="2026-12-21"><i data-ui-icon="check"></i><span>Last 7 days</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="2026-11-01"><i data-ui-icon="check"></i><span>Since 1 November</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--full" id="sheet" aria-label="Payment"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheet-b"></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm and its customers. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+
+  /* ---- this option ---- */
+  const CARD = 'Card', DEBIT = 'Direct debit', BANK = 'Bank transfer';
+  /* status: paid, coming, failed, back (all refunded), part (partly refunded), dispute. Only failed and dispute wait for somebody, so only they have a colour. */
+  const ST = { paid: ['Paid', 'done'], coming: ['On the way', 'part'], failed: ['Failed', 'stopped', 'bad'], back: ['Refunded', 'done'], part: ['Partly refunded', 'done'], dispute: ['Disputed', 'part', 'warn'] };
+  const FEE = (c, how) => how === CARD ? Math.round(c * .017) + 30 : how === DEBIT ? 100 : 0;
+  const P = [
+    ['P-1184', 'mill', '2072', '2026-12-28', '9:12 am', 64000, CARD, 'card ending 0341', 'failed', { why: 'Not enough money on the card', what: 'Their bank refused it. Nothing was charged. A second try often works a few days later, or ask for another way to pay.', log: [['2026-12-14', '9:12 am', 'Tried on the due date', 'Not enough money', 1], ['2026-12-21', '9:12 am', 'Tried again by itself', 'Not enough money', 1], ['2026-12-28', '9:12 am', 'Last try by itself', 'Not enough money', 1]] }],
+    ['P-1183', 'harlow', '2084', '2026-12-28', '8:40 am', 104500, DEBIT, 'account ending 7702', 'coming', { why: 'It is in your account on Thursday 31 December', what: 'A direct debit takes 3 working days. The bank can still refuse it until then.', log: [['2026-12-28', '8:40 am', 'Sent to their bank', 'Answer by Thu 31 Dec']] }],
+    ['P-1182', 'west', '2070', '2026-12-24', '11:02 am', 308000, BANK, 'reference INV-2070', 'paid'],
+    ['P-1181', 'falk', '2069', '2026-12-23', '6:30 pm', 118000, CARD, 'card ending 9018', 'failed', { why: 'The card has expired', what: 'Another try with this card cannot work. She has to give you a new one.', log: [['2026-12-23', '6:30 pm', 'She tried to pay from the invoice', 'Card expired', 1]] }],
+    ['P-1180', 'bell', '2079', '2026-12-23', '2:15 pm', 126500, DEBIT, 'account ending 1180', 'coming', { why: 'It is in your account on Tuesday 29 December', what: 'A direct debit takes 3 working days, and the holidays do not count.', log: [['2026-12-23', '2:15 pm', 'Sent to their bank', 'Answer by Tue 29 Dec']] }],
+    ['P-1179', 'moreau', '2066', '2026-12-04', '7:48 pm', 54000, CARD, 'card ending 2256', 'dispute', { why: 'He says he does not know this payment', what: 'His bank has taken the $540.00 back for now. Answer by Friday 8 January, or it stays with him.', log: [['2026-12-04', '7:48 pm', 'Paid from the invoice', ''], ['2026-12-22', '10:05 am', 'Disputed through his bank', '$540.00 taken back, and a fee of $25.00', 1]] }],
+    ['P-1178', 'pell', '2055', '2026-12-22', '9:30 am', 88000, BANK, 'reference INV-2055', 'paid'],
+    ['P-1177', 'okafor', '2062', '2026-12-21', '4:20 pm', 18000, CARD, 'card ending 6630', 'back', { back: 18000, why: 'All of it was refunded on 22 December', what: 'She had paid this invoice twice.', log: [['2026-12-21', '4:20 pm', 'Paid from the invoice', ''], ['2026-12-22', '8:55 am', 'Imogen refunded $180.00', 'Paid twice. On her card by 31 December']] }],
+    ['P-1176', 'okafor', '2062', '2026-12-21', '4:18 pm', 18000, CARD, 'card ending 6630', 'paid'],
+    ['P-1175', 'river', '2065', '2026-12-18', '10:10 am', 96000, DEBIT, 'account ending 5519', 'paid'],
+    ['P-1174', 'summit', '2053', '2026-12-17', '1:05 pm', 71500, CARD, 'card ending 7310', 'part', { back: 6500, why: '$65.00 was refunded on 18 December', what: 'For a scratched door frame.', log: [['2026-12-17', '1:05 pm', 'Paid from the invoice', ''], ['2026-12-18', '9:40 am', 'Imogen refunded $65.00', 'Scratched door frame']] }],
+    ['P-1173', 'kings', '2057', '2026-12-16', '3:33 pm', 242000, BANK, 'reference KMC 88120', 'paid'],
+    ['P-1172', 'acacia', '2050', '2026-12-15', '9:00 am', 44000, DEBIT, 'account ending 2204', 'paid'],
+    ['P-1171', 'bakery', '2061', '2026-12-14', '5:51 pm', 38500, CARD, 'card ending 4127', 'paid', { log: [['2026-12-14', '5:49 pm', 'Tried to pay from the invoice', 'Wrong security code', 1], ['2026-12-14', '5:51 pm', 'Paid from the invoice', '']] }],
+    ['P-1170', 'green', '2056', '2026-12-11', '11:20 am', 176000, BANK, 'reference 2056', 'paid'],
+    ['P-1169', 'west', '2040', '2026-12-10', '10:45 am', 198000, BANK, 'reference INV-2040', 'paid'],
+    ['P-1168', 'cafe', '2060', '2026-12-08', '9:00 am', 32000, DEBIT, 'account ending 3305', 'failed', { why: 'The account number is wrong', what: 'Their bank sent it back. Another try cannot work until they correct the number.', log: [['2026-12-03', '9:00 am', 'Sent to their bank', ''], ['2026-12-08', '9:00 am', 'Came back', 'No account with this number', 1]] }],
+    ['P-1167', 'dental', '2051', '2026-12-07', '12:12 pm', 59500, CARD, 'card ending 8843', 'paid'],
+    ['P-1166', 'river', '2049', '2026-12-03', '10:10 am', 128000, DEBIT, 'account ending 5519', 'paid'],
+    ['P-1165', 'harlow', '2047', '2026-12-01', '2:02 pm', 82500, CARD, 'card ending 1916', 'paid'],
+    ['P-1164', 'dental', '2052', '2026-11-20', '9:18 am', 66000, BANK, 'reference NORTHGATE DENTAL PTY', 'paid'],
+    ['P-1163', 'pell', '2043', '2026-11-12', '8:30 am', 143000, BANK, 'reference INV-2043', 'paid'],
+  ].map(([id, who, inv, d, t, c, how, from, st, x = {}]) => ({ id, who, inv: `INV-${inv}`, d, t, c, how, from, st, back: 0, ...x, log: (x.log || [[d, t, how === BANK ? 'Found on the bank account and matched' : how === DEBIT ? 'In your account' : 'Paid from the invoice', '']]).slice() }));
+  const FIGS = [['all', 'All', () => true], ['paid', 'Paid', (p) => p.st === 'paid' || p.st === 'part'], ['failed', 'Failed', (p) => p.st === 'failed'], ['dispute', 'Disputed', (p) => p.st === 'dispute'], ['coming', 'On the way', (p) => p.st === 'coming'], ['back', 'Refunded', (p) => p.back > 0]];
+  let fig = 'all', since = '2026-12-01', open = null, form = null;
+  const pay = (id) => P.find((p) => p.id === id), wide = () => innerWidth > 980, NOW = '2:31 pm';
+  const inSpan = () => P.filter((p) => p.d >= since || (p.log.at(-1)[0] >= since)), sorted = (l) => l.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id));
+  const rows = () => sorted(inSpan().filter(FIGS.find(([k]) => k === fig)[2]).filter((p) => ui.matches(`${nameOf(p.who)} ${p.inv} ${p.id} ${cash(p.c)} ${p.c / 100} ${p.from}`, by('q').value)));
+  const status = (p) => `<span class="ui-status ui-status--${ST[p.st][1]}${ST[p.st][2] ? ` ui-status--${ST[p.st][2]}` : ''}">${p.st === 'dispute' && p.answered ? 'Disputed, answered' : ST[p.st][0]}</span>`;
+  const short = (iso) => weekday(iso).replace(' 2026', '');
+  function draw() {
+    const r = rows(), all = inSpan(), got = all.filter((p) => ['paid', 'back', 'part'].includes(p.st)).reduce((a, p) => a + p.c - p.back, 0);
+    by('sub').innerHTML = `<b style="color:var(--text)">${money(got)}</b> received, after refunds. <b style="color:var(--text)">${money(all.filter((p) => p.st === 'coming').reduce((a, p) => a + p.c, 0))}</b> on the way`;
+    FIGS.forEach(([k, , f]) => { const n = all.filter(f).length, b = by('figs').querySelector(`[data-value="${k}"]`); b.firstElementChild.textContent = n; b.classList.toggle('ui-fig--bad', (k === 'failed' || k === 'dispute') && n > 0); });
+    by('b').innerHTML = r.map((p) => `<tr data-id="${p.id}"${open === p.id ? ' aria-selected="true"' : ''}><td data-m="title"><button class="who" type="button" aria-expanded="${open === p.id}"><span class="ui-two"><span>${esc(nameOf(p.who))}</span><small>${p.inv}<span class="ui-sr">, payment ${p.id}</span></small></span></button></td><td data-m="meta-end"><span class="st">${status(p)}</span></td><td class="c-how"><span class="ui-two"><span>${p.how}</span><small>${esc(p.from)}</small></span></td><td class="c-day ui-num" data-m="meta">${p.d === TODAY ? `Today, ${p.t}` : short(p.d)}</td><td class="is-num" data-m="end">${p.st === 'failed' || p.st === 'back' ? `<span class="struck">${cash(p.c)}</span>` : cash(p.c - p.back)}${p.st === 'part' ? `<small class="t-muted t-small" style="display:block">of ${cash(p.c)}</small>` : ''}</td></tr>`).join('');
+    by('t').closest('.ui-tablewrap').hidden = !r.length; by('none').hidden = !!r.length; const w = by('q').value.trim(); by('none').textContent = w ? `No payment matches "${w}"${fig === 'all' ? '' : ' in this group'}.` : { failed: 'No payment failed.', dispute: 'No payment is disputed.', coming: 'Nothing is on the way.', back: 'Nothing was refunded.' }[fig] || 'No payments in this time.';
+    const on = !!open && wide(); by('split').classList.toggle('is-open', on); by('det').hidden = !on;
+  }
+  const step = ([d, t, a, b]) => `<li class="is-done"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}<time>${d === TODAY ? 'Today' : short(d)}, ${t}</time></li>`;
+  const LINK = (p) => `Email ${CUSTOMERS[p.who][1].split(' ')[0] === 'Accounts' ? 'them' : CUSTOMERS[p.who][1].replace('Dr ', '').split(' ')[0]} a new payment link`;
+  function actions(p) {
+    if (form) return '';
+    const retry = p.id === 'P-1184' && !p.tried, b = (k, t, main) => `<button class="ui-btn${main ? ' ui-btn--primary' : ''}" type="button" data-do="${k}">${t}</button>`;
+    if (p.st === 'failed') return `<div class="acts">${p.linked ? `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true">${ui.icon('check')}Link sent</button>` : b('link', LINK(p), true)}${retry ? b('retry', 'Try the card again') : ''}</div>`;
+    if (p.st === 'dispute') return p.answered ? '' : `<div class="acts">${b('answer', 'Answer with proof', true)}${b('accept', 'Accept the dispute')}</div>`;
+    if (p.st === 'coming' || p.st === 'back') return '';
+    return `<div class="acts">${b('receipt', 'Email a receipt')}${b('refund', p.how === BANK ? 'Note a refund' : p.back ? 'Refund more' : 'Refund')}</div>`;
+  }
+  const FORMS = {
+    refund: (p) => `<form novalidate data-form="refund"><h3 style="margin:0">${p.how === BANK ? 'Note money you sent back' : `Refund to ${esc(p.from)}`}</h3><div class="ui-field"><label class="ui-label" for="ra">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ra" inputmode="decimal" value="${cash(p.c - p.back)}" aria-describedby="ra-h ra-e"></div><p class="ui-help" id="ra-h">Up to ${cash(p.c - p.back)}.${p.how === BANK ? ' Make the transfer in your bank first.' : ` The fee of ${cash(FEE(p.c, p.how))} is not paid back to you.`}</p><p class="ui-error" id="ra-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="rw">Reason <span class="ui-label__hint">Only you see it</span></label><input class="ui-input" id="rw"></div><div class="acts"><button class="ui-btn" type="button" data-do="stop">Cancel</button><button class="ui-btn ui-btn--primary" id="rgo">${p.how === BANK ? 'Note' : 'Refund'} ${money(p.c - p.back)}</button></div></form>`,
+    answer: (p) => `<form novalidate data-form="answer"><h3 style="margin:0">What we send to his bank</h3><div class="ui-choices">${[['Invoice INV-2066 with his name and address', 1], ['Quote he accepted on 20 November', 1], ['3 photos of the finished fence', 1], ['His email of 5 December: "Looks great"', 1]].map(([t, c]) => `<label class="ui-choice"><input class="ui-check" type="checkbox"${c ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div><div class="ui-field"><label class="ui-label" for="an">In your words <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="an" rows="3"></textarea></div><p class="ui-error" id="an-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one proof or write a few words.</span></p><p class="t-small t-muted">You can answer once. The bank decides within 60 days.</p><div class="acts"><button class="ui-btn" type="button" data-do="stop">Not now</button><button class="ui-btn ui-btn--primary">Send the answer</button></div></form>`,
+  };
+  function detail(p) {
+    const fee = FEE(p.c, p.how), got = p.st !== 'failed' && p.st !== 'coming' && p.st !== 'dispute';
+    return `<div class="det__top"><h2 tabindex="-1">${money(p.c)}</h2><span class="st">${status(p)}</span><p>${esc(nameOf(p.who))}, <a class="ui-link" href="#${p.inv}">${p.inv}</a></p></div>
+      ${p.why ? `<div class="reason"><b>${esc(p.why)}</b><p class="t-small">${esc(p.what)}</p></div>` : ''}${form ? FORMS[form](p) : actions(p)}
+      <section><h3>History</h3><ol class="ui-timeline">${p.log.slice().reverse().map(step).join('')}</ol></section>
+      <dl class="ui-dl"><dt>Paid by</dt><dd>${p.how}, ${esc(p.from)}</dd>${p.st === 'failed' ? '' : `<dt>Fee</dt><dd class="ui-num">${fee ? `−${cash(fee)}` : 'None'}</dd>`}${got ? `<dt>You get</dt><dd class="ui-num">${ui.money((p.c - p.back - fee) / 100, '')}</dd>` : ''}<dt>Payment number</dt><dd>${p.id}</dd></dl>`;
+  }
+  const box = () => wide() ? by('det') : by('sheet-b');
+  function fill(focus) { const p = pay(open), b = box(); if (!p) return; b.innerHTML = `${wide() ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm cross" type="button" data-do="close" aria-label="Close">${ui.icon('x')}</button>` : ''}<div class="det__in">${detail(p)}</div>`; if (focus) $(focus, b)?.focus({ preventScroll: true }); }
+  function show(id, focus) { open = id; form = null; draw(); if (!id) return; fill(focus); if (!wide() && !by('sheet').open) ui.open('sheet', $(`[data-id="${id}"] .who`)); }
+  function shut() { const id = open; open = form = null; draw(); $(`[data-id="${id}"] .who`)?.focus({ preventScroll: true }); }
+  const note = (p, a, b, bad) => p.log.push([TODAY, NOW, a, b, bad]);
+  const refresh = (focus = 'h2') => { form = null; draw(); fill(focus); };
+  const DO = {
+    close: shut, stop() { form = null; fill('[data-do]'); },
+    refund() { form = 'refund'; fill('#ra'); $('#ra', box()).select(); }, answer() { form = 'answer'; fill('.ui-check'); },
+    link(p) { p.linked = true; note(p, 'New payment link sent', `To ${CUSTOMERS[p.who][3]}`); refresh(); ui.toast(`Payment link sent to ${CUSTOMERS[p.who][3]}`); },
+    async retry(p, b) { b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 900)); if (open !== p.id) return; p.tried = true; note(p, 'You tried again', 'Not enough money', 1); p.what = 'Your try was refused as well. Nothing was charged. Ask for another way to pay.'; refresh(); ui.say('Refused again: not enough money on the card'); },
+    receipt(p, b) { b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}Receipt sent`; b.setAttribute('aria-disabled', 'true'); delete b.dataset.do; note(p, 'Receipt sent', `To ${CUSTOMERS[p.who][3]}`); ui.toast(`Receipt sent to ${CUSTOMERS[p.who][3]}`); const l = $('.ui-timeline', box()); l.insertAdjacentHTML('afterbegin', step(p.log.at(-1))); },
+    accept(p) { const was = { ...p, log: p.log.slice() }; Object.assign(p, { st: 'back', back: p.c, why: 'He got the money back', what: 'The dispute is closed. The invoice is open again, so you can cancel it or ask him another way.' }); note(p, 'You accepted the dispute', ''); refresh(); ui.toast('Dispute closed. He gets the $540.00 back', { ms: 10000, action: 'Undo', onAction() { Object.assign(p, was); refresh(); } }); },
+  };
+  by('page').addEventListener('click', (e) => { const row = e.target.closest('tr[data-id]'); if (row) { const id = row.dataset.id; if (open === id && wide()) shut(); else { show(id); $(`[data-id="${id}"] .who`)?.focus({ preventScroll: true }); } return; } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](pay(open), b); });
+  document.addEventListener('input', (e) => { if (e.target.id === 'ra') { const c = toCents(e.target.value); const w = pay(open).how === BANK ? 'Note' : 'Refund'; by('rgo').textContent = c > 0 ? `${w} ${money(c)}` : w; } });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const p = pay(open), k = e.target.dataset.form;
+    if (k === 'refund') { const c = toCents(by('ra').value), max = p.c - p.back; if (!(c > 0) || c > max) { by('ra').setAttribute('aria-invalid', 'true'); by('ra-e').hidden = false; by('ra-e').lastElementChild.textContent = c > max ? `That is ${cash(c - max)} more than is left.` : 'Type an amount, such as 65.00.'; by('ra').focus(); return; }
+      const why = by('rw').value.trim(); p.back += c; p.st = p.back === p.c ? 'back' : 'part'; p.why = `${p.st === 'back' ? 'All of it' : money(p.back)} was refunded`; p.what = `${why ? `${why}. ` : ''}${p.how === BANK ? 'You sent it back from your bank.' : 'It takes 3 to 7 working days until they see it.'}`; note(p, `You ${p.how === BANK ? 'noted a refund of' : 'refunded'} ${money(c)}`, why); refresh(); ui.toast(p.how === BANK ? 'Refund noted' : `${money(c)} goes back to ${nameOf(p.who)}`); }
+    if (k === 'answer') { if (!$('.ui-check:checked', e.target) && !by('an').value.trim()) { by('an-e').hidden = false; $('.ui-check', e.target).focus(); return; } p.answered = true; p.why = 'You answered. His bank decides by 26 February'; p.what = 'There is nothing left for you to do. If you win, the $540.00 come back to you.'; note(p, 'You answered with proof', 'Sent to his bank'); refresh(); ui.toast('Answer sent to his bank'); } });
+  /* Up and down go through the list; the panel follows when it is open */
+  by('b').addEventListener('keydown', (e) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const a = $$('tr[data-id]', by('b')), n = a.findIndex((r) => r.contains(document.activeElement)) + (e.key === 'ArrowDown' ? 1 : -1); if (!a[n]) return; e.preventDefault(); const id = a[n].dataset.id; if (open && wide()) show(id); const b = $(`[data-id="${id}"] .who`); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && wide() && !$('.ui-menu:popover-open')) { if (form) DO.stop(); else shut(); } });
+  by('sheet').addEventListener('close', () => { if (!wide()) { open = form = null; draw(); } });
+  let was = wide(); addEventListener('resize', () => { if (was === wide()) return; was = wide(); if (was && by('sheet').open) { const id = open; by('sheet').close(); open = id; } if (open) { if (was) { draw(); fill(); } else { open = null; draw(); } } });
+  by('q').addEventListener('input', () => { if (open && !rows().some((p) => p.id === open)) open = null; draw(); });
+  by('figs').innerHTML = FIGS.map(([k, t]) => `<button class="ui-fig" type="button" role="tab" aria-controls="list" data-value="${k}"><b>0</b><span>${t}</span></button>`).join('');
+  by('figs').addEventListener('ui:change', (e) => { fig = e.detail.value; if (open && !rows().some((p) => p.id === open)) open = null; draw(); ui.say(plural(rows().length, 'payment')); });
+  by('span').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (v) { since = v; open = null; draw(); } });
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => { by('q').value = ''; $('.lead__r').hidden = s === 'empty'; draw(); if (s === 'empty') { by('sub').textContent = 'Everything customers have paid you'; return; }
+    queueMicrotask(() => { if (s === 'only-failed') { by('figs').querySelector('[data-value="failed"]').click(); return; } if (s === 'disputed') show('P-1179'); else if (s === 'refunding') { show('P-1182'); show('P-1175'); DO.refund(); } else if (wide()) show('P-1184'); }); });
+}
+</script>
+</body>
+</html>

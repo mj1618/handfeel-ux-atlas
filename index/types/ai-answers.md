@@ -3,15 +3,19 @@
 
 Get an answer from an AI, see how far to trust it, and use it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: AI chat, chatbot, AI response, streaming response, message thread, citations, grounded answer, source links, generative UI, AI search, ask your documents, RAG answer, answer diff, side chat, highlight and ask, inline follow-up.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-answers/thinking-indicator, ai-answers/rate-the-answer, ai-answers/follow-up-suggestions, ai-answers/made-with-ai-label.
+10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: AI chat, chatbot, AI response, streaming response, message thread, citations, grounded answer, source links, generative UI, AI search, ask your documents, RAG answer, answer diff, side chat, highlight and ask, inline follow-up, thinking indicator, typing indicator, AI loading state, shimmer text, follow-up suggestions, suggested questions, related questions, suggested replies, thumbs up thumbs down, answer feedback, rate the answer, AI label, AI-generated label, AI disclosure, AI badge, content credentials.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need a general AI chat, or one answer format to start from: **AI chat answer** (`chat-answer`). Everybody knows it, and it takes any follow-up. It cannot show where a figure comes from.
+- If more than a second passes before the first word: **Thinking indicator** (`thinking-indicator`). Without a sign a sent question looks lost. The line says what is happening and can be stopped.
 - If people act on the answer or pass it on, and a wrong fact costs money or trust: **Answer with citations** (`stands-on-its-sources`). Every statement can be checked in one press, at the exact words it came from.
 - If the answer is records or figures that your product already holds: **Interactive answer** (`interactive-answer`). People filter, sort and act right there. One press where a chat needs a second question.
+- If a team improves the assistant and needs to know which answers were bad: **Feedback on an answer** (`rate-the-answer`). One press is little enough to ask for, and the reasons say what to repair.
+- If people do not know what else they can ask, or type on a phone: **Follow-up suggestions** (`follow-up-suggestions`). The next useful question is one press away, and can be changed first.
+- If AI texts, pictures or decisions stand among things people made: **Made with AI label** (`made-with-ai-label`). People see what to read twice, and whether somebody has checked it.
 - If answers are long, and people trip over single words or figures in them: **Ask about selected text** (`ask-about-selected-text`). The small question is answered beside the sentence. The answer keeps its place and the big task goes on.
 - If the question is “what do they say, and how many say it?” over dozens of messages or calls: **Search across documents with AI** (`ask-the-whole-archive`). The original messages stand open beside the count, and those that say nothing are counted too.
 - If the same question is asked every week or month: **Answer that shows what changed** (`what-changed-since-last-time`). It shows what is different, so nobody compares two long answers by eye.
@@ -21,8 +25,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | You get | How you check it | What you can do with it | Follow-up question | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | AI chat answer | Text, lists, a plain table | Only by asking for examples | Copy it | Adds a new answer | Very good | Low |
+| Thinking indicator | One line: what it does now | Names what it reads | Wait or stop | After the answer | Very good, one line | Low, medium with real steps |
 | Answer with citations | Text with source names in it | One press, at the exact words | Copy it with its sources | Adds a new answer | Good, source in a sheet | High: exact passages needed |
+| Feedback on an answer | Two thumbs, then reasons | Not at all; you report mistakes | Rate, give reasons | Answers again with your reasons | Good, form in the chat | Low, plus somebody who reads it |
 | Interactive answer | One sentence and a live table | Open the rows behind it | Filter, sort, copy, act | Changes the same table | Good, rows become cards | High: one component per topic |
+| Follow-up suggestions | Up to three next questions | As the answer above | Ask, or change first | One press | Very good, little typing | Medium: only questions it can answer |
+| Made with AI label | A label that explains itself | Made from what, checked by whom | Check, go back, ask a person | None, it is no chat | Good, explanation in a sheet | Medium: store what AI made |
 | Ask about selected text | Chat text with side questions | Select it, ask where from | Copy, send a finding back | Beside the words, or below | Good, side question in a sheet | Medium: marks tied to words |
 | Search across documents with AI | Counted groups with a quote | Read every message, correct it | Copy numbers, export messages | Starts a new count | Good, messages on own screen | High: reads every document |
 | Answer that shows what changed | Then, now and the difference | Not at all, only the earlier figures | Copy, repeat every week | Compares if asked before | Good, a narrow table | Medium: store earlier figures |
@@ -34,27 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Your question, then a written answer you can stop, retry, copy or ask differently. Best for: General questions, and as the base for every other option here. Avoid when: People must be able to prove what it says, or the answer is a list they want to work with. In the test: Nothing to learn. Every small question costs another sentence and pushes the first answer out of sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/chat-answer.html)
 
-### 2. Answer with citations (`stands-on-its-sources`)
+### 2. Thinking indicator (`thinking-indicator`)
+
+While you wait, one moving line says what it is doing, with Stop beside it. Best for: Every AI answer that takes longer than a second to begin. Avoid when: The answer starts at once, or the job runs for minutes in steps that people want to open.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/thinking-indicator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/thinking-indicator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/thinking-indicator.html)
+
+### 3. Answer with citations (`stands-on-its-sources`)
 
 Source names stand in the text. Press one to see the exact words it came from. Best for: Policies, contracts, support, research, health: facts that people act on or pass on. Avoid when: Ideas, drafts and small talk, where there is nothing to prove. In the test: Slower to read than plain chat, but a doubt is settled in one press, at the marked words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/stands-on-its-sources.html)
 
-### 3. Interactive answer (`interactive-answer`)
+### 4. Feedback on an answer (`rate-the-answer`)
+
+Thumb up or down under the answer. Thumb down asks what was wrong, in one short form. Best for: Every assistant whose team reads the feedback and improves answers with it. Avoid when: Nobody looks at it, or a wrong answer needs a person at once: offer that person instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/rate-the-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/rate-the-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/rate-the-answer.html)
+
+### 5. Interactive answer (`interactive-answer`)
 
 The answer is one sentence and a live table you can filter, sort and act on. Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings. Avoid when: The answer is an explanation or a text, or the figures are not in your own system. In the test: Quickest of the six for the next question about figures: press, and sentence and rows change together.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/interactive-answer.html)
 
-### 4. Ask about selected text (`ask-about-selected-text`)
+### 6. Follow-up suggestions (`follow-up-suggestions`)
+
+Under the answer stand up to three next questions. Press one to ask it, or change it first. Best for: Assistants on data people do not know well, and chat on a phone where typing is slow. Avoid when: The person works through a plan of their own, or you cannot be sure that the suggested question gets an answer.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/follow-up-suggestions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/follow-up-suggestions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/follow-up-suggestions.html)
+
+### 7. Made with AI label (`made-with-ai-label`)
+
+A small label says what AI made. Press it for what it used, when, and who checked it. Best for: AI text, pictures, filled-in fields and decisions that stand among things people made. Avoid when: The whole page is an AI chat, where everybody knows who is writing.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/made-with-ai-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/made-with-ai-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/made-with-ai-label.html)
+
+### 8. Ask about selected text (`ask-about-selected-text`)
 
 Select words in an answer and ask about them beside it. The main chat stays as it is. Best for: Long answers with terms and figures: reports, explanations, contracts, health and learning texts. Avoid when: Answers are two or three sentences long, or every follow-up belongs to the main task. In the test: Plain chat with a margin: a doubt about three words is settled beside them and the answer does not move.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-about-selected-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-about-selected-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-about-selected-text.html)
 
-### 5. Search across documents with AI (`ask-the-whole-archive`)
+### 9. Search across documents with AI (`ask-the-whole-archive`)
 
 One question reads every document and shows how many say what. Press a number to read them. Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers. Avoid when: The answer stands in one document, or the documents are of very different kinds. In the test: The most convincing one: each number opens the messages behind it. Slow for a small question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-the-whole-archive.html)
 
-### 6. Answer that shows what changed (`what-changed-since-last-time`)
+### 10. Answer that shows what changed (`what-changed-since-last-time`)
 
 New idea, not seen in a product yet. Ask the same question again and see then, now and the difference. Best for: Questions that come back every week: returns, sales, overdue invoices, open tickets, stock. Avoid when: Questions that are asked once, or answers without figures or a fixed list of points. In the test: The news is the first thing you read. For any other question it is an ordinary chat.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/what-changed-since-last-time.html)
@@ -73,6 +101,9 @@ New idea, not seen in a product yet. Ask the same question again and see then, n
 - Charts or tables whose figures differ from the sentence above. Write both from the same data.
 - Reading every new word out to screen readers. Announce the start, the end and the first sentence.
 - Letting a side question find a mistake that the main chat never hears about. Offer to correct it, and keep reminding.
+- A waiting line that invents steps, or goes on moving after the connection is gone.
+- Suggesting a question that the assistant then cannot answer.
+- Asking for feedback that nobody reads, or saying it will change this answer.
 
 ## Test results
 
@@ -103,6 +134,6 @@ Goals:
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [Agents at work](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [AI product pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [Agents at work](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [AI product pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=ai-answers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.json

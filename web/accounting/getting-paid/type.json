@@ -3,7 +3,7 @@
   "name": "Payments in and reminders",
   "section": "accounting",
   "job": "Let a business see who owes it money, record what came in, and ask for the rest.",
-  "summary": "Record a payment, see who owes by age, spread one payment over invoices, and send reminders.",
+  "summary": "See all payments, record one, see who owes by age, spread a payment over invoices, and send reminders.",
   "usefulness": 66,
   "aka": [
     "accounts receivable",
@@ -23,7 +23,16 @@
     "credit control",
     "collections",
     "overdue invoices",
-    "promise to pay"
+    "promise to pay",
+    "payments received",
+    "payments list",
+    "payment history",
+    "payments overview",
+    "payment status",
+    "failed payments",
+    "declined card",
+    "payment details",
+    "transactions"
   ],
   "tags": [
     "invoices",
@@ -31,13 +40,20 @@
     "reminders",
     "overdue",
     "money in",
-    "debt collection"
+    "debt collection",
+    "refunds",
+    "failed payments"
   ],
   "decide": [
     {
       "if": "Invoices are paid outside your product, by transfer, cash or cheque",
       "use": "record-payment-on-invoice",
       "because": "Every invoicing tool needs it first. It handles part payments and a few dollars too much in the same form."
+    },
+    {
+      "if": "Customers pay by card or direct debit through your product",
+      "use": "payments-received",
+      "because": "Some fail, come back or are disputed. One list shows which, why, and what to do about each."
     },
     {
       "if": "Somebody asks every week who owes what, and how late it is",
@@ -82,6 +98,14 @@
         "Low once recorded",
         "Good, short form",
         "Low"
+      ],
+      "payments-received": [
+        "All payments",
+        "Did it arrive, why not",
+        "A look, plus the failed ones",
+        "Sends no reminders",
+        "Good, details open in full",
+        "High: payment provider"
       ],
       "who-owes-by-age": [
         "All customers",
@@ -146,7 +170,9 @@
     "Sending all missed reminders at once when you switch the schedule on. Start with the next one that is due.",
     "Recording by hand what the bank feed brings in as well. Offer the bank line first, and warn about the same amount within a few days.",
     "Leaving unused credit out of the ages, so a customer seems to owe more than they do.",
-    "Dates that fall on a weekend: move them, and show the real day."
+    "Dates that fall on a weekend: move them, and show the real day.",
+    "“Payment failed” without the reason. An expired card needs a new card; an empty account needs a few days. Say which, and offer the step that can work.",
+    "Counting money that is still on the way as received."
   ],
   "usedIn": [
     "accounting-screen",
@@ -165,7 +191,11 @@
     "checkouts",
     "order-confirmation-pages",
     "billing-pages",
-    "description-lists"
+    "description-lists",
+    "payment-disputes",
+    "returns-refunds",
+    "payouts",
+    "status-labels"
   ],
   "sources": [
     {
@@ -270,6 +300,38 @@
       "publisher": "Mercury",
       "howUsed": "Reminders can be sent by hand with one press next to the automatic ones.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manage payments",
+      "url": "https://knowledge.hubspot.com/payments/manage-payments",
+      "publisher": "HubSpot",
+      "howUsed": "The statuses of a payment and what each means, retrying a failed one, sending a receipt, refunding all or part from the payment record, and asking for a new way to pay.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Card decline codes",
+      "url": "https://docs.stripe.com/declines/codes.md",
+      "publisher": "Stripe",
+      "howUsed": "Which reasons for a refused card are worth another try and which need another card.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Refund and cancel payments",
+      "url": "https://docs.stripe.com/refunds.md",
+      "publisher": "Stripe",
+      "howUsed": "Full and partial refunds, a reason for each, and the statuses refunded, partly refunded and pending.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Respond to disputes",
+      "url": "https://docs.stripe.com/disputes/responding.md",
+      "publisher": "Stripe",
+      "howUsed": "A disputed payment has a day to answer by; without an answer it is lost. Proof is sent once.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -391,6 +453,135 @@
         "property",
         "booking",
         "projects",
+        "education"
+      ]
+    },
+    {
+      "id": "payments-received",
+      "name": "Payments received",
+      "usefulness": 69,
+      "origin": "sourced",
+      "idea": "A list of all payments with their status. Open one to see its history, the reason and what to do.",
+      "bestFor": "Anybody who is paid by card, direct debit or transfer and has to find out what happened to one payment.",
+      "avoidWhen": "All money comes by bank transfer and nothing can fail: the bank screen and the invoice are enough.",
+      "tradeoffs": {
+        "gains": [
+          "“Where is my money?” is answered in one place, with the reason",
+          "Failed and disputed payments stand out from the many that are fine",
+          "Refund, receipt and new payment link are where the question comes up"
+        ],
+        "costs": [
+          "It starts from payments, so it does not show who has not tried to pay",
+          "Needs a payment provider that tells you about each change",
+          "Status words have to be learned: on the way is not paid"
+        ]
+      },
+      "seenIn": [
+        "Stripe",
+        "HubSpot",
+        "Zoho Books"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title “Payments” with the sum received after refunds and the sum still on the way",
+          "Right of it: a search box for customer, invoice or amount, and the period",
+          "Six figures that are also the filter: All, Paid, Failed, Disputed, On the way, Refunded. Failed and Disputed have the warning colour while they are not 0",
+          "Table: customer with invoice number, status, how it was paid, day, amount. Newest first",
+          "Panel at the right for the chosen payment: amount, status, customer and invoice; the reason in a pale box with one sentence on what it means; the next step as buttons; the history, newest on top; paid by, fee, what you get, payment number"
+        ],
+        "flow": [
+          "Look at the figures: is anything failed or disputed?",
+          "Press Failed to see only those",
+          "Press a payment. The panel opens beside the list, and the way and day columns make room",
+          "Read the reason and press the step that can work: email a new payment link, or try the card again",
+          "Paid ones: email a receipt or refund. Refund opens a short form in the panel with the full amount filled in and a reason. The button says “Refund $65.00”",
+          "Disputed ones: answer with proof. The proof you have is ticked already"
+        ],
+        "behaviour": [
+          "Status words: Paid, On the way, Failed, Refunded, Partly refunded, Disputed. Only Failed and Disputed have a colour",
+          "On the way says the day the money is in the account. It does not count as received",
+          "A failed or refunded amount is struck through. A partly refunded one shows what is left “of 715.00”",
+          "“Try the card again” is offered only when the reason can pass, such as not enough money. For an expired card or a wrong account number there is only the new payment link",
+          "Each change adds a line to the history with day, hour and who did it",
+          "A refund can be all or part, more than once, up to what is left. The fee that is not paid back is named before",
+          "Money that came by bank transfer cannot be sent back from here: the button is “Note a refund”",
+          "A dispute shows the last day to answer. It can be answered once. Accepting it can be undone for 10 seconds",
+          "The period counts payments made in it and older ones that changed in it",
+          "The panel stays open while you go through the list, and closes when a filter takes its payment away"
+        ],
+        "states": [
+          "Default: 20 payments of December, a failed one open",
+          "Disputed: reason, last day, Answer with proof",
+          "Refunding: the form in the panel; too much says by how much",
+          "One group: only failed ones",
+          "No match: what was searched and in which group",
+          "Empty: where payments come from, with a button to the invoices",
+          "Loading: grey rows; title and filters stay"
+        ],
+        "keyboard": [
+          "Tab: filters, then the list, then the panel",
+          "Left and right: move between the figures",
+          "Up and down: go through the list; the open panel follows",
+          "Enter: open or close the panel of a payment",
+          "Escape: leave the form, then close the panel. The focus goes back to the row"
+        ],
+        "phone": "The figures scroll sideways. Each payment is a card: customer, invoice and day at the left, amount and status at the right. A press opens the payment over the whole screen, with the cross at the top.",
+        "a11y": [
+          "The figures are tabs that name the list they change, and the number of payments is read out",
+          "Each row has one button with the customer, the invoice and the payment number",
+          "The history is an ordered list. Status is a word, the mark beside it is decoration",
+          "Errors in the refund form are tied to the field"
+        ],
+        "copy": [
+          "“Not enough money on the card”, not “insufficient_funds” or “Error 51”",
+          "“It is in your account on Thursday 31 December”, not “Pending”",
+          "“$540.00 taken back, and a fee of $25.00”",
+          "“Email Carol a new payment link”, with the name"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "stacked-lists/two-line-rows",
+          "how": "The newest payments, failed ones on top, with a call button"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "stacked-lists-on-watch",
+          "how": "A tap on the wrist when a payment fails, with name and amount"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Did Harlow and Finch pay?” answers with the amount, the day and the status"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "list-and-detail/two-panes",
+          "how": "List and payment side by side"
+        }
+      ],
+      "alternatives": [
+        "getting-paid/record-payment-on-invoice",
+        "transaction-history-pages/transaction-list-with-detail-panel",
+        "payment-disputes/dispute-list-by-deadline",
+        "returns-refunds/refund-by-amount",
+        "payouts"
+      ],
+      "states": [
+        "default",
+        "disputed",
+        "refunding",
+        "only-failed",
+        "empty"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "booking",
+        "property",
         "education"
       ]
     },

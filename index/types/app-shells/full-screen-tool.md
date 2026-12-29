@@ -93,6 +93,7 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 - [Focus mode layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
 - Alternative to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- Alternative to [Full-width page](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
 
 ## Tested by agents, not by people
 

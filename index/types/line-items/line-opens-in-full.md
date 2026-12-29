@@ -80,6 +80,7 @@ The same. Fields stand two by two, the row runs from edge to edge, and “Done, 
 - tablet: List at the left, fields of the chosen line at the right, so nothing opens or moves.
 - watch: Read only: item, quantity and a check mark for “delivered”.
 - Equivalent to [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Equivalent to [Quick add row](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 
 ## Also consider
 
@@ -87,7 +88,6 @@ The same. Fields stand two by two, the row runs from edge to edge, and “Done, 
 - [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - Alternative to [Expense report](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/expense-report.md) in Bills, receipts and expense claims: All costs of a trip in one table with one total, sent for approval together.
-- Alternative to [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
 
 ## Tested by agents, not by people
 

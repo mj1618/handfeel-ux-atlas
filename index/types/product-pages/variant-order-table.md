@@ -3,7 +3,7 @@
 
 Every size and colour is a row. Type how many of each, then add all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product.
@@ -92,7 +92,8 @@ Sizes are folded groups that show how many were chosen. Each version is two line
 - [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
 - Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
 - Alternative to [Variant matrix editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/options-make-a-grid.md) in Product and variant editors: Sizes across, colours down. Type one number in every version you selected.
 

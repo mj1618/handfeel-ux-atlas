@@ -3,7 +3,7 @@
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Long documents, price lists, contracts, logs and policies
@@ -84,6 +84,7 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
 
 ## Tested by agents, not by people
 

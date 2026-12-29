@@ -3,7 +3,7 @@
 
 Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Schedules look only at the invoice, so a customer whose payment is in the bank but not matched yet is still reminded. A Xero user has asked for a fix. Closest are drafts somebody reviews (Business Central) and a list of invoices that cannot go out (Chaser). We found none that checks unmatched bank lines and shows the line beside the decision. It could fail when bank data is old, when two customers owe the same sum, or when people press Send without reading the held ones.
@@ -89,6 +89,7 @@ Held ones as blocks: customer, reason, bank line, two buttons side by side. Read
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/send-invoice-panel.md) in Invoice editors: The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 
 ## Tested by agents, not by people
 

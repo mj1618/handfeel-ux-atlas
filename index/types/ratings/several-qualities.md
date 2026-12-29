@@ -83,10 +83,10 @@ Each quality is a block: the name at the left, the chosen word at the right, and
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - Alternative to [Question grid (matrix)](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md) in Radio groups and choice cards: Questions down the side, the same answers across the top, one mark per row.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
 - Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
-- Alternative to [Double-blind reviews](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/double-blind-reviews.md) in Answering the reviews you receive: Both sides review each other; neither sees the other’s until both are in or time is up.
 
 ## Tested by agents, not by people
 

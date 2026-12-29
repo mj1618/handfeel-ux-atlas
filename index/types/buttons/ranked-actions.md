@@ -3,7 +3,7 @@
 
 One filled button for the main action, outlined and plain ones for the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Every page, form, dialog and row
@@ -89,6 +89,9 @@ In a group the primary comes first at full width, 44 px high. Quiet and secondar
 - [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
+- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
+- Alternative to [Close button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/close-button.md): A cross in the top right corner that takes something away. Escape does the same.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
 
 ## Tested by agents, not by people
 

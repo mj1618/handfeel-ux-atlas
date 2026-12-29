@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill-down chart: sales by category</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .form { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .form figcaption { font-weight: var(--fw-medium); line-height: 20px; } .form figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .mini { height: 116px; } .mini--msg { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); text-align: center; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); padding: var(--sp-2); } .mini--msg p { margin: 0; }
+  .mini--rows { --m: 62%; display: grid; align-content: space-between; font-size: 12px; line-height: 16px; } .mini--rows > div { display: grid; grid-template-columns: var(--mc, 76px 1fr); gap: var(--sp-2); align-items: center; } .mini--rows .track { height: 12px; } .mini--rows .track > .v { font-variant-numeric: tabular-nums; white-space: nowrap; top: -2px; height: auto; } .mini .ui-skel { height: 12px; }
+  @media (max-width: 860px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); } }
+  @media (max-width: 640px) { .mini--rows { --mc: 60px 1fr; --m: 52%; } .mini--rows > div { gap: 6px; } }
+
+  /* this option */
+  .trail { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 4px var(--sp-3) 4px 4px; border-radius: var(--r-md); background: var(--surface-2); } .trail nav { flex: 1; min-width: 0; } .trail .ui-crumbs { flex-wrap: wrap; } .trail li { min-width: 0; } .trail button.ui-link { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; } .trail:has(#up[hidden]) { padding-left: var(--sp-3); }
+  .level { list-style: none; margin: 0; padding: 0; } .row { display: grid; grid-template-columns: 208px minmax(0, 1fr) 72px 88px 16px; align-items: center; column-gap: var(--sp-4); width: calc(100% + 16px); min-height: 40px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; text-align: left; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); } button.row:hover .bar { background: color-mix(in oklab, var(--c1) 82%, var(--text)); } .row.is-left { background: var(--wash-2); }
+  .rowhead { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .soft { color: var(--text-muted); } .row > .ui-icon { color: var(--text-muted); }
+  .track { position: relative; height: 22px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; transition: background-color var(--dur-1); } .bar.is-below { border-radius: 3px 0 0 3px; } .zero { width: 1px; background: var(--line-field); }
+  .value { padding-left: var(--sp-2); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 22px; } .m { display: none; }
+  .sum { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: 4px; min-height: 44px; font-weight: var(--fw-strong); }
+  .records { display: grid; gap: var(--sp-3); } .records .bar2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .records .bar2 p { margin: 0; } .records td, .records th { white-space: nowrap; } .records button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); color: var(--text-muted); }
+  .depth { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); margin: var(--sp-6) 0 0; padding: var(--sp-5) 0 0; border-top: 1px solid var(--line); list-style: none; } .depth li { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; } .depth b { font-weight: var(--fw-medium); } .depth small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .depth [aria-current] b { color: var(--accent); }
+  .pic { display: grid; gap: 5px; height: 68px; align-content: start; } .pic i { height: 10px; border-radius: 0 2px 2px 0; background: color-mix(in oklab, var(--c1) 34%, var(--surface)); } .pic i.is-in { background: var(--c1); } .pic.is-lines i { height: 1px; margin: 5px 0; background: var(--line-field); border-radius: 0; }
+  dl.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-5); margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+  .on-phone { display: none; } @media (max-width: 640px) { .on-phone { display: inline; } .records td.wide { display: none; } .records td[data-m="meta"] { white-space: normal; } }
+  @media (max-width: 860px) { .depth { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 6px var(--sp-2); padding-block: 8px; } .row .track { grid-row: 2; grid-column: 1 / 3; height: 12px; } .row .value, .rowhead, .row .share, .row .chg { display: none; } .row .m { display: block; font-weight: var(--fw-medium); } .row > .ui-icon, .row > .end { grid-row: 1 / 3; grid-column: 3; } .sum .track { display: none; }
+    .trail { align-items: start; } .trail { flex-wrap: wrap; } .trail:has(#up[hidden]) nav { flex: none; } .trail .ui-crumbs { padding-top: 6px; } .trail #start { padding-block: 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+    <div class="trail" id="trail"><button class="ui-btn ui-btn--icon" type="button" id="up" aria-label="Up one level"><i data-ui-icon="arrow-left"></i></button><nav aria-label="Where you are"><ol class="ui-crumbs" id="crumbs"></ol></nav><span id="start" class="ui-muted">Press a bar to see what is inside it.</span></div>
+    <div id="body"></div>
+    <p class="foot" id="foot"></p>
+  </section>
+  <ol class="depth" id="depth" aria-label="The four levels"></ol>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="facts"></dl></div></dialog>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+  /* The records at the end: single orders that add up to the product's figure. Made by rule, the same every time. */
+  const WHO = ['Priya Menon', 'Tom Gallagher', 'Alice Nguyen', 'Marlowe Hotel', 'Ben Castellano', 'Grace Oduya', 'Okafor Interiors', 'Hannah Weiss', 'Luca Moretti', 'Brightwater Offices', 'Sophie Laurent', 'Daniel Petrov', 'Isla Campbell', 'Northfield Group', 'Ravi Shankaran', 'Emily Tran-Whitfield'], WAY = ['Online store', 'Fitzroy shop', 'Marketplaces', 'Trade customers', 'Phone orders'];
+  function ordersOf(p) {
+    if (p.orders) return p.orders; let seed = [...p.name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const by = CATS.find((c) => c.name === p.cat).by, all = by.reduce((a, b) => a + Math.max(0, b), 0) || 1, n = Math.max(5, Math.round(Math.abs(p.v) / 145)), way = () => { let r = rnd() * all, k = 0; while (k < 4 && (r -= Math.max(0, by[k])) > 0) k++; return k; };
+    const list = Array.from({ length: n }, () => { const k = way(); return { k, w: (.4 + rnd()) * (k === 3 ? 3.2 : 1) * (rnd() < .06 ? 3 : 1), d: Math.floor(rnd() * 362) } }), W = list.reduce((a, x) => a + x.w, 0); let left = p.v;
+    list.forEach((x, i) => { x.v = i === n - 1 ? left : Math.round(p.v * x.w / W); left -= x.v; const trade = WHO.filter((w) => /Hotel|Interiors|Offices|Group/.test(w)), home = WHO.filter((w) => !trade.includes(w)); const pool = x.k === 3 ? trade : home; x.who = pool[Math.floor(rnd() * pool.length)]; x.way = p.v < 0 ? 'Refund' : WAY[x.k]; });
+    let d = -1, k = 0; list.sort((a, b) => a.d - b.d).forEach((x) => { k = x.d === d ? k + 1 + Math.floor(rnd() * 2) : Math.floor(rnd() * 5); d = x.d; x.no = `#${2000 + d * 21 + k}`; x.date = ui.date.addDays(ui.date.fromIso('2026-01-01'), x.d); });
+    return (p.orders = list);
+  }
+
+  const path = [], view = { shown: 8, by: 'new' }, LEVELS = ['Category', 'Kind', 'Product', 'Order'];
+  const root = { name: 'All sales', v: TOTAL, was: WAS, parts: CATS }, here = () => path.at(-1) ?? root;
+  const depthOf = (n) => (n === root ? 0 : CATS.includes(n) ? 1 : n.parts ? 2 : 3), only = (n) => (n.parts?.length === 1 ? only(n.parts[0]) : n);
+  const bigFirst = (n) => n.parts.slice().sort((a, b) => b.v - a.v);
+  function title(n) {
+    if (n === root) return `${bigFirst(n)[0].name} sells the most: a fifth of all sales`; if (!n.parts) return n.v < 0 ? `${n.name}: ${ordersOf(n).length} refunds` : `${n.name}: ${ordersOf(n).length} orders`;
+    const top = bigFirst(n)[0], fell = n.parts.filter((x) => x.was > 0 && x.v < x.was), down = n.v < n.was; return down && fell.length === n.parts.length ? `${n.name}: everything sold less than in 2025` : down && fell.length ? `${n.name} fell because of ${fell.sort((a, b) => (a.v - a.was) - (b.v - b.was))[0].name.toLowerCase()}` : `${n.name}: ${share(top.v, n.v)} is ${top.name.toLowerCase()}`;
+  }
+  function draw(left) {
+    const n = here(), k = depthOf(n); $('#t').textContent = title(n); $('#sub').textContent = `${n === root ? 'Net sales' : `${dollars(n.v)}, ${change(n.v, n.was)}${n.was > 0 ? ' on 2025' : ' in 2026'}. Net sales`}, 1 January to 28 December 2026`;
+    $('#up').hidden = n === root; $('#start').hidden = n !== root;
+    $('#crumbs').innerHTML = [root, ...path].map((x, i, a) => (i === a.length - 1 ? `<li aria-current="page">${esc(x.name)}</li>` : `<li><button class="ui-link" type="button" data-to="${i}">${esc(x.name)}</button></li>`)).join('');
+    $('#depth').innerHTML = [['Categories', `${CATS.length} bars`], ['Kinds', 'such as pots and pans'], ['Products', 'such as one casserole'], ['Orders', 'the single records, no bars']].map(([name, note], i) => `<li ${i === k ? 'aria-current="step"' : ''}><span class="pic ${i === 3 ? 'is-lines' : ''}" aria-hidden="true">${[92, 74, 58, 40].slice(0, i === 3 ? 5 : 4 - i).map((w, j) => `<i class="${i === k && i < 3 ? 'is-in' : ''}" style="width:${i === 3 ? 100 : w}%"></i>`).join('')}</span><span><b>${i + 1}. ${name}</b>${i === k ? '<span class="ui-sr">, you are here</span>' : ''}<small>${note}</small></span></li>`).join('');
+    if (n.parts) bars(n, left); else records(n);
+  }
+  function bars(n, left) {
+    const list = bigFirst(n), hi = Math.max(...list.map((x) => x.v), 1), lo = Math.min(0, ...list.map((x) => x.v)), span = hi - lo, Rr = innerWidth > 860 ? .84 : innerWidth > 640 ? .7 : 1, pos = (v) => `${((v - lo) / span * Rr * 100).toFixed(2)}%`;
+    const what = LEVELS[depthOf(list[0]) - 1];
+    $('#body').innerHTML = `<div class="row rowhead" aria-hidden="true"><span>${what}</span><span>Net sales</span><span class="n">Share</span><span class="n">On 2025</span><span></span></div><ul class="level" aria-label="${what === 'Category' ? 'Categories' : `${what}s`}, largest first">${list.map((x) => `<li><button class="row${x === left ? ' is-left' : ''}" type="button" data-n="${esc(x.name)}" aria-label="${esc(`${x.name}, ${dollars(x.v)}, ${change(x.v, x.was)} on 2025. ${only(x).parts ? 'Open' : 'See its orders'}`)}"><span>${esc(x.name)}</span><span class="track">${lo < 0 ? `<span class="zero" style="left:${pos(0)}"></span>` : ''}<span class="bar${x.v < 0 ? ' is-below' : ''}" data-grow style="left:${x.v < 0 ? pos(x.v) : pos(0)};width:max(2px, ${(Math.abs(x.v) / span * Rr * 100).toFixed(2)}%)"></span><span class="value" style="left:${pos(Math.max(0, x.v))}">${dollars(x.v)}</span></span><span class="m">${dollars(x.v)}</span><span class="n soft share">${share(x.v, n.v)}</span><span class="n chg">${change(x.v, x.was)}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul><div class="row sum"><span>${n === root ? `All ${list.length} categories` : `All of ${esc(n.name.toLowerCase())}`}</span><span class="track"><span class="value" style="left:${pos(0)};padding-left:0">${dollars(n.v)}</span></span><span class="m">${dollars(n.v)}</span><span class="n share">100%</span><span class="n chg">${change(n.v, n.was)}</span><span class="end"></span></div>`;
+    $('#foot').textContent = n === root ? 'Discontinued lines is below zero because more was refunded than sold. Shares are rounded.' : `Shares are of ${n.name.toLowerCase()}, not of all sales.`;
+  }
+  function records(p, first) {
+    const all = ordersOf(p), sorted = all.slice().sort((a, b) => (view.by === 'new' ? b.d - a.d : Math.abs(b.v) - Math.abs(a.v))), list = sorted.slice(0, view.shown), left = all.length - list.length, word = p.v < 0 ? 'refund' : 'order';
+    $('#body').innerHTML = `<div class="records"><div class="bar2"><p class="ui-muted">These ${all.length} ${word}s add up to the bar: <b style="color:var(--text)">${dollars(p.v)}</b></p><span class="ui-select ui-select--sm"><select id="by" aria-label="Order"><option value="new">Newest first</option><option value="big">Largest first</option></select></span></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Channel</th><th scope="col" class="is-num">Amount</th></tr></thead><tbody>${list.map((x) => `<tr><td data-m="title"><button class="ui-link" type="button" data-order="${all.indexOf(x)}">${x.no}</button></td><td data-m="meta">${ui.date.text(x.date, false)}<span class="on-phone">, ${esc(x.who)}, ${x.way}</span></td><td class="wide">${esc(x.who)}</td><td class="wide">${x.way}</td><td class="is-num" data-m="end">${dollars(x.v)}</td></tr>`).join('')}</tbody></table></div><div class="more">${left ? `<button class="ui-btn" type="button" id="more">Show ${Math.min(20, left)} more</button><span>${left} more, ${dollars(p.v - list.reduce((t, x) => t + x.v, 0))} together</span>` : `<span>That is all ${all.length}.</span>`}</div></div>`;
+    $('#by').value = view.by; $('#foot').textContent = p.v < 0 ? 'The product was recalled in January, so there is nothing but refunds.' : 'Only what this product brought in, not the whole order.'; if (first !== undefined) $$('[data-order]')[first]?.focus();
+  }
+  /* The bar that was pressed grows into the new level; going back, the level shrinks into it. */
+  function grow(from) { if (calm || !from) return; const b = $('#body'), top = from.top - b.getBoundingClientRect().top; b.animate([{ transformOrigin: `0 ${top + from.height / 2}px`, transform: 'scaleY(.35)', opacity: 0 }, { transformOrigin: `0 ${top + from.height / 2}px`, transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' }); $$('.level [data-grow]').forEach((e) => { const w = e.style.width; e.animate([{ width: '0' }, { width: w }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); }
+  const tell = () => ui.say(`${here().name}, ${dollars(here().v)}. ${here().parts ? `${here().parts.length} parts` : `${ordersOf(here()).length} orders`}`);
+  function enter(n, row) { const rect = row?.getBoundingClientRect(), keys = row?.matches(':focus-visible'); path.push(n); const last = only(n); if (last !== n) path.splice(-1, 1, n, last); view.shown = 8; draw(); grow(rect); ui.settle($('#body')); if (row) { ($('.level .row') ?? $('[data-order]')).focus({ preventScroll: true, focusVisible: keys }); if ($('#trail').getBoundingClientRect().top < 0) $('.card').scrollIntoView({ block: 'start' }); tell(); } }
+  function back(to) { const was = path[to]; if (!was) return; path.length = to; draw(was); ui.settle($('#body')); $(`[data-n="${CSS.escape(was.name)}"]`)?.focus({ preventScroll: true }); tell(); }
+  const upOne = () => { let to = path.length - 1; if (to > 0 && only(path[to - 1]) === path[to]) to--; back(to); };
+  $('#body').addEventListener('click', (e) => {
+    const row = e.target.closest('button.row'), o = e.target.closest('[data-order]'); if (row) return enter(here().parts.find((x) => x.name === row.dataset.n), row);
+    if (e.target.closest('#more')) { const at = view.shown; view.shown += 20; records(here(), at); ui.say(`${Math.min(view.shown, ordersOf(here()).length)} shown`); }
+    if (o) { const p = here(), x = ordersOf(p)[o.dataset.order], d = $('#order'); $('.ui-dialog__title', d).textContent = `Order ${x.no}`; $('.facts', d).innerHTML = [['Customer', x.who], ['Date', ui.date.text(x.date)], ['Channel', x.way], ['Product', p.name], ['Amount', dollars(x.v)]].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join(''); ui.open(d, o); }
+  });
+  $('#body').addEventListener('change', (e) => { if (e.target.id === 'by') { view.by = e.target.value; view.shown = 8; records(here()); $('#by').focus(); } });
+  $('#body').addEventListener('keydown', (e) => { const all = $$('.level .row'), i = all.indexOf(document.activeElement); if (i < 0) return; const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); all[to]?.focus(); } if (e.key === 'ArrowRight') { e.preventDefault(); all[i].click(); } });
+  document.addEventListener('keydown', (e) => { if (!path.length || $('#order').open || e.target.matches('select')) return; if (e.key === 'Escape' || e.key === 'Backspace' || (e.key === 'ArrowLeft' && e.target.matches('.row'))) { e.preventDefault(); upOne(); } });
+  $('#up').addEventListener('click', upOne); $('#crumbs').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) back(+b.dataset.to); });
+  const cat = (name) => CATS.find((c) => c.name === name);
+  if (ui.state === 'one-level-in') path.push(cat('Lighting')); if (ui.state === 'products') path.push(cat('Cookware'), cat('Cookware').parts[0]); if (ui.state === 'orders') path.push(cat('Cookware'), cat('Cookware').parts[0], cat('Cookware').parts[0].parts[0]);
+  draw(); const size = () => (innerWidth > 860 ? 2 : innerWidth > 640 ? 1 : 0); let was = size(); addEventListener('resize', () => { if (was !== size()) { was = size(); draw(); } });
+</script>
+</body>
+</html>

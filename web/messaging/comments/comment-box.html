@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment box, for members and guests</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; align-items: start; max-width: 1080px; margin: 0 auto; padding: 40px 24px; box-sizing: border-box; } .sheet[hidden] { display: none; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .cap small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 640px; margin: 0 auto; padding: 32px 24px 40px; } .one[hidden] { display: none; } .one h1 { margin: 0 0 8px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .one h1 span { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .posts { margin: 0; padding: 0; list-style: none; } .posts:not(:empty) { margin-bottom: 12px; } .cm { grid-template-columns: 32px minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 32px; height: 32px; font-size: 12px; } .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; align-items: center; } .cm .ui-comment__head > :is(time, small) { font-size: var(--fs-13); color: var(--text-muted); } .cm .ui-comment__head b { overflow-wrap: anywhere; } .cm .ui-comment__body { margin: 0; line-height: 21px; white-space: pre-line; overflow-wrap: anywhere; }
+  .cm__wait { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); } .cm__wait > span { display: inline-flex; align-items: center; gap: 6px; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } } @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; } }
+  /* the box: one line until somebody presses it */
+  .cb { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 10px; } .cb > .ui-avatar { width: 32px; height: 32px; margin-top: 4px; font-size: 12px; } .cb__in { min-width: 0; display: grid; gap: 12px; }
+  .cb__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .cb__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .cb__box.is-bad { border-color: var(--bad); }
+  .cb textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 264px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .cb.is-open textarea { min-height: 84px; } .cb textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .cb__more { display: grid; gap: 12px; } .cb:not(.is-open) .cb__more { display: none; } .cb .ui-fields { gap: 12px; } .cb__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; } .cb__foot > small { margin-right: auto; font-size: var(--fs-13); color: var(--text-muted); } .cb__foot > small.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .cb__as .ui-link { display: inline-block; min-height: 24px; padding: 2px 4px; margin: -2px 0; } .cb__as { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .cb__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: var(--fs-13); color: var(--bad); } .cb__bad[hidden] { display: none; } .cb__bad > span { display: inline-flex; align-items: center; gap: 6px; }
+  .shut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-lg); background: var(--bg); color: var(--text-muted); } .shut > span { flex: 1 1 200px; } .shut > .ui-icon { flex: none; }
+  @media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (pointer: coarse), (max-width: 640px) { .sheet { padding: 20px 16px; } .one { padding: 20px 16px 28px; } .cb textarea { font-size: var(--fs-16); min-height: 44px; } .cb__key { display: none; } .cb__foot .ui-btn { flex: 1; } .cb__foot > small { flex: 1 1 100%; } .cb__foot > small:empty, .cb__foot > small:has(.cb__key:only-child) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="sheet" data-ui-when="default">
+  <section><h2 class="cap">Closed <small>one line until you press it</small></h2><div data-box="closed"></div></section>
+  <section><h2 class="cap">Open <small>Comment and Cancel appear</small></h2><div data-box="open"></div></section>
+  <section><h2 class="cap">A guest <small>gives a name with the first comment</small></h2><div data-box="guest"></div></section>
+  <section><h2 class="cap">The same guest later <small>the name is remembered</small></h2><div data-box="known"></div></section>
+  <section><h2 class="cap">Members only</h2><div class="shut"><span>Sign in to write a comment.</span><button class="ui-btn" type="button" id="sign">Sign in</button></div></section>
+  <section><h2 class="cap">Comments are closed</h2><div class="shut"><i data-ui-icon="lock sm"></i><span>Imogen Kerr closed the comments on 28 December. You can still read them.</span></div></section>
+</div>
+<div class="one" data-ui-when="under-comments guest guest-errors waiting not-sent too-long" hidden><h1>Comments<span id="n"></span></h1><div id="one"></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. The same page and people as in the other comment options. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui, MAX = 1000, t0 = Date.now();
+const now = () => { const m = 45 + Math.floor((Date.now() - t0) / 6e4); return m === 45 ? 'Just now' : `2:${Math.min(m, 59)} pm`; };
+const ME = { name: 'Imogen Kerr', tint: 1 }, LENA = { name: 'Lena Fischer', tint: 4, guest: true };
+const face = (p) => `<span class="ui-avatar${p ? ` ui-avatar--${p.tint}` : ''}" aria-hidden="true">${p ? esc(p.name.split(/[ -]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()) : icon('user', 'sm')}</span>`;
+let serial = 0; const okMail = (t) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(t);
+/* who: a member, a guest we know, or null for a guest who has not given a name yet. check: comments of guests wait until somebody lets them in. */
+function commentBox(host, { who, check = !who || who.guest, draft = '', open = !!draft, posts = [], offline = false }) {
+  const id = `c${++serial}`; host.innerHTML = `<ul class="posts" aria-label="Comments"></ul><form class="cb${open ? ' is-open' : ''}" novalidate></form>`;
+  const list = $('.posts', host), form = $('.cb', host); let busy = false, person = who;
+  const post = (c) => { const li = document.createElement('li'); li.innerHTML = `<div class="ui-comment cm">${face(c.by)}<div class="ui-comment__head"><b>${esc(c.by.name)}</b>${c.by.guest ? '<span class="ui-badge">Guest</span>' : ''}<time>${c.at}</time></div><p class="ui-comment__body">${esc(c.text)}</p>${c.wait ? `<div class="cm__wait"><span>${icon('clock', 'sm')}Only you see this until Fairlane has checked it.</span><button class="ui-link" type="button">Take it back</button></div>` : ''}</div>`; list.append(li); $('button', li)?.addEventListener('click', () => { li.remove(); count(); api.write(c.text); }); count(); return li; };
+  form.innerHTML = `<span data-face>${face(person)}</span><div class="cb__in"><div class="cb__box"><textarea id="${id}" rows="1" aria-label="Write a comment" placeholder="Write a comment">${esc(draft)}</textarea></div><div class="cb__more"><div data-as></div><p class="cb__bad" role="alert" hidden></p><div class="cb__foot"><small role="status" data-count></small><button class="ui-btn" type="button" data-cancel>Cancel</button><button class="ui-btn ui-btn--primary">Comment</button></div></div></div>`;
+  const input = $('textarea', form), go = $('.ui-btn--primary', form), bad = $('.cb__bad', form), box = $('.cb__box', form), as = $('[data-as]', form), left = $('[data-count]', form);
+  /* Text first, name after: people come to say something. The fields are written once, never while somebody types. */
+  const drawAs = (keep) => { $('[data-face]', form).innerHTML = face(person); as.innerHTML = person && !person.guest ? '' : person ? `<p class="cb__as">Writing as <b>${esc(person.name)}</b>, guest. <button class="ui-link" type="button" data-other>Not you?</button></p>` : `<div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="${id}n">Your name</label><input class="ui-input" id="${id}n" autocomplete="name" value="${esc(keep?.name ?? '')}" aria-describedby="${id}ne"><p class="ui-error" id="${id}ne" hidden>${icon('alert', 'sm')}<span>Write the name people here know you by</span></p></div><div class="ui-field is-half"><label class="ui-label" for="${id}m">Email <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="${id}m" type="email" autocomplete="email" value="${esc(keep?.mail ?? '')}" aria-describedby="${id}mh ${id}me"><p class="ui-help" id="${id}mh">To tell you about answers. Nobody sees it.</p><p class="ui-error" id="${id}me" hidden>${icon('alert', 'sm')}<span>Add the ending, such as .com, or leave it empty</span></p></div></div>`; };
+  const fault = (f, on) => { const i = $(`#${id}${f}`, form), p = $(`#${id}${f}e`, form); if (!i) return false; p.hidden = !on; if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); const h = $(`#${id}${f}h`, form); if (h) h.hidden = on; return on; };
+  const wrong = { n: () => !person && !$(`#${id}n`).value.trim(), m: () => { const v = !person && $(`#${id}m`).value.trim(); return !!v && !okMail(v); } };
+  const say = (text, again) => { bad.hidden = !text; bad.innerHTML = text ? `<span>${icon(again ? 'offline' : 'alert', 'sm')}${text}</span>${again ? '<button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button>' : ''}` : ''; };
+  const size = () => { const n = input.value.length, over = n > MAX; box.classList.toggle('is-bad', over); left.className = over ? 'is-bad' : ''; const html = over ? `${n - MAX} letters too many` : n > MAX - 100 ? `${MAX - n} letters left` : `<span class="cb__key">${ui.keyText('mod+enter')} to send</span>`; if (left.innerHTML !== html) left.innerHTML = html; go.setAttribute('aria-disabled', !input.value.trim() || over); };
+  const count = () => { const n = $('#n'); if (n && host.id === 'one') n.textContent = list.children.length || ''; };
+  const api = { form, input, open(on = true) { form.classList.toggle('is-open', on); }, close() { input.value = ''; say(''); size(); api.open(false); }, write(text) { input.value = text; api.open(); size(); input.focus(); } };
+  const filled = () => [...$$('input, textarea', form)].some((i) => i.value.trim());
+  input.addEventListener('focus', () => { if (!form.classList.contains('is-open')) { api.open(); requestAnimationFrame(() => form.scrollIntoView({ block: 'nearest' })); } });
+  input.addEventListener('input', () => { say(''); size(); });
+  /* Left empty it folds up again. With a word in it, it stays as it is. It waits for the finger to lift, so nothing moves under a press. */
+  form.addEventListener('focusout', () => settled(() => { if (!form.contains(document.activeElement) && !filled()) api.open(false); }));
+  as.addEventListener('focusout', (e) => { const f = e.target.id?.slice(-1); if (e.target.value?.trim() && wrong[f]?.()) fault(f, true); });
+  as.addEventListener('input', (e) => { const f = e.target.id.slice(-1); if (!wrong[f]()) fault(f, false); });
+  form.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); } else if (e.key === 'Escape') { e.preventDefault(); if (filled()) document.activeElement.blur(); else { document.activeElement.blur(); api.close(); } } });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) { const was = input.value; api.close(); if (was.trim()) ui.toast('Comment not sent', { action: 'Undo', onAction: () => api.write(was) }); }
+    if (e.target.closest('[data-other]')) { person = null; drawAs(); $(`#${id}n`).focus(); }
+    if (e.target.closest('[data-again]')) { offline = false; form.requestSubmit(); }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (busy) return; const text = input.value.trim(); if (!text) return input.focus();
+    if (text.length > MAX) { say(`Make it ${text.length - MAX} letters shorter, or send it in two parts.`); return input.focus(); }
+    const n = fault('n', wrong.n()), m = fault('m', wrong.m()); if (n || m) return $(`#${id}${n ? 'n' : 'm'}`).focus();
+    busy = true; say(''); go.setAttribute('aria-busy', true);
+    setTimeout(() => {
+      busy = false; go.removeAttribute('aria-busy'); if (offline) { say('Not sent, you are offline. Your text stays here.', true); return $('[data-again]', bad).focus(); }
+      if (!person) { person = { name: $(`#${id}n`).value.trim(), mail: $(`#${id}m`).value.trim(), tint: 4, guest: true }; drawAs(); }
+      const li = post({ by: person, at: now(), text, wait: check }); $('.cm', li).classList.add('is-lit'); input.value = ''; size(); input.focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' }); ui.say(check ? 'Comment sent. It shows when somebody has checked it.' : 'Comment added');
+    }, 450);
+  });
+  drawAs(); size(); posts.forEach(post); count(); return api;
+}
+let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const settled = (fn) => { if (down) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true, capture: true }); else setTimeout(fn, 30); };
+$('#sign').onclick = (e) => { const cell = e.currentTarget.closest('section'); e.currentTarget.closest('.shut').remove(); const d = document.createElement('div'); cell.append(d); commentBox(d, { who: ME }).input.focus(); };
+
+const POSTS = [{ by: { name: 'Malik Osei', tint: 2 }, at: '9:12 am', text: 'We cannot deliver free to Tasmania. Can the page say “on the mainland”?' }, { by: { name: 'Yuki Tanabe', tint: 6 }, at: '1:26 pm', text: 'Do people need a code, or does the sale price show by itself?' }];
+const SAY = 'No code. The sale price shows by itself from Friday.', FROM = 'The picture of the sofa could be bigger. It is the first thing people should see.', s = ui.state;
+if (s === 'default') {
+  const at = (n) => $(`[data-box="${n}"]`);
+  commentBox(at('closed'), { who: ME }); commentBox(at('open'), { who: ME, draft: SAY }); commentBox(at('guest'), { who: null, draft: FROM }); commentBox(at('known'), { who: LENA, draft: 'Version 2 is ready.' });
+} else {
+  const one = $('#one'), long = Array(8).fill('The sale ends on Sunday 17 January and the page still says Monday 18 January. The oak table costs $890 in the price list, not $980.').join(' ');
+  if (s === 'guest') commentBox(one, { who: null, posts: POSTS });
+  else if (s === 'guest-errors') { const b = commentBox(one, { who: null, posts: POSTS, draft: FROM }); $('input[type=email]', one).value = 'lena@fischerdesign'; queueMicrotask(() => { b.form.requestSubmit(); document.activeElement.blur(); }); }
+  else if (s === 'waiting') commentBox(one, { who: LENA, posts: [...POSTS, { by: LENA, at: '2:44 pm', text: FROM, wait: true }] });
+  else if (s === 'not-sent') { const b = commentBox(one, { who: ME, posts: POSTS, draft: SAY, offline: true }); queueMicrotask(() => b.form.requestSubmit()); }
+  else if (s === 'too-long') commentBox(one, { who: ME, posts: POSTS, draft: long });
+  else commentBox(one, { who: ME, posts: POSTS });
+}
+</script>
+</body>
+</html>

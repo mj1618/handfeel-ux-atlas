@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided job description, one question per step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 36px; line-height: 44px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-3); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 60px; }
+  .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; } .site .tel { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .receipt h2 { font-size: var(--fs-24); line-height: 32px; } .receipt > * + * { margin-top: var(--sp-4); }
+  .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .form { display: grid; gap: var(--sp-5); } .form .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } .lead { font-size: var(--fs-16); line-height: 24px; } .form .ui-btn--primary { justify-self: stretch; } }
+  .form .ui-label { font-weight: var(--fw-medium); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 72px; align-items: start; margin-top: 32px; } .side { position: sticky; top: 24px; }
+  .sent { max-width: 560px; } .sent .ui-dl { width: 100%; } .sent__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .side { position: static; } }
+  /* This option */
+  .step { max-width: 640px; margin-inline: auto; } .step h1 { font-size: 28px; line-height: 36px; } .step .lead { font-size: var(--fs-16); line-height: 24px; margin-top: 8px; } .step__top { display: flex; align-items: center; gap: 16px; min-height: 44px; } .step__top .ui-progress { flex: 1; } .step__top .fine { white-space: nowrap; }
+  .step__q { margin-top: 24px; } .step__in { margin-top: 24px; display: grid; gap: 12px; } .step__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .rooms { display: grid; gap: 12px; } .room { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 12px; align-items: end; } .room .ui-btn { height: var(--h-lg); } .add { justify-self: start; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; } .shots li { position: relative; min-width: 0; } .shots img, .shots svg.ph { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--r-md); background: var(--bg); } .shots span { display: block; margin-top: 4px; font-size: var(--fs-13); overflow-wrap: anywhere; } .shots .ui-btn { position: absolute; inset: 6px 6px auto auto; background: var(--surface); }
+  .text { margin-top: 24px; border-block: 1px solid var(--line-press); } .text > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: start; padding-block: 14px; } .text > li + li { border-top: 1px solid var(--line); } .text p { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .text .shots { margin-top: 8px; grid-template-columns: repeat(auto-fill, 112px); gap: 8px; }
+  .ph .w { fill: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .ph .f { fill: var(--wash-3); } .ph .o { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; } .ph .d { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+  @media (max-width: 640px) { .step h1 { font-size: 24px; line-height: 32px; } .room { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .room .ui-field:first-child { grid-column: 1 / -1; } .step__acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Harlow Office Interiors</b><a class="tel" href="tel:+61370106620"><i data-ui-icon="phone sm"></i>(03) 7010 6620</a></div></header>
+<main class="wrap page"><div class="step" id="step"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, day = (n) => ui.date.addDays(ui.date.today(), n);
+const say = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Errors stand under the field, say the fix, and go away as soon as the field is right */
+function wrong(input, text) {
+  const field = input.closest('.ui-field, fieldset'), id = (input.id || field.id) + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; field.append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const rule = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example',
+  reach: (v) => v.includes('@') ? rule.email(v) : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  const test = (id) => { const i = document.getElementById(id); return wrong(i, rules[id](i.value)); };
+  form.noValidate = true;
+  for (const id of Object.keys(rules)) { const i = document.getElementById(id); i.addEventListener('change', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rules[id](i.value)) test(id); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !test(id)); if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const b = e.submitter || $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+/* On a phone the side panel is opened as a sheet from the bar at the bottom: the same element moves, nothing is drawn twice */
+function sideSheet(panel, bar, sheet) {
+  const home = panel.parentNode, narrow = matchMedia('(max-width: 860px)'), body = $('.ui-dialog__body', sheet);
+  const place = () => { if (!narrow.matches) { if (sheet.open) sheet.close(); home.append(panel); } else if (!body.contains(panel)) body.append(panel); bar.hidden = !narrow.matches; document.documentElement.style.setProperty('--bar-bottom', narrow.matches ? '76px' : '0px'); };
+  narrow.addEventListener('change', place); place();
+}
+/* The demo runs at ten past two on the day of the page. Promises are written as days and hours from here */
+const receipt = (title, lines) => `<div class="receipt sent"><span class="receipt__mark">${ui.icon('check')}</span><h1 tabindex="-1" style="font-size:28px;line-height:36px">${title}</h1>${lines}</div>`;
+
+/* This option */
+/* Six questions. What is answered stays while you go back and forth */
+const EMPTY = () => ({ what: '', rooms: [{ n: '', l: '', w: '' }], guess: '', shots: [], walls: '', when: '', note: '', name: '', mail: '' });
+let A = EMPTY(), at = 0, checking = false; const box = $('#step');
+const ROOM = (o) => `<svg class="ph" viewBox="0 0 160 120" role="img" aria-label="Photo"><rect class="w" width="160" height="120"/><rect class="f" y="88" width="160" height="32"/>${o ? '<rect class="o" x="18" y="18" width="52" height="42"/><path class="d" d="M88 92V66h54v26M94 66V52h28v14"/>' : '<path class="d" d="M92 14l-7 16 9 12-6 18 8 10"/><rect class="o" x="22" y="34" width="34" height="54"/>'}</svg>`;
+const num = (v) => parseFloat(String(v).replace(',', '.')) || 0, area = () => A.rooms.reduce((s, r) => s + num(r.l) * num(r.w), 0);
+const cards = (key, all) => `<div class="step__in" role="radiogroup" aria-labelledby="q">${all.map(([v, t]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${key}" value="${v}"${A[key] === v ? ' checked' : ''}><span class="ui-choice__text"><b>${v}</b>${t ? `<span class="ui-small ui-muted">${t}</span>` : ''}</span></label>`).join('')}</div>`;
+const Q = [
+  { q: 'What shall we paint?', sub: 'Choose the closest. You can add details at the end.', draw: () => cards('what', [['Walls only', 'The most common job'], ['Walls and ceilings', ''], ['Walls, ceilings and doors', 'With window and door frames'], ['I am not sure', 'We advise you when we see the photos']]), ok: () => A.what ? '' : 'Choose one, or “I am not sure”' },
+  { q: 'Which rooms, and how large?', sub: 'Measure roughly, half a metre more or less does not matter.', draw: () => `<div class="step__in"><div class="rooms" id="rooms"></div><button class="ui-btn add" type="button" id="add">${ui.icon('plus', 'sm')}Add a room</button><p class="ui-muted" id="sum" aria-live="polite"></p><div class="ui-field"><label class="ui-label" for="guess">No tape measure? How many people work there?</label><span class="ui-select"><select id="guess"><option value="">I gave the sizes above</option>${['1 to 5 people', '6 to 15 people', '16 to 40 people'].map((g) => `<option${A.guess === g ? ' selected' : ''}>${g}</option>`).join('')}</select></span></div></div>`, on: rooms, ok: () => area() || A.guess ? '' : 'Write length and width of one room, or say how many people work there' },
+  { q: 'Can you show us the rooms?', sub: 'One photo from each corner, and one of any damage. Phone photos are fine.', draw: () => `<div class="step__in"><label class="ui-drop" id="drop">${ui.icon('image')}<b>Add photos</b><span>or drop them here, up to 12</span><input type="file" multiple accept="image/*" aria-label="Add photos"></label><ul class="shots" id="shots"></ul></div>`, on: photos, ok: () => '', skip: 'Go on without photos' },
+  { q: 'What are the walls like now?', sub: '', draw: () => cards('walls', [['Clean', 'Only needs new colour'], ['A few holes and marks', 'From pictures, shelves or chairs'], ['Damaged', 'Cracks, damp or loose plaster'], ['I cannot tell', 'We look at the photos']]), ok: () => A.walls ? '' : 'Choose one, or “I cannot tell”' },
+  { q: 'When can we work?', sub: 'Evenings and weekends cost about 15% more.', draw: () => cards('when', [['During the day', 'The rooms are empty or people can move'], ['Evenings', 'From 6 pm, dry by the morning'], ['At a weekend', 'Friday 6 pm to Sunday evening'], ['We can talk about it', '']]), ok: () => A.when ? '' : 'Choose one, or “We can talk about it”' },
+  { q: 'Where do we send the price?', sub: `You get a fixed price by ${say(day(3))}. Only Sam Okafor sees this.`, draw: () => `<div class="step__in"><div class="ui-field"><label class="ui-label" for="g-name">Your name</label><input class="ui-input" id="g-name" autocomplete="name" value="${esc(A.name)}"></div><div class="ui-field"><label class="ui-label" for="g-mail">Email</label><input class="ui-input" id="g-mail" type="email" autocomplete="email" value="${esc(A.mail)}"></div></div>`, on: () => { $('#g-name').oninput = (e) => { A.name = e.target.value; }; $('#g-mail').oninput = (e) => { A.mail = e.target.value; }; }, ok: () => '' },
+];
+function rooms() {
+  const line = (r, i) => `<div class="room" role="group" aria-label="Room ${i + 1}"><div class="ui-field"><label class="ui-label" for="n${i}">Room</label><input class="ui-input" id="n${i}" data-k="n" placeholder="${['Open office', 'Meeting room', 'Kitchen'][i] ?? 'Name'}" value="${esc(r.n)}"></div>${[['l', 'Length'], ['w', 'Width']].map(([k, t]) => `<div class="ui-field"><label class="ui-label" for="${k}${i}">${t}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${k}${i}" data-k="${k}" inputmode="decimal" value="${esc(r[k])}"><span class="ui-control__affix">m</span></div></div>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off aria-label="Remove room ${i + 1}"${A.rooms.length < 2 ? ' hidden' : ''}>${ui.icon('x', 'sm')}</button></div>`;
+  const all = $('#rooms'), sum = () => { $('#sum').textContent = area() ? `${Math.round(area())} m² of floor in ${A.rooms.filter((r) => num(r.l) * num(r.w)).length === 1 ? 'one room' : A.rooms.filter((r) => num(r.l) * num(r.w)).length + ' rooms'}` : ''; };
+  const draw = () => { all.innerHTML = A.rooms.map(line).join(''); sum(); }; draw();
+  all.addEventListener('input', (e) => { const i = $$('.room', all).indexOf(e.target.closest('.room')); A.rooms[i][e.target.dataset.k] = e.target.value; sum(); });
+  all.addEventListener('click', (e) => { if (e.target.closest('[data-off]')) { const i = $$('.room', all).indexOf(e.target.closest('.room')); A.rooms.splice(i, 1); draw(); $('#n' + Math.min(i, A.rooms.length - 1)).focus(); } });
+  $('#add').onclick = () => { A.rooms.push({ n: '', l: '', w: '' }); draw(); $('#n' + (A.rooms.length - 1)).focus(); }; $('#guess').onchange = (e) => { A.guess = e.target.value; };
+}
+const pics = (edit) => A.shots.map((s, i) => `<li>${s.url ? `<img src="${s.url}" alt="${esc(s.name)}">` : ROOM(i % 2 === 0)}${edit ? `<span>${esc(s.name)}</span><button class="ui-btn ui-btn--icon ui-btn--sm" type="button" data-i="${i}" aria-label="Remove ${esc(s.name)}">${ui.icon('x', 'sm')}</button>` : ''}</li>`).join('');
+function photos() {
+  const draw = () => { $('#shots').innerHTML = pics(true); $('#next').textContent = A.shots.length ? 'Continue' : 'Go on without photos'; }; draw();
+  $('#drop').addEventListener('ui:files', (e) => { const f = [...e.detail.files].filter((x) => x.type.startsWith('image/')), room = 12 - A.shots.length; f.slice(0, room).forEach((x) => A.shots.push({ name: x.name, url: URL.createObjectURL(x) })); if (f.length > room) ui.toast('12 photos are enough. The rest was left out.'); if (f.length < e.detail.files.length) ui.toast('Only photos can go here.'); draw(); });
+  $('#shots').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { A.shots.splice(+b.dataset.i, 1); draw(); ($('#shots button') ?? $('#drop input')).focus(); } };
+}
+/* The answers written out as the text the painter reads. One sentence per question, each with its own Change */
+const named = () => A.rooms.filter((r) => num(r.l) * num(r.w)).map((r, i) => `${r.n.trim() || 'Room ' + (i + 1)} (${num(r.l)} by ${num(r.w)} m)`);
+const TEXT = [
+  () => A.what === 'I am not sure' ? 'We want our office painted and need advice on what has to be done.' : `We want our office painted: ${A.what.toLowerCase()}.`,
+  () => named().length ? `${named().join(', ')}. Together about ${Math.round(area())} m² of floor.` : `We have not measured. ${A.guess.replace(' people', '')} people work there.`,
+  () => A.shots.length ? `${A.shots.length} ${A.shots.length === 1 ? 'photo' : 'photos'}:` : 'No photos. You may ask for some.',
+  () => ({ Clean: 'The walls are clean and only need new colour.', 'A few holes and marks': 'The walls have a few holes and marks.', Damaged: 'The walls are damaged: cracks, damp or loose plaster.', 'I cannot tell': 'We cannot tell what state the walls are in.' })[A.walls],
+  () => ({ 'During the day': 'You can work during the day.', Evenings: 'You can work in the evenings, from 6 pm.', 'At a weekend': 'You can work at a weekend.', 'We can talk about it': 'We are open about the time.' })[A.when],
+  () => `Send the price to ${A.name.trim()}, ${A.mail.trim()}.`];
+function show(i, focus = true) {
+  at = i; if (i === Q.length) return review(focus); const s = Q[i];
+  box.innerHTML = `<div class="step__top">${i || checking ? `<button class="back" type="button" id="back">${ui.icon('arrow-left', 'sm')}Back</button>` : ''}<progress class="ui-progress" max="${Q.length}" value="${i + 1}" aria-hidden="true"></progress><span class="fine">Question ${i + 1} of ${Q.length}</span></div>
+    <form class="step__q" novalidate><h1 id="q" tabindex="-1">${s.q}</h1>${s.sub ? `<p class="lead">${s.sub}</p>` : ''}<div class="ui-field" id="ans">${s.draw()}</div><div class="step__acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="next">${checking ? 'Save and go back to the text' : i === Q.length - 1 ? 'Check the text' : 'Continue'}</button></div></form>`;
+  s.on?.(); $('#back')?.addEventListener('click', () => checking ? show(Q.length) : show(i - 1));
+  const f = $('form', box); f.addEventListener('change', (e) => { if (e.target.type === 'radio') { A[e.target.name] = e.target.value; note(''); } });
+  const rules = i === Q.length - 1 ? { 'g-name': rule.name, 'g-mail': rule.email } : null, go = () => { if (checking) show(Q.length); else show(i + 1); };
+  if (rules) f.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => !wrong(document.getElementById(id), rules[id](document.getElementById(id).value))); bad.length ? document.getElementById(bad[0]).focus() : go(); });
+  else f.addEventListener('submit', (e) => { e.preventDefault(); const m = s.ok(); note(m); if (m) $('#ans input').focus(); else go(); });
+  if (focus) { ui.settle($('.step__acts')); scrollTo(0, 0); $('h1', box).focus({ preventScroll: true }); }
+}
+function note(m) { const old = $('#ans > .ui-error'); old?.remove(); if (m) $('#ans').insertAdjacentHTML('beforeend', `<p class="ui-error" role="alert" style="margin-top:12px">${ui.icon('alert', 'sm')}<span>${m}</span></p>`); }
+function review(focus) {
+  checking = true;
+  box.innerHTML = `<h1 tabindex="-1">Read it once, then send it</h1><p class="lead">This is the text our painter gets. He gives a fixed price from it, so it has to be right.</p><ul class="text">${TEXT.map((t, i) => `<li><div><p>${esc(t())}</p>${i === 2 && A.shots.length ? `<ul class="shots">${pics(false)}</ul>` : ''}</div><button class="ui-btn ui-btn--sm" type="button" data-to="${i}" aria-label="Change: ${esc(Q[i].q)}">Change</button></li>`).join('')}</ul>
+    <form class="form" style="margin-top:24px"><div class="ui-field"><label class="ui-label" for="g-note">Anything to add? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="g-note" rows="3" placeholder="Colours, parking, a lift, a dog">${esc(A.note)}</textarea></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Send and get a price</button></form>`;
+  $('.text').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) show(+b.dataset.to); }; $('#g-note').oninput = (e) => { A.note = e.target.value; };
+  guard($('form', box), {}, sent); if (focus) { ui.settle($('form', box)); scrollTo(0, 0); $('h1', box).focus({ preventScroll: true }); }
+}
+function sent() { box.innerHTML = receipt('Your price comes by ' + say(day(3)), `<p>To ${esc(A.mail.trim())}, with a day we could start. ${A.shots.length ? '' : 'Without photos Sam may write first and ask for some.'}</p><p class="ui-muted">Your request has the number Q-2214. The price is fixed for what you described and stays valid for 30 days.</p><div class="sent__acts"><button class="ui-btn" type="button" id="copy" data-ui-copy="${esc(TEXT.map((t) => t()).join(' '))}">${ui.icon('copy', 'sm')}Copy the text for others</button></div>`); scrollTo(0, 0); $('h1', box).focus({ preventScroll: true }); }
+const start = () => { const s = ui.state; A = EMPTY(); checking = false; if (s !== 'default') Object.assign(A, { what: 'Walls and ceilings', rooms: [{ n: 'Open office', l: '14', w: '9' }, { n: 'Meeting room', l: '5', w: '4.5' }], shots: [{ name: 'Open office.jpg' }, { name: 'Crack by the door.jpg' }], walls: 'A few holes and marks', when: 'Evenings', name: 'Elena Marchetti', mail: 'elena@marchetti.example' }); if (s === 'sent') return sent(); show({ sizes: 1, photos: 2, check: 6 }[s] ?? 0, false); };
+document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

@@ -77,14 +77,14 @@ Each rule is a block: number, what happens and the count in the first line, then
 ## The same job elsewhere
 
 - phone: One block per rule. Good for reading and small changes, not for building the table. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- tablet: The full table with a finger, and the editor as a small sheet. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- tablet: The full table with a finger, and the editor as a small sheet. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - terminal: A text file with one rule per line, checked for rules that are never used.
 
 ## Also consider
 
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - Alternative to [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/feature-flag-rules.md) in A/B tests and feature rollouts: Switch a feature on for chosen people with rules in order, and try one person beside them.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; } .cap b { color: var(--text); font-weight: var(--fw-strong); } [hidden] { display: none !important; }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); }
+  figure { margin: 0; min-width: 0; display: grid; gap: var(--sp-2); align-content: start; }
+  .frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .frame:has(.box:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .box { max-height: 246px; overflow-y: auto; overscroll-behavior: contain; outline: 0; } .fixed { height: 246px; }
+  .box ul { list-style: none; margin: 0; padding: 0; } .box li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .box li:last-child { border: 0; } .box li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .box li small { color: var(--text-muted); font-size: var(--fs-13); }
+  .text { padding: var(--sp-4); } .text p { margin: 0 0 var(--sp-3); } .text p:last-child { margin: 0; }
+  /* shadow: drawn by the frame, on top of the content, only at an edge with more behind it */
+  .shade::before, .shade::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 14px; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+  .shade::before { top: 0; background: linear-gradient(color-mix(in oklab, var(--text) 20%, transparent), transparent); } .shade::after { bottom: 0; background: linear-gradient(transparent, color-mix(in oklab, var(--text) 20%, transparent)); }
+  .shade[data-above]::before, .shade[data-below]::after { opacity: 1; }
+  /* fade: the content itself gets lighter towards that edge */
+  .fade { --t: 0px; --b: 0px; --e: 0px; } .fade[data-above] { --t: 40px; } .fade[data-below] { --b: 92px; --e: 34px; } .fade .box { mask-image: linear-gradient(transparent, var(--text) var(--t), var(--text) calc(100% - var(--b)), transparent calc(100% - var(--e))); }
+  .more { position: absolute; z-index: 2; bottom: var(--sp-2); left: 50%; translate: -50% 0; background: var(--surface); }
+  /* bar always in view: our own, because some systems hide theirs. The box still scrolls by itself */
+  .bar .box { scrollbar-width: none; margin-right: 14px; } .bar .box::-webkit-scrollbar { display: none; } .rail { position: absolute; inset: 0 0 0 auto; width: 14px; background: var(--surface-2); border-left: 1px solid var(--line); touch-action: none; } .rail i { position: absolute; left: 3px; right: 3px; top: 0; min-height: 28px; border-radius: 4px; background: color-mix(in oklab, var(--text) 45%, var(--surface)); } .rail:hover i, .rail.held i { background: color-mix(in oklab, var(--text) 65%, var(--surface)); }
+  .head h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 6px var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .wait { display: grid; gap: var(--sp-5); padding: var(--sp-5) var(--sp-4); }
+  @media (max-width: 859px) { .demo { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .box { overscroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <figure><figcaption class="cap"><b>Shadow at the edge.</b> There is more that way</figcaption><div class="frame shade"><div class="box" tabindex="0" role="region" aria-label="Team, 14 people" id="team"></div></div></figure>
+  <figure><figcaption class="cap"><b>Fade and a button.</b> For text that people skim</figcaption><div class="frame fade"><div class="box" tabindex="0" role="region" aria-label="Delivery terms"><div class="text"><p>We deliver to street addresses in every state, on weekdays between 7 am and 6 pm. Orders placed before 4:30 pm leave the same day.</p><p>Somebody has to sign. If nobody is there, the courier leaves a card and tries again on the next working day.</p><p>Check the cartons before you sign, and write down what is damaged. Tell us within 5 working days and we replace it at no cost.</p><p>Goods stay ours until they are paid for. Risk passes to you when you sign.</p><p>Cartons over 25 kg come on a pallet and are left at the kerb. Tell us at checkout if you need a tail lift.</p></div></div><button class="ui-btn ui-btn--sm more" type="button">More below</button></div></figure>
+  <figure><figcaption class="cap"><b>Scrollbar always in view.</b> Best with a mouse</figcaption><div class="frame bar"><div class="box" tabindex="0" role="region" aria-label="Orders, 40"><ul id="orders"></ul></div><div class="rail" id="rail" aria-hidden="true"><i></i></div></div></figure>
+  <figure><figcaption class="cap"><b>Headings that stay.</b> The day in view stays on top</figcaption><div class="frame shade"><div class="box head" tabindex="0" role="region" aria-label="Payments by day" id="days"></div></div></figure>
+  <figure><figcaption class="cap"><b>Fits.</b> No scroll, no shadow, no stop for the Tab key</figcaption><div class="frame shade"><div class="box" role="region" aria-label="Managers"><ul id="short"></ul></div></div></figure>
+  <figure><figcaption class="cap" id="last-cap"><b>Focused.</b> Arrow keys, Page Down and End move it</figcaption><div class="frame shade" id="last"><div class="box" tabindex="0" role="region" aria-label="Products" id="last-box"></div></div></figure>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const TEAM = ['Imogen Kerr', 'Malik Osei', 'Anneliese Featherstonehaugh-Raghunathan', 'Priya Nair', 'Theo Marchetti', 'Rosa Oyelaran', 'Jun Takeda', 'Ailsa McKinnon', 'Ben Whitlock', 'Carmen Ortiz', 'Dev Patel', 'Elise Brandt', 'Farid Nouri', 'Grace Lin'];
+  const face = (n, i) => `<li><span class="ui-avatar ui-avatar--sm ui-avatar--${i % 6 + 1}">${n.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span><span>${n}</span></li>`;
+  const line = (a, b) => `<li><small class="ui-num">${a}</small><span>${b}</span></li>`;
+  const WHO = ['Harbour Bakery', 'Coastline Physiotherapy', 'Bellbird Primary School', 'Marchetti Accounting', 'Tern Street Dental', 'Red Gum Property', 'Lakeside Motel'];
+  const GOODS = ['Copy paper, A4', 'Ballpoint pens, blue', 'Shelf labels, 40 x 60 mm', 'Packing tape, clear', 'Thermal receipt rolls', 'Lever arch files', 'Whiteboard markers', 'Archive boxes with lids', 'Sticky notes, 76 mm'];
+  $('team').innerHTML = `<ul>${(ui.state === 'two-hundred' ? Array.from({ length: 200 }, (_, i) => TEAM[i * 5 % 14]) : TEAM).map(face).join('')}</ul>`;
+  if (ui.state === 'two-hundred') $('team').setAttribute('aria-label', 'Team, 200 people');
+  $('short').innerHTML = TEAM.slice(0, 3).map(face).join('');
+  $('orders').innerHTML = Array.from({ length: 40 }, (_, i) => line(`#${4182 - i}`, WHO[i % 7])).join('');
+  $('days').innerHTML = ['Today', 'Yesterday', 'Saturday 26 December', 'Thursday 24 December'].map((d, k) => `<h3>${d}</h3><ul>${WHO.slice(k, k + 4).map((w, i) => `<li><span></span><span>${w}</span><span class="ui-num">${ui.money(318.4 + k * 71 + i * 129.5)}</span></li>`).join('')}</ul>`).join('');
+  $('last-box').innerHTML = `<ul>${GOODS.map((g, i) => line(`${96 - i * 9}`, g)).join('')}</ul>`;
+  // The edges: a mark only where something is hidden, and a Tab stop only when the box scrolls
+  const edges = (box) => { const f = box.parentElement, up = box.scrollTop > 1, down = box.scrollTop + box.clientHeight < box.scrollHeight - 1; f.toggleAttribute('data-above', up); f.toggleAttribute('data-below', down); up || down ? box.setAttribute('tabindex', '0') : box.removeAttribute('tabindex'); const m = f.querySelector('.more'); if (m) m.hidden = !down; };
+  document.querySelectorAll('.box').forEach((box) => { box.addEventListener('scroll', () => edges(box), { passive: true }); new ResizeObserver(() => edges(box)).observe(box); });
+  document.querySelector('.more').addEventListener('click', (ev) => { const box = ev.target.previousElementSibling; box.focus({ preventScroll: true }); box.scrollBy({ top: box.clientHeight - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  // The bar follows the box. Drag it, or press above or below it to move by one screen
+  const obox = $('orders').parentElement, rail = $('rail'), thumb = rail.firstElementChild;
+  const bar = () => { const h = rail.clientHeight, t = Math.max(28, h * obox.clientHeight / obox.scrollHeight); thumb.style.height = `${t}px`; thumb.style.translate = `0 ${(h - t) * obox.scrollTop / (obox.scrollHeight - obox.clientHeight)}px`; };
+  obox.addEventListener('scroll', bar, { passive: true }); new ResizeObserver(bar).observe(obox);
+  rail.addEventListener('pointerdown', (ev) => { ev.preventDefault(); const t = thumb.getBoundingClientRect(); if (ev.clientY < t.top || ev.clientY > t.bottom) return obox.scrollBy({ top: (ev.clientY < t.top ? -1 : 1) * (obox.clientHeight - 44) }); const y = ev.clientY, from = obox.scrollTop, k = (obox.scrollHeight - obox.clientHeight) / (rail.clientHeight - t.height); rail.setPointerCapture(ev.pointerId); rail.classList.add('held'); const move = (e) => { obox.scrollTop = from + (e.clientY - y) * k; }, end = () => { rail.classList.remove('held'); rail.removeEventListener('pointermove', move); }; rail.addEventListener('pointermove', move); rail.addEventListener('pointerup', end, { once: true }); rail.addEventListener('pointercancel', end, { once: true }); });
+  if (ui.state === 'middle') document.querySelectorAll('.box').forEach((b) => { b.scrollTop = Math.min(110, (b.scrollHeight - b.clientHeight) / 2); });
+  if (ui.state === 'loading') { $('team').classList.add('fixed'); $('team').setAttribute('aria-busy', 'true'); $('team').innerHTML = `<div class="wait">${'<span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:50%"></span>'.repeat(3)}</div>`; $('team').style.overflow = 'hidden'; }
+  if (ui.state === 'empty') { $('team').innerHTML = '<div class="ui-empty"><h3>Nobody here yet</h3><p>People you invite appear in this list.</p><div class="ui-empty__actions"><button class="ui-btn">Invite somebody</button></div></div>'; $('team').setAttribute('aria-label', 'Team, nobody yet'); }
+  document.querySelectorAll('.box').forEach(edges);
+  $('last').style.cssText = 'outline: 2px solid var(--accent); outline-offset: 2px'; document.addEventListener('focusin', () => { $('last').style.cssText = ''; }, { once: true });
+</script>
+</body>
+</html>

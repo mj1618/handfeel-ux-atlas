@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Need help line at the end of a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-error { margin: 0; }
+  p { margin: 0; }
+  .nf { outline: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .cap { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .end { padding: 0 0 var(--sp-8); } .end .ui-btn { min-width: 140px; }
+  .line { border-top: 1px solid var(--line); padding-top: var(--sp-5); font-size: var(--fs-16); line-height: 26px; max-width: 72ch; } .line b { font-weight: var(--fw-strong); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10) var(--sp-12); margin-top: var(--sp-10); padding-top: var(--sp-8); border-top: 1px solid var(--line); }
+  h2.t { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ways { margin: 0; display: grid; gap: var(--sp-3); } .ways dt { font-weight: var(--fw-medium); } .ways dd { margin: 0; } .ways small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .ref { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .mini { text-align: center; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-3); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Need help line</h1>
+  <p class="cap">In one or two sentences, after the last button of the page</p>
+  <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Save bank account</button></div>
+  <section aria-label="Need help?"><p class="line" id="first"></p></section>
+  <div class="forms">
+    <section><p class="cap">With a heading, one way per line</p><h2 class="t">Get help with your bank account</h2><dl class="ways"><div><dt>Phone</dt><dd><a class="ui-link" href="tel:1800975710">1800 975 710</a><small id="p-when"></small></dd></div><div><dt>Email</dt><dd><a class="ui-link" href="mailto:help@northgate.example">help@northgate.example</a><small id="m-when"></small></dd></div></dl></section>
+    <section><p class="cap">With the number they will ask for</p><h2 class="t">Need help with this order?</h2><p>Call <a class="ui-link" href="tel:1800975710">1800 975 710</a> and say the order number.</p><p class="ref"><b class="ui-num">Order NG-20418</b><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="NG-20418">Copy</button></p><p class="ui-small ui-muted" id="r-when" style="margin-top:8px"></p></section>
+    <section><p class="cap" id="cap4"></p><h2 class="t">Need help?</h2><p id="other"></p></section>
+    <section><p class="cap">One short line under a small form</p><div class="mini"><button class="ui-btn ui-btn--block" type="button" id="signin">Send me a code</button><p class="ui-small ui-muted">No code after two minutes? <a class="ui-link" href="mailto:help@northgate.example">Write to us</a> and we answer within 4 hours.</p></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  /* When somebody answers. The demo's clock stands at Monday 28 December, 10:20 am; ?state=closed is 7:40 pm */
+  const closed = ui.state === 'closed';
+  const TEL = '1800 975 710', MAIL = 'help@northgate.example';
+  /* A phone number or an address opens the app on this device */
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href^="tel:"], a[href^="mailto:"]'); if (a) { ev.preventDefault(); ui.toast(a.href.startsWith('tel:') ? `Your phone app opens with ${a.textContent.trim()}` : `Your mail app opens with ${a.href.slice(7).split('?')[0]}`); } });
+  const T = `<a class="ui-link" href="tel:1800975710">${TEL}</a>`, M = `<a class="ui-link" href="mailto:${MAIL}">${MAIL}</a>`;
+  const OPEN = `<b>Need help?</b> Call us on ${T}, Monday to Friday, 8 am to 6 pm. Or write to ${M}: we answer within 4 working hours.`;
+  const SHUT = `<b>Need help?</b> Write to ${M} and you have an answer by noon tomorrow. The phone, ${T}, opens again tomorrow at 8 am.`;
+  $('first').innerHTML = closed ? SHUT : OPEN;
+  $('cap4').textContent = closed ? 'The same place while the phone is open' : 'The same line when the phone is closed: email comes first';
+  $('other').innerHTML = (closed ? OPEN : SHUT).replace('<b>Need help?</b> ', '');
+  $('p-when').textContent = closed ? 'Closed now. Opens tomorrow at 8 am' : 'Open now, until 6 pm. Monday to Friday from 8 am';
+  $('m-when').textContent = closed ? 'Answer by noon tomorrow' : 'Answer by 2:30 pm today';
+  $('r-when').textContent = closed ? 'Closed now. Opens tomorrow at 8 am.' : 'Open now, until 6 pm. The wait is about 3 minutes.';
+  $('save').onclick = () => ui.toast('Bank account saved', { kind: 'good' });
+  $('signin').onclick = () => ui.toast('Code sent. It arrives within a minute');
+</script>
+</body>
+</html>

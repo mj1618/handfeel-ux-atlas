@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single sign-on setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+.step__n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-press); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .is-now .step__n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .is-done .step__n { color: var(--good); }
+.step__in { display: grid; gap: 16px; min-width: 0; } .step h2 { margin: 0; font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); outline: 0; } .step h2 + p { margin-top: -12px; color: var(--text-muted); } .is-wait h2 { font-weight: var(--fw-medium); color: var(--text-muted); }
+.step__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .step__head + p { margin-top: -12px; color: var(--text-muted); }
+.vals { display: grid; gap: 12px; margin: 0; } .vals > div { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 4px 12px; align-items: center; } .vals dt { color: var(--text-muted); } .vals dd { margin: 0; min-width: 0; } .vals .val--plain { padding-right: 12px; }
+.got { width: 100%; border-collapse: collapse; } .got :is(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .got th { width: 176px; color: var(--text-muted); } .got .is-bad { color: var(--bad); } .got td small { display: block; font-size: var(--fs-13); } .got td:last-child { width: 24px; padding-right: 0; } .got .ui-icon { color: var(--good); } .got .is-bad .ui-icon { color: var(--bad); }
+.box { display: grid; gap: 16px; } .slots { display: grid; gap: 16px; } .slot { display: flex; gap: 8px; align-items: end; } .slot .ui-field { flex: 1; min-width: 0; }
+.live { display: grid; gap: 24px; } .live h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+@media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr); padding: 20px 0; } .step__n { display: none; } .step h2::before { content: attr(data-n) ". "; } .vals > div { grid-template-columns: minmax(0, 1fr); } .step h2 { line-height: 24px; } .step h2 + p, .step__head + p { margin-top: -8px; } .got th { width: 96px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#security">Security</a></li><li aria-current="page">Single sign-on</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Single sign-on</h1><span id="badge"></span></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div id="view"></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--lg win" id="win" data-ui-strict aria-label="Northgate ID, in its own window">
+  <div class="win__bar"><i data-ui-icon="lock sm"></i><span id="win-url"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the window"><i data-ui-icon="x"></i></button></div>
+  <div class="win__body" id="win-in"></div>
+</dialog>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body" id="sure-p"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="sure-b"></button></div></dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+/* Two sides swap values: ours go to the provider, one address comes back. Then a test with your own account, and only then the switch. */
+const OURS = [['Reply URL (ACS)', 'https://bramblebooks.example/sso/larkfield/acs'], ['Identifier (entity ID)', 'https://bramblebooks.example/sso/larkfield']];
+const META = 'https://id.northgate.example/apps/7f3a91/metadata.xml', IDP = 'Northgate ID', OWNER = 'isobel@larkfieldsupplies.example';
+const GOTTEN = [['Sign-in URL', 'https://id.northgate.example/apps/7f3a91/login'], ['Issuer', 'https://id.northgate.example/7f3a91'], ['Certificate', 'Works until 14 December 2029']];
+let s, run = 0, clip = '';
+const fresh = () => ({ theirs: ['', ''], sends: 'email', given: false, meta: '', loaded: false, byHand: false, test: '', rule: 'optional', on: false, soon: false, open: 0 });
+const val = (label, v, copy = true) => `<div><dt>${label}</dt><dd class="val${copy ? '' : ' val--plain'}"><code>${soft(esc(v))}</code>${copy ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${esc(v)}" data-v="${esc(v)}" aria-label="Copy the ${label}">Copy</button>` : ''}</dd></div>`;
+const err = (id, html) => { const e = $(`${id}-e`); e.hidden = !html; e.innerHTML = html ? `${icon('alert', 'sm')}<span>${html}</span>` : ''; if (html) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); };
+const at = () => (!s.given ? 1 : !s.loaded ? 2 : s.test !== 'ok' ? 3 : 4);
+
+const TESTS = {
+  ok: () => ({ rows: [['Signed in as', 'Isobel Tan'], ['Email', OWNER], ['Matches', 'Your account in Bramble Books']], alert: '' }),
+  email: () => ({ rows: [['Signed in as', 'Isobel Tan'], ['Email', 'isobel.tan', `This is a user name, not an email address. In ${IDP}, set “Send as email” to Email address, then test again.`], ['Matches', 'Nobody, because the email is wrong', ' ']], alert: `You signed in at ${IDP}, but we cannot tell who you are` }),
+  values: () => ({ rows: [], alert: `${IDP} does not know Bramble Books yet`, text: 'The two values from step 1 are missing there, or one of them differs. Paste them again and save.' }),
+  stopped: () => ({ rows: [], alert: 'The test was stopped', text: 'You closed the window. Nothing changed.' }) };
+function result() {
+  if (!s.test) return ''; const r = TESTS[s.test](), bad = s.test !== 'ok';
+  return `<div class="box" role="status">${bad ? `<div class="ui-alert ui-alert--${s.test === 'stopped' ? 'info' : 'bad'}">${icon(s.test === 'stopped' ? 'info' : 'x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${r.alert}</p>${r.text ? `<p>${r.text}</p>` : ''}</div></div>` : ''}${r.rows.length ? `<table class="got"><caption class="ui-sr">What came back from ${IDP}</caption>${r.rows.map(([k, v, w]) => `<tr class="${w ? 'is-bad' : ''}"><th scope="row">${k}</th><td>${esc(v)}${w?.trim() ? `<small>${w}</small>` : ''}</td><td>${icon(w ? 'x' : 'check', 'sm')}<span class="ui-sr">${w ? 'wrong' : 'right'}</span></td></tr>`).join('')}</table>` : ''}</div>`;
+}
+const rules = (name) => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who uses it">
+  <label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="optional"${s.rule === 'optional' ? ' checked' : ''}><span class="ui-choice__text"><span>Anybody who wants to</span><span class="ui-small ui-muted">Passwords keep working. A good first week</span></span></label>
+  <label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="required"${s.rule === 'required' ? ' checked' : ''}><span class="ui-choice__text"><span>Everyone with an @${soft(DOMAIN)} address</span><span class="ui-small ui-muted">Their 14 passwords stop working. You keep yours, for the day ${IDP} is down</span></span></label></div>`;
+const BODY = {
+  1: () => ({ title: `Give these to ${IDP}`, lead: 'Create an app for Bramble Books there and paste both values into it.', html: `<dl class="vals">${OURS.map(([k, v]) => val(k, v)).join('')}</dl><div class="acts"><button class="ui-btn" id="go">Open ${IDP}${icon('external', 'sm')}</button><button class="ui-btn${at() === 1 ? ' ui-btn--primary' : ''}" id="given">I pasted them</button></div>`, done: 'Both values are at the provider' }),
+  2: () => ({ title: `Paste what ${IDP} gives you`, lead: 'One address holds everything we need.', html: `<form class="ui-stack" id="f-meta" novalidate><div class="ui-field"><label class="ui-label" for="meta">Metadata address</label><input class="ui-input" id="meta" type="url" spellcheck="false" autocomplete="off" value="${esc(s.meta)}" placeholder="https://" aria-describedby="meta-e"><p class="ui-error" id="meta-e" role="alert" hidden></p></div>${s.byHand ? '<p class="ui-help">No address? Enter the sign-in URL, the issuer and the certificate, or upload the file.</p><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Choose the metadata file</b><span>.xml</span><input type="file" accept=".xml" aria-label="Metadata file"></label>' : ''}<div class="acts"><button class="ui-btn ui-btn--primary">Read it</button><button class="ui-btn" type="button" id="go">Open ${IDP}${icon('external', 'sm')}</button>${s.byHand ? '' : '<button class="ui-btn ui-btn--ghost" type="button" id="hand">I have a file instead</button>'}</div></form>`, done: 'Sign-in URL, issuer and certificate are read', more: `<dl class="vals">${GOTTEN.map(([k, v]) => val(k, v, false)).join('')}</dl>` }),
+  3: () => ({ title: 'Test it with your own account', lead: 'Nobody else notices. You stay signed in here, whatever happens.', html: `${result()}<div class="acts"><button class="ui-btn ui-btn--primary" id="test">${s.test ? 'Test again' : 'Sign in as a test'}</button>${['email', 'values'].includes(s.test) ? `<button class="ui-btn" id="go">Open ${IDP}${icon('external', 'sm')}</button>` : ''}</div>`, done: `It worked for ${OWNER}`, more: result() }),
+  4: () => ({ title: 'Switch it on', lead: 'Who signs in through it?', html: `${rules('rule')}<div class="acts"><button class="ui-btn ui-btn--primary" id="on">Switch on</button></div>` }) };
+const WAIT = { 2: `Paste what ${IDP} gives you`, 3: 'Test it with your own account', 4: 'Switch it on' };
+
+function draw() {
+  const n = at(); $('badge').innerHTML = s.on ? '<span class="ui-badge ui-badge--good">On</span>' : '<span class="ui-badge">Off</span>';
+  $('lead').innerHTML = s.on ? (s.rule === 'required' ? `Everyone with an @${DOMAIN} address signs in through ${IDP}.` : `People can sign in through ${IDP} or with their password.`) : `Staff sign in to Bramble Books with their work account at ${IDP}. Nothing changes for them until the last step.`;
+  $('view').innerHTML = s.on ? live() : `<ol class="steps">${[1, 2, 3, 4].map((i) => {
+    const state = i < n ? 'done' : i === n ? 'now' : 'wait', b = state === 'wait' ? { title: WAIT[i] } : BODY[i](), open = s.open === i;
+    return `<li class="step is-${state}"${state === 'now' ? ' aria-current="step"' : ''}><span class="step__n" aria-hidden="true">${state === 'done' ? icon('check', 'sm') : i}</span><div class="step__in">${state === 'done' ? `<div class="step__head"><h2 tabindex="-1" data-n="${i}"><span class="ui-sr">Done: </span>${b.title}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-open="${i}" aria-expanded="${open}">${open ? 'Close' : 'Show'}<span class="ui-sr"> step ${i}</span></button></div><p>${b.done}</p>${open ? (b.more ? `${b.more}<div class="acts"><button class="ui-btn" data-redo="${i}">${i === 2 ? 'Use another address' : 'Test again'}</button></div>` : b.html) : ''}` : `<h2 tabindex="-1" data-n="${i}">${b.title}</h2>${b.lead ? `<p>${b.lead}</p>` : ''}${b.html ?? ''}`}</div></li>`; }).join('')}</ol>`;
+}
+function live() {
+  return `<div class="live">${s.soon ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The certificate ends on Monday 11 January</p><p>After that nobody can sign in through ${IDP}. Make a new one there, then press Read again. Both work side by side until then.</p></div><button class="ui-btn ui-btn--sm" id="renew">Read again</button></div>` : ''}
+    <dl class="ui-dl ui-dl--rows"><div><dt>Provider</dt><dd>${IDP}</dd></div><div><dt>Certificate</dt><dd>${s.soon ? 'Ends 11 January 2027' : GOTTEN[2][1]}</dd></div><div><dt>Last sign-in through it</dt><dd>${s.soon ? 'Today, 1:52 pm, Malik Osei' : 'Your test, just now'}</dd></div></dl>
+    <section class="ui-stack"><h2>Who signs in through it</h2>${rules('live')}</section>
+    ${s.rule === 'required' ? `<p class="ui-muted">People outside the domain, such as your accountant, keep their password. So do you, with a code. If ${IDP} is down, sign in as ${OWNER} and change this to “Anybody who wants to”.</p>` : ''}
+    <div class="acts"><button class="ui-btn" id="retest">Test again</button><button class="ui-btn ui-btn--danger-quiet" id="off">Switch off</button></div></div>`;
+}
+const focus = () => { const t = s.on ? $('h') : document.querySelector('.is-now h2'); t?.focus(); t?.scrollIntoView({ block: 'nearest' }); };
+
+/* the provider: its app page, where both values are pasted, and its sign-in page for the test */
+function app() {
+  $('win-url').textContent = 'id.northgate.example/apps/7f3a91';
+  $('win-in').innerHTML = `<div class="win__who"><b>${IDP}</b><span class="ui-small ui-muted">Isobel Tan, administrator</span></div><h2 tabindex="-1" autofocus>App: Bramble Books</h2>
+    <form class="slots" id="f-app" novalidate>${OURS.map(([k], i) => `<div class="slot"><div class="ui-field"><label class="ui-label" for="t${i}">${k}</label><input class="ui-input" id="t${i}" spellcheck="false" autocomplete="off" value="${esc(s.theirs[i])}"></div><button class="ui-btn ui-btn--lg" type="button" data-paste="${i}">Paste<span class="ui-sr"> into ${k}</span></button></div>`).join('')}
+      <div class="ui-field"><label class="ui-label" for="sends">Send as email</label><span class="ui-select"><select id="sends"><option value="email"${s.sends === 'email' ? ' selected' : ''}>Email address (isobel@${DOMAIN})</option><option value="user"${s.sends === 'user' ? ' selected' : ''}>User name (isobel.tan)</option></select></span></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary">Save app</button><span class="ui-muted" id="app-s" role="status"></span></div></form>
+    <dl class="vals">${val('Metadata address', META)}</dl><div><button class="ui-btn" data-ui-close>Back to Bramble Books</button></div>`;
+}
+function login() {
+  $('win-url').textContent = 'id.northgate.example/login';
+  $('win-in').innerHTML = `<div class="win__who"><b>${IDP}</b></div><h2 tabindex="-1" autofocus>Sign in to Bramble Books</h2><div class="ui-person"><span class="ui-avatar ui-avatar--5">IT</span><span class="ui-two"><span>Isobel Tan</span><small>isobel.tan, already signed in here</small></span></div><div class="acts"><button class="ui-btn ui-btn--primary" id="as">Continue as Isobel</button><button class="ui-btn" data-ui-close>Cancel</button></div>`;
+}
+function openWin(what, by) { (what === 'login' ? login : app)(); $('win').dataset.what = what; ui.open('win', by); }
+const right = () => OURS.every(([, v], i) => s.theirs[i].trim() === v);
+$('win').addEventListener('close', () => { if ($('win').dataset.what !== 'login') { return; } const was = s.on; s.test = $('win').returnValue === 'in' ? (!right() ? 'values' : s.sends === 'user' ? 'email' : 'ok') : 'stopped'; if (was) { ui.toast(s.test === 'ok' ? 'The test worked' : 'The test was stopped'); s.test = 'ok'; return; } draw(); focus(); ui.say(s.test === 'ok' ? 'The test worked' : TESTS[s.test]().alert); });
+
+function sure(title, text, button, then) { $('sure-t').textContent = title; $('sure-p').innerHTML = text; $('sure-b').textContent = button; $('sure').returnValue = ''; $('sure').onclose = () => then($('sure').returnValue === 'yes'); ui.open('sure'); }
+const REQUIRED = `<p>14 people with an @${DOMAIN} address sign in through ${IDP} from their next sign-in. Whoever is signed in now stays in.</p><p>We email them today what changes. Somebody without an account at ${IDP} cannot get in until you add one there.</p>`;
+document.addEventListener('submit', async (e) => {
+  e.preventDefault(); const mine = run;
+  if (e.target.id === 'f-app') { s.theirs = [$('t0').value, $('t1').value]; s.sends = $('sends').value; $('app-s').textContent = right() ? 'Saved' : 'Saved, but the two values are not the ones from Bramble Books'; return; }
+  const v = $('meta').value.trim(), b = e.target.querySelector('.ui-btn--primary'); s.meta = v;
+  if (!/^https:\/\/\S+$/.test(v)) { err('meta', v ? 'The address starts with https://. Copy it from the app page of your provider.' : 'Paste the metadata address.'); $('meta').focus(); return; }
+  b.setAttribute('aria-busy', 'true'); await wait(700); if (mine !== run) return; b.removeAttribute('aria-busy');
+  if (v !== META) { err('meta', v.includes('bramblebooks') ? 'That is one of our own addresses from step 1. We need the one your provider shows.' : 'Nothing to read there. The page answers, but it is not a metadata file. It often ends in .xml.'); $('meta').select(); return; }
+  s.loaded = true; draw(); focus();
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'meta') err('meta', ''); });
+document.addEventListener('change', (e) => {
+  const i = e.target; if (i.name === 'rule') s.rule = i.value; if (i.type === 'file' && i.files.length) { s.loaded = true; draw(); focus(); }
+  if (i.name === 'live') { const old = s.rule, to = i.value, set = () => { s.rule = to; draw(); document.querySelector('input[name=live]:checked').focus(); ui.toast(to === 'required' ? 'Now required for 14 people' : 'Passwords work again'); }; if (to === 'required') sure('Require it for everyone?', REQUIRED, 'Require it', (yes) => { if (yes) set(); else { s.rule = old; draw(); document.querySelector('input[name=live]:checked').focus(); } }); else set(); }
+});
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.v) clip = t.dataset.v;
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This goes back to the settings'); }
+  if (t.id === 'go') openWin('app', t);
+  if (t.id === 'given') { s.given = true; draw(); focus(); }
+  if (t.id === 'hand') { s.byHand = true; s.meta = $('meta').value; draw(); $('meta').focus(); }
+  if (t.id === 'test' || t.id === 'retest') openWin('login', t);
+  if (t.id === 'as') { $('win').close('in'); }
+  if (t.dataset.paste) { const i = $(`t${t.dataset.paste}`); i.value = clip || i.value; i.focus(); if (!clip) ui.toast('Nothing copied yet'); }
+  if (t.dataset.open) { const i = +t.dataset.open; s.open = s.open === i ? 0 : i; draw(); document.querySelector(`[data-open="${i}"]`).focus(); }
+  if (t.dataset.redo) { if (t.dataset.redo === '2') { s.loaded = false; s.test = ''; s.open = 0; draw(); $('meta').select(); } else openWin('login', t); }
+  if (t.id === 'on') { const yes = () => { s.on = true; s.open = 0; draw(); $('h').focus(); ui.toast('Single sign-on is on', { kind: 'good' }); }; if (s.rule === 'required') sure('Require it for everyone?', REQUIRED, 'Require it', (ok) => ok && yes()); else yes(); }
+  if (t.id === 'off') sure('Switch off single sign-on?', `<p>Everybody signs in with a password again. ${s.rule === 'required' ? 'Whoever has none gets an email to choose one. ' : ''}The set-up is kept.</p>`, 'Switch off', (ok) => { if (!ok) return; s.on = false; draw(); focus(); ui.toast('Single sign-on is off'); });
+  if (t.id === 'renew') { t.setAttribute('aria-busy', 'true'); const mine = run; wait(700).then(() => { if (mine !== run) return; s.soon = false; draw(); $('h').focus(); ui.toast('New certificate read. It works until 14 December 2029', { kind: 'good' }); }); }
+});
+document.addEventListener('ui:state', (e) => {
+  run++; const k = e.detail.state, both = OURS.map((o) => o[1]); s = fresh();
+  if (k !== 'default') Object.assign(s, { given: true, theirs: both, meta: META });
+  if (k === 'wrong-address') s.meta = OURS[1][1]; if (['test', 'test-failed', 'tested', 'required', 'certificate-ending'].includes(k)) s.loaded = true;
+  if (k === 'test-failed') Object.assign(s, { test: 'email', sends: 'user' }); if (['tested', 'required', 'certificate-ending'].includes(k)) s.test = 'ok';
+  if (k === 'required' || k === 'certificate-ending') Object.assign(s, { on: true, rule: 'required', soon: k === 'certificate-ending' });
+  draw(); if (k === 'wrong-address') err('meta', 'That is one of our own addresses from step 1. We need the one your provider shows.');
+});
+</script>
+</body>
+</html>

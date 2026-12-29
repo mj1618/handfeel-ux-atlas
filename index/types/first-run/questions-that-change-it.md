@@ -90,9 +90,9 @@ The preview becomes a strip on top: the first two lines of the page and a menu o
 - [Describe it, get a draft](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Create workspace form](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-form.md) in Create a workspace or company account: Type a name; the web address fills itself in and says if it is free.
 - Alternative to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
-- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md): Look around a filled example company first, then start your own account.
-- Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
+- Alternative to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
 
 ## Tested by agents, not by people
 

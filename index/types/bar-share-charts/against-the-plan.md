@@ -3,7 +3,7 @@
 
 Every bar has a mark for its own plan; what is missing or over is written out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Budgets, sales goals, quotas and hours, where each row has its own target.
@@ -84,15 +84,15 @@ Three lines per row: name with the difference at the right, the bar with its mar
 - tv: Percent view only, for a sales room. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
 - voice: Two are behind plan: rugs by 23 thousand and lighting by 26 thousand.
 - paper: The table with bars, the difference in bold where it is over the limit.
-- Equivalent to [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
 ## Also consider
 
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Goal, limit or average line](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
 - Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
-- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
+- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/bars-and-line.md) in Line charts and trends: Bars for one number, a line for another, on the same months, each with its own named scale.
 
 ## Tested by agents, not by people
 

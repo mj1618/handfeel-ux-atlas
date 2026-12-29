@@ -74,3 +74,4 @@ The terms may be 300 px high. The box and the words are one target. The button f
 - [Type your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Terms checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-checkbox.md) in Terms and consent checkboxes: One empty box with links to the text. If it is forgotten, the error says what is missing.

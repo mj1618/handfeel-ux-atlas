@@ -3,7 +3,7 @@
 
 One bar per thing, longest first, with its name and figure on the same row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing up to about 15 things by one number: products, categories, sales people, pages, reasons.
@@ -92,8 +92,8 @@ Each row has two lines: name, figure and share (or change) on the first, a 12 px
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
-- Alternative to [Histogram](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
-- Alternative to [Scatter plot with four groups](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots and histograms: One dot per product, two numbers as its place, and a name for each corner.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
+- Alternative to [Value labels on the bars](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
 
 ## Tested by agents, not by people
 

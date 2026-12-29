@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count in the browser tab</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .win { border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .strip { display: flex; align-items: flex-end; gap: 2px; padding: 10px 10px 0; background: var(--surface-2); } .dots { display: flex; gap: 6px; padding: 0 10px 15px 4px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-press); }
+  .t { display: flex; align-items: center; gap: var(--sp-2); flex: 0 1 280px; min-width: 0; height: 40px; padding: 0 var(--sp-3); border: 0; border-radius: 10px 10px 0 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .t:hover { background: var(--wash-1); } .t[aria-selected="true"] { background: var(--surface); } .t:focus-visible { outline-offset: -3px; } .t.pin { flex: none; width: 46px; justify-content: center; }
+  .fav { font-style: normal; flex: none; position: relative; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; background: var(--text); color: var(--surface); font-size: var(--fs-12); font-weight: var(--fw-strong); line-height: 1; } .fav.plain { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-press); } .fav b { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px var(--surface); }
+  .page { min-height: 236px; padding: var(--sp-5) var(--sp-6); } .page h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; } .page ul { margin: 0; padding: 0; list-style: none; } .m { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-2); width: 100%; min-height: 48px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .m::before { content: ""; width: 8px; height: 8px; border-radius: 50%; } .m.un::before { background: var(--primary); } .m.un { font-weight: var(--fw-strong); } .m > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .m time { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 var(--sp-6); } .act p { margin: 0; flex: 1 1 260px; }
+  .forms { grid-template-columns: repeat(4, minmax(0, 1fr)); } .forms .ui-card { display: grid; place-items: center; min-height: 84px; padding: var(--sp-4); } .mini { display: flex; align-items: center; gap: var(--sp-2); max-width: 100%; padding: 8px 12px; border-radius: 10px 10px 0 0; background: var(--surface-2); } .mini span { min-width: 0; } .mini .fav { font-style: normal; flex: none; }
+  .appicon { position: relative; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--text); color: var(--surface); font-size: var(--fs-24); font-weight: var(--fw-strong); } .appicon b { position: absolute; top: -7px; right: -9px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--bad); color: var(--surface); font-size: var(--fs-13); line-height: 22px; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .dots { display: none; } .strip { padding: 8px 8px 0; } .t { flex: 1 1 0; height: 44px; padding: 0 10px; } .page { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Count in the browser tab</h1>
+  <div class="win"><div class="strip"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div role="tablist" aria-label="Browser tabs" style="display:contents">
+    <button class="t" role="tab" id="t1" aria-controls="p1"><i class="fav" aria-hidden="true">H<b id="fav-dot"></b></i><span id="title"></span></button><button class="t" role="tab" id="t2" aria-controls="p2"><i class="fav plain" aria-hidden="true">Q</i><span>Quarterly report</span></button></div></div>
+    <div class="page" role="tabpanel" id="p1" aria-labelledby="t1"><h2>Inbox</h2><ul id="mails"></ul></div>
+    <div class="page" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h2>Quarterly report</h2><p>Sales were $142,600.00 from October to December, 6% more than a year ago. Most of it came from repeat customers in Newcastle.</p><p class="ui-muted">Keep an eye on the first tab.</p></div></div>
+  <div class="act"><button class="ui-btn" id="arrive"><i data-ui-icon="plus"></i>Message arrives</button><button class="ui-btn ui-btn--toggle" id="pin" type="button" aria-pressed="false"><i data-ui-icon="pin"></i>Pin the tab</button><p class="ui-small ui-muted" id="say"></p></div>
+  <div class="grid forms">
+    <section><h2 class="cap">Number first, then the page</h2><div class="ui-card"><span class="mini"><i class="fav">H</i><span>(12) Inbox</span></span></div></section>
+    <section><h2 class="cap">Only a dot on the icon</h2><div class="ui-card"><span class="mini"><i class="fav">H<b></b></i><span>Inbox</span></span></div></section>
+    <section><h2 class="cap">A result: the work is done</h2><div class="ui-card"><span class="mini"><i class="fav">H</i><span>Done: import</span></span></div></section>
+    <section><h2 class="cap">Installed as an app</h2><div class="ui-card"><span class="appicon" role="img" aria-label="Harrow Street, 12 unread">H<b>12</b></span></div></section>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), P = [['Priya Raghunathan', 'Can you send invoice INV-2046 again?'], ['Malik Osei', 'Notes from the meeting'], ['Ailsa McKinnon', 'Parcel arrived with one box open'], ['Joanna Whitlam', 'Please change our order to 40 shelves']];
+  let mails, tab, timer; const n = () => mails.filter(m => m.un).length;
+  function icon(on) { // the real icon of this page: drawn here, no file is loaded
+    const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), s = getComputedStyle(document.documentElement), v = k => s.getPropertyValue(k).trim(); g.fillStyle = v('--text'); g.beginPath(); g.roundRect(0, 0, 32, 32, 8); g.fill(); g.fillStyle = v('--surface'); g.font = '600 20px sans-serif'; g.textAlign = 'center'; g.fillText('H', 15, 23);
+    if (on) { g.fillStyle = v('--surface'); g.beginPath(); g.arc(24, 8, 9, 0, 7); g.fill(); g.fillStyle = v('--bad'); g.beginPath(); g.arc(24, 8, 7, 0, 7); g.fill(); }
+    let l = document.querySelector('link[rel="icon"]'); if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.append(l); } l.href = c.toDataURL();
+  }
+  function mark() { const k = n(), t = `${k ? `(${k > 99 ? '99+' : k}) ` : ''}Inbox - Harrow Street`; document.title = t; $('title').textContent = t; $('fav-dot').hidden = !k; icon(k > 0); $('say').textContent = tab === 2 ? 'You are in another tab. A message arrives in 3 seconds, or press the button.' : k ? 'Open a message and watch the number in the tab go down.' : 'Everything is read, so the tab has its plain name again.'; }
+  function row(m) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${m.who}: ${m.text}</span><time>${m.at}</time>`; const s = () => { b.className = 'm' + (m.un ? ' un' : ''); b.setAttribute('aria-label', `${m.un ? 'Unread. ' : ''}${m.who}: ${m.text}`); }; s(); b.onclick = () => { m.un = false; s(); mark(); }; li.append(b); return li; }
+  const arrive = () => { const p = P[mails.length % 4], m = { who: p[0], text: p[1], at: 'Now', un: true }; mails.unshift(m); $('mails').prepend(row(m)); while ($('mails').children.length > 4) $('mails').lastChild.remove(); mark(); };
+  function go(k, focus) { tab = k; clearTimeout(timer); for (const i of [1, 2]) { $('t' + i).setAttribute('aria-selected', i === k); $('t' + i).tabIndex = i === k ? 0 : -1; $('p' + i).hidden = i !== k; } if (focus) $('t' + k).focus(); mark(); if (k === 2) timer = setTimeout(arrive, 3000); }
+  $('t1').onclick = () => go(1); $('t2').onclick = () => go(2); $('arrive').onclick = arrive;
+  $('t1').parentElement.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(3 - tab, true); } });
+  const pin = on => { $('t1').classList.toggle('pin', on); $('title').className = on ? 'ui-sr' : ''; $('pin').setAttribute('aria-pressed', on); };
+  $('pin').addEventListener('click', () => pin($('pin').getAttribute('aria-pressed') !== 'true'));
+  document.addEventListener('ui:state', () => { const s = ui.state; mails = P.slice(0, 3).map(([who, text], i) => ({ who, text, at: ['9:42 am', '9:15 am', '8:58 am'][i], un: s !== 'all-read' && i < 3 })); $('mails').replaceChildren(...mails.map(row)); pin(s === 'pinned'); go(s === 'other-tab' ? 2 : 1); });
+</script>
+</body>
+</html>

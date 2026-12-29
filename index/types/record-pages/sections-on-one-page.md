@@ -88,7 +88,7 @@ The list becomes one line that stays under the top bar: "Section: Parts, 5 of 9"
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
-- Alternative to [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
 
 ## Tested by agents, not by people
 

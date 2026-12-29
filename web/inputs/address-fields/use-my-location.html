@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use my location</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 24px 64px; padding: 40px 24px 48px; align-items: start; }
+  main:has(#after-cell[hidden]) { grid-template-columns: minmax(0, 440px); }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .form { display: grid; gap: 16px; } .form h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ui-fields { gap: 16px 12px; } .is-code .ui-input { max-width: 180px; }
+  .top { display: grid; gap: 8px; } .top > div:empty { display: none; }
+  .me { width: 100%; justify-content: center; gap: 8px; min-height: var(--h-xl); height: auto; white-space: normal; }
+  .me .ui-spinner { flex: none; }
+  .under { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; }
+  /* What the browser asks. It is not part of the page, and looks it. */
+  .browser { padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .browser small { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; } .browser p { margin: 0; display: flex; gap: 8px; } .browser div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .got { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .got > .ui-icon { color: var(--good); } .got.is-part > .ui-icon { color: var(--text-muted); } .got p { margin: 0; line-height: 20px; } .got small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; } .acts .ui-btn { min-height: 28px; height: auto; padding: 0; font-size: var(--fs-13); } .acts .ui-btn[aria-expanded=true] { background: none; }
+  .near { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); } .near button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .near li:last-child button { border-bottom: 0; } .near button:hover { background: var(--wash-1); } .near span:last-child { flex: none; }
+  .ways { margin: 6px 0 0; padding-left: 18px; } .ways li { margin: 2px 0; }
+  .shops { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .shops label { display: flex; gap: 10px; padding: 12px 14px; cursor: pointer; } .shops li + li { border-top: 1px solid var(--line); } .shops label:has(:checked) { background: var(--wash-accent); } .shops .ui-two { flex: 1; min-width: 0; } .shops .far { flex: none; } .shops .ui-two > * { white-space: normal; overflow: visible; }
+  .shops input { margin-top: 2px; flex: none; } .shops label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .shops input:focus-visible { outline: 0; }
+  .shops + .ui-error { margin: 8px 0 0; } .shops ~ .go { margin-top: 16px; } .find { display: flex; gap: 8px; align-items: end; } .find > .ui-field { flex: 1; min-width: 0; } .find > .ui-btn { flex: none; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; gap: 40px; } }
+  @media (max-width: 640px) { .go .ui-btn { width: 100%; } .acts .ui-btn, .near button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="cell"><h2 id="cap">Before</h2><div id="live"></div></section>
+  <section class="cell" id="after-cell" hidden><h2>After pressing it</h2><div id="after"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const esc = ui.escape, s = ui.state, TOWN = 'Ashbridge';
+  const AIM = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg>';
+  /* What a real page gets back: one point with an accuracy, and from the address service the addresses round it, nearest first */
+  const NEAR = [{ a: '14 Mill Lane', p: 'AX4 2LN', m: 8, flats: 8 }, { a: '12 Mill Lane', p: 'AX4 2LN', m: 15 }, { a: '16 Mill Lane', p: 'AX4 2LN', m: 17 }, { a: '14A Mill Lane', p: 'AX4 2LN', m: 21 }, { a: 'The Old Mill, Mill Lane', p: 'AX4 2LW', m: 40 }];
+  const SHOPS = [{ n: 'Ashbridge, High Street', d: '51 High Street. Ready today from 5 pm', k: 'Half a mile' }, { n: 'Lower Cray', d: '8 Church Row. Ready tomorrow from 10 am', k: '3 miles' }, { n: 'Port Cray', d: '3 Harbour Road. Ready Wednesday from 10 am', k: '4 miles' }];
+
+  function Place(root, { start = 'idle', answer = 'ok', shops = false, main = true } = {}) {
+    const n = root.id, val = { line1: '', line2: '', town: '', code: '' }; let mode = 'idle', timer, before = null, run = 0;
+    const f = (k, label, auto, hint = '', cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${n}-${k}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="${n}-${k}" autocomplete="section-${n} shipping ${auto}" aria-describedby="${n}-${k}-e"><p class="ui-help" id="${n}-${k}-h" hidden></p><p class="ui-error" id="${n}-${k}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`;
+    root.innerHTML = `<form class="form" novalidate><h3>${shops ? 'Pick up in store' : 'Delivery address'}</h3>
+      <div class="top"><button class="ui-btn me" type="button" id="${n}-me">${AIM}<span>Use my location</span></button><div id="${n}-say" role="status"></div></div>
+      ${shops ? `<div class="find">${f('code', 'Or enter a postcode', 'postal-code')}<button class="ui-btn">Find stores</button></div><div id="${n}-list" role="radiogroup" aria-label="Stores near you" hidden><ul class="shops" id="${n}-shops"></ul><p class="ui-error" id="${n}-shop-e" hidden>${ui.icon('alert', 'sm')}<span>Select a store</span></p><div class="go"><button class="ui-btn ui-btn--primary" type="button" data-act="pickup">Pick up here</button></div></div>`
+        : `<div class="ui-fields">${f('line1', 'Address', 'address-line1')}${f('line2', 'Flat, company or floor', 'address-line2', 'Optional')}${f('town', 'Town or city', 'address-level2')}${f('code', 'Postcode', 'postal-code', '', 'is-code')}</div><div class="go"><button class="ui-btn${main ? ' ui-btn--primary' : ''}">Save address</button></div>`}</form>`;
+    const $ = (k) => document.getElementById(`${n}-${k}`), me = $('me'), say = $('say'), form = root.firstElementChild;
+    const keys = shops ? ['code'] : ['line1', 'line2', 'town', 'code'];
+    const error = (k, t) => { const e = $(`${k}-e`); e.hidden = !t; e.lastElementChild.textContent = t; t ? $(k).setAttribute('aria-invalid', true) : $(k).removeAttribute('aria-invalid'); };
+    const button = (text, busy) => { me.innerHTML = `${busy ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : AIM}<span>${text}</span>`; };
+    const got = (html, part) => `<div class="got${part ? ' is-part' : ''}">${ui.icon(part ? 'info' : 'check-circle')}<div>${html}</div></div>`;
+    const act = (k, t) => `<button class="ui-btn ui-btn--link" type="button" data-act="${k}">${t}</button>`;
+    const flatHint = (a) => { const h = $('line2-h'); h.hidden = !a?.flats; root.querySelector(`label[for="${n}-line2"] .ui-label__hint`).hidden = !!a?.flats; h.textContent = a?.flats ? `${a.a} has ${a.flats} flats. Add yours.` : ''; };
+    const put = (v) => { for (const [k, x] of Object.entries(v)) { $(k).value = x; error(k, ''); } };
+    const snap = () => Object.fromEntries(keys.map((k) => [k, $(k).value]));
+
+    /* Press: the browser asks. Nothing on the page may ask before this press. */
+    function ask() {
+      if (mode === 'finding' || mode === 'asking') { stop(); return; }
+      if (mode === 'allowed') { find(); return; }
+      mode = 'asking'; button('Cancel', false);
+      say.innerHTML = `<div class="browser" role="group" aria-label="Question from your browser"><small>Your browser asks this, not the page</small><p>${ui.icon('map-pin')}<span>This page wants to know your location</span></p><div><button class="ui-btn ui-btn--sm" type="button" data-act="block">Block</button><button class="ui-btn ui-btn--sm" type="button" data-act="allow">Allow</button></div></div>`;
+      say.querySelector('[data-act=allow]').focus({ preventScroll: true });
+    }
+    function stop() { clearTimeout(timer); run++; mode = 'idle'; button('Use my location'); say.innerHTML = ''; me.focus(); }
+    function find(hold) {
+      mode = 'finding'; button('Finding you. Press to stop', true); say.innerHTML = ''; const mine = ++run; me.focus({ preventScroll: true });
+      if (!hold) timer = setTimeout(() => mine === run && (answer === 'rough' ? rough() : answer === 'none' ? none() : shops ? stores('your location') : filled(NEAR[0], true)), 1200);
+    }
+    function filled(a, first) {
+      mode = 'allowed'; button('Use my location again'); if (first) before = snap();
+      put({ line1: a.a, town: TOWN, code: a.p }); flatHint(a);
+      say.innerHTML = got(`<p><strong>${esc(a.a)}</strong></p><small>${first ? 'The nearest address, accurate to about 15 metres. Check the number.' : 'Chosen from the addresses near you.'}</small><div class="acts">${act('near', 'Choose another nearby')}${act('undo', 'Undo')}</div><div id="${n}-near" hidden></div>`);
+      ui.say(`Filled in ${a.a}, ${TOWN}, ${a.p}. Check the number.${a.flats ? ' Add your flat.' : ''}`);
+    }
+    function nearby() {
+      const box = $('near'), b = say.querySelector('[data-act=near]'), open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close the list' : 'Choose another nearby';
+      const now = $('line1').value;
+      box.innerHTML = open ? `<ul class="near">${NEAR.filter((a) => a.a !== now).map((a) => `<li><button type="button" data-near="${NEAR.indexOf(a)}"><span>${esc(a.a)}</span><span class="ui-small ui-muted ui-num">${a.m} metres</span></button></li>`).join('')}</ul>` : '';
+    }
+    function rough() {
+      mode = 'allowed'; button('Use my location again'); before = snap(); put({ town: TOWN }); flatHint();
+      say.innerHTML = got(`<p><strong>You are somewhere in ${TOWN}</strong></p><small>Your location is only accurate to about 3 km, so we filled in the town. Add the street and the postcode.</small><div class="acts">${act('undo', 'Undo')}</div>`, true); $('line1').focus({ preventScroll: true });
+    }
+    function none() {
+      mode = 'idle'; button('Try again');
+      say.innerHTML = got(`<p><strong>We could not find you</strong></p><small>${shops ? 'Enter a postcode instead' : 'Type the address below'}, or try again near a window.</small>`, true);
+    }
+    function refused() {
+      mode = 'idle'; button('Use my location');
+      say.innerHTML = got(`<p><strong>Your browser does not share your location with us</strong></p><small>${shops ? 'Enter a postcode instead' : 'Type the address below'}. Nothing else changes.</small><div class="acts">${act('how', 'How to allow it')}</div><small id="${n}-how" hidden></small>`, true);
+      $(shops ? 'code' : 'line1').focus({ preventScroll: true });
+    }
+    function stores(from) {
+      if (from === 'your location') { mode = 'allowed'; button('Use my location again'); say.innerHTML = ''; $('code').value = ''; error('code', ''); }
+      const list = $('shops'); $('list').hidden = false; $('shop-e').hidden = true;
+      list.innerHTML = SHOPS.map((x, i) => `<li><label><input class="ui-radio" type="radio" name="${n}-shop" value="${i}"><span class="ui-two"><span>${x.n}</span><small>${x.d}</small></span><span class="ui-small ui-muted ui-num far">${x.k}</span></label></li>`).join('');
+      ui.say(`3 stores, nearest to ${from} first`);
+    }
+    me.addEventListener('click', ask); if (shops) $('shops').addEventListener('change', () => { $('shop-e').hidden = true; });
+    root.addEventListener('click', (e) => {
+      const k = e.target.closest('[data-act]')?.dataset.act, near = e.target.closest('[data-near]');
+      if (near) { filled(NEAR[+near.dataset.near]); say.querySelector('[data-act=near]').focus(); return; }
+      if (k === 'allow') find(); if (k === 'block') refused(); if (k === 'near') nearby();
+      if (k === 'undo') { put(before); flatHint(); say.innerHTML = ''; button('Use my location'); me.focus(); ui.say('Undone'); }
+      if (k === 'pickup') { const c = root.querySelector('.shops :checked'); $('shop-e').hidden = !!c; if (c) ui.toast(`Pick up at ${SHOPS[c.value].n}`, { kind: 'good' }); else root.querySelector('.shops input').focus(); }
+      if (k === 'how') { const h = $('how'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden); h.innerHTML = '<ol class="ways"><li>Press the icon to the left of the web address</li><li>Set Location to Allow</li><li>Press Use my location again</li></ol>'; }
+    });
+    say.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'asking') stop(); });
+    me.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'finding') stop(); });
+    /* Whoever starts typing has chosen the other way */
+    form.addEventListener('input', (e) => { const k = e.target.id.replace(`${n}-`, ''); if (!keys.includes(k)) return; if (mode === 'finding') { clearTimeout(timer); run++; mode = 'idle'; button('Use my location'); } if (e.target.value.trim()) error(k, ''); if (k === 'line1') flatHint(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); let first;
+      const need = shops ? { code: 'Enter a postcode, such as AX4 2LN' } : { line1: 'Enter the street and number', town: 'Enter the town or city', code: 'Enter the postcode' };
+      for (const [k, t] of Object.entries(need)) { const no = !$(k).value.trim(); error(k, no ? t : ''); if (no) first ??= k; }
+      if (first) $(first).focus(); else if (shops) { say.innerHTML = ''; stores($('code').value); } else ui.toast('Address saved', { kind: 'good' });
+    });
+    if (start === 'asking') ask(); if (start === 'finding') find(true); if (start === 'found' || start === 'nearby') filled(NEAR[0], true); if (start === 'nearby') nearby();
+    if (start === 'refused') refused(); if (start === 'rough') rough(); if (start === 'none') none(); if (start === 'stores') stores('your location');
+  }
+
+  const live = document.getElementById('live'), cap = document.getElementById('cap');
+  const CAP = { asking: 'The browser asks', finding: 'Finding you', found: 'Filled in', nearby: 'Not the right one', refused: 'Location is blocked', rough: 'Only roughly known', 'not-found': 'Not found', 'nearest-store': 'The nearest store instead of an address' };
+  const two = !CAP[s]; if (!two) cap.textContent = CAP[s];
+  Place(live, { start: s === 'nearest-store' ? 'stores' : s === 'not-found' ? 'none' : CAP[s] ? s : 'idle', shops: s === 'nearest-store', answer: s === 'not-found' ? 'none' : s === 'rough' ? 'rough' : 'ok' });
+  if (two) { document.getElementById('after-cell').hidden = false; Place(document.getElementById('after'), { start: 'found', main: false }); }
+  if (two) document.activeElement?.blur?.();
+</script>
+</body>
+</html>

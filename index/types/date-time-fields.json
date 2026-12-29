@@ -4,7 +4,7 @@
  "section": "inputs",
  "usefulness": 91,
  "job": "Let someone enter a date, a time or a length, and see what was understood.",
- "summary": "Date input with calendar, time picker, birthday fields, quick and relative dates, duration, availability and zones.",
+ "summary": "Date input with calendar, month and quarter picker, time picker, birthday, quick and relative dates, duration, zones.",
  "aka": [
   "date picker",
   "datepicker",
@@ -23,7 +23,15 @@
   "offset date",
   "days before",
   "dependent date",
-  "linked dates"
+  "linked dates",
+  "month picker",
+  "quarter picker",
+  "year picker",
+  "month input",
+  "fiscal quarter",
+  "financial year",
+  "accounting period",
+  "reporting period"
  ],
  "tags": [
   "date",
@@ -31,7 +39,10 @@
   "calendar",
   "duration",
   "time zone",
-  "form field"
+  "form field",
+  "month",
+  "quarter",
+  "year"
  ],
  "decide": [
   {
@@ -48,6 +59,11 @@
    "if": "Only the length matters, such as time spent on a task",
    "use": "how-long",
    "because": "People write it their own way: 2h15, 100 and 45 min were all read in the test, and a quarter of an hour more or less took one press."
+  },
+  {
+   "if": "It is a whole month, quarter or year: a report, a budget, a tax return",
+   "use": "month-or-quarter",
+   "because": "Two presses, and nobody can get the first or the last day wrong. It also knows a year that starts in July."
   },
   {
    "if": "People know the date by heart, such as a birthday",
@@ -117,6 +133,13 @@
     "2 presses",
     "Very good: bottom sheet"
    ],
+   "month-or-quarter": [
+    "A month, quarter or year",
+    "Type, or pick from twelve",
+    "Any year, one page each",
+    "2 presses or 3 keys",
+    "Good: field first"
+   ],
    "fixed-parts": [
     "Exact date and time",
     "Type or step each part",
@@ -160,7 +183,7 @@
   "Two months side by side on a wide screen",
   "A few quick days under a date input",
   "Time steps of 5, 10, 15 or 30 minutes",
-  "Month and year only, for card expiry",
+  "Month and year in two short boxes, for card expiry",
   "An approximate date, where the day may stay empty",
   "Date only or time only in a segmented input",
   "Calendar icon left, right or none",
@@ -183,7 +206,9 @@
   "Moving linked dates without a word. Somebody may have promised one of them: list old and new days before saving.",
   "An Undo that puts the whole form back: it also wipes what was changed since. Put back only what that change touched.",
   "Taking away the room under an open calendar the moment a finger lands: the page moves up and the press misses. Close first, move after the press.",
-  "Changing 1 week to days and getting 1 day: the date jumps by six. Convert the number, unless somebody has just set it."
+  "Changing 1 week to days and getting 1 day: the date jumps by six. Convert the number, unless somebody has just set it.",
+  "A day picker for a month. People press the 1st, or the last day, and the report then has one day in it.",
+  "Q1 without its months. It means January to one firm and July to the next."
  ],
  "usedIn": [
   "event-editors",
@@ -200,7 +225,8 @@
   "form-layouts",
   "form-validation",
   "number-fields",
-  "text-fields"
+  "text-fields",
+  "report-builders"
  ],
  "sources": [
   {
@@ -354,6 +380,46 @@
    "howUsed": "Deadlines counted backwards roll to the Friday before a weekend, those counted forwards to the Monday after.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "DatePicker: picker month, quarter and year",
+   "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/date-picker/index.en-US.md",
+   "publisher": "Ant Design",
+   "howUsed": "The same picker works by week, month, quarter or year.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Date Picker: views",
+   "url": "https://mui.com/x/react-date-pickers/date-picker.md",
+   "publisher": "MUI X",
+   "howUsed": "Day, month and year are views that can be switched on one by one, so a month and year picker has no days.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "<input type=\"month\">",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/month",
+   "publisher": "MDN",
+   "howUsed": "The month field of the browser has limited availability and falls back to a text field, so a drawn one is needed.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Looker filter expressions",
+   "url": "https://cloud.google.com/looker/docs/filter-expressions",
+   "publisher": "Google Cloud",
+   "howUsed": "Periods typed as text, among them fiscal quarters and years that start in another month.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Work with accounting periods and fiscal years",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-accounting-periods-and-fiscal-years",
+   "publisher": "Microsoft",
+   "howUsed": "The year of a firm does not have to follow the calendar, and its periods can be months or quarters.",
+   "accessed": "2026-12-29",
+   "verified": true
   }
  ],
  "variants": [
@@ -485,7 +551,7 @@
      "as": "equivalent"
     },
     {
-     "ref": "date-time-fields/fixed-parts",
+     "ref": "date-time-fields/month-or-quarter",
      "as": "alternative"
     }
    ],
@@ -742,7 +808,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "date-time-fields/month-or-quarter",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/inputs/date-time-fields/three-parts.html",
    "preview": "web/inputs/date-time-fields/previews/three-parts.jpg",
@@ -874,6 +945,146 @@
     444
    ],
    "previewPhone": "web/inputs/date-time-fields/previews/quick-days-phone.jpg"
+  },
+  {
+   "id": "month-or-quarter",
+   "name": "Month, quarter or year picker",
+   "usefulness": 68,
+   "idea": "Twelve months under a year; switch to quarters or whole years, or type q1 2027.",
+   "bestFor": "Reports, statements, budgets, tax returns and pay runs that cover a whole month, quarter or year.",
+   "avoidWhen": "The answer is one day, or a period that starts in the middle of a month: use a date input or a date range.",
+   "tradeoffs": {
+    "gains": [
+     "Two presses, and never a wrong first or last day",
+     "One control for month, quarter and year, in the same place",
+     "Follows the year of the firm, and says which months that is"
+    ],
+    "costs": [
+     "No use for a period such as 15 March to 14 April",
+     "Quarters and years with their own start have to be explained each time they are shown",
+     "The month field that browsers bring along does not work everywhere, so it has to be built"
+    ]
+   },
+   "seenIn": [
+    "Ant Design",
+    "MUI X",
+    "Looker"
+   ],
+   "spec": {
+    "anatomy": [
+     "Text field with label and a calendar button. It holds \"April 2027\", \"Q1 2027\" or \"2026\"",
+     "Under the field, one line: the days it covers, \"1 to 30 April 2027\"",
+     "Panel, 320 px. On top Month, Quarter, Year, only where more than one kind makes sense",
+     "Then the year between two arrows. A year that does not start in January has its months under it: \"FY27, Jul 2026 to Jun 2027\"",
+     "Months: three across and four down, short names. Quarters: two by two, with their months. Years: twelve at a time",
+     "Last a line that says what the cell under the pointer or the focus covers, or why it cannot be chosen",
+     "A dot under the current month, quarter or year"
+    ],
+    "flow": [
+     "Press the calendar button: the panel opens on the year of the current choice",
+     "Press a month: it is chosen and the panel closes. There is no Apply button",
+     "Or change the year with the arrows first",
+     "Or switch to Quarter: the same year, now with four cells. The switch alone chooses nothing",
+     "Or type in the field: apr, 4/27, 2027-04, q1, q1 26, fy27, 2026, last month. The line below says at every key what was understood"
+    ],
+    "behaviour": [
+     "Read when you leave the field or press Enter, and then written out in full",
+     "A month or quarter without a year is the one of this year, or the nearest one that can be chosen: in May, q3 of a report is the one of last year",
+     "A financial year has the name of the year it ends in: FY27 starts in July 2026. The month it starts with is a setting of the firm, not of the field",
+     "The current period can be chosen in a report, and the line adds \"not over yet\"",
+     "What cannot be chosen is grey, can still be reached, and gives its reason in the last line: \"Has not started yet\", \"Records start in July 2025\"",
+     "An arrow that leads to a year with nothing to choose is off",
+     "A text that cannot be read stays in the field with an example under it. It is never swapped for another month",
+     "What is stored: the kind and its first month. Not a text, and not two dates that somebody has to interpret"
+    ],
+    "states": [
+     "Forms: open, and beside it month, quarter, own year, year, error, disabled",
+     "Quarters: open on four cells with their months",
+     "Years: open on twelve years",
+     "Own year: the year starts in July",
+     "Before the first: \"Records start in July 2025.\"",
+     "Typed: q1, with the answer under the field"
+    ],
+    "keyboard": [
+     "Down in the field, or Enter on the button: opens the panel, focus on the choice, or on now",
+     "Left and Right: one cell. Up and Down: one row. Past the edge the next year comes up",
+     "Page Up and Page Down: one year back or on. Home and End: first and last cell",
+     "Enter or Space: chooses and closes, focus back on the button",
+     "Tab: goes round inside the panel: kinds, arrows, cells",
+     "Escape: closes, nothing changes"
+    ],
+    "phone": "The same panel right under the field, cells 48 px high. The field comes first, so \"may\" can also be typed. Opening the panel does not bring up the keyboard.",
+    "a11y": [
+     "The field is an ordinary text field with a label, so nobody has to use the panel",
+     "The cells are a grid with one tab stop. Each says its full name: \"Q3 FY27, Jan 2027 to Mar 2027\"",
+     "The year between the arrows is read out when it changes",
+     "A cell that cannot be chosen says why in its name"
+    ],
+    "copy": [
+     "Months always with their year: \"April 2027\"",
+     "Quarters always with their months where they are chosen: \"Q1, Jan to Mar\"",
+     "Errors say how: \"Write it like May 2027 or 5/27.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "date-time-fields-on-phone",
+     "how": "Under the field as here, or two wheels, month and year, where the platform has them."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "date-time-fields-on-watch",
+     "how": "The crown goes month by month, and \"April 2027\" fills the screen."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "date-time-fields-on-tv",
+     "how": "Left and right change the month, up and down the year. No grid."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "date-time-fields-on-terminal",
+     "how": "Type it: --period 2027-04, 2027-Q1 or fy27. The answer repeats the days."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Show me last quarter.\" The answer starts with its months: January to March."
+    }
+   ],
+   "alternatives": [
+    "date-ranges/step-through-periods",
+    "date-ranges/presets-then-calendar",
+    "type-or-pick",
+    "three-parts",
+    "report-builders"
+   ],
+   "states": [
+    "forms",
+    "quarters",
+    "years",
+    "own-year",
+    "before-the-first",
+    "typed"
+   ],
+   "height": 680,
+   "width": "container",
+   "apps": [
+    "any",
+    "accounting",
+    "analytics",
+    "hr"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/inputs/date-time-fields/month-or-quarter.html",
+   "preview": "web/inputs/date-time-fields/previews/month-or-quarter.jpg",
+   "previewSize": [
+    808,
+    696
+   ],
+   "previewPhone": "web/inputs/date-time-fields/previews/month-or-quarter-phone.jpg"
   },
   {
    "id": "fixed-parts",
@@ -1548,9 +1759,9 @@
   "date-time-text",
   "notification-preferences",
   "calendars",
+  "calendar-parts",
   "language-region-pickers",
-  "working-hours",
-  "gantt"
+  "working-hours"
  ],
  "path": "web/inputs/date-time-fields",
  "doc": "index/types/date-time-fields.md",

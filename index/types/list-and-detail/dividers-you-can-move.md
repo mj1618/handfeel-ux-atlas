@@ -94,6 +94,7 @@ No lines to drag. The list is one screen. The item is the next, with two tabs, M
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
 - [Docked bottom panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/docked-below.md) in Drawers and sheets: Opens under the table at full width. Drag the edge to change its height.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/folds-to-a-thin-bar.md) in Properties and side panels: The panel folds to a thin bar of icons; press one to open that part.
 
 ## Tested by agents, not by people
 

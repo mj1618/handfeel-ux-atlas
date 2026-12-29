@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category menu with side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: 32px; } main:focus, h1:focus { outline: none; }
+.bar { position: sticky; top: 0; z-index: 6; border-bottom: 1px solid var(--line); background: var(--surface); } .bar .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; } .brand svg { width: 22px; height: 22px; fill: var(--accent); }
+.bar nav { flex: 1; min-width: 0; } .bar nav ul { display: flex; gap: 4px; } .bar nav a { display: block; padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .bar nav a:hover { background: var(--wash-1); } .bar nav a[aria-current] { font-weight: var(--fw-strong); } .bar__end { display: flex; gap: 4px; margin-left: auto; }
+.page { display: grid; gap: 40px; padding-block: 20px 64px; } .page > *, .head > * { min-width: 0; } .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { margin-top: 8px; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .head p { margin-top: 4px; max-width: 62ch; color: var(--text-muted); }
+.sec { display: grid; gap: 16px; } .sec > * { min-width: 0; } .sec__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; } .sec h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .sec__head .end { margin-left: auto; } .go { display: inline-flex; align-items: center; min-height: 28px; }
+.pic { display: block; aspect-ratio: 1; border-radius: var(--r-lg); background: oklch(.945 .007 85); overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; transition: transform var(--dur-3) var(--ease-out); } @media (hover: hover) { a:hover > .pic svg { transform: scale(1.035); } }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; } .card { display: block; color: var(--text); text-decoration: none; border-radius: var(--r-lg); } .card b { display: block; margin-top: 10px; font-weight: var(--fw-medium); text-wrap: pretty; } .card:hover b { text-decoration: underline; text-underline-offset: 3px; } .card small { display: block; font-size: var(--fs-14); line-height: 20px; }
+.near { display: flex; flex-wrap: wrap; gap: 8px; } .pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; text-decoration: none; cursor: pointer; } .pill:hover { background: var(--wash-1); } .pill:is([aria-current], [aria-pressed="true"]) { border-color: var(--strong); background: var(--strong); color: var(--on-strong); }
+.one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .one .pic { max-width: 520px; width: 100%; } .one div { display: grid; gap: 16px; justify-items: start; } .one h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .one .ui-field { width: 100%; max-width: 260px; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bar nav.main { display: none; } }
+@media (max-width: 640px) { .wrap { padding-inline: 16px; } .bar .wrap { height: 56px; gap: 8px; } .page { gap: 32px; padding-block: 12px 48px; } .head h1 { font-size: 26px; line-height: 32px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .one { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pill { min-height: 44px; } .go { min-height: 44px; } }
+/* This option */
+.panel { position: fixed; inset: 64px 0 auto; z-index: 5; border-bottom: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); } .panel__in { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 420px; max-height: calc(100vh - 88px); } .deps { padding: 16px 16px 20px 0; border-right: 1px solid var(--line); overflow-y: auto; } .dep { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .dep .ui-icon { color: var(--text-muted); } .dep[aria-expanded="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.groups { padding: 20px 0 28px 32px; overflow-y: auto; } .groups > a { font-size: var(--fs-16); } .cols { columns: 3; column-gap: 32px; margin-top: 16px; } .cols section { break-inside: avoid; margin-bottom: 24px; } .cols h3 { font-size: var(--fs-14); line-height: 20px; } .cols h3 a { font-weight: var(--fw-strong); } .cols a { display: flex; align-items: center; min-height: 32px; color: var(--text); text-decoration: none; overflow-wrap: anywhere; } .cols a:hover { text-decoration: underline; text-underline-offset: 3px; } .cols a[aria-current] { font-weight: var(--fw-strong); } .shade { position: fixed; inset: 64px 0 0; z-index: 4; background: var(--scrim); }
+#menu { flex: none; } #drill { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--text); } #drill::backdrop { background: var(--scrim); } .drill__head { position: sticky; top: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); } .drill__head h2 { font-size: var(--fs-16); line-height: 24px; text-align: center; } #drillB { padding: 4px 16px 32px; } .drow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; text-decoration: none; cursor: pointer; } .drow .ui-icon { flex: none; color: var(--text-muted); } .drow--all { font-weight: var(--fw-strong); }
+@media (max-width: 1000px) { .cols { columns: 2; } } @media (max-width: 760px) { .panel, .shade { display: none; } #menu span { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg>Fernmill</a><button type="button" class="ui-btn ui-btn--lg" id="menu" aria-expanded="false" aria-label="Shop by category"><i data-ui-icon="menu"></i><span>Shop by category</span></button><div class="bar__end"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-soon aria-label="Search"><i data-ui-icon="search"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-soon id="cart" aria-label="Cart, 0"><i data-ui-icon="cart"></i><span class="ui-num" id="cartn">0</span></button></div></div></header>
+<main class="wrap page" id="view"></main>
+<div class="shade" id="shade" hidden></div><nav class="panel" id="panel" aria-label="All categories" hidden><div class="wrap panel__in"><ul class="deps" id="deps"></ul><div class="groups" id="groups" role="group"></div></div></nav><dialog id="drill" aria-labelledby="drillT"><div class="drill__head"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xl" id="up"><i data-ui-icon="chevron-left"></i></button><h2 id="drillT" tabindex="-1" style="grid-column:2;outline:none"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xl" id="shut" aria-label="Close" style="grid-column:3"><i data-ui-icon="x"></i></button></div><div id="drillB"></div></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  /* ---- Pictures, drawn. A photo keeps its colours in every theme. ---- */
+  const C = { white: '.985 .003 90', oat: '.88 .025 80', sage: '.74 .045 145', clay: '.66 .085 45', navy: '.38 .06 260', sky: '.81 .045 235', coal: '.45 .01 260', blush: '.85 .045 25', gold: '.8 .1 85', wood: '.72 .06 65' };
+  let uid = 0; const ok = (c, l = 0) => { const [a, b, h] = C[c].split(' '); return 'oklch(' + Math.min(1, Math.max(0, +a + l)).toFixed(3) + ' ' + b + ' ' + h + ')'; };
+  const PAT = { stripe: (c) => ['<path d="M0 0v12" stroke="' + c + '" stroke-width="2.4"/>', 9, 12], check: (c) => ['<path d="M0 5h20M5 0v20" stroke="' + c + '" stroke-width="5" opacity=".55"/>', 20, 20], dots: (c) => ['<circle cx="5" cy="5" r="2.6" fill="' + c + '"/><circle cx="14" cy="14" r="2.6" fill="' + c + '"/>', 18, 18], stars: (c) => ['<path d="M8 2l1.700 4 4.300.3-3.300 2.800 1 4.200L8 11l-3.700 2.300 1-4.200L2 6.300 6.300 6z" fill="' + c + '"/>', 20, 19], leaf: (c) => ['<path d="M4 18Q6 9 13 4M7 12q-5 0-5-5 5 0 5 5zM10 8q5 2 8-2-5-3-8 2z" fill="' + c + '" stroke="' + c + '" stroke-width=".8"/>', 22, 22] };
+  function art(kind, c = 'white', pat = '', pc = 'navy') {
+    const id = 'pt' + (++uid), A = ok(c), S = ok(c, -.07), T = ok(c, -.14), H = ok(c, .035), p = pat && PAT[pat](ok(pc)), P = p ? 'url(#' + id + ')' : A;
+    const defs = p ? '<defs><pattern id="' + id + '" width="' + p[1] + '" height="' + p[2] + '" patternUnits="userSpaceOnUse"><rect width="' + p[1] + '" height="' + p[2] + '" fill="' + A + '"/>' + p[0] + '</pattern></defs>' : '';
+    const floor = (y, rx = 78) => '<ellipse cx="100" cy="' + y + '" rx="' + rx + '" ry="7" fill="oklch(.88 .01 80)"/>', pillow = (x, y, w, h, f, s) => '<path d="M' + (x + 8) + ' ' + (y + 3) + 'q' + (w / 2 - 8) + '-7 ' + (w - 16) + ' 0 9 1 7 9-5 ' + (h / 2 - 9) + ' 0 ' + (h - 18) + ' 2 9-8 9-' + (w / 2 - 8) + ' 6-' + (w - 14) + ' 0-10 0-8-9 5-' + (h / 2 - 9) + ' 0-' + (h - 18) + '-2-8 8-9z" fill="' + f + '" stroke="' + s + '" stroke-width="1.200"/>';
+    const bed = (kid) => floor(174) + '<rect x="' + (kid ? 44 : 26) + '" y="44" width="' + (kid ? 112 : 148) + '" height="112" rx="' + (kid ? 26 : 9) + '" fill="' + ok('wood') + '"/><rect x="' + (kid ? 52 : 34) + '" y="52" width="' + (kid ? 96 : 132) + '" height="80" rx="' + (kid ? 19 : 4) + '" fill="' + ok('wood', .05) + '"/><rect x="' + (kid ? 40 : 22) + '" y="156" width="' + (kid ? 120 : 156) + '" height="8" rx="2" fill="' + ok('wood', -.08) + '"/><path d="M' + (kid ? '46 164h7v10h-7zM147 164h7v10h-7z' : '30 164h8v10h-8zM162 164h8v10h-8z') + '" fill="' + ok('wood', -.14) + '"/>' + (kid ? pillow(66, 74, 68, 38, P, T) : pillow(38, 72, 62, 40, P, T) + pillow(100, 72, 62, 40, P, T)) + '<path d="' + (kid ? 'M42 112q58-10 116 0l3 46H39z' : 'M24 112q76-11 152 0l4 46H20z') + '" fill="' + P + '"/><path d="' + (kid ? 'M42 112q58-10 116 0l.8 13q-58-9-117.600 0z' : 'M24 112q76-11 152 0l1 13q-77-10-154 0z') + '" fill="' + H + '"/><path d="' + (kid ? 'M41 125q58-9 118 0M39 158q12-9 8-32M161 158q-12-9-8-32' : 'M23 125q77-10 154 0M20 158q14-9 9-32M180 158q-14-9-9-32M74 157q6-14 2-34M128 157q-5-14-1-34') + '" fill="none" stroke="' + T + '" stroke-width="1.300" opacity=".8"/>';
+    const layer = (y, h, x = 34, w = 132) => '<path d="M' + x + ' ' + y + 'q-17 ' + h / 2 + ' 0 ' + h + 'h' + w + 'q17-' + h / 2 + ' 0-' + h + 'z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M' + (x - 6) + ' ' + (y + h * .72) + 'q' + (w / 2 + 6) + ' 7 ' + (w + 12) + ' 0l-6 ' + h * .28 + 'H' + x + 'z" fill="' + S + '" opacity=".7"/>';
+    const K = {
+      duvet: () => floor(163) + [128, 96, 62].map((y, i) => layer(y, 34) + '<path d="M' + [60, 86, 114, 140].map((x) => x + ' ' + (y + 1) + 'q5 16 0 32').join('M') + '" fill="none" stroke="' + T + '" stroke-width="1.100"/>').join('') + '<path d="M36 63q64-11 128 0" fill="none" stroke="' + H + '" stroke-width="3"/>',
+      pillow: () => floor(160) + '<g transform="rotate(-7 100 90)">' + pillow(40, 40, 122, 76, S, T) + '</g>' + pillow(34, 76, 134, 80, P, T) + '<path d="M48 90q14 6 18 16M154 90q-14 6-18 16M50 144q12-5 18-13M152 144q-12-5-18-13" fill="none" stroke="' + T + '" stroke-width="1.200"/>',
+      bed: () => bed(false), kid: () => bed(true),
+      sheets: () => floor(160) + [142, 124, 106].map((y) => layer(y, 17, 38, 124)).join('') + '<g transform="translate(0 -4)">' + layer(88, 20, 50, 100) + '</g><path d="M94 82h12v77H94z" fill="' + ok('oat', -.1) + '" opacity=".85"/><path d="M100 82q-22-16-24-4t24 4q22-16 24-4t-24 4" fill="none" stroke="' + ok('oat', -.18) + '" stroke-width="3"/>',
+      throw: () => floor(171, 62) + '<path d="M48 40q52-8 104 0l4 112H44z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M100 37l3 115h53L152 40q-26-4-52-3z" fill="' + T + '" opacity=".28"/><path d="M45 128q55 7 110 0" fill="none" stroke="' + T + '" stroke-width="1.200"/><path d="' + Array.from({ length: 19 }, (_, i) => 'M' + (46 + i * 6) + ' 152l' + (i % 2 ? 1 : -1) + ' 15').join('') + '" stroke="' + S + '" stroke-width="2.600" stroke-linecap="round"/>',
+      mattress: () => floor(160) + '<path d="M44 78h112l24 44H20z" fill="' + H + '" stroke="' + T + '" stroke-width="1.200"/><path d="M20 122h160v28q0 6-6 6H26q-6 0-6-6z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M36 93h128M28 108h144M72 78l-14 44M100 78v44M128 78l14 44M20 133q80 5 160 0" fill="none" stroke="' + T + '" stroke-width="1.100"/><path d="M20 122h160" stroke="' + S + '" stroke-width="4"/>',
+      set: () => bed(false) + '<g transform="translate(96 104) scale(.48)">' + [128, 96].map((y) => layer(y, 34)).join('') + '</g>' };
+    return '<span class="pic" aria-hidden="true"><svg viewBox="0 0 200 200">' + defs + (K[kind] || K.bed)() + '</svg></span>';
+  }
+  /* ---- The shelves ---- */
+  const SUB = [['duvets', 'Duvets', ['duvet', 'white']], ['pillows', 'Pillows', ['pillow', 'white']], ['covers', 'Duvet covers', ['bed', 'sage']], ['sheets', 'Sheets and pillowcases', ['sheets', 'sky']], ['blankets', 'Blankets and throws', ['throw', 'clay']], ['protectors', 'Mattress and pillow protectors', ['mattress', 'white']], ['kids', 'Kids’ bedding', ['kid', 'sky', 'stars', 'white']], ['sets', 'Complete bed sets', ['set', 'oat']]];
+  const LIST = `duvets|Cotton duvet, light|119|duvet white|hot
+duvets|Goose down duvet, all year|329|duvet white|down
+duvets|Duck feather duvet, warm|189|duvet oat|down cold
+duvets|Wool duvet, all year|279|duvet oat|wool hot
+duvets|Wool duvet, warm|319|duvet blush|wool cold
+duvets|Microfibre duvet, light|89|duvet white|micro allergy hot
+duvets|Microfibre duvet, all year|109|duvet sky|micro allergy guest first
+pillows|Microfibre pillow, washable at 60 degrees|29|pillow white|micro allergy guest first
+pillows|Feather pillow, soft|49|pillow oat|down
+pillows|Wool pillow, medium|79|pillow blush|wool cold
+pillows|Memory foam pillow, firm|89|pillow white|allergy
+pillows|Cooling pillow|69|pillow sky|hot
+pillows|Low pillow for children|35|pillow sage|child
+covers|Percale duvet cover, white|79|bed white|percale hot first
+covers|Percale duvet cover, fine stripe|89|bed white stripe sky|percale hot
+covers|Percale duvet cover, small leaf|95|bed white leaf sage|percale
+covers|Linen duvet cover, sage|219|bed sage|linen hot
+covers|Linen duvet cover, clay|219|bed clay|linen hot
+covers|Linen duvet cover, oat|199|bed oat|linen
+covers|Flannel duvet cover, navy check|99|bed white check navy|flannel cold
+covers|Flannel duvet cover, charcoal|95|bed coal|flannel cold
+covers|Sateen duvet cover, blush|109|bed blush|
+sheets|Percale fitted sheet, white|49|sheets white|percale hot first
+sheets|Percale sheet set, sky|99|sheets sky|percale guest
+sheets|Linen fitted sheet, sage|129|sheets sage|linen hot
+sheets|Linen pillowcases, pair|59|pillow oat|linen
+sheets|Flannel sheet set, clay|89|sheets clay|flannel cold
+sheets|Jersey fitted sheet|39|sheets coal|guest
+sheets|Percale pillowcases, pair|24|pillow white stripe sky|percale first
+blankets|Merino throw, clay|149|throw clay|cold sofa
+blankets|Chunky knit throw, oat|129|throw oat|cold sofa
+blankets|Cotton waffle blanket, sage|89|throw sage|hot sofa
+blankets|Checked wool blanket|119|throw white check navy|cold sofa
+blankets|Fleece blanket|39|throw sky|guest child
+blankets|Quilted bedspread|139|bed gold|guest
+protectors|Waterproof mattress protector|59|mattress white|child
+protectors|Anti-allergy mattress protector|79|mattress sky|allergy
+protectors|Anti-allergy pillow protectors, pair|35|pillow sky|allergy
+protectors|Mattress topper, soft|149|mattress oat|guest
+protectors|Cotton mattress protector|45|mattress white|first
+kids|Duvet cover set, dots|59|kid white dots clay|child
+kids|Duvet cover set, stars|59|kid sky stars white|child
+kids|Duvet cover set, stripes|55|kid white stripe sage|child
+kids|Cot sheets, pair|35|sheets sage|child
+kids|Light duvet for children|69|duvet sage|child
+kids|Bunk bed fitted sheet|29|sheets gold|child
+sets|First home set: duvet, two pillows, cover|149|set oat|first
+sets|Guest room set|169|set sage|guest
+sets|Winter set with flannel cover|229|set white check navy|cold
+sets|First big bed set|139|set white dots clay|child`.split('\n').map((l, i) => { const [sub, name, price, a, tags] = l.split('|'); return { id: 'item-' + (i + 1), sub, name, price: +price, art: a.split(' '), tags: tags.split(' ') }; });
+  const inSub = (s) => LIST.filter((p) => p.sub === s), tagged = (t) => LIST.filter((p) => p.tags.includes(t)), from = (l) => '$' + Math.min(...l.map((p) => p.price)), subName = (s) => (SUB.find((x) => x[0] === s) || [])[1];
+  const card = (p) => '<a class="card" href="#' + p.id + '">' + art(...p.art) + '<b>' + p.name + '</b><small class="ui-num">$' + p.price + '</small></a>';
+  const crumbs = (...m) => '<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#start">Home</a></li>' + m.map(([t, h]) => h ? '<li><a href="' + h + '">' + t + '</a></li>' : '<li aria-current="page">' + t + '</li>').join('') + '</ol></nav>';
+  const head = (c, t, p = '', end = '') => '<header class="head"><div>' + c + '<h1 tabindex="-1">' + t + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + end + '</header>';
+  const near = '<section class="sec"><h2>More for the home</h2><div class="near">' + ['Bath and towels', 'Bedroom furniture', 'Curtains and blinds', 'Rugs', 'Lighting', 'Kitchen'].map((t) => '<a class="pill" href="#other-' + encodeURIComponent(t) + '">' + t + '</a>').join('') + '</div></section>';
+  const count = (n) => n + (n === 1 ? ' product' : ' products');
+  /** A plain list page: where every entrance leads to. */
+  const shelf = (t, list, p) => head(crumbs(['Bedding', '#bedding'], [t]), t, (p ? p + ' ' : '') + count(list.length) + '.') + '<div class="grid">' + list.map(card).join('') + '</div>';
+  const KIND = { percale: ['Cotton percale', 'Crisp and cool.'], linen: ['Linen', 'Airy, soft and a little creased.'], flannel: ['Flannel', 'Brushed cotton, warm from the first minute.'], down: ['Feather and down', 'Very light for its warmth.'], wool: ['Wool', 'Evens out hot and cold.'], micro: ['Microfibre', 'Washes at home and dries fast.'] };
+  function other(h) { // pages that every option shares; an option may answer an address itself first
+    const p = LIST.find((x) => x.id === h);
+    if (p) return crumbs(['Bedding', '#bedding'], [subName(p.sub), '#' + p.sub], [p.name]) + '<div class="one">' + art(...p.art) + '<div><h1 tabindex="-1">' + p.name + '</h1><p class="ui-title ui-num">$' + p.price + '</p><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-add>Add to cart</button><a class="ui-link go" href="#' + p.sub + '">All ' + subName(p.sub).toLowerCase() + '</a></div></div>';
+    if (h === 'all') return shelf('All bedding', LIST); if (subName(h)) return shelf(subName(h), inSub(h)); if (KIND[h]) return shelf(KIND[h][0], tagged(h), KIND[h][1]);
+    if (h.startsWith('other-')) { const t = ui.escape(decodeURIComponent(h.slice(6))); return head(crumbs([t]), t, 'The products of this category would be listed here. This demo holds the bedding shelves only.') + '<p><a class="ui-btn" href="#bedding">Back to bedding</a></p>'; }
+    return null; }
+  let cart = 0; const view = document.getElementById('view');
+  function route(first) { const h = location.hash.slice(1), html = (window.answer && window.answer(h)) || other(h) || HOME(); view.innerHTML = html; view.dataset.at = h; document.dispatchEvent(new CustomEvent('drawn', { detail: h })); if (first !== true) { scrollTo(0, pressed ? 0 : place[h] || 0); pressed = false; const t = $('h1', view); if (t) t.focus({ preventScroll: true }); } }
+  // Going back returns to where the person was on the page.
+  const place = {}; let pressed = false; document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { place[view.dataset.at] = scrollY; pressed = true; } }, true);
+  addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-add]')) { cart++; $('#cartn').textContent = cart; $('#cart').setAttribute('aria-label', 'Cart, ' + cart); ui.toast('Added to your cart'); } if (e.target.closest('[data-soon]')) ui.toast('Not part of this demo'); });
+  const MENU = {"Women":{"Clothing":["Dresses","Tops and shirts","Knitwear","Trousers and jeans","Skirts","Coats and jackets"],"Underwear and nightwear":["Bras","Underwear","Pyjamas","Socks and tights"],"Shoes":["Boots","Trainers","Flat shoes","Sandals"]},"Men":{"Clothing":["Shirts","T-shirts","Knitwear","Trousers and jeans","Suits","Coats and jackets"],"Underwear and nightwear":["Underwear","Pyjamas","Socks"],"Shoes":["Boots","Trainers","Smart shoes"]},"Kids":{"Girls 2 to 14":["Dresses","Tops","Trousers","Coats"],"Boys 2 to 14":["T-shirts","Jumpers","Trousers","Coats"],"School":["Shirts","Shoes","Bags"]},"Baby":{"Clothing":["Newborn","Sleepsuits","Coats and snowsuits"],"Nursery":["Cot bedding","Blankets","Towels"]},"Home":{"Bedding":["Duvets","Pillows","Duvet covers","Sheets and pillowcases","Blankets and throws","Mattress and pillow protectors","Kids’ bedding","Complete bed sets"],"Bath":["Towels","Bath mats","Shower curtains","Storage"],"Living room":["Cushions","Rugs","Curtains and blinds","Lamps"],"Kitchen":["Plates and bowls","Glasses","Pans","Tea towels"],"Bedroom furniture":["Beds","Mattresses","Wardrobes","Bedside tables"]},"Beauty":{"Skin and body":["Hand cream","Bath and shower","Face"],"Fragrance":["Candles","Room sprays"]},"Gifts":{"For somebody":["For her","For him","For children","For a new home"],"By price":["Under $25","Under $50","Under $100"]},"Sale":{"Reduced now":["Women","Men","Kids","Home"]}};
+  const SUBID = Object.fromEntries(SUB.map(([id, n]) => [n, id])), to = (t) => '#' + (t === 'Bedding' ? 'bedding' : SUBID[t] || 'other-' + encodeURIComponent(t)), narrow = matchMedia('(max-width: 760px)');
+  const panel = $('#panel'), shade = $('#shade'), btn = $('#menu'), drill = $('#drill'); let dep = 'Home', path = [], timer = 0, last = null;
+  const HOME = () => head(crumbs(['Bedding']), 'Bedding', '', '<a class="ui-btn ui-btn--lg" href="#all">View all ' + count(LIST.length) + '</a>') + '<div class="grid">' + LIST.filter((p, i) => i % 6 === 1).slice(0, 8).map(card).join('') + '</div>';
+  const chev = ui.icon('chevron-right', 'sm');
+  $('#deps').innerHTML = Object.keys(MENU).map((d) => '<li><button type="button" class="dep" data-dep="' + d + '" aria-controls="groups">' + d + chev + '</button></li>').join('');
+  function show(d) { dep = d; $$('.dep').forEach((b) => b.setAttribute('aria-expanded', b.dataset.dep === d)); $('#groups').innerHTML = '<a class="ui-link ui-strong go" href="' + to(d) + '">All ' + d.toLowerCase() + '</a><div class="cols">' + Object.entries(MENU[d]).map(([g, l]) => '<section><h3><a href="' + to(g) + '">' + g + '</a></h3><ul>' + l.map((t) => '<li><a href="' + to(t) + '"' + (to(t) === location.hash ? ' aria-current="page"' : '') + '>' + t + '</a></li>').join('') + '</ul></section>').join('') + '</div>'; $('#groups').setAttribute('aria-label', d); }
+  function setOpen(on, focus) { btn.setAttribute('aria-expanded', on); if (narrow.matches) { if (on && !drill.open) { drill.showModal(); level(path); } else if (!on && drill.open) drill.close(); panel.hidden = shade.hidden = true; return; }
+    if (drill.open) drill.close(); panel.hidden = shade.hidden = !on; if (on) { show(dep); if (focus) $('.dep[aria-expanded=true]').focus(); } else if (focus) btn.focus(); }
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true', true));
+  shade.addEventListener('click', () => setOpen(false));
+  // Pointer: a department opens after it has rested there. While the pointer heads for the groups it waits longer, so crossing other rows changes nothing.
+  $('#deps').addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = e.target.closest('.dep'), right = last && e.clientX - last.x > Math.abs(e.clientY - last.y) * .6; last = { x: e.clientX, y: e.clientY }; if (!b || b.dataset.dep === dep) { if (b) clearTimeout(timer); return; } clearTimeout(timer); timer = setTimeout(() => show(b.dataset.dep), right ? 350 : 120); });
+  $('#deps').addEventListener('pointerleave', () => clearTimeout(timer));
+  $('#deps').addEventListener('click', (e) => { const b = e.target.closest('.dep'); if (b) { clearTimeout(timer); show(b.dataset.dep); if (!e.detail) $('#groups a').focus(); } });
+  panel.addEventListener('keydown', (e) => { const in1 = e.target.closest('.dep'), set = in1 ? $$('.dep') : $$('#groups a'), i = set.indexOf(e.target), k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Home' || k === 'End') { e.preventDefault(); const n = set[k === 'Home' ? 0 : k === 'End' ? set.length - 1 : (i + (k === 'ArrowDown' ? 1 : -1) + set.length) % set.length]; n.focus(); if (in1) show(n.dataset.dep); }
+    if (k === 'ArrowRight' && in1) { e.preventDefault(); $('#groups a').focus(); } if (k === 'ArrowLeft' && !in1) { e.preventDefault(); $('.dep[aria-expanded=true]').focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false, true); });
+  panel.addEventListener('focusout', (e) => { if (e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('#groups a, #drill a'); if (a) setOpen(false); });
+  // Phone: one level per screen
+  function level(p, back) { path = p; const [d, g] = p, row = (t, deep) => deep ? '<button type="button" class="drow" data-in="' + t + '">' + t + chev + '</button>' : '<a class="drow" href="' + to(t) + '">' + t + '</a>';
+    $('#drillT').textContent = g || d || 'Shop'; $('#up').hidden = !d; $('#up').setAttribute('aria-label', 'Back to ' + (g ? d : 'all departments'));
+    $('#drillB').innerHTML = (d ? '<a class="drow drow--all" href="' + to(g || d) + '">All ' + (g || d).toLowerCase() + '</a>' : '') + (g ? MENU[d][g].map((t) => row(t)) : (d ? Object.keys(MENU[d]) : Object.keys(MENU)).map((t) => row(t, true))).join('');
+    drill.scrollTop = 0; const f = back && $('[data-in="' + back + '"]', drill); (f || $('#drillT')).focus(); ui.settle && ui.settle($('#drillB'), 250); }
+  $('#drillB').addEventListener('click', (e) => { const b = e.target.closest('[data-in]'); if (b) level([...path, b.dataset.in]); });
+  $('#up').addEventListener('click', () => level(path.slice(0, -1), path.at(-1))); $('#shut').addEventListener('click', () => setOpen(false));
+  drill.addEventListener('close', () => { btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); });
+  narrow.addEventListener('change', () => { if (btn.getAttribute('aria-expanded') === 'true') { if (!narrow.matches) { drill.close(); } setOpen(true); } });
+  window.onState = (s) => { dep = s === 'other-department' ? 'Women' : 'Home'; path = s === 'one-level-down' ? ['Home'] : s === 'other-department' ? ['Women'] : []; if (drill.open) drill.close(); setOpen(s !== 'closed'); if (s === 'one-level-down' && !narrow.matches) setTimeout(() => $('#groups a').focus()); };
+  document.addEventListener('ui:state', () => { if (window.onState) window.onState(ui.state); route(true); });
+})();
+</script>
+</body>
+</html>

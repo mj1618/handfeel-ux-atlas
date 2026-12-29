@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inactive seats clean-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-8); align-items: end; justify-content: space-between; } .top h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; } .top p { margin-top: 4px; }
+.since { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line-press); } .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 68px; }
+.row .act { display: flex; gap: var(--sp-2); justify-content: flex-end; } .row .why b { display: block; }
+#free:empty { display: none; }
+@media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); } .row .act { justify-content: flex-start; } .row .why { padding-left: 40px; } .row .act { padding-left: 40px; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="top"><div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn ui-btn--primary" id="all"></button></header>
+<div class="since"><span id="sl">Not signed in for</span><span class="ui-segment" role="group" aria-labelledby="sl" id="since"><button data-value="30" aria-pressed="false">30 days</button><button data-value="60" aria-pressed="true">60 days</button><button data-value="90" aria-pressed="false">90 days</button></span></div>
+<div id="free"></div>
+<ul class="rows" id="rows" aria-label="People who do not use their seat"></ul></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// name, email, seat, days since the last sign-in
+const P = [['Imogen Kaur', 'imogen', 1, 0], ['Malik Osei', 'malik', 1, 0], ['Priya Raghunathan', 'priya', 1, 0], ['Oluwaseun Adebayo-Fitzgerald', 'oluwaseun', 1, 1], ['Aiko Tanaka', 'aiko', 1, 2], ['Chloe Nguyen', 'chloe', 1, 4], ['Tom Whitfield', 'tom', 1, 34], ['Daniela Moreau', 'daniela', 1, 63], ['Jonas Lindqvist', 'jonas', 1, 74], ['Ruth Tanner', 'ruth', 1, 96], ['Sam Delgado', 'sam', 0, 0], ['Bettina Krause', 'bettina', 0, 3], ['Ravi Menon', 'ravi', 0, 12]].map((p, i) => ({ i, n: p[0], e: p[1] + '@harrow.example', seat: !!p[2], d: p[3] }));
+const ago = d => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago';
+const avatar = p => '<span class="ui-avatar ui-avatar--' + (p.i % 6 + 1) + '">' + p.n.split(' ').map(w => w[0]).slice(0, 2).join('') + '</span>';
+const person = (p, sub) => '<span class="ui-person">' + avatar(p) + '<span class="ui-two"><span>' + p.n + '</span><small>' + (sub || p.e) + '</small></span></span>';
+const SEAT = 24, WAIT = 'Monday 4 January';
+const LAST = { 6: 'Added hours to Harbour Bakery', 7: 'Sent invoice INV-1987', 8: 'Read a report', 9: 'On leave until 1 March, says the calendar' };
+let since = 60, freed = [], fewer = false; const st = {};
+if (S === 'asked' || S === 'answered') [7, 8, 9].forEach(i => { st[i] = 'asked'; });
+if (S === 'answered') { st[7] = 'no'; st[8] = 'yes'; }
+if (S === 'all-in-use') P.forEach(p => { p.d = Math.min(p.d, 12); });
+if (S === 'taken-back') freed = [7, 8];
+const quiet = () => P.filter(p => p.seat && p.d >= since && !freed.includes(p.i)).sort((a, b) => b.d - a.d);
+const WHY = p => ({ asked: '<b>Asked today</b><span class="ui-small ui-muted">No answer by ' + WAIT + '? We remind you, nothing happens by itself</span>', no: '<b>“You can have it back”</b><span class="ui-small ui-muted">Answered today, 11:20 am</span>', yes: '<b>“I need it again from 11 January”</b><span class="ui-small ui-muted">Answered today, 10:05 am</span>', keep: '<b>You keep this seat</b><span class="ui-small ui-muted">We ask you again on 1 March</span>' })[st[p.i]] || '<b>' + p.d + ' days ago</b><span class="ui-small ui-muted">' + LAST[p.i] + '</span>';
+const btn = (p, a, t, k) => '<button class="ui-btn ui-btn--sm" data-a="' + a + '" data-p="' + p.i + '" aria-label="' + k + '">' + t + '</button>';
+function draw() { const q = quiet(), n = q.length, open = q.filter(p => !st[p.i]);
+  $('#h').textContent = n ? n + (n === 1 ? ' seat looks' : ' seats look') + ' unused' : 'Every seat is in use'; $('#lead').textContent = n ? 'They cost ' + m(n * SEAT) + ' a month. The other people signed in within ' + since + ' days.' : freed.length ? 'Nobody else has been away for ' + since + ' days.' : 'Everybody with a seat signed in within ' + since + ' days.';
+  $('#all').hidden = open.length < 2; $('#all').textContent = 'Ask all ' + open.length;
+  $('#rows').hidden = !n; $('#rows').innerHTML = q.map(p => '<li class="row">' + person(p) + '<span class="why">' + WHY(p) + '</span><span class="act">' + (st[p.i] === 'keep' || st[p.i] === 'yes' ? '' : st[p.i] ? '' : btn(p, 'ask', 'Ask', 'Ask ' + p.n + ' if the seat is still needed')) + (st[p.i] === 'keep' ? '' : btn(p, 'keep', 'Keep', 'Keep the seat of ' + p.n)) + btn(p, 'take', 'Take back', 'Take back the seat of ' + p.n) + '</span></li>').join('');
+  const f = freed.length; $('#free').innerHTML = !f ? '' : '<div class="ui-alert ui-alert--' + (fewer ? 'good' : 'info') + '">' + ui.icon(fewer ? 'check-circle' : 'info') + '<div class="ui-alert__body">' + (fewer ? '<p class="ui-alert__title">You pay ' + m(f * SEAT) + ' less from Thursday 14 January</p><p>Until then the free ' + (f === 1 ? 'seat is' : 'seats are') + ' yours to give to somebody else.</p>' : '<p class="ui-alert__title">' + f + (f === 1 ? ' seat is' : ' seats are') + ' free, but still paid for</p><p>Give ' + (f === 1 ? 'it' : 'them') + ' to somebody else, or stop paying from Thursday 14 January.</p>') + '</div><button class="ui-btn ui-btn--sm" id="fewer">' + (fewer ? 'Undo' : 'Pay ' + m(f * SEAT) + ' less') + '</button></div>'; }
+draw();
+$('#since').addEventListener('ui:change', e => { since = +e.detail.value; draw(); });
+const near = i => { const b = document.querySelector('[data-p="' + i + '"]') || $('#fewer') || $('#h'); b.focus(); };
+$('#all').onclick = () => { const l = quiet().filter(p => !st[p.i]); l.forEach(p => { st[p.i] = 'asked'; }); draw(); $('#h').focus(); ui.toast(l.length + ' people were asked by email', { kind: 'good' }); };
+$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.p, p = P[i], old = st[i];
+  if (b.dataset.a === 'ask') { st[i] = 'asked'; draw(); near(i); ui.toast(p.n + ' was asked by email', { kind: 'good' }); }
+  if (b.dataset.a === 'keep') { st[i] = 'keep'; draw(); near(i); ui.toast('You keep the seat of ' + p.n, { action: 'Undo', onAction() { st[i] = old; draw(); } }); }
+  if (b.dataset.a === 'take') { freed.push(i); fewer = false; draw(); $('#fewer').focus(); ui.settle($('#rows')); ui.toast(p.n + ' can still sign in and read. All work stays', { action: 'Undo', onAction() { freed = freed.filter(x => x !== i); draw(); } }); } });
+$('#free').addEventListener('click', e => { if (e.target.closest('#fewer')) { fewer = !fewer; draw(); $('#fewer').focus(); } });
+</script>
+</body>
+</html>

@@ -88,9 +88,9 @@ Cards stand under each other, cheapest first, so each reads as "the one before, 
 - [Quote that fits a budget](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/fit-to-budget.md): Type what you can spend, and see which lines change and what you give up.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 - Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md): Type the lines of a quote and see beside them what you earn. The customer never does.
 - Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
-- Alternative to [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Start typing the street, pick a suggestion, and all the fields fill in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Checkouts, sign-ups and bookings in countries with good address data
@@ -94,8 +94,8 @@ The same list under the field, rows 56 px high. The list may cover the fields be
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md): Your saved addresses are a list. Pick one, edit it in place, or add another.
-- Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md): After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Branch list with map](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

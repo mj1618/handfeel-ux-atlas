@@ -3,7 +3,7 @@
 
 Apply in steps, then follow a status page until someone approves you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join
@@ -94,9 +94,9 @@ The steps become a bar with only the current name. The box on the right moves un
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
+- Alternative to [Request page with status](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
 - Alternative to [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- Alternative to [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
-- Alternative to [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 
 ## Tested by agents, not by people
 

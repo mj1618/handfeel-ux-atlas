@@ -3,7 +3,7 @@
 
 A list of tasks with a status each; do them in any order and come back later.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants.
@@ -92,8 +92,8 @@ The state goes under the name in its own line, and the main button takes the ful
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
-- Alternative to [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
-- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
+- Alternative to [Save and come back later](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/save-and-come-back.md): Leave with a link by email or a code, and return on any device to a page of what is left.
 
 ## Tested by agents, not by people
 

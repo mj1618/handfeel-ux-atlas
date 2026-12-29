@@ -84,6 +84,8 @@ The box comes first with a full-width button, then the table with four weeks ins
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
 - Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Trial ended page](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
+- Alternative to [Seat request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-requests.md) in Seats and licences: Someone without a seat asks where they are stuck; the owner says yes with the price in view.
 
 ## Tested by agents, not by people
 

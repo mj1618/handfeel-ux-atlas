@@ -91,8 +91,9 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 - [Write a review](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/write-a-review.md): Stars, headline, text and photos in one form, with a preview of what others will see.
 - [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
 - Alternative to [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
+- Alternative to [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type the size of your room. The page says how many boxes you need and what they cost.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods sold in packs and used by area, length or volume: tiles, flooring, paint, wallpaper, fabric, turf, soil.
@@ -107,6 +107,7 @@ One column: picture, name and price, size, colour, calculator, answer, number an
 - [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md): Measurements, a fit check and documents come first. The picture is small.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- Alternative to [Price per unit](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/price-per-unit.md) in Prices and sale badges: The total is large; the price per kilo, metre or sheet stands under it.
 
 ## Tested by agents, not by people
 

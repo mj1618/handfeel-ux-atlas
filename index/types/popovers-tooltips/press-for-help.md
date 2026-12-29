@@ -83,9 +83,9 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 - [Tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
 - [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
 - [Contextual hint](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
+- Alternative to [Help behind a question mark](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-behind-a-button.md) in Field labels, help text and required marks: Press ? or “Where do customers see this?” and a short explanation opens.
 - Alternative to [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/tooltip-tour.md) in Product tours, hints and what’s new: A small card points at one thing after another; press Next to go on.
-- Alternative to [Hotspots on new features](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/hotspot.md) in Product tours, hints and what’s new: A small dot marks something new; press the dot to read what it does.
 
 ## Tested by agents, not by people
 

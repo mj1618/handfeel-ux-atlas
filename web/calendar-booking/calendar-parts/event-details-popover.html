@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event details popover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- an event, in every option of this type ---- */
+  body { background: var(--surface); }
+  .is-meet { --k: var(--c1); } .is-job { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .e { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-width: 0; overflow: hidden; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); color: var(--text); font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; }
+  .e:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); } .e:focus-visible { z-index: 3; outline-offset: 0; }
+  .e b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); flex: none; overflow: hidden; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .e time, .e small { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .e .ui-icon { flex: none; width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+  .e.is-short { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; } .e.is-short b { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; text-overflow: ellipsis; } .e.is-thin { font-size: var(--fs-12); line-height: 14px; } .e.is-thin time, .e.is-narrow time { display: none; }
+  .e.is-wait { background: var(--surface); border: 1.5px dashed color-mix(in oklab, var(--k) 80%, var(--text)); } .e.is-wait:hover { background: color-mix(in oklab, var(--k) 10%, var(--surface)); }
+  .e.is-maybe { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--k) 24%, var(--surface)) 0 5px, color-mix(in oklab, var(--k) 9%, var(--surface)) 5px 10px); }
+  .e.is-off, .e.is-no { background: var(--surface); border-color: var(--line-press); color: var(--text-muted); } .e.is-off b, .e.is-no b { text-decoration: line-through; } .e.is-off:hover, .e.is-no:hover { background: var(--wash-1); }
+  .e.is-past { background: color-mix(in oklab, var(--k) 9%, var(--surface)); color: var(--text-muted); }
+  .e.is-on { z-index: 4; color: var(--text); border-color: var(--k); box-shadow: 0 0 0 1px var(--k); background: color-mix(in oklab, var(--k) 30%, var(--surface)); }
+  /* ---- a few days by the hour ---- */
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar__end { margin-left: auto; }
+  .g { --gut: 54px; position: relative; display: grid; grid-template-columns: var(--gut) repeat(var(--n), minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .g__hd { display: flex; align-items: center; gap: 6px; height: 44px; padding-left: 8px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); } .g__hd b { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 14px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .g__hd[aria-current] b { background: var(--primary); color: var(--on-primary); }
+  .g__gut { position: relative; } .g__gut span { position: absolute; right: 8px; translate: 0 -50%; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .g__col { position: relative; height: calc(var(--hours) * var(--hour)); border-left: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--hour) - 1px), var(--line) calc(var(--hour) - 1px) var(--hour)); }
+  .g__col > .e { position: absolute; margin: 1px 3px; }
+  .g__now { position: absolute; z-index: 2; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--bad); pointer-events: none; } .g__now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  .g__shut { position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 16px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  @media (max-width: 640px) { .g { --gut: 46px; } .g__gut span { right: 6px; } .g__hd { height: 48px; } }
+  .det h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: pretty; } .det h2.is-off { text-decoration: line-through; }
+  .fx { display: grid; gap: var(--sp-3); margin: 0; } .fx > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .fx dt { height: 20px; color: var(--text-muted); } .fx dd { margin: 0; line-height: 20px; overflow-wrap: anywhere; }
+  .ans { display: grid; gap: var(--sp-2); padding-block: var(--sp-3); border-block: 1px solid var(--line); } .ans > span:first-child { font-weight: var(--fw-medium); } .ans .ui-btn-group { display: flex; } .ans .ui-btn-group .ui-btn { flex: 1; } .ans p { margin: 0; min-height: 18px; }
+  .wrap { display: grid; gap: var(--sp-3); max-width: 1180px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-8); }
+  #pop { width: 368px; } #pop .det { display: grid; gap: var(--sp-4); } .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: start; } .top > .ui-btn { margin: -6px -8px 0 0; } .top small { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); } .top small i { width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+  .foot { display: flex; gap: var(--sp-2); } .foot > :last-child:not(:first-child) { margin-left: auto; }
+  .who { min-height: 24px; margin-block: -2px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; } .who:hover { text-decoration: underline; } .plist { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); } .plist li { display: flex; justify-content: space-between; gap: var(--sp-3); } .plist li span:last-child { flex: none; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-3) var(--sp-3) var(--sp-6); } #pop { width: 100vw; } .foot .ui-btn { flex: 1; } .who { min-height: 44px; margin-top: -12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><h1 id="title" aria-live="polite"></h1><div class="bar__end"><span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Later"><i data-ui-icon="chevron-right"></i></button></span></div></header>
+  <div id="g"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover role="dialog" aria-labelledby="pop-t"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="edit" data-ui-strict><form>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Edit event</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="ed-t">Title</label><input class="ui-input" id="ed-t" autofocus aria-describedby="ed-e"><p class="ui-error" id="ed-e" hidden><i data-ui-icon="alert sm"></i><span>Give the event a title</span></p></div><div class="ui-field"><label class="ui-label" for="ed-w">Place</label><input class="ui-input" id="ed-w"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save event</button></div></form></dialog>
+<script>
+{
+  /* ---- the same small calendar in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape;
+  const NOW = 10 * 60 + 40, TODAY = '2026-12-28';
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`, half = (m) => (m % 1440 < 720 ? 'am' : 'pm'), at = (m) => `${hm(m)} ${half(m)}`;
+  const span = (a, b) => (half(a) === half(b) ? `${hm(a)} – ${at(b)}` : `${at(a)} – ${at(b)}`);
+  const dayName = (d, long) => { const x = D.fromIso(d), n = D.DAYS[x.getDay()]; return `${long ? n : n.slice(0, 3)} ${x.getDate()} ${long ? D.MONTHS[x.getMonth()] : D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+  const KIND = { meet: 'Meetings', job: 'Client work', away: 'Time off' };
+  let EV = [
+    { id: 'team', d: '2026-12-28', a: 540, b: 570, t: 'Team meeting', k: 'meet', st: 'yes', host: 'me', rep: 'Every Monday', where: 'Meeting room 2', people: [['Malik Osei', 'yes'], ['Priya Raghunathan', 'yes'], ['Dele Adeyemi', 'no']] },
+    { id: 'site', d: '2026-12-28', a: 660, b: 750, t: 'Site visit, Shearwater Clinic', k: 'job', st: 'yes', host: 'me', where: '14 Alma Road, St Kilda', people: [['Rosa Marchetti', 'yes']], note: 'Bring the floor plan and the sample board. Parking is behind the building.' },
+    { id: 'inv', d: '2026-12-28', a: 840, b: 885, t: 'Invoice review', k: 'meet', st: 'yes', host: 'me', where: 'My desk', people: [] },
+    { id: 'rev', d: '2026-12-29', a: 600, b: 690, t: 'Project review with Bellbird Primary School', k: 'job', st: 'wait', host: 'Priya Raghunathan', video: true, where: 'Video call', people: [['Priya Raghunathan', 'yes'], ['Malik Osei', 'yes'], ['Joanna Whitcombe-Harrington', 'maybe'], ['Dele Adeyemi', 'none']], note: 'We go through the open points before the holidays: the delivery date for the library shelves, the two change requests, and who is on site in January.', files: [['Open points.pdf', '84 KB'], ['Change requests.xlsx', '31 KB']] },
+    { id: 'lunch', d: '2026-12-29', a: 750, b: 810, t: 'Lunch with Rosa', k: 'meet', st: 'yes', host: 'me', where: 'Corner Cafe', people: [['Rosa Marchetti', 'yes']] },
+    { id: 'bud', d: '2026-12-29', a: 870, b: 960, t: 'Budget planning 2027', k: 'meet', st: 'yes', host: 'Malik Osei', where: 'Meeting room 1', people: [['Malik Osei', 'yes'], ['Priya Raghunathan', 'maybe']] },
+    { id: 'int', d: '2026-12-30', a: 570, b: 630, t: 'Private', k: 'meet', st: 'yes', host: 'Dele Adeyemi', priv: true, people: [] },
+    { id: 'sup', d: '2026-12-30', a: 660, b: 720, t: 'Supplier call, Okafor and Daughters', k: 'job', st: 'off', host: 'Malik Osei', video: true, where: 'Video call', people: [['Malik Osei', 'yes']], off: 'Cancelled by Malik Osei, today 9:12 am', note: 'Moved to January, new date to come.' },
+    { id: 'des', d: '2026-12-30', a: 810, b: 900, t: 'Design review', k: 'job', st: 'maybe', host: 'Priya Raghunathan', rep: 'Every second Wednesday', video: true, where: 'Video call', people: [['Priya Raghunathan', 'yes'], ['Joanna Whitcombe-Harrington', 'yes']] },
+    { id: 'stock', d: '2026-12-31', a: 540, b: 690, t: 'Stocktake', k: 'job', st: 'yes', host: 'me', where: 'Warehouse', people: [['Dele Adeyemi', 'yes'], ['Malik Osei', 'none']] },
+    { id: 'call', d: '2026-12-31', a: 780, b: 810, t: 'Call with the bank', k: 'meet', st: 'yes', host: 'me', where: 'Phone', people: [] },
+  ];
+  const ev = (id) => EV.find((e) => e.id === id);
+  const STATE = { wait: 'waiting for your answer', maybe: 'you answered maybe', no: 'you declined', off: 'cancelled' };
+  /** The class names of a block from its length, its width and its state. */
+  const look = (e, px, wide) => `e is-${e.k} ${e.st !== 'yes' ? `is-${e.st}` : ''} ${px < 20 ? 'is-short is-thin' : px < 40 ? 'is-short' : ''} ${wide < 70 ? 'is-narrow' : ''}`;
+  const says = (e) => `${e.t}, ${dayName(e.d, true)}, ${span(e.a, e.b)}${STATE[e.st] ? `, ${STATE[e.st]}` : ''}${e.rep ? ', repeats' : ''}`;
+  const inside = (e, px, narrow) => `<b style="--l:${Math.max(1, Math.floor((px - 26) / 17))}">${e.priv ? ui.icon('lock', 'sm') : ''}${esc(e.t)}</b><time>${e.rep && !narrow ? ui.icon('refresh', 'sm') : ''}${px < 40 ? at(e.a) : span(e.a, e.b)}</time>`;
+  /** Events that touch share the width of the day. */
+  function lanes(list) {
+    const out = new Map(); let group = [], end = -1;
+    const close = () => { const n = Math.max(1, ...group.map((g) => g.lane + 1)); group.forEach((g) => out.set(g.e.id, [g.lane / n, 1 / n])); group = []; };
+    for (const e of [...list].sort((x, y) => x.a - y.a || y.b - x.b)) {
+      if (e.a >= end) { close(); end = -1; }
+      let lane = 0; while (group.some((g) => g.lane === lane && g.e.b > e.a)) lane++;
+      group.push({ e, lane }); end = Math.max(end, e.b);
+    }
+    close(); return out;
+  }
+  function drawGrid(el, days, { from = 8, to = 17, hour = 56, tab } = {}) {
+    Object.assign(el.dataset, { from, hour }); el.className = 'g'; el.style.cssText = `--n:${days.length};--hours:${to - from};--hour:${hour}px`;
+    const keep = document.activeElement?.closest?.('.e')?.dataset.e;
+    el.innerHTML = `<div class="g__hd"></div>${days.map((d) => `<div class="g__hd"${d === TODAY ? ' aria-current="date"' : ''}>${D.DAYS[D.fromIso(d).getDay()].slice(0, 3)} <b>${D.fromIso(d).getDate()}</b></div>`).join('')}
+      <div class="g__gut" aria-hidden="true">${Array.from({ length: to - from - 1 }, (_, i) => `<span style="top:${(i + 1) * hour}px">${at((from + i + 1) * 60)}</span>`).join('')}</div>
+      ${days.map((d) => { const list = EV.filter((e) => e.d === d).sort((x, y) => x.a - y.a), l = lanes(list);
+        return `<div class="g__col" data-d="${d}" role="group" aria-label="${dayName(d, true)}">${d === '2027-01-01' ? '<div class="g__shut">New Year’s Day<br>Office closed</div>' : ''}${list.map((e) => { const px = (e.b - e.a) / 60 * hour - 2, [x, w] = l.get(e.id);
+          return `<button type="button" class="${look(e, px, w * 160)}" data-e="${e.id}" tabindex="-1" aria-label="${esc(says(e))}" style="top:${(e.a / 60 - from) * hour}px;height:${px}px;left:${x * 100}%;width:calc(${w * 100}% - 6px)">${inside(e, px, w < 1)}</button>`; }).join('')}${d === TODAY ? `<div class="g__now" style="top:${(NOW / 60 - from) * hour}px"></div>` : ''}</div>`; }).join('')}`;
+    const all = $$('.e', el), first = all.find((b) => b.dataset.e === (tab ?? keep)) ?? all[0]; if (first) first.tabIndex = 0;
+    if (keep) $(`[data-e="${keep}"]`, el)?.focus({ preventScroll: true });
+  }
+  /** Arrow keys between events: up and down in a day, left and right to the nearest one in the next day that has any. */
+  function walk(el, key) {
+    const b = document.activeElement.closest('.e'); if (!b || !el.contains(b)) return null;
+    const col = b.closest('.g__col'), list = $$('.e', col), i = list.indexOf(b); let to;
+    if (key === 'ArrowDown') to = list[i + 1]; if (key === 'ArrowUp') to = list[i - 1];
+    if (key === 'ArrowRight' || key === 'ArrowLeft') { let c = col; do c = key === 'ArrowRight' ? c.nextElementSibling : c.previousElementSibling; while (c && !$('.e', c)); if (c) to = $$('.e', c).sort((x, y) => Math.abs(x.offsetTop - b.offsetTop) - Math.abs(y.offsetTop - b.offsetTop))[0]; }
+    if (!to) return null; $$('.e', el).forEach((x) => { x.tabIndex = x === to ? 0 : -1; }); to.focus(); return to.dataset.e;
+  }
+  const WEEK = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'];
+  const spanDays = (list) => { const a = D.fromIso(list[0]), b = D.fromIso(list.at(-1)), m = (x) => D.MONTHS[x.getMonth()].slice(0, 3); return list.length < 2 ? dayName(list[0], true) : a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${m(b)} ${b.getFullYear()}` : `${a.getDate()} ${m(a)}${a.getFullYear() === b.getFullYear() ? '' : ` ${a.getFullYear()}`} – ${b.getDate()} ${m(b)} ${b.getFullYear()}`; };
+  const ME = 'Imogen Kerr', ANS = { yes: ['check', 'Coming'], maybe: ['alert', 'Maybe'], no: ['x', 'Not coming'], none: ['clock', 'No answer yet'] }, MINE = { yes: 'yes', maybe: 'maybe', no: 'no' };
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const len = (e) => { const m = e.b - e.a, h = Math.floor(m / 60); return `${h ? `${h} h` : ''}${h && m % 60 ? ' ' : ''}${m % 60 ? `${m % 60} min` : ''}`; };
+  const fact = (icon, html) => `<div><dt>${ui.icon(icon)}</dt><dd>${html}</dd></div>`;
+  const facts = (e) => fact('clock', `${dayName(e.d, true)}<br>${span(e.a, e.b)} <span class="ui-muted">${len(e)}</span>${e.rep ? `<br><span class="ui-muted">${esc(e.rep)}</span>` : ''}`)
+    + (e.priv ? fact('lock', `Private. ${esc(e.host)} shares only the time.`) : (e.where ? fact(e.video ? 'video' : 'pin', `${esc(e.where)}${e.video && e.st !== 'off' ? '<br><a class="ui-link" href="#join" data-join>Join the call</a>' : e.where.includes(',') ? '<br><a class="ui-link" href="#map" data-map>Directions</a>' : ''}`) : ''));
+  const answer = (e) => (e.host === 'me' || e.priv || e.st === 'off' ? '' : `<div class="ans"><span id="ans-l">Are you coming?</span><span class="ui-btn-group" role="group" aria-labelledby="ans-l">${[['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']].map(([v, n]) => `<button class="ui-btn ui-btn--toggle" data-ans="${v}" aria-pressed="${e.st === v}">${n}</button>`).join('')}</span><p class="ui-small ui-muted" id="told">${e.st === 'wait' ? `${esc(e.host)} is waiting for your answer.` : `${esc(e.host)} knows${e.rep ? ', for this date only. <button class="ui-link" data-all>Answer for every date</button>' : '.'}`}</p></div>`);
+  const off = (e) => (e.st === 'off' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(e.off)}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></div>` : '');
+  const tally = (e) => { const n = (v) => e.people.filter((p) => p[1] === v).length, l = [[n('yes'), 'coming'], [n('maybe'), 'maybe'], [n('no'), 'not coming'], [n('none'), 'no answer']].filter((x) => x[0]); return l.map((x) => x.join(' ')).join(', '); };
+  /** Buttons that change an event, the same in both options. The page supplies redraw(event). */
+  function acts(root, redraw) {
+    root.addEventListener('click', (x) => {
+      const e = ev(root.dataset.e), b = x.target.closest('button, a'); if (!e || !b) return;
+      if (b.dataset.ans) { e.st = b.dataset.ans; $$('[data-ans]', root).forEach((y) => y.setAttribute('aria-pressed', y === b)); $('#told', root).innerHTML = `Sent to ${esc(e.host)}${e.rep ? ', for this date only. <button class="ui-link" data-all>Answer for every date</button>' : '.'}`; ui.say('Answer sent'); redraw(e, true); }
+      if (b.hasAttribute('data-all')) { $('#told', root).textContent = `Sent to ${e.host}, for every date.`; ui.say('Answered for every date'); $(`[data-ans="${e.st}"]`, root).focus(); }
+      if (b.matches('[href]')) { x.preventDefault(); ui.toast(b.hasAttribute('data-join') ? 'The call opens in a new tab' : 'The map opens in a new tab'); }
+      if (b.hasAttribute('data-edit')) edit(e, redraw);
+      if (b.hasAttribute('data-del')) { const was = EV; EV = EV.filter((y) => y !== e); redraw(null); ui.toast(`“${e.t}” ${e.host === 'me' ? `deleted${e.people.length ? `. ${e.people.length === 1 ? '1 guest is' : `${e.people.length} guests are`} told in 10 seconds` : ''}` : 'removed'}`, { action: 'Undo', ms: 10000, onAction() { EV = was; redraw(null); $(`[data-e="${e.id}"].e`)?.focus(); } }); }
+    });
+  }
+  function edit(e, redraw) {
+    const d = $('#edit'); $('#ed-t').value = e.t; $('#ed-w').value = e.where ?? ''; ui.open('edit');
+    $('form', d).onsubmit = (x) => { x.preventDefault(); const t = $('#ed-t'); if (!t.value.trim()) { t.setAttribute('aria-invalid', 'true'); $('#ed-e').hidden = false; t.focus(); return; } e.t = t.value.trim(); e.where = $('#ed-w').value.trim(); ui.close('edit'); redraw(e); ui.toast('Event saved'); };
+    $('#ed-t').oninput = () => { $('#ed-t').removeAttribute('aria-invalid'); $('#ed-e').hidden = true; };
+  }
+  const pop = $('#pop'), g = $('#g'), want = { cancelled: 'sup', 'my-event': 'team', private: 'int', closed: null }[ui.state], start = want === undefined ? 'rev' : want;
+  let n = 0, from = 0, open = null, shut = { id: null, t: 0 };
+  function draw(tab) {
+    n = innerWidth < 640 ? 2 : innerWidth < 960 ? 3 : 4; from = Math.max(0, Math.min(from, 5 - n)); const days = WEEK.slice(from, from + n);
+    drawGrid(g, days, { hour: innerWidth < 640 ? 58 : 60, tab }); $('#title').textContent = spanDays(days);
+    $$('[data-go]').forEach((b) => b.setAttribute('aria-disabled', b.dataset.go < 0 ? from === 0 : from === 5 - n)); $$('.e', g).forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); });
+  }
+  function fill(e) {
+    pop.dataset.e = e.id; const mine = e.host === 'me';
+    pop.innerHTML = `<div class="det"><div class="top"><div><h2 id="pop-t" class="${e.st === 'off' ? 'is-off' : ''}">${esc(e.priv ? 'Busy' : e.t)}</h2><small><i class="is-${e.k}"></i>${KIND[e.k]}, ${mine ? 'your event' : `by ${esc(e.host)}`}</small></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      ${off(e)}<dl class="fx">${facts(e)}${e.people.length ? fact('users', `<button class="who" type="button" aria-expanded="false" data-who>${e.people.length + (mine ? 1 : 0)} people <span class="ui-muted">${tally(e)}</span></button><ul class="plist" hidden>${e.people.map(([p, a]) => `<li><span>${esc(p)}</span><span>${ANS[a][1]}</span></li>`).join('')}</ul>`) : ''}${e.note && e.st !== 'off' ? fact('file', esc(e.note.length > 96 ? `${e.note.slice(0, 92).replace(/[ ,:]+\S*$/, '')} ...` : e.note)) : ''}</dl>
+      ${answer(e)}<div class="foot">${mine ? '<button class="ui-btn" data-edit><i data-ui-icon="edit"></i>Edit</button><button class="ui-btn ui-btn--ghost" data-del><i data-ui-icon="trash"></i>Delete</button>' : e.st === 'off' ? '<button class="ui-btn" data-del>Remove from my calendar</button>' : e.priv ? '' : `${e.video ? '<button class="ui-btn" data-call><i data-ui-icon="video"></i>Join</button>' : ''}<button class="ui-btn ui-btn--ghost" data-del>Remove</button>`}</div></div>`;
+    if (e.priv) $('.foot', pop).remove(); if (e.video && e.st !== 'off') $('[data-join]', pop)?.previousElementSibling?.remove(), $('[data-join]', pop)?.remove();
+  }
+  function show(id, focus = true) {
+    const e = ev(id), b = $(`[data-e="${id}"].e`, g); if (!e || !b) return; ui.hide(pop); open = id; fill(e);
+    b.classList.add('is-on'); b.setAttribute('aria-expanded', 'true'); ui.show(pop, b, { side: true }); if (focus) ($('[data-ans][aria-pressed="true"]', pop) ?? $('[data-ans]', pop) ?? $('[data-edit]', pop) ?? $('[data-del]', pop) ?? $('[data-x]', pop)).focus({ focusVisible: false });
+  }
+  pop.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') { shut = { id: open, t: performance.now() }; $$('.is-on', g).forEach((b) => { b.classList.remove('is-on'); b.setAttribute('aria-expanded', 'false'); }); } });
+  g.addEventListener('click', (e) => { const b = e.target.closest('.e'); if (!b) return; if (e.detail && shut.id === b.dataset.e && performance.now() - shut.t < 350) { shut.id = null; return; } $$('.e', g).forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); show(b.dataset.e); });
+  g.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') && walk(g, e.key)) e.preventDefault(); });
+  pop.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-x')) { ui.hide(pop); $(`[data-e="${pop.dataset.e}"].e`, g)?.focus({ focusVisible: false }); }
+    if (b.hasAttribute('data-who')) { const u = b.nextElementSibling; u.hidden = !u.hidden; b.setAttribute('aria-expanded', !u.hidden); }
+    if (b.hasAttribute('data-call')) ui.toast('The call opens in a new tab');
+  });
+  acts(pop, (e, small) => {
+    if (small) { const b = $(`[data-e="${e.id}"].e`, g); b.className = `${look(e, b.offsetHeight, b.offsetWidth)} is-on`; b.setAttribute('aria-label', says(e)); return; }
+    ui.hide(pop); draw(e?.id); if (e) $(`[data-e="${e.id}"].e`, g)?.focus();
+  });
+  $$('[data-go]').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-disabled') === 'true') return; from += +b.dataset.go; draw(); }; });
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; const o = pop.matches(':popover-open') && open; ui.hide(pop); draw(); if (o) show(o, false); } });
+  if (start && innerWidth < 640) from = Math.max(0, WEEK.indexOf(ev(start).d) - (start === 'rev' ? 0 : 1)); draw(start ?? undefined); if (start) requestAnimationFrame(() => show(start, false));
+}
+</script>
+</body>
+</html>

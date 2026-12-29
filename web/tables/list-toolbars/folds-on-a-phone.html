@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbar that folds into one filter button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-3); }
+  .demo > *, .filters { min-width: 0; }
+  .filters { display: flex; gap: var(--sp-2); }
+  .ui-btn.is-on { border-color: var(--accent); background: var(--wash-accent); }
+  .foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-1); min-height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .foot span { margin-right: var(--sp-2); font-variant-numeric: tabular-nums; }
+  .ui-empty { min-height: 300px; align-content: center; }
+  .ui-table .ui-two > :first-child { font-weight: var(--fw-regular); }
+  .date, .ref { white-space: nowrap; }
+  @media (min-width: 641px) and (max-width: 900px) { .demo .ui-toolbar .find { width: 180px; } .ui-toolbar [data-ui-menu="m-view"] .no-phone { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .on-phone { display: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .on-phone { display: inline; } .no-phone { display: none !important; } .demo .ui-table--reflow tbody tr { padding-inline: 2px; } .demo .ui-table--reflow tbody tr:not(:has([data-m="check"])) { column-gap: 0; } .demo .ui-table--reflow [data-m="end"] { padding-left: 12px; } .on-wide { display: none; } }
+  .demo { max-width: 1200px; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-3) var(--sp-8); align-items: start; }
+  .cap { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .wide .ui-toolbar { margin-bottom: var(--sp-3); } .wide .ui-toolbar .find { width: 172px; }
+  .phone { container: phone / inline-size; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: 24px; } .phone, .wide { min-width: 0; }
+  .fold { display: flex; gap: var(--sp-2); } .fold .find { flex: 1; min-width: 0; } .fold .ui-btn { height: 44px; min-width: 44px; } .fold .find .ui-btn { height: auto; min-width: 0; } .fold .ui-control { height: 44px; } .tool { gap: 6px; } .tool.has { border-color: var(--accent); }
+  .now { display: flex; align-items: center; gap: 0 var(--sp-2); min-height: 44px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .now > span { min-width: 0; } .now button { flex: none; margin-left: auto; }
+  .cards { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .cards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .cards li > :nth-child(even) { text-align: right; } .cards small { color: var(--text-muted); font-size: var(--fs-13); } .cards .ui-num { font-variant-numeric: tabular-nums; } .cards .ui-truncate { min-width: 0; }
+  #sheet:focus-visible { outline: 0; } #sheet .ui-stack { gap: var(--sp-5); } .opts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; border: 0; min-width: 0; } .opts legend { margin-bottom: var(--sp-2); padding: 0; font-weight: var(--fw-medium); }
+  .opts label { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 18px; cursor: pointer; } .opts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .opts label:has(:checked) { border-color: var(--accent); background: var(--wash-accent); font-weight: var(--fw-medium); } .opts label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 960px) { .demo { grid-template-columns: minmax(0, 1fr); max-width: 640px; } .wide, .cap { display: none; } .phone { padding: 0; border: 0; border-radius: 0; } }
+  @media (max-width: 640px) { .opts label { min-height: 44px; border-radius: 22px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr" style="position:absolute">Invoices</h1>
+  <p class="cap">Wide window: everything in one row</p><p class="cap">Phone: search stays, the rest is behind one button</p>
+  <section class="wide" aria-label="Wide window">
+    <div class="ui-toolbar" role="search" aria-label="Invoices">
+      <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search invoices" placeholder="Number or customer" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+      <div class="filters" role="group" aria-label="Filters">
+        <button class="ui-btn" data-ui-menu="m-status" data-filter="status"><span>Status</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" data-ui-menu="m-owner" data-filter="owner"><span>Owner</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" data-ui-menu="m-due" data-filter="due"><span>Due date</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn ui-btn--icon" data-ui-menu="m-view" data-ui-align="end" data-ui-tip="Sort" aria-label="Sort"><i data-ui-icon="sort"></i></button></div>
+      
+      <div class="ui-toolbar__end"><button class="ui-btn ui-btn--primary" data-ui-dialog="create"><i data-ui-icon="plus"></i><span class="no-phone">New invoice</span><span class="ui-sr on-phone">New invoice</span></button></div></div>
+  <div id="list"><div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="t"><caption class="ui-sr">Invoices</caption><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none" hidden></div></div>
+  <div class="foot" id="foot"><span id="range"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Page before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next page"><i data-ui-icon="chevron-right"></i></button></div>
+  </section>
+  <section class="phone" aria-label="Phone">
+      <div class="fold"><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input q" type="search" aria-label="Search invoices" placeholder="Number or customer" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+        <button class="ui-btn tool" id="openf" data-ui-dialog="sheet" aria-label="Filter and sort"><i data-ui-icon="filter"></i><span class="ui-count ui-count--accent" hidden></span></button>
+        <button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-dialog="create" aria-label="New invoice"><i data-ui-icon="plus"></i></button></div>
+      <p class="now" id="now"></p>
+      <ul class="cards" id="cards"></ul><div id="none2" hidden></div><div class="foot"><span id="shown"></span><button class="ui-btn ui-btn--sm" id="morerows">Show more</button></div>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="sheet" tabindex="-1" autofocus><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Filter and sort</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-stack" id="opts"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="reset">Clear filters</button><button class="ui-btn ui-btn--primary" data-ui-close id="apply"></button></div></dialog>
+<div id="menus"></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="create"><form id="form" novalidate style="display:contents">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">New invoice</h2></div>
+  <div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="who">Customer</label><input class="ui-input" id="who" autofocus autocomplete="off" aria-describedby="whoErr"><p class="ui-error" id="whoErr" hidden>Enter who the invoice is for</p></div>
+    <div class="ui-field"><label class="ui-label" for="sum">Total <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off"></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create draft</button></div>
+</form></dialog>
+
+<script>
+  /* The same 310 invoices in every option of this type. */
+  const $ = (id) => document.getElementById(id), e = ui.escape, all = (s) => [...document.querySelectorAll(s)];
+  const OWNERS = ['Imogen Kerr', 'Malik Osei', 'Priya Raghunathan', 'Tom Whitlock'];
+  const CUSTOMERS = ['Harbour Bakery', 'Thornbury School', 'Northside Physiotherapy and Sports Medicine', 'Alder & Finch', 'Marlow Community Trust', 'Kestrel Logistics', 'Bright Street Dental', 'Oakline Joinery', 'Fennel Catering', 'Riverbank Hotel', 'Summit Accounting', 'Larkspur Interiors', 'Quayside Gym', 'Penrose Architects', 'Whitmore Legal', 'Copperfield Books'];
+  const today = ui.date.today(), add = ui.date.addDays, iso = ui.date.iso;
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = (l) => l[Math.floor(rnd() * l.length)];
+  let ALL = Array.from({ length: 310 }, (_, i) => {
+    const due = iso(add(today, 30 - Math.floor(i * .7) - Math.floor(rnd() * 6))), r = rnd(), draft = i < 14 && r < .3;
+    return { n: 2310 - i, who: pick(CUSTOMERS), owner: pick(OWNERS), due: draft ? '' : due, status: draft ? 'Draft' : due < iso(today) ? (r < .13 ? 'Overdue' : 'Paid') : r < .25 ? 'Paid' : 'Sent', total: Math.round((80 + rnd() ** 3 * 9000) * 20) / 20 };
+  });
+  const DUE = { past: ['Before today', (d) => d < iso(today)], week: ['Next 7 days', (d) => d >= iso(today) && d <= iso(add(today, 7))], month: ['Next 30 days', (d) => d >= iso(today) && d <= iso(add(today, 30))] };
+  const FILTER = {
+    status: { name: 'Status', any: 'Any status', values: ['Draft', 'Sent', 'Overdue', 'Paid'].map((s) => [s, s]), test: (x, v) => x.status === v },
+    owner: { name: 'Owner', any: 'Any owner', values: OWNERS.map((o) => [o, o]), test: (x, v) => x.owner === v },
+    due: { name: 'Due date', any: 'Any due date', values: Object.entries(DUE).map(([k, v]) => [k, v[0]]), test: (x, v) => x.due && DUE[v][1](x.due) },
+  };
+  const SORT = { new: ['Newest first', (a, b) => b.n - a.n], due: ['Due soonest first', (a, b) => (a.due || '9').localeCompare(b.due || '9')], total: ['Highest total first', (a, b) => b.total - a.total], who: ['Customer, A to Z', (a, b) => a.who.localeCompare(b.who)] };
+  const S = { q: '', status: '', owner: '', due: '', sort: 'new', page: 0, cols: { owner: true, due: true } }, SIZE = 8;
+  const used = () => ['status', 'owner', 'due'].filter((k) => S[k]);
+  const found = (skip) => ALL.filter((x) => (!S.q || ui.matches(`INV-${x.n} ${x.who} ${x.total.toFixed(2)}`, S.q)) && used().every((k) => k === skip || FILTER[k].test(x, S[k])));
+  const label = (k) => FILTER[k].values.find(([v]) => v === S[k])?.[1];
+  const day = (s) => { if (!s) return '<span class="ui-muted"><span aria-hidden="true">–</span><span class="ui-sr">No date yet</span></span>'; const d = ui.date.fromIso(s); return `<span class="date">${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}</span>`; };
+  const MARK = { Draft: '<span class="ui-badge">Draft</span>', Sent: '<span class="ui-status ui-status--part">Sent</span>', Overdue: '<span class="ui-badge ui-badge--bad">Overdue</span>', Paid: '<span class="ui-status ui-status--done">Paid</span>' };
+  const hit = (t) => S.q ? ui.mark(t, S.q) : e(t);
+  /* before(x) puts a cell in front of each row; after() runs when the list has been drawn. */
+  const HOOK = { before: () => '', head: () => '', after() {} };
+  const cells = (x) => `${HOOK.before(x)}<td data-m="meta"><span class="ref">${hit(`INV-${x.n}`)}</span><span class="on-phone">${x.due ? `, due ${day(x.due)}` : ', no due date'}</span></td><td data-m="title">${hit(x.who)}</td>${S.cols.owner ? `<td>${e(x.owner)}</td>` : ''}<td data-m="meta-end">${MARK[x.status]}</td>${S.cols.due ? `<td>${day(x.due)}</td>` : ''}<td data-m="end" class="is-num">${ui.money(x.total)}</td>`;
+  let talk, waiting = ['loading', 'failed', 'empty'].includes(ui.state) ? ui.state : '';
+  if (waiting === 'empty') ALL = [];
+  function draw(quiet) {
+    const list = found().sort(SORT[S.sort][1]), pages = Math.max(1, Math.ceil(list.length / SIZE)); S.page = Math.min(S.page, pages - 1);
+    const at = S.page * SIZE, shown = list.slice(at, at + SIZE), clean = !S.q && !used().length;
+    $('head').innerHTML = `${HOOK.head(shown)}<th scope="col">Invoice</th><th scope="col">Customer</th>${S.cols.owner ? '<th scope="col">Owner</th>' : ''}<th scope="col">Status</th>${S.cols.due ? '<th scope="col">Due</th>' : ''}<th scope="col" class="is-num">Total</th>`;
+    $('rows').innerHTML = waiting === 'loading' ? Array(SIZE).fill('<tr><td data-m="title"><span class="ui-skel" style="width:70px"></span></td><td><span class="ui-skel" style="width:60%"></span></td><td><span class="ui-skel" style="width:60%"></span></td><td><span class="ui-skel" style="width:50px"></span></td><td><span class="ui-skel" style="width:80px"></span></td><td data-m="end" class="is-num"><span class="ui-skel" style="width:60px"></span></td></tr>').join('') : shown.map((x) => `<tr data-n="${x.n}">${cells(x)}</tr>`).join('');
+    const nothing = waiting === 'failed' || waiting !== 'loading' && !shown.length;
+    $('wrap').hidden = nothing; $('none').hidden = !nothing; $('foot').hidden = nothing || waiting === 'loading';
+    if (nothing) $('none').innerHTML = waiting === 'failed' ? `<div class="ui-empty"><h3>The invoices could not be loaded</h3><p>Your search and filters are kept.</p><div class="ui-empty__actions"><button class="ui-btn" data-again>Try again</button></div></div>`
+      : waiting === 'empty' ? `<div class="ui-empty">${ui.art('money')}<h3>No invoices yet</h3><p>Create the first one with New invoice. Search and filters appear once there is something to look through.</p></div>`
+      : HOOK.nothing?.() ?? `<div class="ui-empty"><h3>No invoices match</h3><p>${e([S.q && `“${S.q}”`, ...used().map(label)].filter(Boolean).join(', '))}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear search and filters</button></div></div>`;
+    $('range').textContent = `${at + 1} to ${at + shown.length} of ${list.length}`; $('prev').setAttribute('aria-disabled', S.page === 0); $('next').setAttribute('aria-disabled', S.page === pages - 1);
+    /* The bar itself is never drawn again: only words, marks and numbers change, so the cursor stays where it is. */
+    all('[data-filter]').forEach((b) => { const k = b.dataset.filter; b.firstElementChild.textContent = S[k] ? label(k) : FILTER[k].name; b.classList.toggle('is-on', !!S[k]); b.setAttribute('aria-label', S[k] ? `${FILTER[k].name}: ${label(k)}` : FILTER[k].name); });
+    all('[data-set]').forEach((b) => b.setAttribute('aria-checked', S[b.dataset.set] === b.dataset.v));
+    all('[data-clear]').forEach((b) => { if (!b.closest('#none')) b.hidden = clean; });
+    HOOK.after(list, shown);
+    if (!quiet) { clearTimeout(talk); talk = setTimeout(() => ui.say(`${list.length} of ${ALL.length} invoices`), 700); }
+  }
+  const item = (k, v, text) => `<button class="ui-menu__item" role="menuitemradio" data-set="${k}" data-v="${e(v)}" aria-checked="false">${ui.icon('check')}<span>${e(text)}</span></button>`;
+  const sorts = () => Object.entries(SORT).map(([k, v]) => item('sort', k, v[0])).join('');
+  $('menus').innerHTML = Object.entries(FILTER).map(([k, f]) => `<div class="ui-menu ui-menu--sheet" id="m-${k}" popover>${item(k, '', f.any)}<div class="ui-menu__sep"></div>${f.values.map(([v, t]) => item(k, v, t)).join('')}</div>`).join('')
+    + `<div class="ui-menu ui-menu--sheet" id="m-view" popover><div class="ui-menu__label">Sort</div><div role="group" aria-label="Sort">${sorts()}</div><div class="no-phone"><div class="ui-menu__sep"></div><div class="ui-menu__label">Columns</div>${['owner', 'due'].map((c) => `<button class="ui-menu__item" role="menuitemcheckbox" data-col="${c}" aria-checked="true">${ui.icon('check')}<span>${FILTER[c].name}</span></button>`).join('')}</div></div>`;
+  function clear() { S.q = S.status = S.owner = S.due = ''; S.page = 0; all('input[type=search]').forEach((i) => { ui.write(i, ''); }); HOOK.clear?.(); draw(); }
+  document.addEventListener('input', (ev) => { if (ev.target.matches('#q, .q') && ev.target.value !== S.q) { S.q = ev.target.value.trimStart(); S.page = 0; draw(); } });
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-set], [data-col], [data-clear], [data-again], #prev, #next'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (b.dataset.set) { S[b.dataset.set] = b.dataset.v; S.page = 0; draw(); }
+    else if (b.dataset.col) queueMicrotask(() => { S.cols[b.dataset.col] = b.getAttribute('aria-checked') === 'true'; draw(true); });
+    else if (b.dataset.clear !== undefined) { clear(); (HOOK.focus?.() ?? $('q')).focus(); }
+    else if (b.dataset.again !== undefined) { waiting = 'loading'; draw(true); setTimeout(() => { waiting = ''; draw(); }, 700); }
+    else { S.page += b.id === 'next' ? 1 : -1; draw(true); ui.say($('range').textContent); }
+  });
+  $('form').addEventListener('submit', (ev) => {
+    ev.preventDefault(); const who = $('who').value.trim(); $('whoErr').hidden = !!who; $('who').setAttribute('aria-invalid', !who); if (!who) return $('who').focus();
+    const x = { n: Math.max(2310, ...ALL.map((i) => i.n)) + 1, who, owner: OWNERS[0], due: '', status: 'Draft', total: parseFloat($('sum').value.replace(/[^\d.]/g, '')) || 0 };
+    ALL = [x, ...ALL]; if (waiting === 'empty') { waiting = ''; HOOK.filled?.(); } S.page = 0; $('form').reset(); ui.close('create'); draw(true);
+    /* A new record that the filters hide would look lost: say so, and offer to show it. */
+    const there = found().includes(x); ui.toast(there ? `INV-${x.n} created as a draft` : `INV-${x.n} created. Your filters hide it.`, there ? {} : { action: 'Show it', onAction: clear, ms: 10000 });
+  });
+  const start = (o) => { Object.assign(S, o); if (o.q) all('#q, .q').forEach((i) => { i.value = o.q; }); };
+
+  /* One state, two bars: what is chosen in one shows in the other, as it does when a window gets narrow. */
+  all('#m-view .no-phone').forEach((x) => x.remove()); S.cols.owner = false; let rows = 8;
+  const group = (k, name, any, values) => `<fieldset class="opts"><legend>${name}</legend>${[...(any ? [['', any]] : []), ...values].map(([v, t]) => `<label><input type="radio" name="f-${k}" value="${e(v)}" data-f="${k}"><span>${e(t)}</span></label>`).join('')}</fieldset>`;
+  $('opts').innerHTML = Object.entries(FILTER).map(([k, f]) => group(k, f.name, 'Any', f.values)).join('') + group('sort', 'Sort', '', Object.entries(SORT).map(([k, v]) => [k, v[0]]));
+  HOOK.after = (list) => {
+    const n = used().length, b = $('openf'), c = b.querySelector('.ui-count'), clean = !n && !S.q; c.hidden = !n; c.textContent = n; b.classList.toggle('has', n > 0); b.setAttribute('aria-label', n ? `Filter and sort, ${n} on` : 'Filter and sort');
+    all('#q, .q').forEach((i) => { if (i !== document.activeElement && i.value !== S.q) ui.write(i, S.q); });
+    all('[data-f]').forEach((i) => { i.checked = S[i.dataset.f] === i.value; });
+    $('now').innerHTML = `<span>${clean ? `${ALL.length} invoices` : `${list.length} of ${ALL.length}${n ? `: ${e(used().map(label).join(', '))}` : ''}`}</span>${clean ? '' : '<button class="ui-btn ui-btn--link ui-btn--sm" data-clear2>Clear</button>'}`;
+    $('cards').innerHTML = list.slice(0, rows).map((x) => `<li><span class="ui-truncate">${hit(x.who)}</span><span class="ui-num">${ui.money(x.total)}</span><small>${hit(`INV-${x.n}`)}, ${x.due ? `due ${day(x.due)}` : 'no due date'}</small><span>${MARK[x.status]}</span></li>`).join('');
+    $('none2').hidden = list.length > 0; $('none2').innerHTML = list.length ? '' : '<div class="ui-empty"><h3>No invoices match</h3><p>Change the search or clear the filters.</p></div>';
+    $('shown').textContent = list.length ? `${Math.min(rows, list.length)} of ${list.length}` : ''; $('morerows').hidden = rows >= list.length;
+    $('apply').textContent = list.length ? `Show ${list.length} invoice${list.length === 1 ? '' : 's'}` : 'Nothing matches'; $('reset').hidden = !n;
+  };
+  document.addEventListener('change', (ev) => { const i = ev.target.closest('[data-f]'); if (i) { S[i.dataset.f] = i.value; S.page = 0; rows = 8; draw(); } });
+  $('morerows').addEventListener('click', () => { rows += 20; draw(true); });
+  $('reset').addEventListener('click', () => { S.status = S.owner = S.due = ''; draw(); $('apply').focus(); });
+  document.addEventListener('click', (ev) => { if (ev.target.closest('[data-clear2]')) { clear(); document.querySelector('.q').focus(); } });
+  if (ui.state === 'default' || ui.state === 'sheet-open') start({ status: 'Overdue', owner: 'Malik Osei' });
+  if (ui.state === 'no-match') start({ q: 'harbor lane' });
+  if (ui.state === 'sheet-open') addEventListener('load', () => ui.open('sheet', $('openf')));
+  draw(true);
+</script>
+</body>
+</html>

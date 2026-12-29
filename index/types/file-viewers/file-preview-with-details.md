@@ -81,6 +81,8 @@ The file fills the screen. Name, menu and Close are on top. At the foot: arrows,
 - terminal: A list with a preview of the marked file that follows the cursor. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
 - tablet: List at the left, preview at the right in landscape.
 - tv: Only photos, films and sound; everything else is sent to the phone.
+- Equivalent to [File list](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
+- Equivalent to [Download link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
 
 ## Also consider
 

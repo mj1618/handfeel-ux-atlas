@@ -3,7 +3,7 @@
 
 A box with a border and padding around a few facts that belong together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to six groups side by side on a record or an overview
@@ -85,4 +85,4 @@ One column, 16 px page edge, 16 px padding, 16 px between cards. The most import
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card-with-header-and-footer.md): A title bar with an action on top, and a foot for Save, a total or the main button.
 - Alternative to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md): The whole card is one link; buttons and menus on it still work by themselves.
-- Alternative to [Line divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/line-divider.md) in Dividers and grouping: A thin line between two groups, across or upright.
+- Alternative to [Status card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/status-card.md): The state is the largest text, then what it means, then the one thing to do.

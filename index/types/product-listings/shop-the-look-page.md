@@ -82,7 +82,7 @@ The picture runs from edge to edge with the sides cut off, and the dots move wit
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - Alternative to [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
 - Alternative to [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
-- Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
+- Alternative to [Shop by need or room](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/by-need-or-room.md) in Shop categories: menu and pages: Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
 
 ## Tested by agents, not by people
 

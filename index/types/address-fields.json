@@ -3,7 +3,7 @@
  "name": "Address and place fields",
  "section": "inputs",
  "job": "Let someone give a correct address with little typing.",
- "summary": "Address form, autocomplete, postcode lookup, delivery area check, saved addresses, paste and a map pin.",
+ "summary": "Address form, autocomplete, current location, postcode lookup, delivery area check, saved addresses, paste and map pin.",
  "usefulness": 80,
  "aka": [
   "address form",
@@ -27,7 +27,18 @@
   "postcode checker",
   "delivery area checker",
   "do you deliver to me",
-  "ZIP code checker"
+  "ZIP code checker",
+  "use my location",
+  "current location button",
+  "use current location",
+  "locate me",
+  "detect my location",
+  "geolocation",
+  "GPS button",
+  "near me",
+  "nearest store finder",
+  "store locator field",
+  "location permission"
  ],
  "tags": [
   "address",
@@ -50,6 +61,11 @@
    "if": "People sign in and order again",
    "use": "saved-first",
    "because": "One press for the usual address, three to switch to another one."
+  },
+  {
+   "if": "People stand at the place they mean, or look for the nearest one",
+   "use": "use-my-location",
+   "because": "One press instead of typing. Put it above another option, because many people say no to it."
   },
   {
    "if": "Your customers are in the United Kingdom or the Netherlands",
@@ -111,6 +127,14 @@
     "Best: one press",
     "Accounts"
    ],
+   "use-my-location": [
+    "Press, allow, check the number",
+    "None, or the flat",
+    "No, may pick next door",
+    "Finds the nearest known address",
+    "Best there, one press",
+    "Permission, and an address service"
+   ],
    "postcode-lookup": [
     "Postcode, then pick your house",
     "About 7 characters",
@@ -163,7 +187,8 @@
   "A small map picture under the chosen address, only to look at",
   "Saved addresses as cards side by side instead of a list",
   "The checked address in a dialog instead of on the page",
-  "The delivery check in the header, in a banner or beside Add to basket"
+  "The delivery check in the header, in a banner or beside Add to basket",
+  "Use my location as a small icon inside the search field, or as the first line of the suggestions"
  ],
  "pitfalls": [
   "Search with no way to type the address. New buildings and farms are not in the data, and the order is lost.",
@@ -178,7 +203,10 @@
   "Suggestions in alphabetical order. Put the nearest and best first.",
   "A map as the only way in. It cannot be used by everybody.",
   "A delivery check that says yes and a checkout that says no. Both must ask the same rules.",
-  "Asking for a postcode before anybody may look around. Many leave."
+  "Asking for a postcode before anybody may look around. Many leave.",
+  "Asking for the location when the page opens. People say no, and the browser remembers it.",
+  "A location button that does nothing after a no. Say that it is blocked, and put the cursor in the address.",
+  "Saving a found address as if it were certain. The next house is often as near as the right one."
  ],
  "usedIn": [
   "checkouts",
@@ -198,7 +226,8 @@
   "form-layouts",
   "form-validation",
   "map-search-pages",
-  "rates-zones"
+  "rates-zones",
+  "maps"
  ],
  "sources": [
   {
@@ -352,6 +381,39 @@
    "howUsed": "People look for the delivery cost on the product page before they add to the basket. Say which place an estimate is for and let them change it.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "User Location",
+   "url": "https://web.dev/articles/user-location",
+   "publisher": "web.dev",
+   "howUsed": "Ask only after a press, set a time limit, handle each kind of error, and offer another way that needs no exact location.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Web permissions best practices",
+   "url": "https://web.dev/articles/permissions-best-practices",
+   "publisher": "web.dev",
+   "howUsed": "Use my location beside an address field as the moment to ask. After a no the browser does not ask again, so show how to change it, and keep a field for the address or postcode.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "GeolocationPositionError: code",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError/code",
+   "publisher": "MDN",
+   "howUsed": "The three ways it can fail: not allowed, not available, and too slow.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Geolocation",
+   "url": "https://storepoint.co/docs/features/geolocation",
+   "product": "Storepoint",
+   "publisher": "Storepoint",
+   "howUsed": "A location button beside the search of a store finder. It shows that it is working, then lists the stores by distance. After a no the search still works.",
+   "accessed": "2026-12-29",
+   "verified": true
   }
  ],
  "variants": [
@@ -481,11 +543,11 @@
      "as": "alternative"
     },
     {
-     "ref": "language-region-pickers/region-language-currency-dialog",
+     "ref": "billing-pages/billing-details",
      "as": "alternative"
     },
     {
-     "ref": "address-fields/paste-and-split",
+     "ref": "language-region-pickers/region-language-currency-dialog",
      "as": "alternative"
     }
    ],
@@ -632,11 +694,11 @@
      "as": "alternative"
     },
     {
-     "ref": "address-fields/suggested-correction",
+     "ref": "organisation-settings/branch-list-with-map",
      "as": "alternative"
     },
     {
-     "ref": "device-permission-prompts/manual-option-alongside",
+     "ref": "address-fields/use-my-location",
      "as": "alternative"
     }
    ],
@@ -790,6 +852,153 @@
     487
    ],
    "previewPhone": "web/inputs/address-fields/previews/saved-first-phone.jpg"
+  },
+  {
+   "id": "use-my-location",
+   "name": "Use my location",
+   "usefulness": 64,
+   "idea": "Press one button and the address where you are is filled in. Or see the nearest stores.",
+   "bestFor": "Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch",
+   "avoidWhen": "People order from work for home, or sit at a desktop computer whose position is only a guess",
+   "tradeoffs": {
+    "gains": [
+     "One press, no typing",
+     "Good where people do not know the address",
+     "The same press can list the nearest stores"
+    ],
+    "costs": [
+     "The browser asks first, and many people say no",
+     "It often finds the house next door, so it has to be checked",
+     "It never knows the flat",
+     "Useless when the parcel goes somewhere else"
+    ]
+   },
+   "seenIn": [
+    "Storepoint"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: Delivery address",
+     "The button at full width above the fields: a crosshair icon and Use my location",
+     "Under the button its answer, only when there is one: a mark, one bold line, one line of explanation, text buttons",
+     "The ordinary address fields, always there and always usable",
+     "Save address",
+     "For the nearest store: the button, Or enter a postcode with Find stores, then a list with name, address, when it is ready, and distance at the right"
+    ],
+    "flow": [
+     "Press Use my location. The browser asks: Allow or Block",
+     "Allow: the button says Finding you. Press to stop",
+     "About a second later address, town and postcode are filled in. The answer says 14 Mill Lane, the nearest address, accurate to about 15 metres. Check the number",
+     "Wrong house: press Choose another nearby and pick from the five nearest, with their distance",
+     "Add the flat, and press Save address",
+     "Block: the answer says that the browser does not share the location, and the cursor is in Address"
+    ],
+    "behaviour": [
+     "Never ask before the press. The browser remembers a no",
+     "Finding and saving are two steps. A found address is never saved by itself",
+     "Use the point only to find the address. Do not keep it unless you say why",
+     "Accuracy decides how much is filled in. Up to about 50 metres: the whole address. Worse than that: only the town, with the reason, and the cursor in Address",
+     "Several flats at that address: Optional goes away and the line under the field says 14 Mill Lane has 8 flats. Add yours",
+     "A flat that was already typed is kept. Undo puts back everything as it was before the press",
+     "Typing in a field while it is still finding stops the search. What is typed wins",
+     "Stop after 10 seconds: We could not find you, with Try again on the button",
+     "After a no: How to allow it opens three steps for this browser. Read the permission before asking again, because the browser may not show its question",
+     "Choose another nearby is sorted by distance and shows at most five",
+     "The nearest stores are sorted by distance, never selected in advance. The nearest one can be closed or out of stock"
+    ],
+    "states": [
+     "Before: the button and empty fields",
+     "The browser asks. Its window belongs to the browser, the demo only draws a stand-in",
+     "Finding you: a spinner in the button, press to stop",
+     "Filled in: the address, how exact it is, Choose another nearby, Undo",
+     "Choosing another nearby: a list with distances",
+     "Blocked: type it below, or How to allow it",
+     "Only roughly known: the town is filled in, the rest is yours",
+     "Not found: Try again, or type it",
+     "Nearest store: a list instead of an address"
+    ],
+    "keyboard": [
+     "Enter or Space on the button: ask, and later stop",
+     "Escape while it asks or searches: stop, the focus stays on the button",
+     "Tab after it is filled in: Choose another nearby, Undo, then the fields",
+     "Enter in a field: save"
+    ],
+    "phone": "The same order at full width, and the place where it is most useful. The button is 48 px high. The browser's question covers the page. The list of nearby addresses has rows of 44 px.",
+    "a11y": [
+     "The answer under the button is a status and is read out with the address",
+     "The focus stays on the button while it searches and after it has filled in the fields. It moves only when people have to type: after a no, or when only the town is known",
+     "The button always has words. A crosshair alone is not known to everybody",
+     "Everything works without it"
+    ],
+    "copy": [
+     "Use my location, not Detect or GPS",
+     "Say how exact it is: accurate to about 15 metres",
+     "A no is not an error: Your browser does not share your location with us. Type the address below",
+     "Check the number, because that is what is most often wrong"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same button. A native app asks once, also for a rough location only, and can fill it in before the form opens."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Send where I am as one button, with the address found as the only text."
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "The car already knows. It offers near me as a list by driving time."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Not needed: the kiosk knows where it stands and starts with You are here."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "To where you are now, 14 Mill Lane? Say yes, or say another address."
+    }
+   ],
+   "alternatives": [
+    "address-fields/point-on-the-map",
+    "address-fields/search-then-check",
+    "address-fields/delivery-area-check",
+    "map-search-pages/split-map-and-list",
+    "contact-pages/office-locations-page"
+   ],
+   "states": [
+    "default",
+    "asking",
+    "finding",
+    "found",
+    "nearby",
+    "refused",
+    "rough",
+    "not-found",
+    "nearest-store"
+   ],
+   "height": 670,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking",
+    "logistics",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/address-fields/use-my-location.html",
+   "preview": "web/inputs/address-fields/previews/use-my-location.jpg",
+   "previewSize": [
+    992,
+    672
+   ],
+   "previewPhone": "web/inputs/address-fields/previews/use-my-location-phone.jpg"
   },
   {
    "id": "postcode-lookup",
@@ -1047,6 +1256,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "billing-pages/billing-details",
+     "as": "alternative"
+    },
+    {
      "ref": "paste-to-fill/suggestions-to-accept",
      "as": "alternative"
     }
@@ -1192,7 +1405,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "address-fields/use-my-location",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/address-fields/delivery-area-check.html",
    "preview": "web/inputs/address-fields/previews/delivery-area-check.jpg",
    "previewSize": [
@@ -1463,6 +1681,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "address-fields/use-my-location",
+     "as": "alternative"
+    },
+    {
      "ref": "maps/one-place",
      "as": "alternative"
     },
@@ -1482,11 +1704,12 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "personal-details-fields",
+  "billing-pages",
+  "organisation-settings",
   "payment-fields",
   "language-region-pickers",
-  "device-permission-prompts",
-  "maps",
-  "paste-to-fill"
+  "workspace-setup"
  ],
  "path": "web/inputs/address-fields",
  "doc": "index/types/address-fields.md",

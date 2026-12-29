@@ -3,7 +3,7 @@
 
 A dialog over the product list shows enough to choose and buy, then closes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit.
@@ -86,6 +86,7 @@ A sheet of fixed height, nearly the whole screen: Previous, Next and close stay 
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
 
 ## Tested by agents, not by people
 

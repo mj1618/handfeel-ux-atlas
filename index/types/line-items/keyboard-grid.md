@@ -102,7 +102,7 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 - [Split a total with amount remaining](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
 - Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 - Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Alternative to [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
+- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/quick-add-row.md) in Editable tables: An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
 
 ## Tested by agents, not by people
 

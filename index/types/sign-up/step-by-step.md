@@ -3,7 +3,7 @@
 
 One question per screen: account, company, then plan, with Back and what is left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products that need the company, the country or a plan before the first screen makes sense
@@ -98,6 +98,7 @@ The list becomes a bar in three parts across the top, each with its name: done a
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
 
 ## Tested by agents, not by people
 

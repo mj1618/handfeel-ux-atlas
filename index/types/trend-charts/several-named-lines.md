@@ -3,7 +3,7 @@
 
 Each line has its name and value at its end; press one to turn the others grey.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.
@@ -90,8 +90,8 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 - [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Direct labels on the lines](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/names-on-the-lines.md) in Chart legends, tooltips and goal lines: Each line has its name and latest value at its end, so there is no legend.
 - Alternative to [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
-- Alternative to [Retention curve](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 
 ## Tested by agents, not by people
 

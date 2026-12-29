@@ -86,6 +86,7 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 - phone: The same list; the phone itself is the passkey, so adding one is a single press.
 - watch: Not managed here. The watch approves a sign-in on another device. See [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
 - tv: Shows which account is signed in and a code to manage it on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
 
 ## Also consider
 

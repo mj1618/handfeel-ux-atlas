@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unread dot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grid > * { min-width: 0; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .stack { display: grid; gap: var(--sp-6); }
+  .on { position: relative; display: inline-flex; } .dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); } .dot[hidden] { display: none; }
+  .on > .dot { position: absolute; top: 7px; right: 7px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+  .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); padding: var(--sp-8) var(--sp-5) var(--sp-5); text-align: center; } .big figure { margin: 0; display: grid; justify-items: center; align-content: end; gap: var(--sp-3); }
+  .big figcaption { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .big .box { padding: 22px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line-press); } .big .ui-icon { width: 44px; height: 44px; } .big .on > .dot { width: 18px; height: 18px; top: 16px; right: 18px; box-shadow: 0 0 0 3px var(--surface); }
+  .big .ui-avatar { width: 88px; height: 88px; font-size: var(--fs-20); } .big .face > .dot { top: 2px; right: 2px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); } .bar b { flex: 1; min-width: 0; }
+  .way { min-height: 208px; padding: var(--sp-3); } .way .top { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } .way ul { max-width: 100%; } .way .ui-nav__item { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .way .ui-nav__item:hover { background: var(--wash-1); }
+  .item { padding: var(--sp-4); } .item p + p { margin-top: var(--sp-2); }
+  .news { width: min(340px, calc(100vw - 32px)); } .news h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); } .news p { margin: 0 0 var(--sp-3); } .news p:last-child { margin: 0; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .stack { gap: var(--sp-5); } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .big { gap: var(--sp-2); padding: var(--sp-6) var(--sp-3) var(--sp-4); } .big .box { padding: 16px; } .big .ui-icon { width: 36px; height: 36px; } .big .on > .dot { width: 14px; height: 14px; top: 11px; right: 13px; } .big .ui-avatar { width: 68px; height: 68px; } .big .face > .dot { top: 0; right: 1px; } }
+</style>
+</head>
+<body>
+<main class="demo stack">
+  <h1 class="ui-sr">Unread dot</h1>
+  <section class="ui-card big" aria-label="Where the dot stands">
+    <figure><span class="on box" role="img" aria-label="Notifications, something new"><i data-ui-icon="bell"></i><span class="dot"></span></span><figcaption>On an icon</figcaption></figure>
+    <figure><span class="on face" role="img" aria-label="Malik Osei, new message"><span class="ui-avatar ui-avatar--3">MO</span><span class="dot"></span></span><figcaption>On a picture</figcaption></figure>
+    <figure><span class="on box" role="img" aria-label="Notifications"><i data-ui-icon="bell"></i></span><figcaption>Nothing new: no dot</figcaption></figure>
+  </section>
+  <div class="two">
+    <section><h2 class="cap">Try it: gone as soon as you open it</h2>
+      <div class="ui-card bar"><b>Harrow Street</b><span class="on"><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--icon" id="gift" data-ui-popover="news" data-ui-align="end" aria-label="What is new, something new"><i data-ui-icon="gift"></i></button><span class="dot" id="gift-dot"></span></span><span class="on"><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--icon" aria-label="Help"><i data-ui-icon="help"></i></button></span></div>
+      <h2 class="cap" style="margin-top:var(--sp-5)">Beside words: at the end of the line</h2>
+      <div class="ui-card" style="padding:var(--sp-3) var(--sp-5)"><div class="ui-tabs" role="tablist" aria-label="Customer"><button class="ui-tab" role="tab" aria-controls="tp" data-value="n">Notes</button><button class="ui-tab" role="tab" aria-controls="tp" data-value="f" aria-label="Files, something new" id="files">Files<span class="dot" id="files-dot"></span></button><button class="ui-tab" role="tab" aria-controls="tp" data-value="i">Invoices</button></div><p id="tp" class="ui-muted" style="padding-top:var(--sp-3)">Prefers to be called after 2 pm.</p></div>
+    </section>
+    <section><h2 class="cap">Try it: the dot leads you, one step at a time</h2>
+      <div class="ui-card way" id="way"></div></section>
+  </div>
+</main>
+<div class="ui-popover news" id="news" popover aria-label="What is new"><h3>New this week</h3><p>Invoices can now be sent on a date you choose.</p><p class="ui-muted">Search finds words inside attached files.</p></div>
+<script>
+  const $ = id => document.getElementById(id);
+  let news = true, files = true, path = true, step = 0;
+  const dot = (on, sr = true) => on ? `<span class="dot"></span>${sr ? '<span class="ui-sr">, something new</span>' : ''}` : '';
+  const item = (icon, name, go, on) => `<li><button class="ui-nav__item" type="button" data-go="${go}"><i data-ui-icon="${icon}"></i><span>${name}</span>${dot(on)}</button></li>`;
+  const back = t => `<div class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="back" aria-label="Back"><i data-ui-icon="arrow-left"></i></button><b>${t}</b></div>`;
+  const pages = [
+    () => `<div class="top"><span class="on"><button class="ui-btn ui-btn--xl ui-btn--icon" data-go="1" aria-label="Menu${path ? ', something new inside' : ''}"><i data-ui-icon="menu"></i></button>${path ? '<span class="dot"></span>' : ''}</span><b>Orders</b></div><p class="ui-muted" style="padding:var(--sp-2)">${path ? 'Step 1 of 3. The menu is closed, so its button has the dot.' : 'You have seen it, so the whole way is clear.'}</p>`,
+    () => back('Menu') + `<ul class="ui-nav">${item('inbox', 'Orders', '0')}${item('users', 'Customers', '0')}${item('chart', 'Reports', '0')}${item('settings', 'Settings', '2', path)}</ul>`,
+    () => back('Settings') + `<ul class="ui-nav">${item('building', 'Company', '')}${item('users', 'Team', '')}${item('plug', 'Integrations', '3', path)}</ul>`,
+    () => back('Integrations') + `<div class="item"><p class="ui-strong">Bank feed is ready to connect</p><p class="ui-muted">This is what the dot was about. It is gone from here, from Settings and from the menu button.</p></div>`];
+  const draw = focus => { $('way').innerHTML = pages[step](); if (focus) (step === 3 ? $('way').querySelector('[data-go]') : $('way').querySelector('li button:has(.dot)') || $('way').querySelector('[data-go]')).focus(); };
+  $('way').addEventListener('click', e => { const g = e.target.closest('[data-go]')?.dataset.go; if (!g) return; step = g === 'back' ? step - 1 : +g; if (step === 3) path = false; draw(true); });
+  const paint = () => { $('gift-dot').hidden = !news; $('gift').setAttribute('aria-label', 'What is new' + (news ? ', something new' : '')); $('files-dot').hidden = !files; $('files').setAttribute('aria-label', 'Files' + (files ? ', something new' : '')); };
+  $('gift').addEventListener('click', () => { news = false; paint(); });
+  document.addEventListener('ui:change', e => { const v = e.detail?.value; if (v === 'f') { files = false; paint(); } const t = { n: 'Prefers to be called after 2 pm.', f: 'Floor plan, Newcastle.pdf was added today.', i: '14 invoices, 2 open.' }[v]; if (t) $('tp').textContent = t; });
+  document.addEventListener('ui:state', () => { const s = ui.state; news = files = path = s !== 'seen'; step = s === 'menu' ? 1 : 0; paint(); draw(); });
+</script>
+</body>
+</html>

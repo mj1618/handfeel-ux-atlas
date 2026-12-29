@@ -3,7 +3,7 @@
 
 A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every field on every form. Start here and only move on for a reason.
@@ -90,7 +90,8 @@ Same order at full width, one field in a row. 16 px text so the page does not zo
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md): Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - Alternative to [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
-- Alternative to [Phone field with country code](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
+- Alternative to [Label and hint above](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/label-and-hint-above.md) in Field labels, help text and required marks: Label, one line of help, then the field. Both stay visible while you type.
+- Alternative to [Full name field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/full-name-field.md) in Name, email, username and web address fields: One field takes a name of any shape. A second asks what to call you.
 
 ## Tested by agents, not by people
 

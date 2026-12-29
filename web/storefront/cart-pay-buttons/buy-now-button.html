@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy now button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  /* All labels lie in one cell, so the button is as wide as the longest and never moves */
+  .says { display: grid; justify-items: center; align-items: center; } .says > [data-s] { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; visibility: hidden; } .says > .is-on { visibility: visible; }
+  .turn { width: 15px; height: 15px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-spin .7s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .turn { animation-duration: 1.6s !important; } }
+  .ui-btn[data-now="working"], .ui-btn[data-now="working"]:hover { cursor: progress; background: color-mix(in oklab, var(--primary) 86%, var(--primary-mix)); color: var(--on-primary); }
+  .ui-btn[data-now="done"], .ui-btn[data-now="done"]:hover { cursor: default; background: color-mix(in oklab, var(--good) 12%, var(--surface)); border-color: transparent; color: var(--good); }
+  .pair { display: grid; gap: 8px; } .cell .tell { margin-top: 10px; } .wallet, .wallet:hover { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+  .sum { display: grid; gap: 8px; margin: 0; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { margin: 0; } .sum dt { color: var(--text-muted); } .sum .is-all { padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-16); } .sum .is-all dt { color: var(--text); } .sum .is-all * { font-weight: var(--fw-strong); }
+  .item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .item b { font-weight: var(--fw-medium); } .item p { margin: 0; }
+  #buyT:focus, #did:focus { outline: 0; } /* only read out, nothing to press */
+  #buy .ui-dialog__body { gap: 16px; } #buy .ui-dialog__foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 16px; border-top: 0; } .did { display: grid; gap: 14px; } .did p { margin: 0; } .did h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-mouse" viewBox="0 0 64 64"><rect class="k" x="20" y="12" width="24" height="40" rx="12"/><path class="m" d="M31.3 12h1.400v15h-1.400z"/><rect class="q" x="30" y="17" width="4" height="8" rx="2"/><path class="m" d="M20 27h24v1.200H20z"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">Buy now button</h1>
+<div class="top">
+<section aria-label="Try it"><h2 class="cap">Try it</h2><div class="ui-card box"><div class="thing"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div><h3>Wireless mouse</h3><p class="ui-muted">Rechargeable</p><p class="ui-strong ui-num">$39.00</p></div></div>
+<div class="ui-field"><label class="ui-label" for="qty">Quantity</label><div class="ui-stepper" style="justify-self:start"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="5" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+<div class="pair"><button type="button" class="ui-btn ui-btn--xl ui-btn--block" id="toCart">Add to cart</button><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="go">Buy now</button><p class="tell" id="tell" role="status">2 other things stay in your cart.</p></div></div></section>
+<div class="states">
+<section class="cell"><h2 class="cap">Beside Add to cart</h2><div class="pair"><span class="ui-btn ui-btn--xl">Add to cart</span><span class="ui-btn ui-btn--xl ui-btn--primary">Buy now</span></div></section>
+<section class="cell"><h2 class="cap">With a wallet the browser knows</h2><div class="pair"><span class="ui-btn ui-btn--xl">Add to cart</span><span class="ui-btn ui-btn--xl wallet">Buy with <i data-ui-icon="card"></i>Wallet</span></div><p class="tell">Only when the wallet is set up here.</p></section>
+<section class="cell"><h2 class="cap">Only one thing to sell</h2><span class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block ui-num">Buy now for $39.00</span><p class="tell">No cart at all: a ticket, a course, a download.</p></section>
+<section class="cell"><h2 class="cap">Nothing stored yet</h2><span class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block">Buy now</span><p class="tell">Opens the normal checkout with this one thing in it.</p></section>
+<section class="cell"><h2 class="cap">Something to choose first</h2><span class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block">Buy now</span><p class="tell is-bad">Choose a colour first.</p></section>
+<section class="cell"><h2 class="cap">Sold out</h2><span class="ui-btn ui-btn--xl ui-btn--block" aria-disabled="true">Buy now</span><p class="tell">Sold out. Expected 12 January.</p></section>
+</div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="buy" aria-labelledby="buyT"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="buyT" tabindex="-1" autofocus>Check and pay</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body" id="ask"><div class="item"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-mouse"/></svg><div><b>Wireless mouse</b><p class="ui-small ui-muted" id="many"></p></div><span class="ui-num" id="goods"></span></div>
+<div class="ui-field"><label class="ui-label" for="to">Deliver to</label><span class="ui-select"><select id="to"><option value="9.5">Office, 14 Harrow Street, Newcastle</option><option value="9.5">Home, 3/82 Ferry Road, Newcastle</option><option value="0">Collect at the Newcastle shop</option></select></span></div>
+<div class="ui-field"><label class="ui-label" for="with">Pay with</label><span class="ui-select"><select id="with"><option>Card ending 4417</option><option>Card ending 0926</option></select></span><p class="ui-error" id="cardE" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+<dl class="sum"><div><dt>Delivery, Wed 30 December</dt><dd class="ui-num" id="post"></dd></div><div class="is-all"><dt>Total</dt><dd class="ui-num" id="all"></dd></div></dl></div>
+<div class="ui-dialog__body did" id="did" hidden tabindex="-1"><h3>Ordered. It comes on Wednesday 30 December.</h3><p id="didT"></p><p>The 2 things in your cart are still there.</p></div>
+<div class="ui-dialog__foot" id="askF"><button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="pay" data-now="idle"><span class="says"><span data-s="idle" class="is-on"><span id="payN" class="ui-num">Pay</span></span><span data-s="working"><i class="turn"></i>Paying</span></span></button><p class="tell" style="text-align:center">You pay when you press this, not before.</p></div>
+<div class="ui-dialog__foot" id="didF" hidden><button type="button" class="ui-btn ui-btn--xl" id="undo">Cancel the order</button><button type="button" class="ui-btn ui-btn--xl ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /** Shows one of the button's labels. It keeps the focus: aria-disabled, never disabled. */
+  const now = (b, s) => { b.dataset.now = s; $$('[data-s]', b).forEach((x) => x.classList.toggle('is-on', x.dataset.s === s)); if (/working|done|bank|check/.test(s)) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); };
+  const tell = (el, html = '', kind = '') => { el.innerHTML = html; el.className = 'tell' + (kind ? ' is-' + kind : ''); };
+  const pay = $('#pay'), dlg = $('#buy'); let q = 1, bought = false;
+  const sum = () => 39 * q + +$('#to').value;
+  const fill = () => { $('#many').textContent = q + ' × $39.00'; $('#goods').textContent = ui.money(39 * q); $('#post').textContent = +$('#to').value ? ui.money(+$('#to').value) : 'Free'; $('#all').textContent = ui.money(sum()); $('#payN').textContent = 'Pay ' + ui.money(sum()); };
+  const bad = (text) => { $('#cardE').hidden = !text; $('#cardE span').textContent = text; if (text) $('#with').setAttribute('aria-invalid', 'true'); else $('#with').removeAttribute('aria-invalid'); };
+  const face = (did) => { $('#ask').hidden = $('#askF').hidden = did; $('#did').hidden = $('#didF').hidden = !did; $('#buyT').textContent = did ? 'Order 10482' : 'Check and pay'; };
+  const open = () => { q = Math.min(5, Math.max(1, +$('#qty').value || 1)); bought = false; face(false); now(pay, 'idle'); bad(''); fill(); ui.open('buy', $('#go')); };
+  const done = () => { bought = true; $('#didT').textContent = 'We took ' + ui.money(sum()) + ' from the ' + $('#with').value.toLowerCase() + ' and emailed the receipt. You can cancel until 3:10 pm.'; face(true); ui.settle($('#didF')); $('#did').focus(); };
+  $('#go').onclick = open;
+  $('#to').onchange = fill; $('#with').onchange = () => bad('');
+  pay.onclick = async () => { if (pay.dataset.now === 'working') return; bad(''); now(pay, 'working'); ui.say('Paying'); await wait(1500); if (ui.state === 'declined' && $('#with').value.endsWith('4417')) { now(pay, 'idle'); bad('The bank said no to this card. Nothing was taken. Choose another one.'); return $('#with').focus(); } done(); };
+  dlg.addEventListener('cancel', (e) => { if (pay.dataset.now === 'working') e.preventDefault(); });
+  dlg.addEventListener('ui:dismiss', (e) => { if (pay.dataset.now === 'working') e.preventDefault(); });
+  dlg.addEventListener('close', () => { if (bought) tell($('#tell'), 'Order 10482 is on its way. 2 other things stay in your cart.'); now(pay, 'idle'); });
+  $('#undo').onclick = () => { bought = false; ui.close('buy'); tell($('#tell'), 'Order 10482 is cancelled. The money goes back to your card.'); };
+  $('#toCart').onclick = () => { tell($('#tell'), 'Added. 3 things in your cart.'); };
+  if (ui.state !== 'default') requestAnimationFrame(() => { open(); if (ui.state === 'declined') bad('The bank said no to this card. Nothing was taken. Choose another one.'); if (ui.state === 'paying') now(pay, 'working'); if (ui.state === 'ordered') done(); });
+})();
+</script>
+</body>
+</html>

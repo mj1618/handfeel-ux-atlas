@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent list with pins</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the frame of a small app for running an agency, so there is something to come back to */
+  body { background: var(--surface); }
+  .stagebox { display: grid; gap: 24px; max-width: 1088px; margin: 0 auto; padding: 24px; }
+  .frame { display: flex; flex-direction: column; height: 480px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .bar { flex: none; display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .bar .ui-tabs { flex: 1; min-width: 0; align-self: stretch; border: 0; }
+  .bar .ui-tab { min-height: 56px; }
+  .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .body { flex: 1; min-height: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 16px; padding: 24px 32px 32px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; }
+  .pg p { margin: 0; }
+  .pg__top { display: grid; gap: 2px; justify-items: start; } .pg__top .ui-btn { margin: 0 0 4px -10px; }
+  .pg__h { display: flex; align-items: flex-start; gap: 4px; } .pg__h h1 { min-width: 0; padding: 0; } .pg__h .ui-btn { margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows > li { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .rows > li:hover { background: var(--wash-1); }
+  .rows a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px 4px 0; color: inherit; text-decoration: none; } .rows a:focus-visible { outline-offset: -2px; }
+  .rows a > .ui-two { flex: 1; } .rows .ui-num { color: var(--text-muted); }
+  .mk { flex: none; color: var(--text-muted); } .mk[aria-pressed="true"] { color: var(--accent); background: none; border-color: transparent; } .mk[aria-pressed="true"]:hover { background: var(--wash-2); } .mk[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .is-drag { background: var(--surface-raised) !important; box-shadow: var(--shadow); position: relative; z-index: 3; cursor: grabbing; } .is-drag * { cursor: grabbing; }
+  .is-fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0 0 32px; }
+    .frame { height: auto; min-height: 560px; border-width: 0 0 1px; border-radius: 0; }
+    .bar { flex-wrap: wrap; gap: 0 12px; padding: 0 8px 0 16px; min-height: 60px; position: sticky; top: 0; z-index: 5; }
+    .bar__end { min-height: 60px; } .bar .ui-tabs { order: 3; flex: 1 0 100%; margin: 0 -8px 0 -16px; padding: 0 16px; } .bar .ui-tab { min-height: 44px; }
+    .bar__end .me { display: none; }
+    .pg { padding: 20px 16px 32px; } .body { flex: 1 0 auto; overflow: visible; }
+  }
+/* ---- this option ---- */
+  .rp { width: 380px; max-height: min(560px, calc(100dvh - 90px)); overflow: auto; }
+  .rp h3 { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 0; padding: 4px 8px 4px 16px; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); } .rp h3 .ui-btn { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .rp > h3:first-child { padding-top: 12px; } .rp ul { margin: 0; padding: 0 8px 8px; list-style: none; } .rp ul + h3 { border-top: 1px solid var(--line); padding-top: 8px; }
+  .rp li { display: flex; align-items: center; border-radius: var(--r-md); } .rp li:hover { background: var(--wash-1); } .rp li > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 8px; border-radius: var(--r-md); color: inherit; text-decoration: none; } .rp a .ui-icon { flex: none; } .rp a .ui-two { flex: 1; }
+  .rp p { margin: 0; padding: 0 16px 12px; color: var(--text-muted); font-size: var(--fs-13); } .rp .mv { display: none; }
+  @media (min-width: 768px) { .frame { height: 620px; } }
+  @media (max-width: 767px) { .rp { width: 100%; max-height: 82dvh; } .rp li > a { min-height: 52px; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+    <header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">L</span>Lane &amp; Partners</span>
+      <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#customers" data-go="customers">Customers</a><a class="ui-tab" href="#projects" data-go="projects">Projects</a><a class="ui-tab" href="#invoices" data-go="invoices">Invoices</a><a class="ui-tab" href="#reports" data-go="reports">Reports</a></nav>
+      <div class="bar__end"><button class="ui-btn" id="recent" type="button" data-ui-popover="rp" data-ui-align="end"><i data-ui-icon="clock"></i>Recent</button><span class="ui-avatar ui-avatar--1 me" title="Dana Whitlock">DW</span></div></header>
+  <div class="body"><main class="pg" id="pg"></main></div>
+</div></div>
+<div class="ui-popover ui-popover--flush ui-popover--sheet rp" id="rp" popover aria-label="Pinned and recent"></div>
+<script>
+/* ---- Lane & Partners, a small agency. Every option of this type uses the same customers, projects, invoices and reports. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui, TODAY = D.today(), inDays = (n) => D.text(D.addDays(TODAY, n), false);
+const KIND = { customers: ['Customers', 'building', 'Customer'], projects: ['Projects', 'folder', 'Project'], invoices: ['Invoices', 'receipt', 'Invoice'], reports: ['Reports', 'pie', 'Report'] };
+const T = {};
+const put = (kind, rows) => rows.forEach(([id, name, fact, end = '']) => { T[id] = { id, kind, name, fact, end }; });
+put('customers', [['harbour', 'Harbour Bakery', 'Owes $1,840.00', '3 projects'], ['cedar', 'Cedar Dental', 'Owes $620.50', '1 project'], ['bright', 'Bright & Lane Interiors', 'Nothing owed', '2 projects'], ['northside', 'Northside Cafe', 'Owes $1,275.00', '1 project'], ['eastern', 'Eastern Property Group and Facilities Management', 'Nothing owed', '1 project'], ['wattle', 'Wattle Primary School', 'Owes $390.00', '1 project']]);
+put('projects', [['rebrand', 'Bakery rebrand', 'Harbour Bakery', '29 Jan'], ['welcome', 'New patient welcome pack', 'Cedar Dental', '15 Jan'], ['fitout', 'Shop fit-out drawings', 'Bright & Lane Interiors', '26 Feb'], ['menus', 'Spring menu boards', 'Northside Cafe', '6 Mar'], ['signs', 'Signs for all four entrances and the car park', 'Eastern Property Group', '20 Mar'], ['openday', 'Open day', 'Wattle Primary School', '12 Mar'], ['labels', 'New bread labels', 'Harbour Bakery', '22 Jan'], ['site', 'Website update', 'Harbour Bakery', '30 Apr'], ['photos', 'Showroom photos', 'Bright & Lane Interiors', '9 Feb']]);
+put('invoices', [['i2046', 'INV-2046', 'Harbour Bakery', '$1,840.00'], ['i2045', 'INV-2045', 'Cedar Dental', '$620.50'], ['i2044', 'INV-2044', 'Northside Cafe', '$1,275.00'], ['i2043', 'INV-2043', 'Wattle Primary School', '$390.00']]);
+put('reports', [['overdue', 'Overdue invoices', 'One invoice, $1,840.00', 'Live'], ['sales', 'Sales by customer', 'This year', 'Live'], ['hours', 'Hours this month', 'Everybody', 'Live'], ['margin', 'Profit per project', 'This quarter', 'Monday']]);
+const app = { page: 'projects' }, names = {}, nameOf = (id) => names[id] || T[id]?.name || '', iconOf = (id) => icon(KIND[T[id].kind][1]);
+/* An option says what its mark looks like: a button beside a title and beside each row */
+let mark = () => '', extra = () => '';
+const link = (id, body) => `<a href="#${id}" data-go="${id}" draggable="false">${body}</a>`;
+const rowHtml = (t) => `<li>${link(t.id, `<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="ui-num">${t.end}</span>`)}${mark(t.id, true)}</li>`;
+function view(page) {
+  const t = T[page];
+  if (!t) return `<div class="pg__h"><h1 tabindex="-1">${KIND[page][0]}</h1></div><ul class="rows">${Object.values(T).filter((x) => x.kind === page).map(rowHtml).join('')}</ul>`;
+  const near = Object.values(T).filter((x) => x !== t && (x.fact === t.name || (x.fact === t.fact && x.kind !== 'reports') || T[x.id].name === t.fact)).slice(0, 4);
+  return `<div class="pg__top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${t.kind}">${icon('arrow-left', 'sm')}${KIND[t.kind][0]}</button><div class="pg__h"><h1 tabindex="-1">${esc(t.name)}</h1>${mark(t.id)}</div><p class="ui-muted">${esc([KIND[t.kind][2], t.fact, t.end && t.end !== 'Live' && (t.kind === 'projects' ? `due ${t.end}` : t.end)].filter(Boolean).join(', '))}</p></div>${extra(t.id)}${near.length ? `<ul class="rows">${near.map(rowHtml).join('')}</ul>` : ''}`;
+}
+function go(page, focus = true) {
+  app.page = page; const at = T[page]?.kind || page;
+  $$('nav [data-go]').forEach((a) => (a.dataset.go === page || a.dataset.go === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#pg').innerHTML = view(page); $('.body').scrollTop = 0; if (focus) $('#pg h1').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('went', { detail: page }));
+}
+let dragged = false;
+document.addEventListener('click', (e) => {
+  if (dragged) { e.preventDefault(); e.stopPropagation(); return; } const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
+  const p = g.closest('.ui-popover, .ui-menu'); if (p?.matches(':popover-open')) ui.hide(p); if (g.closest('dialog')) ui.close(g.closest('dialog').id); go(g.dataset.go);
+}, true);
+/* Order by hand: drag with a mouse, or Alt with an arrow. On a phone the same moves are in a menu. */
+function sortable(list, item, moved, across = false) {
+  const all = () => $$(item, list), key = across ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  list.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || e.pointerType !== 'mouse' || e.target.closest('input')) return; const from = across ? e.clientX : e.clientY; let on = false;
+    const move = (m) => { const at = across ? m.clientX : m.clientY; if (!on && Math.abs(at - from) < 6) return; if (!on) { on = dragged = true; el.classList.add('is-drag'); } m.preventDefault();
+      const s = all(), i = s.indexOf(el), mid = (x) => { const b = x.getBoundingClientRect(); return across ? b.left + b.width / 2 : b.top + b.height / 2; };
+      if (s[i - 1] && at < mid(s[i - 1])) s[i - 1].before(el); else if (s[i + 1] && at > mid(s[i + 1])) s[i + 1].after(el); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('is-drag'); if (on) { moved(all().map((x) => x.dataset.id)); setTimeout(() => { dragged = false; }, 0); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', (e) => {
+    const el = e.target.closest(item), way = key.indexOf(e.key); if (!el || way < 0 || !e.altKey) return; e.preventDefault(); e.stopPropagation();
+    const s = all(), i = s.indexOf(el), to = i + (way ? 1 : -1); if (!s[to]) return; const ids = s.map((x) => x.dataset.id); ids.splice(to, 0, ids.splice(i, 1)[0]); moved(ids);
+    $(`${item}[data-id="${el.dataset.id}"] a`, list)?.focus(); ui.say(`${nameOf(el.dataset.id)}, ${to + 1} of ${ids.length}`);
+  });
+}
+const shift = (ids, id, by) => { const i = ids.indexOf(id), to = i + by; if (to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(i, 1)[0]); };
+/* ---- this option ---- */
+/* The list fills itself. A pin only says: do not let this one drop out. */
+let pins = ['harbour', 'overdue'], recent = ['rebrand', 'i2045', 'welcome', 'sales', 'northside', 'openday', 'i2044', 'fitout'];
+const times = { rebrand: 9, sales: 2, welcome: 1 }, ago = { rebrand: '9:52 am', i2045: '9:40 am', welcome: '9:15 am', sales: 'Yesterday', northside: 'Yesterday', openday: 'Thu 24 Dec', i2044: 'Thu 24 Dec', fitout: 'Wed 23 Dec', harbour: '10:05 am', overdue: 'Yesterday' };
+mark = (id, row) => (row ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-pin="${id}" aria-pressed="${pins.includes(id)}" aria-label="Pin ${esc(T[id].name)}" data-ui-tip="${pins.includes(id) ? 'Unpin' : 'Pin'}">${icon('pin')}</button>`);
+const line = (id) => { const on = pins.includes(id), t = T[id], often = !on && times[id] >= 5 ? `Opened ${times[id]} times this month` : `${KIND[t.kind][2]}, ${t.fact}`; return `<li data-id="${id}">${link(id, `${iconOf(id)}<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(often)}</small></span>${on ? '' : `<span class="ui-small ui-muted">${ago[id]}</span>`}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon mk" type="button" data-pin="${id}" aria-pressed="${on}" aria-label="Pin ${esc(t.name)}">${icon('pin')}</button></li>`; };
+function draw() {
+  const rest = recent.filter((id) => !pins.includes(id) && id !== app.page).slice(0, 10), box = $('#rp'), at = box.scrollTop;
+  box.innerHTML = `${pins.length ? `<h3 id="ph">Pinned</h3><ul id="pinned" aria-labelledby="ph">${pins.map(line).join('')}</ul>` : ''}<h3 id="rh">Recent${rest.length ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="wipe">Clear</button>' : ''}</h3>${rest.length ? `<ul aria-labelledby="rh">${rest.map(line).join('')}</ul>` : '<p>What you open turns up here. Pin what you want to keep.</p>'}`;
+  box.scrollTop = at; if ($('#pinned')) sortable($('#pinned'), 'li', (ids) => { pins = ids; draw(); });
+  $$('#pg [data-pin]').forEach((b) => { b.setAttribute('aria-pressed', pins.includes(b.dataset.pin)); b.dataset.uiTip = pins.includes(b.dataset.pin) ? 'Unpin' : 'Pin'; });
+}
+function pin(id, inList) {
+  const i = pins.indexOf(id);
+  if (i < 0 && pins.length >= 10) { ui.toast('You can pin 10. Unpin one first.', { kind: 'warn' }); return; }
+  if (i < 0) pins.push(id); else { pins.splice(i, 1); if (!recent.includes(id)) recent.unshift(id); }
+  draw(); ui.say(`${T[id].name} ${i < 0 ? 'pinned' : 'unpinned'}`); if (inList) $(`#rp [data-pin="${id}"]`)?.focus();
+  if (i < 0) { const li = $(`#pinned [data-id="${id}"]`); li?.classList.add('is-fresh'); }
+}
+document.addEventListener('click', (e) => {
+  const p = e.target.closest('[data-pin]'); if (p) pin(p.dataset.pin, !!p.closest('#rp'));
+  if (e.target.closest('#wipe')) { const old = recent; recent = []; draw(); $('#rp a')?.focus(); ui.toast('Recent list cleared. Your pins stay.', { action: 'Undo', onAction: () => { recent = old; draw(); } }); }
+});
+document.addEventListener('went', (e) => { const id = e.detail; if (T[id]) { recent = [id, ...recent.filter((x) => x !== id)].slice(0, 50); times[id] = (times[id] || 0) + 1; ago[id] = 'Just now'; } draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') { pins = []; recent = []; } if (s === 'full') pins = Object.keys(T).slice(0, 10);
+  go('invoices', false); if (s !== 'closed') setTimeout(() => $('#recent').click(), 60);
+});
+</script>
+</body>
+</html>

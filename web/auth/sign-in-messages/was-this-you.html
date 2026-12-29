@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was this you?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .door { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 32px 20px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .card { width: 100%; max-width: 540px; align-self: start; margin-top: 28px; padding: 36px 40px 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); }
+  .sign { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; background: var(--surface-2); color: var(--text); } .sign--bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .sign--warn { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); } .sign--good { background: color-mix(in oklab, var(--good) 13%, var(--surface)); color: var(--good); }
+  .card h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .acts { display: grid; gap: 8px; margin-top: 24px; } .acts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acts .ui-btn { min-width: 0; }
+  .more { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .more h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; } .line > :first-child { min-width: 0; flex: 1 1 120px; text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .linkish { padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; min-height: 28px; }
+  .form { display: grid; gap: 16px; margin-top: 20px; } .oneline { display: flex; align-items: flex-end; gap: 8px; } .oneline .ui-field { flex: 1; min-width: 0; }
+  .facts { margin-top: 20px; border-top: 1px solid var(--line); } .facts > div { display: grid; grid-template-columns: 24px 88px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts .ui-icon { color: var(--text-muted); } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  @media (max-width: 640px) { .door { padding: 20px 16px 12px; } .card { margin-top: 20px; padding: 24px 20px; } .card h1 { font-size: 24px; line-height: 32px; } .sign { margin-bottom: 14px; width: 44px; height: 44px; } .linkish { min-height: 44px; } .facts > div { grid-template-columns: 24px 72px minmax(0, 1fr); } }
+  @media (max-width: 420px) { .acts--two { grid-template-columns: minmax(0, 1fr); } }
+
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); } .steps > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .steps .ui-icon.ok { color: var(--good); } .steps .n { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line-field); border-radius: 50%; font-size: var(--fs-12); font-variant-numeric: tabular-nums; } .steps [aria-current] > .n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .steps h2 { font-size: var(--fs-14); line-height: 22px; font-weight: var(--fw-strong); } .steps .wait h2 { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .steps .form { margin-top: 12px; } .steps .line { padding: 8px 0; }
+</style>
+</head>
+<body>
+<div class="door"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M16 11v12M20 17l3 3 0-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tallyfield</span></div>
+<main class="card" id="card"></main>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Question</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="yes" aria-pressed="false">It was me</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="no" aria-pressed="false">Not me</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="check-changes" aria-pressed="false">Changes</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="safe" aria-pressed="false">Safe again</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="blocked" aria-pressed="false">Blocked</button></div></div>
+<script>
+const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const MAIL = 'dana@fernbank.example', PW = 'blue-kettle-42';
+  /* The demo's clock starts at 2:14 pm and can be moved on */
+  const clock = { extra: 0, now() { return (14 * 60 + 14) * 60000 + this.extra + performance.now(); }, text(ms = this.now()) { const m = Math.floor(ms / 60000) % 1440, h = Math.floor(m / 60); return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + '\u00a0' + (h < 12 ? 'am' : 'pm'); } };
+  const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let tick = () => {}; setInterval(() => tick(), 250);
+  const busy = (b) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, 500); });
+  const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
+  const wrong = (input, text) => { const e = id(input.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); if (input.type === 'password') input.select(); ui.say(e.textContent); } else input.removeAttribute('aria-invalid'); return !!text; };
+  const pass = (i, label, value, auto, help = '') => '<div class="ui-field"><label class="ui-label" for="' + i + '">' + label + '</label><div class="ui-control"><input class="ui-input" id="' + i + '" type="password" value="' + value + '" autocomplete="' + auto + '" aria-describedby="' + i + '-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="' + i + '" aria-label="Show password">' + ui.icon('eye') + '</button></div>' + (help ? '<p class="ui-help">' + help + '</p>' : '') + '<p class="ui-error" id="' + i + '-e" hidden></p></div>';
+  const sign = (icon, kind = '') => '<span class="sign' + (kind ? ' sign--' + kind : '') + '">' + ui.icon(icon) + '</span>';
+  const intro = (icon, kind, h, lead) => sign(icon, kind) + '<h1 tabindex="-1">' + h + '</h1><p class="lead">' + lead + '</p>';
+  const btn = (i, t, kind = 'primary', extra = '') => '<button class="ui-btn' + (kind ? ' ui-btn--' + kind : '') + ' ui-btn--lg ui-btn--block" type="button" id="' + i + '"' + extra + '>' + t + '</button>';
+  const link = (i, t) => '<button class="ui-link linkish" type="button" id="' + i + '">' + t + '</button>';
+  /* Every view is one page: the new title takes the focus, so it is read out */
+  const put = (html, move = true) => { tick = () => {}; id('card').innerHTML = html; if (move) { scrollTo(0, 0); $('h1', id('card')).focus({ preventScroll: true }); ui.settle(id('card')); } };
+  const inside = (h, lead, move) => put(intro('check', 'good', h, lead) + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>', move), restart = () => ui.setState('default');
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) ui.setState(g.dataset.go); if (e.target.closest('#restart')) restart(); if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  const start = (views) => document.addEventListener('ui:state', () => { clock.extra = 0; const s = views[ui.state] ? ui.state : 'default'; $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); views[s](); });
+  const signIn = (mail, note, done, bad) => { put('<h1 tabindex="-1">Sign in</h1>' + (note ? '<p class="lead">' + note + '</p>' : '') + '<form class="form" id="si" novalidate><div class="ui-field"><label class="ui-label" for="si-m">Email</label><input class="ui-input" id="si-m" type="email" autocomplete="username" value="' + mail + '" aria-describedby="si-m-e"><p class="ui-error" id="si-m-e" hidden></p></div>' + pass('si-p', 'Password', mail && !bad ? PW : '', 'current-password') + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="si-b">Sign in</button></form>'); id('si').onsubmit = async (e) => { e.preventDefault(); if (wrong(id('si-m'), mailLike(id('si-m').value.trim()) ? '' : 'Type your whole email, like name@example.com')) return; if (wrong(id('si-p'), id('si-p').value ? '' : 'Type your password')) return; await busy(id('si-b')); if (id('si-p').value === PW && id('si-m').value.trim() === MAIL) done(); else if (bad) bad(); else wrong(id('si-p'), 'That email and password do not match'); }; };
+
+  const FACTS = '<dl class="facts"><div>' + ui.icon('clock') + '<dt>When</dt><dd>Today at 1:52 pm</dd></div><div>' + ui.icon('laptop') + '<dt>Device</dt><dd>Chrome on Windows<small>Not seen before</small></dd></div><div>' + ui.icon('map-pin') + '<dt>Near</dt><dd>Geelong, Victoria<small>A guess from the network. It can be 100 km off</small></dd></div><div>' + ui.icon('key') + '<dt>How</dt><dd>With your password</dd></div></dl>';
+  const ask = (blocked) => {
+    put(intro('shield', 'warn', blocked ? 'We stopped somebody. Was it you?' : 'Was this you?', blocked ? 'Somebody had the right password for <b>' + MAIL + '</b>, but the place was unusual. They did not get in.' : 'Somebody signed in to <b>' + MAIL + '</b> from a new device.') + FACTS + '<div class="acts acts--two">' + btn('yes', 'Yes, it was me', '') + btn('no', 'No, it was not me', '') + '</div><div class="more"><p class="fine">Not sure? Press No. It takes two minutes and you lose nothing.</p></div>', false);
+    id('yes').onclick = async () => { await busy(id('yes')); yes(true, blocked); }; id('no').onclick = async () => { await busy(id('no')); no(); };
+  };
+  const yes = (move = true, blocked) => { put(intro('check', 'good', 'Thank you. Nothing else to do', blocked ? 'Sign in again on that computer now. It will let you in.' : 'We remember Chrome on Windows, so we will not ask about it again.') + '<div class="acts">' + btn('un', 'I pressed the wrong button', '') + '</div>', move); id('un').onclick = () => { ask(blocked); $('h1').focus(); }; };
+  let keep = { rule: true, phone: true };
+  const steps = (at, move) => {
+    put(intro('shield', at > 3 ? 'good' : '', at > 3 ? 'Your account is safe again' : 'They are signed out. Now keep them out', at > 3 ? 'Only you know the new password, and this is the only place where you are signed in.' : at === 2 ? 'Two more steps, about two minutes.' : 'One more step.')
+      + '<ol class="steps"><li>' + ui.icon('check-circle') + '<div><h2>That device is signed out</h2><p class="fine">Chrome on Windows, at ' + clock.text() + '</p></div></li>'
+      + '<li' + (at === 2 ? ' aria-current="step"' : at < 2 ? ' class="wait"' : '') + '>' + (at > 2 ? ui.icon('check-circle') : '<span class="n">2</span>') + '<div><h2>' + (at > 2 ? 'Your password is new' : 'Choose a new password') + '</h2>' + (at === 2 ? '<form class="form" id="f" novalidate>' + pass('np', 'New password', '', 'new-password', 'At least 10 characters, and not one you use elsewhere') + '<button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Save the new password</button></form>' : '') + '</div></li>'
+      + '<li' + (at === 3 ? ' aria-current="step"' : at < 3 ? ' class="wait"' : '') + '>' + (at > 3 ? ui.icon('check-circle') : '<span class="n">3</span>') + '<div><h2>' + (at > 3 ? 'Their changes are undone' : 'Check what they changed') + '</h2>' + (at === 3 ? '<div id="ch"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="fin" style="margin-top:8px"></button>' : at > 3 ? '<p class="fine" id="sum"></p>' : '') + '</div></li></ol>' + (at > 3 ? '<div class="acts">' + btn('two', 'Add a second step to signing in') + btn('restart', 'Start the demo again', '') + '</div>' : ''), move);
+    $$('.steps > li > .ui-icon').forEach((i) => i.classList.add('ok'));
+    if (at === 2) { if (move) id('np').focus({ preventScroll: true }); id('f').onsubmit = async (e) => { e.preventDefault(); const v = id('np').value; if (wrong(id('np'), v === PW ? 'That is the password they know. Choose another.' : v.length >= 10 ? '' : 'Too short. Use at least 10 characters.')) return; await busy(id('go')); steps(3, true); }; }
+    if (at === 3) { const row = (k, t, w) => '<div class="line"><p>' + t + '<br><span class="fine">' + (keep[k] ? w : 'Undone') + '</span></p>' + (keep[k] ? '<button class="ui-btn" type="button" data-undo="' + k + '" aria-label="Undo: ' + t + '">Undo</button>' : '<button class="ui-btn ui-btn--done" type="button" aria-disabled="true">' + ui.icon('check') + 'Undone</button>') + '</div>'; const paint = () => { id('fin').textContent = keep.rule && keep.phone ? 'I made both changes' : keep.rule || keep.phone ? 'I made the other one' : 'Finish'; id('ch').innerHTML = row('rule', 'Copies of invoices go to pay@mailbox.example', 'Added today at 1:55 pm') + row('phone', 'Phone for codes ends in 082', 'Changed today at 1:57 pm'); $$('[data-undo]').forEach((b) => b.onclick = async () => { await busy(b); keep[b.dataset.undo] = false; paint(); ($('[data-undo]') ?? id('fin')).focus(); ui.say('Undone'); }); }; paint(); id('fin').onclick = async () => { await busy(id('fin')); steps(4, true); }; }
+    if (at > 3) { const n = 2 - keep.rule - keep.phone; id('sum').textContent = n === 2 ? 'Both changes from today' : n ? 'One undone, one kept by you' : 'You kept both changes'; if (!n) id('sum').previousElementSibling.textContent = 'You checked the changes'; id('two').onclick = () => ui.toast('This opens two-factor setup'); }
+  };
+  const no = (move = true) => { keep = { rule: true, phone: true }; steps(2, move); };
+  start({ default: () => ask(false), blocked: () => ask(true), yes: () => yes(false), no: () => no(false), 'check-changes'() { keep = { rule: true, phone: true }; steps(3, false); }, safe() { keep = { rule: false, phone: false }; steps(4, false); } });
+</script>
+</body>
+</html>

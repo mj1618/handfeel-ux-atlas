@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image with a fixed aspect ratio</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .demo > *, .demo section { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
+  .shapes { display: flex; gap: var(--sp-6); align-items: start; }
+  .shapes > section { flex: var(--r) 1 0; min-width: 0; }
+  .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .pic { position: relative; overflow: hidden; aspect-ratio: var(--r, 1.5); border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
+  .pic[data-is="loaded"] img { opacity: 1; }
+  .pic .ui-skel { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  .pic:not([data-is="loading"]) .ui-skel { display: none; }
+  .miss { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-4); text-align: center; font-size: var(--fs-14); line-height: 20px; }
+  .miss p { margin: 0; color: var(--text); max-width: 26ch; }
+  .pic:not([data-is="failed"]) .miss { display: none; }
+  .pic[data-is="failed"] img { display: none; }
+  .pic[data-is="failed"] { box-shadow: inset 0 0 0 1px var(--line); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); gap: var(--sp-6); } .three, .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .shapes { flex-wrap: wrap; gap: var(--sp-4); } .shapes > section { flex-basis: calc(var(--r) * 110px); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Image with a fixed aspect ratio</h1>
+  <div class="three" id="states">
+    <section><h2 class="cap">Loaded</h2><div class="pic" data-part="room"></div></section>
+    <section><h2 class="cap">Loading, the space is already kept</h2><div class="pic" data-part="room" data-start="loading"></div></section>
+    <section><h2 class="cap">Could not load</h2><div class="pic" data-part="room" data-start="failed"></div></section>
+  </div>
+  <div class="shapes" data-ui-when="default loading failed">
+    <section style="--r:.75"><h2 class="cap">3:4</h2><div class="pic" data-part="chair"></div></section>
+    <section style="--r:1"><h2 class="cap">1:1</h2><div class="pic" data-part="chair"></div></section>
+    <section style="--r:1.3333"><h2 class="cap">4:3</h2><div class="pic" data-part="room"></div></section>
+    <section style="--r:1.7778"><h2 class="cap">16:9</h2><div class="pic" data-part="room"></div></section>
+  </div>
+  <div class="two" data-ui-when="focus-point" hidden>
+    <section><h2 class="cap">The photo as it was taken, 8:5</h2><div class="pic" style="--r:1.6" data-part="room"></div></section>
+    <section><h2 class="cap">1:1, cut around the middle</h2><div class="pic" style="--r:1" data-part="room"></div></section>
+    <section><h2 class="cap">1:1, cut around the focus point</h2><div class="pic" style="--r:1" data-part="room" data-focus="80% 60%"></div></section>
+  </div>
+</main>
+<script>
+/* The pictures are drawn here, so the demo needs no file. In your product these are ordinary photos. */
+const ART = {
+  defs: `<defs><linearGradient id="wa" x2="1" y2="1"><stop stop-color="#e3d8c8"/><stop offset=".55" stop-color="#cdbda8"/><stop offset="1" stop-color="#9c8a75"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#8d6744"/><stop offset="1" stop-color="#b98d62"/></linearGradient><linearGradient id="bk" x2="1" y2="1"><stop stop-color="#6d8f79"/><stop offset=".5" stop-color="#456553"/><stop offset="1" stop-color="#2b4437"/></linearGradient><linearGradient id="st" x2=".6" y2="1"><stop stop-color="#7da08a"/><stop offset="1" stop-color="#3a5848"/></linearGradient><linearGradient id="ar" x2="1"><stop stop-color="#6b8d77"/><stop offset="1" stop-color="#2f4a3c"/></linearGradient><linearGradient id="wo" x2="1"><stop stop-color="#b98654"/><stop offset="1" stop-color="#7c5431"/></linearGradient><linearGradient id="sh" x2="1" y2=".3"><stop stop-color="#fff6e2"/><stop offset="1" stop-color="#e2c795"/></linearGradient><linearGradient id="cu" x2="1" y2="1"><stop stop-color="#e2a876"/><stop offset="1" stop-color="#b06a3c"/></linearGradient><linearGradient id="po" x2="1"><stop stop-color="#f1ebe1"/><stop offset="1" stop-color="#b8ab99"/></linearGradient><linearGradient id="su" x2="0" y2="1"><stop stop-color="#f4f2ee"/><stop offset=".72" stop-color="#e6e2dc"/><stop offset=".74" stop-color="#d9d4cc"/><stop offset="1" stop-color="#ebe8e3"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe9b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient><filter id="b8" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="b20" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="20"/></filter></defs>`,
+  chair: `<ellipse cx="0" cy="398" rx="270" ry="26" fill="#2c1d10" opacity=".5" filter="url(#b8)"/><path d="M-168 340l-20 62h16l28-62zM168 340l20 62h-16l-28-62z" fill="url(#wo)"/><path d="M-176 40Q-186-62-92-70Q0-80 92-70Q186-62 176 40L168 300H-168z" fill="url(#bk)"/><path d="M-150 44Q-156-40-84-46Q0-54 84-46Q150-40 146 44" fill="none" stroke="#a9c4b2" stroke-opacity=".38" stroke-width="4"/><path d="M-52-48Q-58 90-50 220M52-48Q58 90 50 220" fill="none" stroke="#1f3529" stroke-opacity=".38" stroke-width="3"/><path d="M-150 212Q-150 188-122 186H122Q150 188 150 212V262H-150z" fill="url(#st)"/><path d="M-150 262H150V336Q150 350 136 350H-136Q-150 350-150 336z" fill="#36523f"/><path d="M-150 264H150" stroke="#1c3025" stroke-opacity=".7" stroke-width="5"/><path d="M-226 178Q-230 128-186 126Q-144 126-142 172L-138 334Q-140 352-160 352H-202Q-220 352-222 334z" fill="url(#ar)"/><path d="M226 178Q230 128 186 126Q144 126 142 172L138 334Q140 352 160 352H202Q220 352 222 334z" fill="url(#ar)"/><path d="M-214 172Q-212 142-186 140" fill="none" stroke="#c0d6c7" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/><path d="M154 172Q158 142 184 140" fill="none" stroke="#c0d6c7" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-7 -34 128)"><path d="M-112 66Q-34 80 44 66Q34 134 44 200Q-34 188-112 200Q-100 134-112 66z" fill="#1c3025" opacity=".35" transform="translate(9 9)" filter="url(#b8)"/><path d="M-112 66Q-34 80 44 66Q34 134 44 200Q-34 188-112 200Q-100 134-112 66z" fill="url(#cu)"/><path d="M-72 74Q-64 134-72 195M-34 76V192M4 74Q-4 134 4 195" fill="none" stroke="#f6d9bb" stroke-opacity=".5" stroke-width="4"/></g>`,
+  lamp: `<ellipse cx="0" cy="560" rx="84" ry="13" fill="#2c1d10" opacity=".45" filter="url(#b8)"/><circle cy="60" r="250" fill="url(#gl)"/><path d="M-3 118h7v436h-7z" fill="#3d3127"/><path d="M-52 560Q-52 548 0 548Q52 548 52 560z" fill="#3d3127"/><path d="M-58-18H58L92 122H-92z" fill="url(#sh)"/><path d="M-92 122H92" stroke="#b8924f" stroke-width="4"/>`,
+  board: `<ellipse cx="250" cy="224" rx="290" ry="18" fill="#2c1d10" opacity=".5" filter="url(#b8)"/><path d="M34 172l-10 52h13l16-52zM466 172l10 52h-13l-16-52z" fill="#5f3f24"/><rect width="500" height="176" rx="7" fill="url(#wo)"/><path d="M8 8H164V168H8zM172 8H328V168H172zM336 8H492V168H336z" fill="#8a5f39" fill-opacity=".35" stroke="#5f3f24" stroke-opacity=".55" stroke-width="2"/><path d="M70 26h32M234 26h32M398 26h32" stroke="#e9c28f" stroke-width="5" stroke-linecap="round"/>`,
+  vase: `<path d="M-6-40C-30-150-86-170-110-214M4-40C0-170 26-214 8-276M10-40C40-130 84-140 104-186" fill="none" stroke="#5d6b4b" stroke-width="5"/><g fill="#71835a"><path d="M-110-214q-52-14-46-62q44 8 46 62zM-72-160q-56 10-66-34q46-14 66 34zM-34-112q8-56 52-52q2 44-52 52z"/><path d="M8-276q-34-44 0-82q34 38 0 82zM12-214q-50-14-46-58q46 6 46 58zM14-166q46-22 72 10q-30 34-72-10z"/><path d="M104-186q4-54 50-56q4 48-50 56zM66-146q-22-46 14-70q26 38-14 70z" fill="#5c6f49"/></g><path d="M-34-44H34Q30-26 46 4Q58 40 30 66H-30Q-58 40-46 4Q-30-26-34-44z" fill="url(#po)"/>`,
+  svg(box, w, h, body) { return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice">${ART.defs}${body}</svg>`); },
+  /* The whole scene is 1600 by 1000. box cuts a part out of it: "0 0 1600 1000" is all, "740 200 640 800" is the chair. */
+  room(box, w, h) {
+    let boards = ''; for (let i = 0; i < 6; i++) boards += `<path d="M0 ${772 + i * i * 7 + i * 8}H1600" stroke="#5c3e24" stroke-opacity=".28" stroke-width="2"/>`;
+    return ART.svg(box, w, h, `<rect width="1600" height="1000" fill="url(#wa)"/><g fill="#fff4dc" opacity=".62" filter="url(#b8)"><path d="M330 90L510 130V330L330 300zM530 134L710 174V364L530 334zM330 322L510 352V552L330 532zM530 356L710 386V576L530 556z"/></g><rect y="752" width="1600" height="248" fill="url(#fl)"/><rect y="734" width="1600" height="20" fill="#efe6d8"/><path d="M0 754H1600" stroke="#5c3e24" stroke-width="3" opacity=".5"/>${boards}<g><rect x="858" y="112" width="212" height="270" fill="#2c1d10" opacity=".35" filter="url(#b8)"/><rect x="850" y="100" width="212" height="270" fill="#3b2c20"/><rect x="860" y="110" width="192" height="250" fill="#f3ece0"/><circle cx="970" cy="206" r="44" fill="#c9743f"/><path d="M884 332V270Q930 226 972 262Q1000 238 1028 262V332z" fill="#4d6b5a"/><path d="M884 332V300Q940 270 1028 306V332z" fill="#2f4a3c"/></g><ellipse cx="1090" cy="888" rx="430" ry="62" fill="#e9dfce"/><ellipse cx="1090" cy="888" rx="398" ry="53" fill="none" stroke="#b9a58a" stroke-width="4"/><g transform="translate(130 600)">${ART.board}</g><g transform="translate(262 534)">${ART.vase}</g><g transform="translate(414 600)"><path d="M0-20h132v20H0z" fill="#a9553a"/><path d="M10-38h112v18H10z" fill="#ece3d3"/><path d="M4-54h104v16H4z" fill="#3e5a4b"/></g><g transform="translate(1398 296)">${ART.lamp}</g><g transform="translate(1090 474)">${ART.chair}</g>`);
+  },
+  /* One product on a plain studio background: name is chair, lamp or board */
+  studio(name, w, h) {
+    const at = { chair: [0, 0, 640, 640, 'translate(320 150)'], lamp: [0, 0, 360, 720, 'translate(180 76)'], board: [0, 0, 760, 400, 'translate(130 116)'] }[name];
+    return ART.svg(at.slice(0, 4).join(' '), w, h, `<rect width="100%" height="100%" fill="url(#su)"/><g transform="${at[4]}">${ART[name]}</g>`);
+  },
+};
+const ALT = { room: 'Green armchair beside a floor lamp in a living room', chair: 'Green armchair with an orange cushion' };
+const SRC = { room: ART.room('0 0 1600 1000', 1600, 1000), chair: ART.room('740 300 700 700', 700, 700) };
+const set = (box, is) => { box.dataset.is = is; box.setAttribute('aria-busy', is === 'loading'); };
+/* wait: how long the network takes. fail: the file is not there. */
+const load = (box, wait = 0, fail = false) => {
+  const img = box.querySelector('img'); set(box, 'loading');
+  img.onload = () => set(box, 'loaded'); img.onerror = () => set(box, 'failed');
+  if (wait === Infinity) return;
+  setTimeout(() => { img.src = fail ? 'data:image/png;base64,AA' : SRC[box.dataset.part]; }, wait);
+};
+document.querySelectorAll('.pic').forEach((box) => {
+  box.innerHTML = `<span class="ui-skel"></span><img alt="${ALT[box.dataset.part]}"><div class="miss">${ui.icon('image')}<p>${ALT[box.dataset.part]}</p><button class="ui-btn ui-btn--sm">Try again</button></div>`;
+  if (box.dataset.focus) box.querySelector('img').style.objectPosition = box.dataset.focus;
+  box.querySelector('button').onclick = () => { load(box, 900); box.tabIndex = -1; box.focus({ preventScroll: true }); ui.say('Loading the picture'); };
+});
+document.addEventListener('ui:state', () => {
+  const all = ui.state === 'loading' ? 'loading' : ui.state === 'failed' ? 'failed' : '';
+  document.getElementById('states').hidden = ui.state !== 'default';
+  document.querySelectorAll('.pic').forEach((box) => { const s = all || box.dataset.start; load(box, s === 'loading' ? Infinity : 0, s === 'failed'); });
+});
+</script>
+</body>
+</html>

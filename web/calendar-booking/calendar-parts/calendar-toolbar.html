@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { display: grid; gap: var(--sp-8); max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
+  .wrap h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { container-type: inline-size; min-width: 0; }
+  .big { overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .big > .tb { padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line-press); }
+  /* the toolbar */
+  .tb { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+  .tb__nav { display: flex; gap: var(--sp-2); order: 1; } .tb__t { order: 2; flex: 1; min-width: 0; } .tb__v { order: 3; } .tb__m { order: 3; display: none; }
+  .tb__t button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 36px; margin-left: -4px; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .tb__t button:hover, .tb__t [aria-expanded="true"] { background: var(--wash-1); }
+  .tb__t .ui-icon { flex: none; color: var(--text-muted); } .tb .is-gone { color: var(--text-muted); cursor: default; }
+  .tb__load { display: inline-grid; width: 16px; }
+  @container (max-width: 640px) {
+    .tb { flex-wrap: wrap; row-gap: var(--sp-2); } .tb__t { order: 0; flex: 0 0 100%; } .tb__t button { margin-left: -8px; } .tb__nav { flex: 1; } .tb__v { display: none; } .tb__m { display: block; }
+  }
+  /* what it moves */
+  .out { min-height: 230px; } .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .day { min-width: 0; padding: 8px; border: solid var(--line); border-width: 0 0 1px 1px; font-size: var(--fs-13); } .day:nth-child(7n + 1) { border-left: 0; } .days > .day:nth-last-child(-n + 7) { border-bottom: 0; }
+  .day b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .day.is-today b { background: var(--primary); color: var(--on-primary); } .day.is-out { background: var(--bg); color: var(--text-muted); } .day small { color: var(--text-muted); font-size: var(--fs-12); }
+  .day p { margin: 6px 0 0; padding: 3px 7px; border-radius: 5px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .days--week .day { min-height: 230px; } .days--week .day p { white-space: normal; overflow-wrap: anywhere; }
+  .days--month .day { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; } .days--month i, .key i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--k); }
+  .hours { margin: 0; padding: 0; list-style: none; } .hours li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); padding: 11px var(--sp-5); border-bottom: 1px solid var(--line); } .hours li:last-child { border: 0; } .hours time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .c1 { --k: var(--c1); } .c2 { --k: var(--c3); } .c3 { --k: var(--c6); }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > div:first-child { grid-column: 1 / -1; } .forms > div { display: grid; gap: var(--sp-3); min-width: 0; } .forms .form { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .foot { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) { .wrap { gap: var(--sp-6); padding: var(--sp-4); } .big > .tb { padding: var(--sp-3) var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); } .forms > div:first-child { grid-column: auto; } .day { padding: 4px; } .days--week .day { text-align: center; } .days--week .day p { height: 8px; padding: 0; font-size: 0; } .days--week .day, .out { min-height: 150px; } .days--month .day { flex-direction: column; justify-content: center; gap: 2px; padding: 0; } .foot { display: none; } .hours li { padding-inline: var(--sp-4); grid-template-columns: 80px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="big form"><div class="tb" id="main"></div><div class="out" id="out" aria-live="off"></div></section>
+  <p class="foot"><span><kbd class="ui-kbd">T</kbd> today</span><span><kbd class="ui-kbd">K</kbd> <kbd class="ui-kbd">J</kbd> before and after</span><span><kbd class="ui-kbd">D</kbd> <kbd class="ui-kbd">W</kbd> <kbd class="ui-kbd">M</kbd> day, week, month</span></p>
+  <section class="forms">
+    <div><h2>Another month: Today is ready to press</h2><div class="form"><div class="tb" id="away"></div></div></div>
+    <div><h2>Narrow: the view moves into a menu</h2><div class="form"><div class="tb" id="thin"></div></div></div>
+    <div><h2>End of the range: Next is off and says why</h2><div class="form"><div class="tb" id="end"></div></div></div>
+    <div><h2>Loading: the title changes at once</h2><div class="form"><div class="tb" id="load"></div></div></div>
+  </section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="jump" popover aria-label="Go to a date"><div class="ui-cal" id="cal" data-ui-calendar data-value="2026-12-28"></div></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+  const VIEWS = { day: 'Day', week: 'Week', month: 'Month' }, M = (d) => D.MONTHS[d.getMonth()], S = (d) => M(d).slice(0, 3);
+  const monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7)), first = (d) => new Date(d.getFullYear(), d.getMonth(), 1), same = (a, b) => D.iso(a) === D.iso(b);
+  const range = (v, d) => (v === 'day' ? [d, d] : v === 'week' ? [monday(d), D.addDays(monday(d), 6)] : [first(d), D.addDays(D.addMonths(first(d), 1), -1)]);
+  /** Only what is needed to know the period: one month, two months, or two years. */
+  const title = (v, d) => { const [a, b] = range(v, d);
+    if (v === 'day') return `${D.DAYS[d.getDay()]} ${d.getDate()} ${M(d)} ${d.getFullYear()}`; if (v === 'month') return `${M(d)} ${d.getFullYear()}`;
+    if (a.getMonth() === b.getMonth()) return `${a.getDate()} – ${b.getDate()} ${M(b)} ${b.getFullYear()}`;
+    return `${a.getDate()} ${S(a)}${a.getFullYear() !== b.getFullYear() ? ` ${a.getFullYear()}` : ''} – ${b.getDate()} ${S(b)} ${b.getFullYear()}`; };
+  let seq = 0, asking = null;
+  function toolbar(el, o) {
+    const id = `v${++seq}`, st = { view: o.view ?? 'week', date: o.date ?? TODAY }, key = (k) => (o.keys ? ` data-ui-key="${k}" data-ui-tip-key="${k}"` : '');
+    el.setAttribute('role', 'toolbar'); el.setAttribute('aria-label', o.name);
+    el.innerHTML = `<div class="tb__nav"><span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" data-go="-1"${key('k')} data-ui-tip=""><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="1"${key('j')} data-ui-tip=""><i data-ui-icon="chevron-right"></i></button></span><button class="ui-btn" data-go="0"${key('t')}>Today</button></div>
+      <div class="tb__t"><button type="button" aria-haspopup="dialog" aria-expanded="false" data-jump><span aria-live="polite"></span><i data-ui-icon="chevron-down sm"></i></button></div>
+      <span class="ui-segment tb__v" role="group" aria-label="View">${Object.entries(VIEWS).map(([v, n]) => `<button data-value="${v}"${key(v[0])} aria-pressed="${v === st.view}">${n}</button>`).join('')}</span>
+      <span class="tb__m"><button class="ui-btn" data-ui-menu="${id}" data-ui-align="end"><span data-name></span><i data-ui-icon="chevron-down sm"></i></button></span>
+      <div class="ui-menu" id="${id}" popover aria-label="View">${Object.entries(VIEWS).map(([v, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === st.view}" data-view="${v}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('')}</div>`;
+    const step = (d, n) => (st.view === 'day' ? D.addDays(d, n) : st.view === 'week' ? D.addDays(d, 7 * n) : D.addMonths(d, n));
+    const off = (n) => { const [a, b] = range(st.view, n ? step(st.date, n) : st.date); return n > 0 ? o.max && a > o.max : n < 0 ? o.min && b < o.min : TODAY >= a && TODAY <= b; };
+    function paint() {
+      $('[aria-live]', el).textContent = title(st.view, st.date); $('[data-name]', el).textContent = VIEWS[st.view];
+      $('[data-jump]', el).setAttribute('aria-label', `${title(st.view, st.date)}, go to a date`);
+      for (const b of $$('[data-go]', el)) { const n = +b.dataset.go, x = !!off(n); b.setAttribute('aria-disabled', x); b.classList.toggle('is-gone', x);
+        const tip = n ? (x && o.why ? o.why : `${n < 0 ? 'Previous' : 'Next'} ${st.view}`) : ''; if (n) { b.dataset.uiTip = tip; b.setAttribute('aria-label', tip); } else b.setAttribute('aria-label', x ? 'Today, already shown' : 'Today'); }
+      $$('.tb__v button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === st.view)); $$('[data-view]', el).forEach((b) => b.setAttribute('aria-checked', b.dataset.view === st.view));
+      o.show?.(st);
+    }
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-go], [data-jump], [data-view]'); if (!b) return;
+      if (b.dataset.go) { if (b.getAttribute('aria-disabled') === 'true') return; const n = +b.dataset.go; st.date = n ? step(st.date, n) : TODAY; paint(); }
+      else if (b.dataset.view) { st.view = b.dataset.view; ui.hide(b.closest('.ui-menu')); paint(); }
+      else if (closed.by === b && performance.now() - closed.t < 400) closed.by = null;
+      else { asking = { b, take(d) { st.date = d; paint(); } }; $('#cal').uiSet?.(D.iso(st.date)); ui.show($('#jump'), b); b.setAttribute('aria-expanded', 'true'); $('#cal [tabindex="0"]')?.focus({ focusVisible: false }); }
+    });
+    el.addEventListener('ui:change', (e) => { if (e.detail.value in VIEWS) { st.view = e.detail.value; paint(); } });
+    paint(); return { st, paint };
+  }
+  const closed = { by: null, t: 0 };
+  $('#jump').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed' && asking) { asking.b.setAttribute('aria-expanded', 'false'); Object.assign(closed, { by: asking.b, t: performance.now() }); } });
+  $('#cal').addEventListener('ui:change', (e) => { if (!e.detail.value || !asking) return; asking.take(D.fromIso(e.detail.value)); ui.hide($('#jump')); asking.b.focus(); });
+
+  // The calendar under the toolbar, only to show what it moves.
+  const NAMES = [['Team meeting', 1], ['Site visit, Shearwater Clinic', 2], ['Invoice review', 1], ['Project review', 2], ['Budget planning', 1], ['Dele on leave', 3], ['Design review', 2], ['Lunch with Rosa', 1]];
+  const on = (d) => { const w = (d.getDay() + 6) % 7; if (w > 4 || (d.getMonth() === 0 && d.getDate() === 1)) return []; const s = d.getDate() + d.getMonth() * 3; return NAMES.filter((_, i) => (i === 0 ? w === 0 : (s * (i + 2)) % 9 < 2)).slice(0, 3); };
+  const dow = (d) => D.DAYS[d.getDay()].slice(0, 3);
+  function show({ view, date }) {
+    const out = $('#out'); if (view === 'day') { const l = on(date); out.innerHTML = l.length ? `<ul class="hours">${l.map((e, i) => `<li><time>${['9 – 9:30 am', '11 – 11:45 am', '2 – 3:30 pm'][i]}</time><span>${e[0]}</span></li>`).join('')}</ul>` : `<div class="ui-empty"><h3>Nothing on ${D.DAYS[date.getDay()]}</h3></div>`; return; }
+    const [a] = range(view, date), from = monday(a), n = view === 'week' ? 7 : 42;
+    out.innerHTML = `<div class="days days--${view}">${Array.from({ length: n }, (_, i) => { const d = D.addDays(from, i), l = on(d);
+      return `<div class="day${same(d, TODAY) ? ' is-today' : ''}${view === 'month' && d.getMonth() !== date.getMonth() ? ' is-out' : ''}">${view === 'week' ? `<small>${dow(d)}</small> ` : ''}<b>${d.getDate()}</b>${l.map((e) => (view === 'week' ? `<p class="c${e[1]}">${e[0]}</p>` : `<i class="c${e[1]}"></i>`)).join('')}</div>`; }).join('')}</div>`;
+  }
+  const s = ui.state, view = s === 'month' ? 'month' : s === 'day' ? 'day' : 'week';
+  const main = toolbar($('#main'), { name: 'Calendar', view, keys: true, show, date: s === 'other-period' ? D.fromIso('2027-03-10') : TODAY });
+  toolbar($('#away'), { name: 'Another month', view: 'month', date: D.fromIso('2027-03-10') });
+  toolbar($('#thin'), { name: 'Narrow', view: 'week', date: D.fromIso('2027-01-06') });
+  toolbar($('#end'), { name: 'End of the range', view: 'week', date: D.fromIso('2027-01-27'), max: D.fromIso('2027-01-31'), why: 'Bookings open until 31 January' });
+  let t, load = null; load = toolbar($('#load'), { name: 'Loading', view: 'day', show() { clearTimeout(t); const nav = $('#load .tb__nav'); let sp = $('.tb__load', nav); if (!sp) { sp = document.createElement('span'); sp.className = 'tb__load'; nav.append(sp); } nav.closest('.tb').setAttribute('aria-busy', 'true'); sp.innerHTML = '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Loading events"></span>'; if (load) t = setTimeout(() => { sp.innerHTML = ''; nav.closest('.tb').removeAttribute('aria-busy'); }, 1200); } });
+}
+</script>
+</body>
+</html>

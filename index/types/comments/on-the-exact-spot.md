@@ -3,7 +3,7 @@
 
 Click a spot on a picture or page to leave a numbered pin with a comment.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, photos, floor plans, PDFs and web pages that several people review.
@@ -90,6 +90,7 @@ The page fills the screen. At the bottom: "Comments, 5 open" for the list, and "
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
+- Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
 - Alternative to [Image annotation](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 
 ## Tested by agents, not by people

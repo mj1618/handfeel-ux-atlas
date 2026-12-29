@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming events section</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1040px, 100% - 64px); margin-inline: auto; }
+  .top { border-bottom: 1px solid var(--line); } .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 26px; height: 26px; flex: none; } .top nav { display: flex; gap: 20px; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; } .top nav a:hover { color: var(--text); }
+  .hello { padding: 40px 0; background: var(--bg); } .hello h1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; } .hello p { margin-top: 6px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; max-width: 60ch; }
+
+  /* ---- This option: a heading, up to three rows, one way to all events ---- */
+  .next { padding: 40px 0 48px; } .next__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 12px; } .next__head .ui-link { padding-block: 4px; } .next h2 { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; }
+  .rows { padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 260px) 132px; gap: 4px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .date { display: grid; justify-items: center; align-content: center; width: 64px; height: 68px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; } .date b { font-size: 22px; line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .what { min-width: 0; } .what h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .what h3 a { color: inherit; text-decoration: none; } .what h3 a::before { content: ""; position: absolute; inset: 0; } .row:hover h3 a { text-decoration: underline; text-underline-offset: 3px; } .what h3 a:focus-visible { outline: 0; } .what h3 a:focus-visible::before { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+  .what p, .where small { color: var(--text-muted); font-size: 14px; line-height: 20px; } .what .now { color: var(--text); font-weight: var(--fw-medium); } .where { min-width: 0; line-height: 20px; } .where small { display: block; font-size: var(--fs-13); }
+  .get { position: relative; display: grid; justify-items: stretch; gap: 4px; text-align: center; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .get .few { color: var(--warn); font-weight: var(--fw-medium); } .get .out { min-height: 32px; display: grid; place-items: center; font-size: 14px; }
+  .more { margin-top: 16px; color: var(--text-muted); } .none { display: grid; gap: 16px; padding: 24px 0; border-block: 1px solid var(--line); } .none form { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; } .none .ui-field { flex: 0 1 320px; min-width: 0; } .none form .ui-error { flex-basis: 100%; }
+  .after { padding: 32px 0 48px; border-top: 1px solid var(--line); } .after .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .after h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .after p { color: var(--text-muted); }
+  .one { padding: 32px 0 56px; display: grid; gap: 20px; justify-items: start; } .one h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .one > p { font-size: var(--fs-16); line-height: 26px; max-width: 60ch; }
+  .all { padding: 0; list-style: none; width: 100%; border-top: 1px solid var(--line); } .all li { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 12px 0; border-bottom: 1px solid var(--line); } .all time { width: 170px; color: var(--text-muted); } .all a { font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .row { grid-template-columns: 64px minmax(0, 1fr) 124px; } .where { grid-column: 2; grid-row: 2; } .date, .get { grid-row: 1 / span 2; } .what { align-self: end; } .where { align-self: start; } .where small { display: inline; } }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 32px); } .top nav { display: none; } .hello { padding: 24px 0; } .hello h1 { font-size: 26px; line-height: 32px; } .next { padding: 28px 0 32px; }
+    .row { grid-template-columns: 56px minmax(0, 1fr); gap: 2px 16px; padding: 16px 0; } .date { width: 56px; height: 64px; grid-row: 1 / span 3; align-self: start; } .where { grid-row: 2; } .get { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; text-align: left; } .get .ui-btn { min-width: 112px; } .get .out { min-height: 0; }
+    .after .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; } .more .ui-link, .next__head .ui-link { display: inline-flex; align-items: center; min-height: 44px; } .none .ui-btn { flex: 1; } .all li { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--strong)"/><path d="M7 20v-7a7 7 0 0 1 14 0v7M11.500 20v-6.500a2.500 2.500 0 0 1 5 0V20" fill="none" stroke="var(--on-strong)" stroke-width="2" stroke-linecap="round"/></svg>Alder Valley Arts</a><nav aria-label="Main"><a href="#events">What’s on</a><a href="#visit">Visit</a><a href="#hire">Hire a room</a></nav></div></header>
+<main id="main" tabindex="-1"></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), esc = ui.escape, ic = ui.icon, D = ui.date;
+  /* day, start and end in minutes, title, place, town, price, places left (null: just come), sentence */
+  const EVENTS = [
+    ['2026-12-28', 1110, 1230, 'Life drawing', 'Stonebridge Arts Centre', 'Stonebridge', 20, 7, 'A model, an easel and nobody looking over your shoulder. Paper and charcoal are there.'],
+    ['2026-12-30', 1140, 1260, 'The Lighthouse Keeper’s Wife', 'The Regent', 'Millbrook', 14, 60, 'The film everybody missed in winter, back for one night.'],
+    ['2027-01-02', 600, 660, 'The Bear Who Lost His Hat', 'Alderton Playhouse', 'Alderton', 16, 0, 'A puppet show for ages 3 to 7. Everybody gets to help look for the hat.'],
+    ['2027-01-02', 1170, 1320, 'A Small Hotel by the Sea', 'Alderton Playhouse', 'Alderton', 34, 18, 'A comedy with six doors and one key. Opening weekend.'],
+    ['2027-01-03', 1110, 1230, 'Short films from the valley', 'The Regent', 'Millbrook', 12, 80, 'Nine films under ten minutes. Most of the makers are in the room.'],
+    ['2027-01-17', 600, 900, 'Open studios', 'Stonebridge Arts Centre', 'Stonebridge', 0, null, 'Fourteen artists tidy up and let you in.'],
+    ['2027-02-12', 1170, 1320, 'Twelve Angry Neighbours', 'Alderton Playhouse', 'Alderton', 32, 160, 'A street meeting about a tree gets out of hand.'],
+  ].map(([day, a, b, title, place, town, price, left, text], i) => ({ id: `e${i}`, day, a, b, title, place, town, price, left, text }));
+  const today = D.iso(D.today()), now = ui.state === 'on-now' ? 1165 : 620;
+  const list = () => (ui.state === 'none' ? [] : ui.state === 'only-one' ? EVENTS.slice(6) : EVENTS).filter((e) => e.day > today || e.b > now); // gone when it ends, not when it starts
+  const t = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${m < 720 ? 'am' : 'pm'}`, span = (e) => `${t(e.a)} to ${t(e.b)}`.replace(/ (am|pm) to (.*) \1$/, ' to $2 $1');
+  const parts = (e) => { const d = D.fromIso(e.day); return { d, dow: D.DAYS[d.getDay()], mon: D.MONTHS[d.getMonth()], near: e.day === today ? 'Today' : e.day === D.iso(D.addDays(D.today(), 1)) ? 'Tomorrow' : '' }; };
+  const live = (e) => e.day === today && e.a <= now && e.b > now, long = (e) => { const p = parts(e); return `${p.near || p.dow}, ${p.d.getDate()} ${p.mon}`; };
+  const price = (e) => (e.price ? `$${e.price}` : 'Free');
+  function ticket(e) {
+    if (live(e)) return '<span class="out">Doors are closed</span>';
+    if (e.left === 0) return `<button class="ui-btn" type="button" data-wait="${e.id}">${waits.has(e.id) ? `${ic('check')}On the list` : 'Join wait list'}</button><span>Sold out</span>`;
+    if (e.left === null) return `<span class="out">${price(e)}, just come</span>`;
+    return `<a class="ui-btn" href="#${e.id}" aria-label="Tickets for ${esc(e.title)}">Tickets</a><span>${price(e)}${e.left < 10 ? `, <span class="few">${e.left} left</span>` : ''}</span>`;
+  }
+  const waits = new Set();
+  function row(e) {
+    const p = parts(e);
+    return `<li class="row"><time class="date" datetime="${e.day}"><span>${p.near === 'Today' ? 'Today' : p.dow.slice(0, 3)}</span><b>${p.d.getDate()}</b><span>${p.mon.slice(0, 3)}</span></time>
+      <div class="what"><h3><a href="#${e.id}">${esc(e.title)}</a></h3><p${live(e) ? ' class="now"' : ''}>${live(e) ? `On now, until ${t(e.b)}` : span(e)}</p></div><p class="where">${esc(e.place)} <small>${e.town}</small></p><div class="get">${ticket(e)}</div></li>`;
+  }
+  function section() {
+    const l = list(), top = l.slice(0, 3), rest = l.length - top.length;
+    if (!l.length) return `<div class="next__head"><h2 id="n-t">Upcoming events</h2></div><div class="none"><p>Nothing is planned right now. The autumn season comes out on 1 March.</p><form id="tell" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email me the new dates</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="name@company.example"></div><button class="ui-btn ui-btn--lg">Tell me</button><p class="ui-error" id="mail-e" hidden>${ic('alert', 'sm')}<span>Add an email address, such as anna@keller.example</span></p></form></div>`;
+    return `<div class="next__head"><h2 id="n-t">Upcoming events</h2>${rest ? `<a class="ui-link" href="#events">All ${l.length} events</a>` : ''}</div><ul class="rows">${top.map(row).join('')}</ul>${rest ? '' : '<p class="more">More dates come out on 1 March.</p>'}`;
+  }
+  const home = () => `<div class="hello"><div class="wrap"><h1 tabindex="-1">Theatre, film and art in three houses</h1><p>The Playhouse in Alderton, the Regent in Millbrook and the Arts Centre in Stonebridge, run by volunteers since 1974.</p></div></div>
+    <!-- handfeel:component:start --><section class="next wrap" id="next" aria-labelledby="n-t">${section()}</section><!-- handfeel:component:end -->
+    <div class="after"><div class="wrap"><div><h2>Box office</h2><p>Tuesday to Saturday, 11 am to 5 pm</p></div><div><h2>Getting here</h2><p>Every house is within ten minutes of a station</p></div><div><h2>Access</h2><p>No steps, and a hearing loop in all three</p></div></div></div>`;
+  const back = '<a class="ui-link" href="#home">Back to the home page</a>';
+  function route(first) {
+    const h = location.hash.slice(1), e = EVENTS.find((x) => x.id === h);
+    $('#main').innerHTML = e ? `<div class="wrap one">${back}<h1 tabindex="-1">${esc(e.title)}</h1><p>${esc(e.text)}</p><dl class="ui-dl ui-dl--start"><dt>When</dt><dd>${long(e)}, ${span(e)}</dd><dt>Where</dt><dd>${esc(e.place)}, ${e.town}</dd><dt>Price</dt><dd>${price(e)}${e.left ? `, ${e.left} places left` : e.left === 0 ? ', sold out' : ', just come'}</dd></dl>${e.left && !live(e) ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-buy="${e.id}">Get a ticket, ${price(e)}</button>` : ''}</div>`
+      : h === 'events' ? `<div class="wrap one">${back}<h1 tabindex="-1">All events</h1><ul class="all">${list().map((x) => `<li><time datetime="${x.day}">${long(x)}</time><a class="ui-link" href="#${x.id}">${esc(x.title)}</a></li>`).join('')}</ul></div>`
+      : /visit|hire/.test(h) ? `<div class="wrap one">${back}<h1 tabindex="-1">${h === 'visit' ? 'Visit' : 'Hire a room'}</h1><p>Call the box office on 5550 0174.</p></div>` : home();
+    if (first !== true) { scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); }
+  }
+  addEventListener('hashchange', route);
+  document.addEventListener('click', (ev) => {
+    const w = ev.target.closest('[data-wait]'), b = ev.target.closest('[data-buy]');
+    if (w) { const id = w.dataset.wait, on = !waits.has(id); if (on) waits.add(id); else waits.delete(id); w.innerHTML = on ? `${ic('check')}On the list` : 'Join wait list'; ui.toast(on ? 'We write to anna@keller.example when a place is free' : 'You are off the wait list'); }
+    if (b) { b.outerHTML = `<p class="ui-strong" role="status">${ic('check-circle')} Your ticket is on its way to anna@keller.example</p>`; }
+  });
+  document.addEventListener('submit', (ev) => { if (ev.target.id !== 'tell') return; ev.preventDefault(); const m = $('#mail'), ok = /^\S+@\S+\.\S{2,}$/.test(m.value.trim()); $('#mail-e').hidden = ok; if (!ok) { m.setAttribute('aria-invalid', 'true'); m.setAttribute('aria-describedby', 'mail-e'); m.focus(); return; } ev.target.outerHTML = `<p class="ui-strong" role="status">Done. You get one email on 1 March, at ${esc(m.value.trim())}.</p>`; });
+  addEventListener('DOMContentLoaded', () => route(true));
+})();
+</script>
+</body>
+</html>

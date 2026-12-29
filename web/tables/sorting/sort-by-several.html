@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort by several columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .head h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head[hidden] { display: none; }
+  .on { color: var(--text); font-weight: var(--fw-medium); }
+  .box { container-type: inline-size; }
+  .phone { display: none; }
+  .ui-table td.on { font-weight: var(--fw-medium); }
+  .ui-sort .ui-icon { opacity: .45; }
+  .line { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 12px 0 0; min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); }
+  @container (max-width: 640px) { .phone { display: block; margin-bottom: 12px; } }
+  
+  .stage { max-width: 1240px; }
+  .onlyphone { display: none; }
+  .side { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .side.is-shut { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .panel h3 { margin: 0 0 12px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .level { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 8px; align-items: start; background: var(--surface); border-radius: var(--r-md); }
+  .level.is-held { box-shadow: var(--shadow); position: relative; z-index: 2; outline: 1px solid var(--line-press); outline-offset: 5px; }
+  .level .grip { grid-row: 2; }
+  .level .word { grid-column: 2; align-self: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .pick { grid-column: 2 / 4; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .grip { width: 28px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .grip:hover { background: var(--wash-1); color: var(--text); }
+  .level .ui-btn--icon { flex: none; width: 28px; height: 28px; min-height: 0; }
+  @media (max-width: 640px) { .level .ui-btn--icon { width: 44px; height: 40px; } }
+  .acts { grid-column: 3; grid-row: 1; display: flex; }
+  .foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; }
+  .none { margin: 0; color: var(--text-muted); }
+  .ui-sort { min-height: 28px; } .ui-sort .up { rotate: none !important; }
+  .nr { min-width: 16px; height: 16px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: var(--fw-strong); line-height: 1; }
+  @container (min-width: 641px) { tr.is-new td { border-top: 1px solid var(--line-field); } }
+  @container (max-width: 640px) { .onlyphone { display: inline; } }
+  @media (max-width: 1000px) { .side { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  @media (max-width: 640px) { .grip { height: 44px; } .panel { padding: 12px; }  }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="head"><h2>Orders <span id="n"></span></h2><button class="ui-btn" id="btn" aria-expanded="true" aria-controls="panel"><i data-ui-icon="up-down sm"></i>Sort<span class="ui-count" id="cnt"></span></button></div>
+<div class="side" id="side">
+  <section class="panel" id="panel" aria-labelledby="ph">
+    <h3 id="ph">Sort orders</h3>
+    <ol class="levels" id="levels"></ol>
+    <p class="none" id="none" hidden>No order chosen. The newest orders come first.</p>
+    <div class="foot"><button class="ui-btn ui-btn--ghost" id="add"><i data-ui-icon="plus sm"></i><span id="addt">Then by</span></button><button class="ui-btn ui-btn--ghost" id="clear">Clear</button></div>
+  </section>
+  <div class="box">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><caption class="ui-sr">Orders. Press a heading to sort by it alone. Hold Shift and press to add it as the next level.</caption><thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="line" id="said"></p>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// Orders of one wholesaler, the same in every option of this type
+const ORDERS = [
+  { no: 4190, who: 'Bellbird Primary School', at: '2026-12-28T09:05', by: '2026-12-30', total: 4290, items: 36, status: 'To pack' },
+  { no: 4189, who: 'Okafor and Daughters', at: '2026-12-28T08:12', by: '2027-01-04', total: 318.4, items: 4, status: 'To pack' },
+  { no: 4188, who: 'Harbour Bakery', at: '2026-12-27T16:40', by: '2026-12-29', total: 1204, items: 12, status: 'Packed' },
+  { no: 4187, who: 'Nguyen Dental Group', at: '2026-12-27T10:21', by: '2026-12-31', total: 86.5, items: 1, status: 'Sent' },
+  { no: 4186, who: 'Margaux Oyelaran', at: '2026-12-24T14:14', by: '2026-12-26', total: 412.5, items: 5, status: 'To pack' },
+  { no: 4185, who: 'Association of Independent Community Libraries', at: '2026-12-24T09:30', by: '2026-12-31', total: 2760, items: 48, status: 'Packed' },
+  { no: 4184, who: 'Bellbird Trading', at: '2026-12-23T11:02', by: '2026-12-28', total: 1204, items: 12, status: 'Sent' },
+  { no: 4183, who: 'Élan Studio', at: '2026-12-22T15:55', by: '2027-01-08', total: null, items: 3, status: 'To pack' },
+  { no: 4182, who: 'Dunmore Council', at: '2026-12-18T13:20', by: '2026-12-24', total: 7815.2, items: 120, status: 'To pack' },
+];
+const STEP = { 'To pack': 0, Packed: 1, Sent: 2 };
+// One fact to sort by: its name, its two directions in words, and the direction people usually want
+const FACTS = {
+  at: { name: 'Order date', up: 'Oldest first', down: 'Newest first', usual: 'down', get: (o) => o.at },
+  by: { name: 'Promised date', up: 'Soonest first', down: 'Latest first', usual: 'up', get: (o) => o.by },
+  who: { name: 'Customer', up: 'A to Z', down: 'Z to A', usual: 'up', get: (o) => o.who },
+  total: { name: 'Total', up: 'Lowest first', down: 'Highest first', usual: 'down', get: (o) => o.total },
+  items: { name: 'Items', up: 'Fewest first', down: 'Most first', usual: 'down', get: (o) => o.items },
+  status: { name: 'Status', up: 'To pack first', down: 'Sent first', usual: 'up', get: (o) => STEP[o.status] },
+};
+const byText = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare;
+// levels: [[fact, 'up' | 'down'], ...]. A missing value goes last both ways; equal ones stay newest first.
+function sorted(list, levels) {
+  return [...list].sort((a, b) => {
+    for (const [f, dir] of levels) {
+      const x = FACTS[f].get(a), y = FACTS[f].get(b);
+      if (x === y) continue;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      const c = typeof x === 'string' ? byText(x, y) : x - y;
+      if (c) return dir === 'up' ? c : -c;
+    }
+    return b.no - a.no;
+  });
+}
+const shortDay = (iso) => { const d = ui.date.fromIso(iso.slice(0, 10)), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'today' : n === 1 ? 'yesterday' : d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const upper = (t) => t[0].toUpperCase() + t.slice(1);
+const stateMark = (s) => '<span class="ui-status' + (s === 'Packed' ? ' ui-status--part' : s === 'Sent' ? ' ui-status--done' : '') + '">' + s + '</span>';
+const money = (n) => n == null ? '<span class="ui-muted">Not priced</span>' : ui.money(n);
+
+const COLS = ['no', 'who', 'at', 'by', 'items', 'status', 'total'];
+FACTS.no = { name: 'Order', up: 'Lowest number first', down: 'Highest number first', usual: 'down', get: (o) => o.no };
+const NUM = { items: 1, total: 1 }; // where a cell goes on the card of a phone. Items take the place of the promised date when they decide the order
+const place = (c, by) => by.includes('items') && (c === 'items' || c === 'by') ? (c === 'items' ? 'meta-end' : '') : PLACE[c];
+const PLACE = { who: 'title', at: 'meta', by: 'meta-end', status: 'status', total: 'end' };
+const cell = { no: (o) => '#' + o.no, who: (o) => ui.escape(o.who), at: (o) => '<span class="onlyphone">#' + o.no + ', </span>' + upper(shortDay(o.at)) + ', ' + clock(o.at), by: (o) => '<span class="onlyphone">Promised: </span>' + upper(shortDay(o.by)), items: (o) => '<span class="onlyphone">Items: </span>' + o.items, status: (o) => stateMark(o.status), total: (o) => money(o.total) };
+
+const $ = (id) => document.getElementById(id), ALL = ['status', 'at', 'by', 'who', 'total', 'items'], MAX = 4;
+COLS.splice(COLS.indexOf('no'), 1); cell.at = (o) => '<span class="onlyphone">#' + o.no + ', </span>' + upper(shortDay(o.at));
+let levels = { 'no-order': [], 'four-levels': [['status', 'up'], ['by', 'up'], ['total', 'down'], ['who', 'up']] }[ui.state] ?? [['status', 'up'], ['total', 'down']];
+const low = (t) => t.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
+$('hr').innerHTML = COLS.map((c) => '<th scope="col" aria-sort="none" data-c="' + c + '"' + (NUM[c] ? ' class="is-num"' : '') + '><button class="ui-sort">' + FACTS[c].name + '<span class="mark"></span></button></th>').join('');
+function table(tell) {
+  const use = levels.length ? levels : [['at', 'down']];
+  $('hr').querySelectorAll('th').forEach((th) => {
+    const i = levels.findIndex((l) => l[0] === th.dataset.c), d = levels[i]?.[1];
+    th.setAttribute('aria-sort', i < 0 ? 'none' : d === 'up' ? 'ascending' : 'descending');
+    th.querySelector('.mark').innerHTML = i < 0 ? ui.icon('up-down').replace('ui-icon', 'ui-icon up') : ui.icon(d === 'up' ? 'arrow-up' : 'arrow-down').replace('ui-icon', 'ui-icon up') + (levels.length > 1 ? '<span class="nr">' + (i + 1) + '</span>' : '');
+    th.querySelector('.mark').style.cssText = 'display:inline-flex;align-items:center;gap:2px';
+  });
+  let last; const first = levels.length > 1 ? FACTS[levels[0][0]].get : null;
+  $('tb').innerHTML = sorted(ORDERS, use).map((o) => { const v = first?.(o), cut = first && last !== undefined && v !== last; last = v; return '<tr' + (cut ? ' class="is-new"' : '') + '>' + COLS.map((c) => '<td class="' + (NUM[c] ? 'is-num ' : '') + (levels.some((l) => l[0] === c) ? 'on' : '') + '"' + (place(c, levels.map((l) => l[0])) ? ' data-m="' + place(c, levels.map((l) => l[0])) + '"' : '') + '>' + cell[c](o) + '</td>').join('') + '</tr>'; }).join('');
+  $('said').textContent = levels.length ? upper(levels.map(([f, d], i) => (i ? 'then ' : 'sorted by ') + FACTS[f].name.toLowerCase() + ', ' + low(FACTS[f][d])).join('; ')) + '.' : 'Newest orders first.';
+  $('cnt').textContent = levels.length || ''; $('cnt').hidden = !levels.length;
+  if (tell) ui.say($('said').textContent);
+}
+function panel() {
+  $('levels').innerHTML = levels.map(([f, d], i) => '<li class="level" data-i="' + i + '"><button class="grip" aria-label="Move ' + FACTS[f].name + ', level ' + (i + 1) + ' of ' + levels.length + '. Use the up and down arrow keys" ' + (levels.length < 2 ? 'hidden' : '') + '>' + ui.icon('grip', 'sm') + '</button><span class="word">' + (i ? 'Then by' : 'Sort by') + '</span><div class="pick"><span class="ui-select"><select data-f aria-label="' + (i ? 'Then by' : 'Sort by') + '">' + ALL.map((k) => '<option value="' + k + '"' + (k === f ? ' selected' : '') + (k !== f && levels.some((l) => l[0] === k) ? ' disabled' : '') + '>' + FACTS[k].name + '</option>').join('') + '</select></span><span class="ui-select"><select data-d aria-label="Direction of ' + FACTS[f].name + '">' + ['up', 'down'].map((k) => '<option value="' + k + '"' + (k === d ? ' selected' : '') + '>' + FACTS[f][k] + '</option>').join('') + '</select></span></div><div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up aria-label="Move ' + FACTS[f].name + ' up"' + (i ? '' : ' style="visibility:hidden"') + '>' + ui.icon('arrow-up', 'sm') + '</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Remove ' + FACTS[f].name + '">' + ui.icon('x', 'sm') + '</button></div></li>').join('');
+  $('none').hidden = !!levels.length; $('clear').hidden = !levels.length; $('add').hidden = levels.length >= MAX; $('addt').textContent = levels.length ? 'Then by' : 'Choose a column';
+}
+const both = () => { panel(); table(true); }, at = (i, s) => $('levels').children[i]?.querySelector(s);
+const move = (i, j) => { if (j < 0 || j >= levels.length) return false; levels.splice(j, 0, levels.splice(i, 1)[0]); both(); return true; };
+$('levels').addEventListener('change', (e) => { const i = +e.target.closest('li').dataset.i; if (e.target.matches('[data-f]')) { levels[i] = [e.target.value, FACTS[e.target.value].usual]; both(); at(i, '[data-f]').focus(); } else { levels[i][1] = e.target.value; table(true); } });
+$('levels').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const i = +li.dataset.i; if (e.target.closest('[data-x]')) { levels.splice(i, 1); both(); (at(Math.min(i, levels.length - 1), '[data-x]') ?? $('add')).focus(); } else if (e.target.closest('[data-up]')) { move(i, i - 1); at(i - 1, i > 1 ? '[data-up]' : '[data-f]').focus(); } });
+$('levels').addEventListener('keydown', (e) => { if (!e.target.matches('.grip')) return; const i = +e.target.closest('li').dataset.i, j = { ArrowUp: i - 1, ArrowDown: i + 1 }[e.key]; if (j === undefined) return; e.preventDefault(); if (move(i, j)) at(j, '.grip').focus(); });
+$('add').addEventListener('click', () => { const k = ALL.find((x) => !levels.some((l) => l[0] === x)); levels.push([k, FACTS[k].usual]); both(); at(levels.length - 1, '[data-f]').focus(); });
+$('clear').addEventListener('click', () => { const was = levels; levels = []; both(); $('add').focus(); ui.toast('Sorting cleared', { action: 'Undo', onAction() { levels = was; both(); } }); });
+$('btn').addEventListener('click', () => { const open = $('panel').hidden; $('panel').hidden = !open; $('side').classList.toggle('is-shut', !open); $('btn').setAttribute('aria-expanded', open); });
+$('hr').addEventListener('click', (e) => { const b = e.target.closest('.ui-sort'); if (!b) return; const c = b.closest('th').dataset.c, i = levels.findIndex((l) => l[0] === c), turn = (l) => [c, l[1] === 'up' ? 'down' : 'up']; if (e.shiftKey) { if (i >= 0) levels[i] = turn(levels[i]); else if (levels.length < MAX) levels.push([c, FACTS[c].usual]); } else levels = [i >= 0 && levels.length === 1 ? turn(levels[0]) : [c, i >= 0 ? levels[i][1] : FACTS[c].usual]]; both(); });
+// Drag a level by its grip: it follows the pointer and the others make room
+let held = null;
+$('levels').addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; const li = g.closest('li'); g.setPointerCapture(e.pointerId); held = { li, y: e.clientY, i: +li.dataset.i, j: +li.dataset.i, h: li.offsetHeight + 12 }; li.classList.add('is-held'); });
+$('levels').addEventListener('pointermove', (e) => { if (!held) return; const dy = e.clientY - held.y; held.li.style.translate = '0 ' + dy + 'px'; held.j = Math.max(0, Math.min(levels.length - 1, held.i + Math.round(dy / held.h))); [...$('levels').children].forEach((x, k) => { if (x !== held.li) x.style.translate = '0 ' + (k > held.i && k <= held.j ? -held.h : k < held.i && k >= held.j ? held.h : 0) + 'px'; }); });
+const drop = (ok) => { if (!held) return; const { i, j } = held; held = null; if (ok && i !== j) { move(i, j); at(j, '.grip').focus({ focusVisible: false }); } else [...$('levels').children].forEach((x) => { x.style.translate = ''; x.classList.remove('is-held'); }); };
+$('levels').addEventListener('pointerup', () => drop(true)); $('levels').addEventListener('pointercancel', () => drop(false)); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drop(false); });
+$('n').textContent = ORDERS.length; panel(); table();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "name": "Prompt boxes",
   "section": "ai",
   "job": "Let someone ask an AI for something, with what it needs to know, and stay in charge.",
-  "summary": "Eight ways: plain box, page context, suggestions, files, steering, voice, assumptions, questions first.",
+  "summary": "Nine ways: plain box, page context, suggestions, model choice, files, steering, voice, assumptions, questions.",
   "usefulness": 70,
   "aka": [
     "AI input",
@@ -19,7 +19,14 @@
     "voice input",
     "dictation",
     "clarifying questions",
-    "ask user question"
+    "ask user question",
+    "model picker",
+    "model selector",
+    "model switcher",
+    "LLM selector",
+    "reasoning effort",
+    "thinking level",
+    "auto mode"
   ],
   "tags": [
     "ai",
@@ -49,6 +56,11 @@
       "if": "The answer must come from certain files or records",
       "use": "choose-what-it-reads",
       "because": "People see exactly what is read, and what does not fit, before they send."
+    },
+    {
+      "if": "Quick look-ups and hard questions go through the same box, and waiting or cost differs a lot",
+      "use": "model-picker",
+      "because": "Automatic suits most questions, and people can ask for more when an answer is too thin."
     },
     {
       "if": "It starts longer jobs, and a wrong guess means doing the job again",
@@ -97,6 +109,14 @@
         "Box fixed at the bottom",
         "Medium: every page reports itself"
       ],
+      "asks-before-it-starts": [
+        "You, by answering its questions",
+        "Your text; it asks after sending",
+        "Answers to press",
+        "Stop, or change an answer",
+        "Very good: one question, big answers",
+        "High: knowing when to ask"
+      ],
       "start-from-examples": [
         "The suggestion",
         "A full request to change",
@@ -112,6 +132,14 @@
         "Stop, then ask again",
         "Fine up to three items",
         "High: search, sizes, limits"
+      ],
+      "model-picker": [
+        "You, in words",
+        "Which model answers",
+        "Says what each is for",
+        "Stop, then ask again",
+        "Good, menu in a sheet",
+        "Medium: choosing well automatically"
       ],
       "steer-while-it-works": [
         "You, while it runs",
@@ -136,20 +164,12 @@
         "Stop, then ask again",
         "Fine, but tall",
         "High: reading questions reliably"
-      ],
-      "asks-before-it-starts": [
-        "You, by answering its questions",
-        "Your text; it asks after sending",
-        "Answers to press",
-        "Stop, or change an answer",
-        "Very good: one question, big answers",
-        "High: knowing when to ask"
       ]
     }
   },
   "smallVariations": [
     "Send button inside the box or beside it; round or square; an arrow or the word “Send”",
-    "A model or answer-length choice in the foot of the box",
+    "An answer-length choice (short, normal, detailed) in the foot of the box",
     "A web search or tool switch behind the add button",
     "One line high when idle, taller once it has the focus",
     "Three, four or six suggestions; as rows or as chips",
@@ -174,7 +194,8 @@
     "Drafting to the wrong customer because the name was not found: say so, and write nothing",
     "Answering “I will keep that in mind” to a message that was not understood",
     "Asking what could be looked up, or asking every time: people stop reading and press the way past it",
-    "Questions as text in the chat, which people must remember and answer in prose"
+    "Questions as text in the chat, which people must remember and answer in prose",
+    "A list of model names and version numbers without a word on what each is good for"
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -324,6 +345,30 @@
       "publisher": "FlutterFlow",
       "howUsed": "Card on the message field, 1 of 2, moves on after each answer, own words typed in the message field, letting the agent choose the recommended answer",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Model Selector | AI Elements",
+      "url": "https://elements.ai-sdk.dev/components/model-selector",
+      "publisher": "Vercel (AI Elements)",
+      "howUsed": "The long form: a list with search, grouped by provider.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Choosing a model in ChatGPT",
+      "url": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+      "publisher": "OpenAI",
+      "howUsed": "The picker in the message box, levels from instant to more thinking, limits per plan, and automatic switching.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "AI language models in VS Code",
+      "url": "https://code.visualstudio.com/docs/copilot/customization/language-models",
+      "publisher": "Microsoft",
+      "howUsed": "Auto in the picker of the chat input, pinned models, and defaults set by an organisation.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -938,6 +983,129 @@
         "analytics",
         "education",
         "accounting"
+      ]
+    },
+    {
+      "id": "model-picker",
+      "name": "Model picker",
+      "usefulness": 53,
+      "idea": "A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.",
+      "bestFor": "General assistants where people ask both quick and hard questions, and cost or waiting differs",
+      "avoidWhen": "One model does it all, or people cannot tell the difference: choose for them and leave it out",
+      "tradeoffs": {
+        "gains": [
+          "Quick questions are not slowed down by the strongest model",
+          "People can ask for more when an answer is too thin",
+          "Automatic means most people never need to open it"
+        ],
+        "costs": [
+          "A choice most people cannot judge",
+          "Names and limits change often, and the texts with them",
+          "“Answer again” costs twice"
+        ]
+      },
+      "seenIn": [
+        "ChatGPT (models and thinking levels, chosen in the message box)",
+        "VS Code chat (Auto, single models, and pinned ones)",
+        "AI Elements (a searchable list of models by provider)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the foot of the prompt box, left of Send: a button with the present choice and a small arrow, “Automatic”",
+          "The menu, 380 px wide: Automatic, a line, then Fast, Balanced, Thorough",
+          "Each row: a tick if chosen, the name, and a second line with what it is good for and how long it takes",
+          "If one is limited, the second line says how many are left",
+          "Under each answer, small: which one wrote it, “picked automatically” if so, and “Answer again with Balanced”, the next one up"
+        ],
+        "flow": [
+          "Most people type and send. Automatic picks by the length and kind of the question",
+          "Press the button, choose one. The menu closes, the button shows it, and the cursor is back in the text",
+          "The waiting line names it: “Thorough: reading every invoice, order and note”",
+          "Read the answer. Too thin? “Answer again with Balanced” writes a second answer below, without changing your setting"
+        ],
+        "behaviour": [
+          "The choice holds from the next question on, for this chat. A new chat starts with Automatic, or with what the workspace set",
+          "Changing it while an answer is being written does not touch that answer: “Fast from your next question on.”",
+          "Automatic never picks one that is used up. It takes the next one down and the answer says so",
+          "Name them by what they do. Put version names in the settings or a second level, for the few who need them",
+          "Order: Automatic first, then from fast to thorough. At most four or five rows; beyond that a list with search",
+          "A file the chosen one cannot read: say so at the file, and offer the one that can",
+          "Give times as people feel them: “A few seconds”, “A minute or two”",
+          "“Answer again” goes up one step and is gone at the top step"
+        ],
+        "states": [
+          "Menu open",
+          "Closed, with the present choice on the button",
+          "Answered: who wrote it, and the next one up",
+          "Answered again: both answers stay",
+          "None left: the row stays, greyed, with “None left this week. More on Monday, 4 January”",
+          "Fixed by the workspace: “Balanced, set by your workspace” as plain text in place of the button"
+        ],
+        "keyboard": [
+          "Tab from the text: the picker, then Send",
+          "Enter, Space or Down on the button: open, the present choice has the focus",
+          "Up, Down, Home, End, first letter: move",
+          "Enter: choose, back to the text",
+          "Escape: close, nothing changed"
+        ],
+        "phone": "The menu comes up as a sheet with the same four rows. The button keeps its word and shortens nothing; the box has room for it in its foot.",
+        "a11y": [
+          "The button is named “How it answers: Automatic”",
+          "Rows are radio items in a menu, with name and description read together",
+          "A used-up row can be reached and says why",
+          "“Fast, from your next question on” is announced"
+        ],
+        "copy": [
+          "What it is good for, not how good it is: “Look-ups and short questions”",
+          "No version numbers, no “most powerful”",
+          "“picked automatically” after the name, so people learn what Automatic does"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with the same rows"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same menu, also in the app menu with a shortcut"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command, /model, with the same four lines and the present one marked"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Think harder about this one” holds for one question"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "No choice: always automatic"
+        }
+      ],
+      "alternatives": [
+        "standard-prompt-box",
+        "ai-permissions/permission-mode",
+        "steer-while-it-works",
+        "ai-answers/chat-answer"
+      ],
+      "states": [
+        "default",
+        "answered",
+        "answered-again",
+        "none-left",
+        "fixed"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

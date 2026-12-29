@@ -95,7 +95,7 @@ The same list. The number and weekday stand above each other at the left, and th
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
 - Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- Alternative to [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- Alternative to [Calendar toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/calendar-toolbar.md) in Calendar toolbar, mini calendar and events: One row: before, after, Today, the name of the period, and day, week or month.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .door { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 32px 20px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .card { width: 100%; max-width: 540px; align-self: start; margin-top: 28px; padding: 36px 40px 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); }
+  .sign { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; background: var(--surface-2); color: var(--text); } .sign--bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .sign--warn { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); } .sign--good { background: color-mix(in oklab, var(--good) 13%, var(--surface)); color: var(--good); }
+  .card h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .acts { display: grid; gap: 8px; margin-top: 24px; } .acts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acts .ui-btn { min-width: 0; }
+  .more { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .more h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; } .line > :first-child { min-width: 0; flex: 1 1 120px; text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .linkish { padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; min-height: 28px; }
+  .form { display: grid; gap: 16px; margin-top: 20px; } .oneline { display: flex; align-items: flex-end; gap: 8px; } .oneline .ui-field { flex: 1; min-width: 0; }
+  .facts { margin-top: 20px; border-top: 1px solid var(--line); } .facts > div { display: grid; grid-template-columns: 24px 88px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts .ui-icon { color: var(--text-muted); } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  @media (max-width: 640px) { .door { padding: 20px 16px 12px; } .card { margin-top: 20px; padding: 24px 20px; } .card h1 { font-size: 24px; line-height: 32px; } .sign { margin-bottom: 14px; width: 44px; height: 44px; } .linkish { min-height: 44px; } .facts > div { grid-template-columns: 24px 72px minmax(0, 1fr); } }
+  @media (max-width: 420px) { .acts--two { grid-template-columns: minmax(0, 1fr); } }
+
+  #inbox .mail { display: grid; gap: 16px; } #inbox .from { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="door"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M16 11v12M20 17l3 3 0-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tallyfield</span></div>
+<main class="card" id="card"></main>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Sent</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="change-address" aria-pressed="false">Wrong address</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="bounced" aria-pressed="false">Bounced</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="too-many" aria-pressed="false">Too many</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="confirmed" aria-pressed="false">Confirmed</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="skip"><i data-ui-icon="clock sm"></i>Skip 30 seconds</button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="inbox" aria-labelledby="ib-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ib-t">Confirm your email</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close your email"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="mail"><p class="fine from">From Tallyfield, hello@tallyfield.example<br>To <span id="m-to"></span></p><p>Press the button to confirm that this address is yours. It works once, until <span id="m-end"></span>.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="m-ok">Confirm my email</button><p class="fine">You did not ask for this? Do nothing, and nothing happens.</p></div></div></dialog><div hidden><div></div></div>
+<script>
+const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const MAIL = 'dana@fernbank.example', PW = 'blue-kettle-42';
+  /* The demo's clock starts at 2:14 pm and can be moved on */
+  const clock = { extra: 0, now() { return (14 * 60 + 14) * 60000 + this.extra + performance.now(); }, text(ms = this.now()) { const m = Math.floor(ms / 60000) % 1440, h = Math.floor(m / 60); return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + '\u00a0' + (h < 12 ? 'am' : 'pm'); } };
+  const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let tick = () => {}; setInterval(() => tick(), 250);
+  const busy = (b) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, 500); });
+  const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
+  const wrong = (input, text) => { const e = id(input.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); if (input.type === 'password') input.select(); ui.say(e.textContent); } else input.removeAttribute('aria-invalid'); return !!text; };
+  const pass = (i, label, value, auto, help = '') => '<div class="ui-field"><label class="ui-label" for="' + i + '">' + label + '</label><div class="ui-control"><input class="ui-input" id="' + i + '" type="password" value="' + value + '" autocomplete="' + auto + '" aria-describedby="' + i + '-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="' + i + '" aria-label="Show password">' + ui.icon('eye') + '</button></div>' + (help ? '<p class="ui-help">' + help + '</p>' : '') + '<p class="ui-error" id="' + i + '-e" hidden></p></div>';
+  const sign = (icon, kind = '') => '<span class="sign' + (kind ? ' sign--' + kind : '') + '">' + ui.icon(icon) + '</span>';
+  const intro = (icon, kind, h, lead) => sign(icon, kind) + '<h1 tabindex="-1">' + h + '</h1><p class="lead">' + lead + '</p>';
+  const btn = (i, t, kind = 'primary', extra = '') => '<button class="ui-btn' + (kind ? ' ui-btn--' + kind : '') + ' ui-btn--lg ui-btn--block" type="button" id="' + i + '"' + extra + '>' + t + '</button>';
+  const link = (i, t) => '<button class="ui-link linkish" type="button" id="' + i + '">' + t + '</button>';
+  /* Every view is one page: the new title takes the focus, so it is read out */
+  const put = (html, move = true) => { tick = () => {}; id('card').innerHTML = html; if (move) { scrollTo(0, 0); $('h1', id('card')).focus({ preventScroll: true }); ui.settle(id('card')); } };
+  const inside = (h, lead, move) => put(intro('check', 'good', h, lead) + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>', move), restart = () => ui.setState('default');
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) ui.setState(g.dataset.go); if (e.target.closest('#restart')) restart(); if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  const start = (views) => document.addEventListener('ui:state', () => { clock.extra = 0; const s = views[ui.state] ? ui.state : 'default'; $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); views[s](); });
+  const signIn = (mail, note, done, bad) => { put('<h1 tabindex="-1">Sign in</h1>' + (note ? '<p class="lead">' + note + '</p>' : '') + '<form class="form" id="si" novalidate><div class="ui-field"><label class="ui-label" for="si-m">Email</label><input class="ui-input" id="si-m" type="email" autocomplete="username" value="' + mail + '" aria-describedby="si-m-e"><p class="ui-error" id="si-m-e" hidden></p></div>' + pass('si-p', 'Password', mail && !bad ? PW : '', 'current-password') + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="si-b">Sign in</button></form>'); id('si').onsubmit = async (e) => { e.preventDefault(); if (wrong(id('si-m'), mailLike(id('si-m').value.trim()) ? '' : 'Type your whole email, like name@example.com')) return; if (wrong(id('si-p'), id('si-p').value ? '' : 'Type your password')) return; await busy(id('si-b')); if (id('si-p').value === PW && id('si-m').value.trim() === MAIL) done(); else if (bad) bad(); else wrong(id('si-p'), 'That email and password do not match'); }; };
+
+  let mail = MAIL, sent = 0, count = 0;
+  const WAIT = 30000;
+  const send = () => { sent = clock.now(); count++; };
+  const view = (said = '', move = true) => {
+    put(intro('mail', '', 'Check your email', 'We sent a link to <b>' + ui.escape(mail) + '</b>. Press it to confirm your address. It works once, until ' + clock.text(sent + 30 * 60000) + '.')
+      + '<div class="acts">' + btn('app', ui.icon('external') + 'Open your email') + '</div>'
+      + '<div class="more"><div class="line"><p id="again-t"></p><button class="ui-btn" type="button" id="again"></button></div><div class="line"><p>Wrong address?</p><button class="ui-btn" type="button" id="chg">Change it</button></div><p class="fine">It comes from hello@tallyfield.example. Look in spam too. This page moves on by itself when you have pressed the link.</p></div>', move);
+    id('again-t').textContent = said || 'Nothing there yet?';
+    const a = id('again'), t = () => { const l = sent + WAIT - clock.now(), w = l > 0 ? 'Send again in ' + left(l) : 'Send again'; if (a.textContent !== w) a.textContent = w; a.setAttribute('aria-disabled', l > 0); }; tick = t; t();
+    a.onclick = async () => { if (a.getAttribute('aria-disabled') === 'true') return; await busy(a); if (count >= 5) return many(); send(); id('again-t').textContent = 'Sent again at ' + clock.text() + '. Only the newest link works.'; ui.say(id('again-t').textContent); const p = $('.lead'); p.innerHTML = p.innerHTML.replace(/until .*\./, 'until ' + clock.text(sent + 30 * 60000) + '.'); t(); };
+    id('chg').onclick = () => change(); id('app').onclick = () => { id('m-to').textContent = mail; id('m-end').textContent = clock.text(sent + 30 * 60000); ui.open('inbox', id('app')); };
+  };
+  const change = (bounced, move = true) => {
+    put(intro(bounced ? 'alert' : 'mail', bounced ? 'warn' : '', bounced ? 'The email could not be delivered' : 'Which address should we use?', bounced ? 'There is no mailbox called <b>' + ui.escape(mail) + '</b>. Check the spelling and we send the link again.' : 'We send a new link there. The one we sent to ' + ui.escape(mail) + ' stops working.')
+      + '<form class="form" id="f" novalidate><div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input" id="m" type="email" autocomplete="email" aria-describedby="m-e"><p class="ui-error" id="m-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Send the link here</button>' + (bounced ? '' : '<button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="keep">Keep the old address</button>') + '</form>', move);
+    id('m').value = mail; if (move) { id('m').focus(); id('m').select(); }
+    id('f').onsubmit = async (e) => { e.preventDefault(); const v = id('m').value.trim(); if (wrong(id('m'), mailLike(v) ? '' : 'Type your whole email, like name@example.com')) return; if (bounced && wrong(id('m'), v === mail ? 'That is the address that did not work' : '')) return; await busy(id('go')); mail = v; send(); view(); }; if (id('keep')) id('keep').onclick = () => view();
+  };
+  const many = (move = true) => { put(intro('clock', '', 'We have sent five emails', 'All went to <b>' + ui.escape(mail) + '</b>. You can ask for another after ' + clock.text(clock.now() + 60 * 60000) + '. The newest one still works.') + '<div class="acts">' + btn('chg', 'Use another address') + btn('back', 'Back', '') + '</div><div class="more"><p>Does your company filter email? Ask IT to let through <b class="ui-strong">hello@tallyfield.example</b>.</p></div>', move); id('chg').onclick = () => change(); id('back').onclick = () => view(); };
+  const ok = (move = true) => inside('Your email is confirmed', '<b>' + ui.escape(mail) + '</b> belongs to you. You are signed in, and Tallyfield opens now.', move);
+  id('m-ok').onclick = () => { ui.close('inbox'); setTimeout(ok, 50); };
+  id('skip').onclick = () => { clock.extra += 30000; tick(); };
+  start({ default() { mail = MAIL; count = 0; send(); view('', false); }, 'change-address'() { mail = 'dana@fernbnak.example'; count = 1; send(); change(false, false); }, bounced() { mail = 'dana@fernbnak.example'; count = 1; change(true, false); }, 'too-many'() { mail = MAIL; count = 5; send(); many(false); }, confirmed() { mail = MAIL; ok(false); } });
+</script>
+</body>
+</html>

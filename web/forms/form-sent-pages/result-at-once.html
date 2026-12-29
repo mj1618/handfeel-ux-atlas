@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant decision</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1[tabindex], h2[tabindex], p[tabindex] { outline: none; }
+  .ui-form__actions { flex-wrap: wrap; } button.ui-link { padding-block: 2px; margin-block: -2px; }
+  .stage { max-width: 688px; margin: 0 auto; padding: 32px 24px 48px; }
+  .ui-form > .lead { margin: -16px 0 0; }
+  
+  .done__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+  .done__head > .ui-icon, .done__head > span > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+  .done__head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .done__head p { grid-column: 2; margin: 0; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .ui-form__actions .ui-btn { flex: 1 1 auto; } }
+  .res { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .res.is-no .ui-icon, .res.is-wait .ui-icon { color: var(--text-muted); }
+  .big { font-size: var(--fs-32) !important; line-height: 1.2 !important; }
+  .part { margin: 24px 0 0; } .part h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); } .part p { margin: 0; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
+  .acts { margin-top: 24px; }
+  .wait { display: grid; justify-items: center; gap: 12px; padding: 96px 0; text-align: center; } .wait p { margin: 0; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section id="ask" hidden><form class="ui-form" id="form" novalidate>
+  <h1 class="ui-title">Report a damaged item</h1><p class="ui-muted lead">Order 10482, Bellbird Trading Pty Ltd</p>
+  <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your report was not sent</p><p>We could not reach the server. Everything you typed is still here.</p></div></div>
+  <div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="item">Item</label><span class="ui-select"><select id="item"><option value="lamp">Desk lamp, black</option><option value="chair">Office chair with adjustable arms</option><option value="board">Whiteboard, 1200 x 900 mm</option></select></span><p class="ui-error" id="item-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the item that is damaged</span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="qty">How many</label><input class="ui-input" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-e"><p class="ui-error" id="qty-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">What is wrong</label><textarea class="ui-textarea" id="what" rows="3" aria-describedby="what-e"></textarea><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is wrong</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Email for the answer</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@bellbird.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as name@company.com</span></p></div>
+  </div>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="send">Send and get an answer</button></div>
+</form></section>
+  <section id="wait" hidden><div class="wait"><span class="ui-spinner" role="img" aria-label="Checking"></span><p tabindex="-1" id="waiting"><b>Checking your report</b></p><p class="ui-muted">This takes a few seconds. If it takes longer, a person decides and we email you.</p></div></section>
+  <section id="done">
+    <div class="done__head res" id="res"><span id="ic" style="display:contents"></span><h1 class="ui-title big" id="title" tabindex="-1"></h1><p id="sub"></p></div>
+    <div class="part"><h2>What to do now</h2><p id="todo"></p></div>
+    <div class="part"><h2>How we decided</h2><ul class="checks" id="why"></ul></div>
+    <div class="ui-form__actions acts" id="acts"></div>
+    <p class="ui-small ui-muted" style="margin:20px 0 0">Reference CL-2046. A copy is on its way to <span id="to"></span>.</p>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = id => document.getElementById(id);
+const ITEMS = {
+  lamp: { name: 'Desk lamp, black', one: 'desk lamp', many: 'desk lamps', price: 42, max: 4, days: 7, came: 'Mon 21 Dec' },
+  chair: { name: 'Office chair with adjustable arms', one: 'office chair', many: 'office chairs', price: 289, max: 2, days: 7, came: 'Mon 21 Dec' },
+  board: { name: 'Whiteboard, 1200 x 900 mm', one: 'whiteboard', many: 'whiteboards', price: 118, max: 1, days: 80, came: 'Fri 9 Oct' },
+};
+const SAMPLE = { item: 'lamp', qty: 2, what: 'The glass shade is cracked on both. The boxes looked fine from outside.', mail: 'priya@bellbird.example' };
+const things = r => r.qty + ' damaged ' + (r.qty === 1 ? ITEMS[r.item].one : ITEMS[r.item].many);
+function fill(r) { $('item').value = r.item; $('qty').value = r.qty; $('what').value = r.what; $('mail').value = r.mail; }
+function fault(id, text) {
+  $(id).setAttribute('aria-invalid', text ? 'true' : 'false'); const e = $(id + '-e'); e.hidden = !text;
+  if (text && text !== true) e.querySelector('span').textContent = text;
+  return !!text;
+}
+function read() {
+  const r = { item: $('item').value, qty: Number($('qty').value.trim()), what: $('what').value.trim(), mail: $('mail').value.trim() };
+  const max = r.item ? ITEMS[r.item].max : 99;
+  const bad = [fault('item', !r.item), fault('qty', !(Number.isInteger(r.qty) && r.qty >= 1 && r.qty <= max) && 'Enter a number from 1 to ' + max),
+    fault('what', !r.what), fault('mail', !/^\S+@\S+\.\S+$/.test(r.mail))];
+  const first = ['item', 'qty', 'what', 'mail'][bad.indexOf(true)];
+  if (first) { $(first).focus(); return null; }
+  return r;
+}
+/* failNext makes the next send fail once, so that the retry can be tried */
+let failNext = false, sending = 0;
+function onSend(done) {
+  for (const id of ['item', 'qty', 'what', 'mail']) $(id).addEventListener('input', () => fault(id, false));
+  $('form').onsubmit = e => {
+    e.preventDefault(); if ($('send').getAttribute('aria-busy') === 'true') return;
+    const r = read(); if (!r) return;
+    $('fail').hidden = true; $('send').setAttribute('aria-busy', 'true');
+    sending = setTimeout(() => {
+      $('send').removeAttribute('aria-busy');
+      if (failNext) { failNext = false; $('fail').hidden = false; $('send').textContent = 'Send again'; return; }
+      done(r);
+    }, 700);
+  };
+}
+function stopSending() { clearTimeout(sending); $('send').removeAttribute('aria-busy'); $('fail').hidden = true; for (const id of ['item', 'qty', 'what', 'mail']) fault(id, false); }
+let report = SAMPLE;
+const pill = (yes, t) => '<li>' + ui.icon(yes ? 'check' : 'x', 'sm') + '<span>' + t + '</span></li>';
+/* the rules: within 30 days, and up to $100 without a person */
+const decide = r => { const i = ITEMS[r.item]; return i.days > 30 ? 'declined' : i.price * r.qty > 100 ? 'person' : 'approved'; };
+function show(kind, move) {
+  const r = report, i = ITEMS[r.item], sum = ui.money(i.price * r.qty), n = r.qty + ' ' + (r.qty === 1 ? i.one : i.many), them = r.qty === 1 ? 'it' : 'them';
+  const V = {
+    approved: ['check-circle', '', 'Approved: ' + sum + ' back to you', 'It goes to the Visa card ending 4471 and arrives by Thu 31 Dec.', 'Nothing. Keep or recycle the damaged ' + (r.qty === 1 ? i.one : i.many) + '. You do not have to send ' + them + ' back.', [['order', 'Back to order 10482', 1], ['swap', 'Send new ones instead']]],
+    replace: ['check-circle', '', n.replace(' ', ' new ') + (r.qty === 1 ? ' is' : ' are') + ' on the way', 'Arrives by Mon 4 Jan. No refund is paid.', 'Nothing. Keep or recycle the damaged ones. You can change your mind until 5 pm today.', [['order', 'Back to order 10482', 1], ['money', 'Take the ' + sum + ' instead']]],
+    person: ['clock', 'is-wait', 'A person has to decide this', 'We email you by Wed 30 Dec, 5 pm.', 'Add a photo of the damage. Reports with a photo are usually decided the same day.', [['photo', 'Add a photo', 1], ['order', 'Back to order 10482']]],
+    declined: ['x-circle', 'is-no', 'No refund: more than 30 days have passed', 'It was delivered on ' + i.came + ', ' + i.days + ' days ago. Damage can be reported for 30 days.', 'If the damage was there from the start, ask a person to look at it. You can also order a new one for ' + ui.money(i.price) + '.', [['human', 'Ask a person to look', 1], ['order', 'Back to order 10482']]],
+  }[kind];
+  $('ask').hidden = $('wait').hidden = true; $('done').hidden = false;
+  $('ic').innerHTML = ui.icon(V[0]); $('res').className = 'done__head res ' + V[1]; $('title').textContent = V[2]; $('sub').textContent = V[3]; $('todo').textContent = V[4]; $('to').textContent = r.mail;
+  const late = i.days > 30, big = i.price * r.qty > 100;
+  $('why').innerHTML = pill(true, ui.escape(n) + ' on order 10482, ' + sum + ' in all') + pill(!late, late ? 'Reported after ' + i.days + ' days, the limit is 30' : 'Reported after ' + i.days + ' days, within the limit of 30') + (late ? '' : pill(!big, big ? 'Over $100, so a person decides' : 'Under $100, so no photo is needed'));
+  $('acts').innerHTML = V[5].map(a => '<button class="ui-btn' + (a[2] ? ' ui-btn--primary' : '') + '" type="button" data-a="' + a[0] + '">' + a[1] + '</button>').join('');
+  if (move) { scrollTo(0, 0); $('title').focus(); ui.settle($('done')); }
+}
+$('acts').onclick = e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'swap') show('replace', true); if (a === 'money') show('approved', true); if (a === 'human') { show('person', true); }
+  if (a === 'order') ui.toast('This would open order 10482');
+  if (a === 'photo') { const b = e.target.closest('button'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.removeAttribute('data-a'); b.innerHTML = ui.icon('check') + 'Photo added'; $('todo').textContent = 'Nothing more. The claims team has your report and the photo.'; ui.say('Photo added'); }
+};
+let t;
+function checking(r, hold) { report = r; $('ask').hidden = $('done').hidden = true; $('wait').hidden = false; $('waiting').focus(); clearTimeout(t); if (!hold) t = setTimeout(() => show(decide(r), true), 1400); }
+onSend(r => checking(r));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; stopSending(); clearTimeout(t); fill(SAMPLE); report = SAMPLE;
+  if (s === 'form') { $('done').hidden = $('wait').hidden = true; $('ask').hidden = false; }
+  else if (s === 'checking') checking(SAMPLE, true);
+  else { if (s === 'person-decides') report = { ...SAMPLE, item: 'chair', what: 'One arm does not lock.', qty: 1 }; if (s === 'declined') report = { ...SAMPLE, item: 'board', qty: 1 }; show(decide(report)); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop overview on a twelve-column grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); max-width: 1280px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) 0; } .tools h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); flex: 1; min-width: 0; }
+  .tools label { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .tools input { width: 130px; height: 24px; accent-color: var(--accent); }
+  .frame { max-width: 1280px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-16); container: page / inline-size; }
+  .grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-6); }
+  .grid > .cell { min-width: 0; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: span 12; }
+  .cell { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow-wrap: anywhere; } .cell p { margin: 0; } .cell .ui-heading { min-height: 24px; margin-bottom: var(--sp-2); }
+  .fig b { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); } .rows li:first-child { border-top: 0; } .rows li > span:first-child { min-width: 0; } .rows .ui-num { color: var(--text-muted); }
+  .equal { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--sp-6); } .equal .cell { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: var(--sp-1); padding: var(--sp-4); }
+  .equal h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .guides { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; } .guides i { background: color-mix(in oklab, var(--accent) 12%, transparent); border-inline: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); }
+  .lay .guides { display: grid; grid-template-columns: inherit; gap: inherit; }
+  @container page (max-width: 900px) { .c3 { grid-column: span 6; } .c4 { grid-column: span 6; } .c5, .c7 { grid-column: span 12; } .c4.last { grid-column: span 12; } }
+  @container page (max-width: 560px) { .grid { gap: var(--sp-4); } .c4 { grid-column: span 12; } .cell { padding: var(--sp-3) var(--sp-4); } .fig b { font-size: var(--fs-20); line-height: 28px; } }
+  [hidden] { display: none !important; }
+  @media (max-width: 859px) { .tools { padding: var(--sp-4) var(--sp-4) 0; gap: var(--sp-3); } .tools h1 { flex-basis: 100%; } .tools label { display: none; } .frame { padding: var(--sp-4) var(--sp-4) var(--sp-12); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Northgate Supplies</b><nav aria-label="Main"><a href="#x" aria-current="page">Overview</a><a href="#x">Orders</a><a href="#x">Products</a></nav><button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-layout" data-ui-press aria-pressed="false">Show layout</button></header>
+<div class="tools"><h1 id="title">Monday 28 December</h1>
+  <span class="ui-segment" role="group" aria-label="Kind of grid" id="kind"><button aria-pressed="true" data-value="twelve">12 columns</button><button aria-pressed="false" data-value="equal">Equal columns</button></span>
+  <label>Page width <input type="range" id="width" min="30" max="100" value="100"></label></div>
+<main class="frame" id="frame">
+  <div class="grid" id="twelve">
+    <section class="cell c3 fig"><p class="ui-muted">Sales today</p><b>$8,412</b><p class="ui-small ui-muted">$7,940 last Monday</p></section>
+    <section class="cell c3 fig"><p class="ui-muted">Orders today</p><b>38</b><p class="ui-small ui-muted">31 last Monday</p></section>
+    <section class="cell c3 fig"><p class="ui-muted">To pack</p><b>14</b><p class="ui-small ui-muted">by 4:30 pm</p></section>
+    <section class="cell c3 fig"><p class="ui-muted">Unpaid invoices</p><b>$12,630</b><p class="ui-small ui-muted">2 are late</p></section>
+    <section class="cell c5"><div class="ui-heading"><h2>Needs you today</h2></div><ul class="rows"><li><span>Pack order #4182 for Harbour Bakery</span><span class="ui-num">2:14 pm</span></li><li><span>Order #4169 is late, call the courier</span><span class="ui-num">1 day</span></li><li><span>Copy paper runs out in 4 days</span><span class="ui-num">96 left</span></li><li><span>Two returns to check in</span><span class="ui-num">$184.00</span></li></ul></section>
+    <section class="cell c7" id="sales"><figure class="ui-chart" data-ui-chart='{"type":"bar","format":"money","height":180,"labels":["Tue","Wed","Thu","Fri","Sat","Sun","Mon"],"series":[{"name":"Sales","values":[6900,7420,5200,2100,3900,4400,8412]}]}'><figcaption>Sales, last 7 days</figcaption></figure></section>
+    <section class="cell c4"><div class="ui-heading"><h2>Best sellers</h2></div><ul class="rows"><li><span>Copy paper, A4</span><span class="ui-num">212</span></li><li><span>Packing tape, 36 rolls</span><span class="ui-num">64</span></li><li><span>Thermal receipt rolls</span><span class="ui-num">51</span></li></ul></section>
+    <section class="cell c4"><div class="ui-heading"><h2>New customers</h2></div><ul class="rows"><li><span>Tern Street Dental</span><span class="ui-num">Today</span></li><li><span>Okafor Freight</span><span class="ui-num">Today</span></li><li><span>Yarra Print Room</span><span class="ui-num">Sun</span></li></ul></section>
+    <section class="cell c4 last"><div class="ui-heading"><h2>Couriers</h2></div><ul class="rows"><li><span>Next-day road</span><span class="ui-num">22 parcels</span></li><li><span>Pick up</span><span class="ui-num">9 parcels</span></li><li><span>Own van</span><span class="ui-num">7 parcels</span></li></ul></section>
+    <div class="guides" aria-hidden="true"></div>
+  </div>
+  <div class="equal" id="equal" hidden></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  document.querySelector('#twelve .guides').innerHTML = '<i></i>'.repeat(12);
+  const PRODUCTS = [['Copy paper, A4, carton of 5 reams', 34.9, 96], ['Ballpoint pens, blue, box of 50', 18.5, 410], ['Shelf labels, 40 x 60 mm, roll of 500', 22, 138], ['Packing tape, clear, 48 mm, 36 rolls', 64.8, 74], ['Thermal receipt rolls, 80 mm, 24 rolls', 41.25, 60], ['Lever arch files, assorted, pack of 10', 39, 122], ['Whiteboard markers, 4 colours', 12.4, 280], ['Desk lamp, folding, warm white', 79, 18], ['Archive boxes with lids, 25 pack', 58.5, 0], ['Sticky notes, 76 mm, 12 pads', 16.2, 520]];
+  $('equal').innerHTML = PRODUCTS.map(([n, p, s]) => `<section class="cell"><h2>${n}</h2><p class="ui-num">${ui.money(p)}</p><p class="ui-small ui-muted">${s ? `${s} in stock` : 'Sold out, back on 11 January'}</p></section>`).join('') + '<div class="guides" aria-hidden="true"></div>';
+  // Equal columns: draw as many guides as the browser made columns
+  const guides = () => { const n = getComputedStyle($('equal')).gridTemplateColumns.split(' ').length; $('equal').querySelector('.guides').innerHTML = '<i></i>'.repeat(n); };
+  const kind = (k) => { $('twelve').hidden = k !== 'twelve'; $('equal').hidden = k !== 'equal'; $('title').textContent = k === 'equal' ? 'Products' : 'Monday 28 December'; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); document.querySelectorAll('.top nav a').forEach((a) => (a.textContent === (k === 'equal' ? 'Products' : 'Overview') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); if (k === 'equal') guides(); };
+  $('kind').addEventListener('ui:change', (ev) => kind(ev.detail.value));
+  $('width').addEventListener('input', () => { $('frame').style.width = `${$('width').value}%`; guides(); });
+  new ResizeObserver(guides).observe($('frame'));
+  if (ui.state === 'equal-columns') kind('equal');
+  if (ui.state === 'one-part-failed') $('sales').innerHTML = '<div class="ui-heading"><h2>Sales, last 7 days</h2></div><p>This chart did not load. The other figures are up to date.</p><p style="margin-top:12px"><button class="ui-btn ui-btn--sm" onclick="location.assign(location.pathname)">Try again</button></p>';
+  if (ui.state === 'loading') document.querySelectorAll('#twelve .cell').forEach((c) => { const h = c.offsetHeight; c.style.height = `${h}px`; c.setAttribute('aria-busy', 'true'); c.innerHTML = '<div style="display:grid;gap:12px;padding-top:6px"><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="width:70%"></span></div>'; });
+  // Show layout: number, name and live width of every part
+  const parts = () => [...document.querySelectorAll('[data-lay]')].filter((el) => el.offsetParent);
+  const sizes = () => parts().forEach((el, i) => { el.dataset.size = `${i + 1}  ${el.dataset.lay}, ${Math.round(el.getBoundingClientRect().width)} px`; });
+  const showLayout = (on) => { document.body.classList.toggle('lay', on); $('show-layout').setAttribute('aria-pressed', on); sizes(); };
+  $('show-layout').addEventListener('click', () => queueMicrotask(() => showLayout($('show-layout').getAttribute('aria-pressed') === 'true')));
+  addEventListener('resize', sizes);
+  if (ui.state === 'layout-shown') showLayout(true);
+</script>
+</body>
+</html>

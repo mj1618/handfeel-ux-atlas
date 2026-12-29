@@ -3,8 +3,8 @@
 
 Let someone give a correct address with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: address form, address autocomplete, address lookup, postcode lookup, postcode finder, ZIP code, shipping address, delivery address, billing address, address book, address validation, address verification, paste address, address parser, location picker, location field, drop a pin, map picker, postcode checker, delivery area checker, do you deliver to me, ZIP code checker.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: address-fields/use-my-location.
+9 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: address form, address autocomplete, address lookup, postcode lookup, postcode finder, ZIP code, shipping address, delivery address, billing address, address book, address validation, address verification, paste address, address parser, location picker, location field, drop a pin, map picker, postcode checker, delivery area checker, do you deliver to me, ZIP code checker, use my location, current location button, use current location, locate me, detect my location, geolocation, GPS button, near me, nearest store finder, store locator field, location permission.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need an address and have no address service: **Address form** (`address-form`). It took every address we tried, also a brand-new house. The other options fall back to it.
 - If new customers enter an address, and speed matters: **Address autocomplete** (`search-then-check`). About eight letters fill in all the fields, spelled right, and everything stays editable.
 - If people sign in and order again: **Saved address picker** (`saved-first`). One press for the usual address, three to switch to another one.
+- If people stand at the place they mean, or look for the nearest one: **Use my location** (`use-my-location`). One press instead of typing. Put it above another option, because many people say no to it.
 - If your customers are in the United Kingdom or the Netherlands: **Postcode lookup** (`postcode-lookup`). The postcode leads to a few houses, and people there know the steps.
 - If a wrong address costs you a parcel: **Address verification** (`suggested-correction`). The only one that catches slips in a fully typed address. Put it after any other option.
 - If staff copy addresses from emails and chats: **Paste an address** (`paste-and-split`). One paste fills the fields, and lines that fit nowhere are kept for the delivery note.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Address form | Fill in each field | 4 to 6 fields | Only missing or malformed parts | Always works | One column, browser autofill | Rules for each country |
 | Address autocomplete | Type a little, pick | About 8 characters | Yes, by picking a real one | Manual entry | List hangs under the field | Paid address service |
 | Saved address picker | Pick a saved one | None | No | New address form | Best: one press | Accounts |
+| Use my location | Press, allow, check the number | None, or the flat | No, may pick next door | Finds the nearest known address | Best there, one press | Permission, and an address service |
 | Postcode lookup | Postcode, then pick your house | About 7 characters | Yes, by picking a real one | Manual entry | Good: short typing, scrolling list | Postcode service, small postcodes |
 | Address verification | Compare two versions | None extra | Yes, that is its job | Keep your own version | Two stacked cards | Checking service |
 | Delivery area check | Postcode, before you shop | 3 to 7 characters | Only unknown postcodes | Go on without the check | Good: one field, one answer | Same rules as the checkout |
@@ -48,27 +50,32 @@ Start typing the street, pick a suggestion, and all the fields fill in. Best for
 Your saved addresses are a list. Pick one, edit it in place, or add another. Best for: Signed-in customers who come back, and business buyers with several sites. Avoid when: First-time or guest visitors, who have nothing saved. In the test: The quickest by far when the address is already there, and an ordinary form when it is not.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/saved-first.html)
 
-### 4. Postcode lookup (`postcode-lookup`)
+### 4. Use my location (`use-my-location`)
+
+Press one button and the address where you are is filled in. Or see the nearest stores. Best for: Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch. Avoid when: People order from work for home, or sit at a desktop computer whose position is only a guess.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/use-my-location.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/use-my-location-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/use-my-location.html)
+
+### 5. Postcode lookup (`postcode-lookup`)
 
 Type your postcode, press Find address, and choose your house from the list. Best for: The United Kingdom, the Netherlands and other places where a postcode covers a few houses. Avoid when: A postcode covers a whole town, as in Australia, Germany or the United States. In the test: Two short steps in a fixed order. The list is calm and the right house is easy to spot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/postcode-lookup.html)
 
-### 5. Address verification (`suggested-correction`)
+### 6. Address verification (`suggested-correction`)
 
 After Continue, the corrected address stands beside yours, with the changes marked. Best for: Parcels, invoices and official letters, where a wrong address costs money. Avoid when: No reliable checking service for your countries, or nothing is sent there. In the test: You notice it only when something is off. Then the question is clear and one press settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/suggested-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/suggested-correction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/suggested-correction.html)
 
-### 6. Delivery area check (`delivery-area-check`)
+### 7. Delivery area check (`delivery-area-check`)
 
 Type only your postcode to see if we deliver to you, when, and for how much. Best for: Shops with their own vans, groceries, furniture, meals and home services that serve only some places. Avoid when: Everything goes everywhere at one price. Write that price on the page instead. In the test: A quick, plain answer before you shop. After that it is an ordinary address form with the postcode already in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/delivery-area-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/delivery-area-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/delivery-area-check.html)
 
-### 7. Paste an address (`paste-and-split`)
+### 8. Paste an address (`paste-and-split`)
 
 Paste a whole address from an email. It is split into the fields for you. Best for: Staff who take orders by email, phone notes or chat and copy addresses all day. Avoid when: Customers type their own address, for whom the browser fills it in. In the test: Satisfying with a text at hand: paste, glance, save. Without one it is a long form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/paste-and-split.html)
 
-### 8. Map pin picker (`point-on-the-map`)
+### 9. Map pin picker (`point-on-the-map`)
 
 Drag the map under a pin to show the exact gate or door. Best for: Building sites, farms, events, campuses and back entrances. Avoid when: The postal address is enough for the person who has to find it. In the test: The only one that can say exactly where. More looking and dragging than an address needs.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/point-on-the-map.html)
@@ -88,6 +95,9 @@ Drag the map under a pin to show the exact gate or door. Best for: Building site
 - A map as the only way in. It cannot be used by everybody.
 - A delivery check that says yes and a checkout that says no. Both must ask the same rules.
 - Asking for a postcode before anybody may look around. Many leave.
+- Asking for the location when the page opens. People say no, and the browser remembers it.
+- A location button that does nothing after a no. Say that it is blocked, and put the cursor in the address.
+- Saving a found address as if it were certain. The next house is often as near as the right one.
 
 ## Test results
 
@@ -125,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Paste text and fill the form](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill.md)
+[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=address-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.json

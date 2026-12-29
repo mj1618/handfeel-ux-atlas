@@ -3,7 +3,7 @@
 
 Greyed out, with the reason and what to do about it right below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Actions that are blocked for now: something missing, a wait, a limit, a permission

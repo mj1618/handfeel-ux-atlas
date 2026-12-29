@@ -6,82 +6,82 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 |---|---|---|---|---|---|---|
 | Dashboards `dashboards` | page | 86 | reviewed | `dashboards` | 8 of 8 | Several figures and charts on one page for one purpose |
 | App home pages `app-home-pages` | page | 82 | reviewed | `app-home-pages` | 8 of 10 | The first page after sign-in: carry on, or see what is new |
-| Bar chart `bar-chart` | component | 82 | reviewed | `bar-share-charts` | 2 of 5 | Compare amounts between things by length of bar |
-| Line chart `line-chart` | component | 81 | reviewed | `trend-charts` | 3 of 6 | See how one or more figures change over time |
+| Bar chart `bar-chart` | component | 82 | built | `bar-share-charts` | 2 of 5 | Compare amounts between things by length of bar |
+| Line chart `line-chart` | component | 81 | built | `trend-charts` | 3 of 6 | See how one or more figures change over time |
 | Dashboard time range picker `dashboard-time-range-picker` | component | 78 | reviewed | `date-ranges` | 1 of 7 | Set one period for every chart on the page |
-| Chart tooltip `chart-tooltip` | component | 76 | mapped |  | 0 of 5 | Exact values at the point under the pointer or finger |
+| Chart tooltip `chart-tooltip` | component | 76 | built | `chart-legends-tooltips` | 3 of 5 | Exact values at the point under the pointer or finger |
 | Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 4 | One set of choices that narrows every chart on the page |
-| Chart legend `chart-legend` | component | 75 | mapped |  | 0 of 4 | Says which colour is which series, and hides or shows them |
-| Chart card `chart-card` | component | 72 | mapped |  | 0 of 4 | Frame for one chart: finding as title, figure, period and menu |
+| Chart legend `chart-legend` | component | 75 | built | `chart-legends-tooltips` | 3 of 4 | Says which colour is which series, and hides or shows them |
+| Chart card `chart-card` | component | 72 | built | `chart-cards` | 4 of 4 | Frame for one chart: finding as title, figure, period and menu |
 | Sparkline `sparkline` | element | 68 | reviewed | `stat-tiles` | 0 of 5 | A tiny chart beside a figure or in a table cell, to show its course |
-| Period comparison chart `period-comparison-chart` | component | 66 | reviewed | `trend-charts` | 1 of 3 | This period drawn against the last one or the same time last year |
-| Pie and donut chart `pie-and-donut-chart` | component | 66 | mapped |  | 0 of 4 | Shares of one whole as slices |
+| Period comparison chart `period-comparison-chart` | component | 66 | built | `trend-charts` | 1 of 3 | This period drawn against the last one or the same time last year |
+| Pie and donut chart `pie-and-donut-chart` | component | 66 | built | `bar-share-charts` | 3 of 4 | Shares of one whole as slices |
 | Report page `report-page` | page | 66 | reviewed | `analytics-report-pages` | 1 of 5 | One report: settings on top, answer, chart, rows and totals |
 | Attention cards and insights `attention-cards-and-insights` | section | 64 | reviewed | `attention-insights` | 7 of 7 | Tell people what to do next, and why, from their own data |
-| Stacked bar chart `stacked-bar-chart` | component | 64 | reviewed | `bar-share-charts` | 1 of 3 | Totals and what each is made of, side by side |
-| Bar list `bar-list` | component | 63 | reviewed | `bar-share-charts` | 1 of 3 | Ranked rows with the bar behind or under each name |
-| Single bar in parts `single-bar-in-parts` | component | 62 | reviewed | `bar-share-charts` | 1 of 3 | One bar split into shares, such as what fills your storage |
+| Stacked bar chart `stacked-bar-chart` | component | 64 | built | `bar-share-charts` | 1 of 3 | Totals and what each is made of, side by side |
+| Bar list `bar-list` | component | 63 | built | `bar-share-charts` | 1 of 3 | Ranked rows with the bar behind or under each name |
+| Single bar in parts `single-bar-in-parts` | component | 62 | built | `bar-share-charts` | 1 of 3 | One bar split into shares, such as what fills your storage |
 | Report library pages `report-library-pages` | page | 61 | reviewed | `report-library-pages` | 6 of 6 | Find the right report among many |
 | Analytics report pages `analytics-report-pages` | page | 60 | reviewed | `analytics-report-pages` `analytics-screen` | 8 of 8 | Read figures by source, page or product and ask why they moved |
-| Area chart `area-chart` | component | 60 | reviewed | `trend-charts` | 0 of 2 | A line with the space below it filled, for amounts that add up |
-| Chart as table `chart-as-table` | component | 60 | mapped |  | 0 of 4 | The same numbers as rows, for reading, copying and screen readers |
-| Grouped bar chart `grouped-bar-chart` | component | 60 | reviewed | `bar-share-charts` | 1 of 3 | Two or three series side by side in each group |
-| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | reviewed | `trend-charts` | 0 of 3 | Jump to common spans: day, week, month, year, all |
-| Chart export `chart-export` | element | 58 | mapped |  | 0 of 5 | Save a chart as picture or data |
+| Area chart `area-chart` | component | 60 | built | `trend-charts` | 0 of 2 | A line with the space below it filled, for amounts that add up |
+| Chart as table `chart-as-table` | component | 60 | built | `chart-cards` | 2 of 4 | The same numbers as rows, for reading, copying and screen readers |
+| Grouped bar chart `grouped-bar-chart` | component | 60 | built | `bar-share-charts` | 1 of 3 | Two or three series side by side in each group |
+| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | built | `trend-charts` | 1 of 3 | Jump to common spans: day, week, month, year, all |
+| Chart export `chart-export` | element | 58 | built | `chart-cards` | 5 of 5 | Save a chart as picture or data |
 | Dashboard visual designs `dashboard-visual-designs` | page | 58 | built | `dashboard-designs` | 6 of 6 | Whole looks for a dashboard, to choose a style from |
-| Goal line on a chart `goal-line-on-a-chart` | element | 58 | mapped |  | 0 of 4 | A line for target, limit or average to read the data against |
+| Goal line on a chart `goal-line-on-a-chart` | element | 58 | built | `chart-legends-tooltips` | 2 of 4 | A line for target, limit or average to read the data against |
 | Period comparison picker `period-comparison-picker` | component | 58 | reviewed | `date-ranges` | 0 of 3 | Choose what the figures are compared with: last period, last year, other dates |
 | Report builders `report-builders` | screen | 58 | reviewed | `report-builders` | 5 of 5 | Make your own report from fields, filters and a chart |
-| Chart empty state `chart-empty-state` | element | 56 | mapped |  | 0 of 4 | Says why there is nothing to draw and what to do |
-| Combo chart `combo-chart` | component | 56 | mapped |  | 0 of 3 | Bars and a line on one plot, such as sales and margin |
+| Chart empty state `chart-empty-state` | element | 56 | built | `chart-cards` | 4 of 4 | Says why there is nothing to draw and what to do |
+| Combo chart `combo-chart` | component | 56 | built | `trend-charts` | 1 of 3 | Bars and a line on one plot, such as sales and margin |
 | Funnel chart `funnel-chart` | component | 56 | built | `funnel-retention-charts` | 5 of 6 | How many are left after each step, and where they leave |
 | Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 2 of 5 | How near a target is, how much is left and whether you are on pace |
-| Stacked area chart `stacked-area-chart` | component | 56 | reviewed | `trend-charts` | 1 of 2 | How parts and their total change over time |
-| Annotated chart `annotated-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
-| Dashboard widget `dashboard-widget` | component | 55 | reviewed | `dashboards` | 0 of 5 | One block on a dashboard with title, menu and its own states |
-| Drill-down chart `drill-down-chart` | component | 55 | mapped |  | 0 of 4 | Press a part to see what is inside it |
-| Forecast chart `forecast-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | What happened, then the likely range ahead |
+| Stacked area chart `stacked-area-chart` | component | 56 | built | `trend-charts` | 1 of 2 | How parts and their total change over time |
+| Annotated chart `annotated-chart` | component | 55 | built | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
+| Dashboard widget `dashboard-widget` | component | 55 | reviewed | `dashboards` `chart-cards` | 1 of 5 | One block on a dashboard with title, menu and its own states |
+| Drill-down chart `drill-down-chart` | component | 55 | built | `bar-share-charts` | 1 of 4 | Press a part to see what is inside it |
+| Forecast chart `forecast-chart` | component | 55 | built | `trend-charts` | 1 of 3 | What happened, then the likely range ahead |
 | Form responses `form-responses` | screen | 55 | built | `form-responses` | 6 of 6 | Reads and exports what people sent |
 | Scheduled report `scheduled-report` | flow | 55 | reviewed | `report-builders` | 1 of 3 | Send figures by email on set days |
-| Bar chart with targets `bar-chart-with-targets` | component | 54 | reviewed | `bar-share-charts` | 1 of 3 | Every bar has a mark for its own goal |
+| Bar chart with targets `bar-chart-with-targets` | component | 54 | built | `bar-share-charts` | 1 of 3 | Every bar has a mark for its own goal |
 | Sales dashboard `sales-dashboard` | page | 54 | reviewed | `crm-screen` | 0 of 3 | Orders, income and best sellers, by day and seller |
-| 100% stacked bar chart `100-percent-stacked-bar-chart` | component | 53 | reviewed | `bar-share-charts` | 0 of 2 | Compare the mix of parts when the totals do not matter |
-| Chart title and source `chart-title-and-source` | element | 53 | mapped |  | 0 of 3 | The finding, the unit, the period and where the data comes from |
+| 100% stacked bar chart `100-percent-stacked-bar-chart` | component | 53 | built | `bar-share-charts` | 0 of 2 | Compare the mix of parts when the totals do not matter |
+| Chart title and source `chart-title-and-source` | element | 53 | built | `chart-cards` | 2 of 3 | The finding, the unit, the period and where the data comes from |
 | Dashboard builder `dashboard-builder` | screen | 53 | reviewed | `dashboards` | 1 of 4 | Add, move and size blocks, and save the board |
 | Gauge `gauge` | component | 53 | mapped |  | 0 of 4 | One value on a dial or arc with zones |
 | Rating distribution `rating-distribution` | component | 53 | reviewed | `ratings` | 1 of 2 | How many people gave each score |
-| Chart zoom and pan `chart-zoom-and-pan` | element | 51 | reviewed | `trend-charts` | 1 of 4 | Look closer at a part and move along |
+| Chart zoom and pan `chart-zoom-and-pan` | element | 51 | built | `trend-charts` | 1 of 4 | Look closer at a part and move along |
 | Heat map table `heat-map-table` | component | 51 | built | `pattern-charts` | 1 of 3 | Colour shows the size of values over two sets of labels |
-| Small multiples `small-multiples` | component | 51 | reviewed | `trend-charts` | 1 of 3 | The same small chart repeated for each group |
-| Waterfall chart `waterfall-chart` | component | 51 | reviewed | `bar-share-charts` | 1 of 3 | How a start figure becomes the end figure, step by step |
+| Small multiples `small-multiples` | component | 51 | built | `trend-charts` | 1 of 3 | The same small chart repeated for each group |
+| Waterfall chart `waterfall-chart` | component | 51 | built | `bar-share-charts` | 1 of 3 | How a start figure becomes the end figure, step by step |
 | Calendar heat map `calendar-heat-map` | component | 49 | built | `pattern-charts` | 1 of 4 | A year of days shaded by amount |
-| Chart loading state `chart-loading-state` | element | 49 | mapped |  | 0 of 3 | Placeholder while data comes, without the page jumping |
+| Chart loading state `chart-loading-state` | element | 49 | built | `chart-cards` | 0 of 3 | Placeholder while data comes, without the page jumping |
 | Pivot table `pivot-table` | component | 49 | reviewed | `report-builders` `tree-tables` | 2 of 5 | Group by rows and columns and sum in the cells |
 | Usage dashboard `usage-dashboard` | page | 49 | mapped |  | 0 of 3 | How much of a service is used, by day and by thing |
-| Bullet chart `bullet-chart` | component | 47 | reviewed | `bar-share-charts` | 0 of 3 | One value against its target and good to poor bands, in one row |
+| Bullet chart `bullet-chart` | component | 47 | built | `bar-share-charts` | 0 of 3 | One value against its target and good to poor bands, in one row |
 | Busy hours heat map `busy-hours-heat-map` | component | 47 | built | `pattern-charts` | 1 of 2 | When things happen by weekday and hour |
 | Chart axis `chart-axis` | element | 47 | mapped |  | 0 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
 | Cross-filtering charts `cross-filtering-charts` | component | 47 | reviewed | `dashboards` `linked-brush-histograms` | 2 of 6 | Pick in one chart and the others follow |
-| Direct series labels `direct-series-labels` | element | 47 | reviewed | `trend-charts` | 1 of 2 | Name of the series beside its own line instead of a key |
+| Direct series labels `direct-series-labels` | element | 47 | built | `trend-charts` `chart-legends-tooltips` | 1 of 2 | Name of the series beside its own line instead of a key |
 | Funnels and retention page `funnels-and-retention-page` | page | 47 | built | `funnel-retention-charts` `analytics-screen` | 2 of 2 | Where people drop out, and who comes back |
 | Histogram `histogram` | component | 47 | built | `pattern-charts` | 1 of 4 | How often values fall in each range |
 | Phone dashboard `phone-dashboard` | screen | 47 | reviewed | `dashboards-on-phone` | 0 of 2 | Key figures in one column with room to press |
 | Report settings form `report-settings-form` | component | 47 | mapped |  | 0 of 3 | Choices to make before a report runs: dates, place, layout |
 | Scatter plot `scatter-plot` | component | 47 | built | `pattern-charts` | 1 of 5 | See how two measures of many things relate |
 | Top N with others `top-n-with-others` | component | 47 | mapped |  | 0 of 3 | The largest few, with the rest summed as one bar |
-| Chart range slider `chart-range-slider` | element | 46 | reviewed | `trend-charts` | 1 of 2 | A small overview under the chart sets the part shown |
+| Chart range slider `chart-range-slider` | element | 46 | built | `trend-charts` | 1 of 2 | A small overview under the chart sets the part shown |
 | Chart summary in words `chart-summary-in-words` | component | 46 | mapped |  | 1 of 3 | One or two sentences that say what the chart shows |
 | Chart type switcher `chart-type-switcher` | element | 46 | mapped |  | 0 of 3 | Draw the same figures another way |
 | Cohort table `cohort-table` | component | 46 | built | `funnel-retention-charts` | 1 of 3 | Share of each starting group that is still there after each period |
 | Dashboard tabs `dashboard-tabs` | component | 46 | reviewed | `dashboards` | 1 of 2 | Splits a long dashboard by area or question |
 | Data freshness note `data-freshness-note` | element | 46 | built | `content-freshness` | 3 of 4 | How old the figures are, and a way to load again |
-| Data labels `data-labels` | element | 46 | mapped |  | 0 of 4 | Values printed on the bars, points or slices |
+| Data labels `data-labels` | element | 46 | built | `chart-legends-tooltips` | 1 of 4 | Values printed on the bars, points or slices |
 | Table of numbers over time `table-of-numbers-over-time` | component | 46 | mapped |  | 0 of 3 | Measures in rows and months in columns, with change |
 | Time step selector `time-step-selector` | element | 46 | mapped |  | 0 of 2 | Choose if each point is an hour, day, week or month |
-| Treemap `treemap` | component | 46 | reviewed | `bar-share-charts` | 1 of 3 | Nested boxes sized by value, for many parts at once |
+| Treemap `treemap` | component | 46 | built | `bar-share-charts` | 1 of 3 | Nested boxes sized by value, for many parts at once |
 | Break down by `break-down-by` | component | 44 | mapped |  | 0 of 3 | Split a measure by country, product, device or person |
 | Cash flow chart `cash-flow-chart` | component | 44 | mapped |  | 0 of 3 | Money in against money out by month |
-| Dual axis chart `dual-axis-chart` | component | 44 | mapped |  | 0 of 3 | Two measures with different units on one time line |
+| Dual axis chart `dual-axis-chart` | component | 44 | built | `trend-charts` | 1 of 3 | Two measures with different units on one time line |
 | Executive dashboard `executive-dashboard` | page | 44 | reviewed | `dashboards` | 2 of 2 | Few top figures for leaders, with a line of explanation |
 | Linear gauge `linear-gauge` | component | 44 | mapped |  | 0 of 4 | One value on a straight scale with zones |
 | Marketing dashboard `marketing-dashboard` | page | 44 | mapped |  | 0 of 3 | Campaign results by channel, cost and sales |
@@ -115,14 +115,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Stock dashboard `stock-dashboard` | page | 39 | mapped |  | 0 of 3 | Stock in, out and left, and what runs low |
 | Weekly or monthly digest `weekly-or-monthly-digest` | page | 39 | mapped |  | 1 of 3 | What changed this week or month, on a page or by mail |
 | Click heat map `click-heat-map` | screen | 38 | mapped |  | 0 of 4 | Where people press, look and scroll on a page |
-| Chart crosshair `chart-crosshair` | element | 37 | mapped |  | 0 of 2 | Lines that follow the pointer to both axes |
+| Chart crosshair `chart-crosshair` | element | 37 | built | `chart-legends-tooltips` | 1 of 2 | Lines that follow the pointer to both axes |
 | Chart in an article `chart-in-an-article` | section | 37 | mapped |  | 0 of 3 | A picture of data with title, key, note and source inside text |
 | Compare groups side by side `compare-groups-side-by-side` | section | 37 | mapped |  | 1 of 3 | Two or more groups of people or shops against each other on the same measures |
 | Daily sales summary `daily-sales-summary` | screen | 37 | mapped |  | 0 of 2 | End of day: sales, tax, tips, refunds, cash |
 | Dashboard states for new accounts `dashboard-states-for-new-accounts` | component | 37 | mapped |  | 0 of 3 | What a dashboard shows before there is any data |
 | Decomposition tree `decomposition-tree` | component | 37 | reviewed | `analytics-report-pages` | 1 of 2 | Split a number by one cause after another |
 | Diverging bar chart `diverging-bar-chart` | component | 37 | mapped |  | 0 of 2 | Amounts above and below zero or a target |
-| Full-screen chart `full-screen-chart` | component | 37 | mapped |  | 0 of 3 | Opens one chart large, with more tools |
+| Full-screen chart `full-screen-chart` | component | 37 | mapped |  | 1 of 3 | Opens one chart large, with more tools |
 | Legend with values `legend-with-values` | component | 37 | mapped |  | 0 of 3 | Key as a small table with last, lowest and highest |
 | Live counter `live-counter` | element | 37 | mapped |  | 1 of 2 | How many people or things there are right now |
 | Normal range behind a line `normal-range-behind-a-line` | component | 37 | mapped |  | 0 of 2 | Shows if a value is outside what is usual for that day |
@@ -204,7 +204,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Fundraising thermometer `fundraising-thermometer` | component | 27 | mapped |  | 0 of 5 | Money raised towards a goal |
 | Glanceable home board `glanceable-home-board` | page | 27 | reviewed | `dashboards-on-home` | 0 of 2 | A page of small live cards you arrange, for home or phone |
 | Health care dashboard `health-care-dashboard` | page | 27 | mapped |  | 0 of 3 | Patients, visits, beds and income |
-| Indexed chart `indexed-chart` | component | 27 | reviewed | `trend-charts` | 1 of 2 | Series set to one start date to compare growth |
+| Indexed chart `indexed-chart` | component | 27 | built | `trend-charts` | 1 of 2 | Series set to one start date to compare growth |
 | IT and devices dashboard `it-and-devices-dashboard` | page | 27 | mapped |  | 0 of 3 | Devices, licences, requests and what is out of date |
 | Labelled picture `labelled-picture` | component | 27 | mapped |  | 0 of 3 | A picture with its parts named |
 | Patient dashboard `patient-dashboard` | page | 27 | mapped |  | 1 of 3 | A patient's vitals, visits and results at a glance |

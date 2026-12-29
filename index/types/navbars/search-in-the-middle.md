@@ -3,7 +3,7 @@
 
 A wide search field fills the middle, with only a few links beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large catalogues, records and help centres, where people know roughly what they want.
@@ -92,6 +92,7 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/expanding-search.md) in Search and results: Only a magnifier shows; press it and a search field opens over the bar.
 
 ## Tested by agents, not by people
 

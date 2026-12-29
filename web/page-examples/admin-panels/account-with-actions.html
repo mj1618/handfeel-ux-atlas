@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account page with admin actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; min-width: 0; }
+  .brand .ui-two b { font-weight: var(--fw-strong); }
+  .me { display: flex; align-items: center; gap: 10px; padding: 8px; min-width: 0; }
+  .id { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  tr[data-row] { cursor: pointer; }
+  .effect { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .effect li { display: flex; gap: 8px; } .effect .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } }
+  /* this option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; }
+  .main { display: grid; gap: var(--sp-8); min-width: 0; } .main > section { display: grid; gap: var(--sp-3); min-width: 0; }
+  .acts { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); }
+  .acts section { display: grid; gap: 6px; } .acts h3 { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .acts .ui-btn { justify-content: flex-start; }
+  .acts .ui-btn[aria-disabled="true"] { color: var(--text-muted); }
+  .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .meters div { display: grid; gap: 6px; } .meters dt { color: var(--text-muted); } .meters dd { font-weight: var(--fw-strong); }
+  .log li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .log time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .open-acts { display: none; }
+  @media (max-width: 1023px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > .acts { display: none; } .open-acts { display: block; position: sticky; bottom: 0; margin: 0 calc(var(--sp-4) * -1) calc(var(--sp-6) * -1); padding: 10px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } }
+  @media (max-width: 640px) { .meters { grid-template-columns: minmax(0, 1fr); } .log li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">T</span><span class="ui-two"><b>Tallyroom admin</b><small>Staff only, live data</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="search"></i><span>Find anything</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="flag"></i><span>Need help</span><span class="ui-count">9</span></a></li>
+      <li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="building"></i><span>Accounts</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Users</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="refresh"></i><span>Subscriptions</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="tag"></i><span>Discount codes</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="history"></i><span>Admin log</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end me"><span class="ui-avatar ui-avatar--sm ui-avatar--3" aria-hidden="true">IO</span><span class="ui-two"><span>Ines Okoro</span><small>Support</small></span></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Accounts</span></div>
+    <div class="ui-page ui-page--wide">
+      <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Accounts</a></li><li aria-current="page">Calder & Voss Architects</li></ol></nav>
+        <div class="ui-pagehead__title"><h1>Calder & Voss Architects</h1><span id="badge"></span></div>
+        <p class="ui-pagehead__lead" id="lead"></p></header>
+      <div id="alert"></div>
+      <div class="cols">
+        <div class="main">
+          <section aria-labelledby="h-u"><h2 id="h-u">Use this month</h2><dl class="meters" id="use"></dl></section>
+          <section aria-labelledby="h-p"><h2 id="h-p">People</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Role</th><th>Sign-in</th><th class="is-num">Last seen</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="people"></tbody></table></div></section>
+          <section aria-labelledby="h-e"><h2 id="h-e">Errors they saw in the last 7 days</h2><div id="errs"></div></section>
+          <section aria-labelledby="h-l"><h2 id="h-l">What staff did</h2><ul class="log" id="log"></ul></section>
+        </div>
+        <aside class="acts" aria-label="Actions" id="acts"></aside>
+      </div>
+      <div class="open-acts" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--block" data-ui-dialog="sheet">Actions</button></div>
+    </div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">T</span><span class="ui-two"><b>Tallyroom admin</b><small>Staff only, live data</small></span></div><nav aria-label="Main menu"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="search"></i><span>Find anything</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="flag"></i><span>Need help</span><span class="ui-count">9</span></a></li>
+      <li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="building"></i><span>Accounts</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="users"></i><span>Users</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="refresh"></i><span>Subscriptions</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="tag"></i><span>Discount codes</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="history"></i><span>Admin log</span></a></li>
+    </ul></nav></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t">Actions</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="acts" id="acts2"></div></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="pm" popover><div class="ui-menu__label" id="pm-t"></div><button class="ui-menu__item" data-p="login"><i data-ui-icon="eye"></i><span>Log in as this person</span></button><button class="ui-menu__item" data-p="reset"><i data-ui-icon="key"></i><span>Send password reset</span></button><button class="ui-menu__item" data-p="two" id="pm-two"><i data-ui-icon="shield"></i><span></span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="do" aria-labelledby="do-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="do-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="do-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div id="do-x"></div><div><h3>What happens</h3><ul class="effect" id="do-e" aria-live="polite"></ul></div><div class="ui-field"><label class="ui-label" for="do-w">Reason</label><input class="ui-input" id="do-w" placeholder="Agreed by phone, ticket 2210" aria-describedby="do-h"><p class="ui-help" id="do-h">Only staff see this. It is kept with your name.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="do-go"></button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n, square) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}${square ? ' ui-avatar--square' : ''}" aria-hidden="true">${h(ini(n))}</span>`;
+  const STATE = { Active: 'ui-badge--plain', Trial: '', 'Past due': 'ui-badge--bad', Suspended: 'ui-badge--warn', Cancelled: 'ui-badge--plain' };
+  const badge = (s) => `<span class="ui-badge ${STATE[s] ?? ''}">${s}</span>`;
+  const PRICE = { Starter: 29, Team: 145, Business: 290 };
+  /* Tallyroom sends invoices for small firms. These are the firms that pay for it. id, name, owner, plan, state, people, seats, last used (days ago), customer for (days), city */
+  const ACC = [
+    ['4182', 'Calder & Voss Architects', 'Renske Calder', 'Business', 'Past due', 6, 10, 0, 1390, 'Melbourne'],
+    ['4201', 'Bellbird Primary School', 'Margaux Oyelaran', 'Team', 'Trial', 3, 5, 1, 9, 'Geelong'],
+    ['3920', 'Northgate Veterinary Hospital and Emergency Animal Care', 'Tobias Okonkwo', 'Business', 'Active', 41, 50, 0, 1822, 'Brisbane'],
+    ['4175', 'Okafor and Daughters Removals', 'Chidi Okafor', 'Team', 'Active', 12, 15, 0, 402, 'Ballarat'],
+    ['4149', 'Brandt Joinery', 'Emil Brandt', 'Team', 'Past due', 4, 5, 3, 611, 'Hobart'],
+    ['4213', 'Lumen Yoga', 'Asha Menon', 'Starter', 'Trial', 1, 2, 11, 12, 'Byron Bay'],
+    ['4096', 'Saltwater Physio', 'Leila Haddad', 'Starter', 'Past due', 2, 2, 6, 745, 'Newcastle'],
+    ['3877', 'Harlow Freight', 'Declan Byrne', 'Business', 'Suspended', 17, 20, 24, 1960, 'Perth'],
+    ['4188', 'Mensah Electrical', 'Kofi Mensah', 'Team', 'Active', 5, 5, 41, 380, 'Adelaide'],
+    ['4055', 'Juniper Street Childcare', 'Freya Lindgren', 'Team', 'Active', 9, 10, 0, 980, 'Melbourne'],
+    ['4033', 'Fenwick & Tran Accountants', 'Anh Tran', 'Business', 'Active', 22, 25, 0, 1104, 'Sydney'],
+    ['4210', 'Pico Print', 'Lucia Conti', 'Team', 'Trial', 2, 5, 0, 4, 'Melbourne'],
+    ['3990', 'Wattle Grove Nursery', 'Colm Haddow', 'Starter', 'Cancelled', 0, 2, 96, 1240, 'Canberra'],
+    ['4160', 'Tidewater Surf School', 'Rafe Tolland', 'Starter', 'Active', 2, 2, 2, 505, 'Torquay'],
+    ...Array.from({ length: 34 }, (_, i) => { const own = ['Imani Osman', 'Marcus Reeve', 'Yusra Karim', 'Owen Pryce', 'Hana Sato', 'Greta Weiss', 'Pietro Marin', 'Bridget Quill', 'Theo Vance', 'Salma Aziz', 'Joel Sorensen'][i % 11], plan = ['Team', 'Starter', 'Business', 'Starter', 'Team'][i % 5], seats = { Starter: 2, Team: 10, Business: 25 }[plan];
+      return [String(4147 - i * 7), ['Harbour', 'Kestrel', 'Millbrook', 'Orchard', 'Quarry', 'Rosella', 'Summit', 'Tern', 'Union', 'Verity', 'Willow'][i % 11] + ' ' + ['Plumbing', 'Dental', 'Landscapes', 'Books', 'Catering', 'Studios', 'Cycles'][i % 7], own, plan, i % 9 === 4 ? 'Trial' : i === 20 ? 'Cancelled' : 'Active', i === 20 ? 0 : Math.max(1, Math.round(seats * (.3 + (i % 6) / 9))), seats, i === 20 ? 60 : i % 8 === 6 ? 33 + i : i % 5, i % 9 === 4 ? 3 + i % 8 : 90 + i * 41, ['Sydney', 'Melbourne', 'Brisbane', 'Perth'][i % 4]]; })
+  ].map(([id, name, owner, plan, state, users, seats, used, since, city]) => ({ id: 'acc_' + id, name, owner, plan, state, users, seats, used: Math.min(used, since), since, city, pays: state === 'Trial' || state === 'Cancelled' ? 0 : PRICE[plan], mail: owner.split(' ')[0].toLowerCase() + '@' + name.toLowerCase().replace(/[^a-z ]/g, '').split(' ').filter((w) => w && w !== 'and').slice(0, 2).join('') + '.example' }));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const FIRST = { state: 'Past due', plan: 'Business', seats: 10, credit: 0, until: '30 Dec', trial: 0,
+    people: [['Renske Calder', 'Owner', 'Two-step on', 0], ['Joost Voss', 'Admin', 'Two-step on', 1], ['Priyanka Nair', 'Bookkeeper', 'Locked after 5 tries', 0], ['Callum Doyle', 'Viewer', 'Password only', 12], ['Vera Lindqvist', 'Viewer', 'Password only', 48], ['Ruth Osman', 'Viewer', 'Invited 20 Dec', null]].map(([n, r, a, d]) => ({ n, r, a, d })),
+    log: [['26 Dec, 6:02 am', 'Card declined a second time', 'System'], ['3 Nov, 2:41 pm', 'Seats raised from 8 to 10', 'Malik Osei: “Two seats free until March, agreed by phone”'], ['14 Aug, 9:20 am', 'Logged in as Renske Calder for 6 minutes', 'Ines Okoro: “Could not find the tax setting”']] };
+  let S, job, who;
+  const NOW = 'Today, 9:41 am';
+  const ACTS = {
+    money: ['Billing', [['later', 'Give more time to pay', 'calendar'], ['credit', 'Give a credit', 'gift'], ['plan', 'Change plan', 'layers']]],
+    access: ['Access', [['login', 'Log in as the owner', 'eye'], ['reset', 'Send password reset', 'key']]],
+    risk: ['Stop', [['stop', 'Suspend account', 'pause'], ['wipe', 'Delete all data', 'trash']]]
+  };
+  const acts = () => Object.entries(ACTS).map(([k, [t, l]]) => `<section><h3>${t}</h3>${l.map(([id, n, ic]) => { const ro = ui.state === 'look-only', no = ro || id === 'wipe', name = id === 'stop' && S.state === 'Suspended' ? 'Switch on again' : id === 'later' && S.state === 'Trial' ? 'Give more trial days' : n; return id === 'later' && !['Past due', 'Trial'].includes(S.state) ? '' : `<button class="ui-btn ui-btn--block ${id === 'stop' && S.state !== 'Suspended' ? 'ui-btn--danger-quiet' : ''}" data-act="${id}" ${no ? 'aria-disabled="true"' : ''}>${icon(no ? 'lock' : ic)}${name}</button>`; }).join('')}${k === 'risk' && ui.state !== 'look-only' ? '<p class="ui-small ui-muted">Deleting needs a second person. Ask an administrator.</p>' : ''}</section>`).join('');
+  const isLate = () => S.state === 'Past due';
+  function draw() {
+    $('#badge').innerHTML = badge(S.state); $('#lead').innerHTML = `${S.state === 'Trial' ? `On trial, ${S.trial} days left` : `${S.plan}, ${money(PRICE[S.plan])} a month`}. Customer since March 2023.${S.credit ? ' Credit left: ' + money(S.credit) + '.' : ''} <span class="id">acc_4182</span>`;
+    $('#alert').innerHTML = ui.state === 'look-only' ? `<div class="ui-alert">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">You can look, but not act</p><p>Your role is Trainee. Ask Malik Osei for the Support role.</p></div></div>`
+      : isLate() ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">$290.00 is unpaid. The card ending 4471 was declined twice.</p><p>We try again on ${S.until}. If that fails, they can look but not send invoices.</p></div><button class="ui-btn ui-btn--sm" data-act="link">Send card link</button></div>`
+      : S.state === 'Suspended' ? `<div class="ui-alert ui-alert--warn">${icon('pause')}<div class="ui-alert__body"><p class="ui-alert__title">Suspended today by Ines Okoro</p><p>“${h(S.why)}” Six people cannot sign in.</p></div></div>` : '';
+    $('#use').innerHTML = [['Invoices sent', 412, S.plan === 'Business' ? 500 : S.plan === 'Team' ? 200 : 30, ''], ['Users', S.people.length, S.seats, ''], ['Storage', 3.1, 20, ' GB']].map(([n, v, m, u]) => `<div><dt>${n}</dt><dd class="ui-num">${v}${u} of ${m}${u}</dd><progress class="ui-progress ${v > m ? 'ui-progress--bad' : v / m > .8 ? 'ui-progress--warn' : ''}" max="${m}" value="${Math.min(v, m)}" aria-label="${n}"></progress></div>`).join('');
+    $('#people').innerHTML = S.people.map((p, i) => `<tr><td data-m="title"><span class="ui-person">${face(p.n)}<span>${h(p.n)}</span></span></td><td data-m="meta">${p.r}</td><td data-m="status">${/^Locked/.test(p.a) ? `<span class="ui-badge ui-badge--warn">${p.a}</span>` : `<span class="ui-muted">${p.a}</span>`}</td><td class="is-num" data-m="meta-end">${when(p.d)}</td><td data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="pm" data-ui-align="end" data-who="${i}" aria-label="Actions for ${h(p.n)}" ${ui.state === 'look-only' ? 'disabled' : ''}>${icon('more')}</button></td></tr>`).join('');
+    $('#errs').innerHTML = ui.state === 'errors-failed' ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The error list could not be loaded</p><p>This does not mean there were none.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`
+      : `<ul class="ui-list ui-list--flush">${[['“This card was declined”', 'Joost Voss, on Billing', 'Yesterday, 4:12 pm', 3], ['“File is too large” when adding a logo', 'Renske Calder, on Settings', '23 Dec, 11:05 am', 1]].map(([t, w, d, n]) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${t}</span><small>${w}. ${d}</small></span><span class="ui-list__end ui-num">${n === 1 ? 'Once' : n + ' times'}</span></div></li>`).join('')}</ul>`;
+    $('#log').innerHTML = S.log.map(([t, a, b]) => `<li><time>${t}</time><span class="ui-two ui-two--wrap"><span>${h(a)}</span><small>${h(b)}</small></span></li>`).join('');
+    $('#acts').innerHTML = $('#acts2').innerHTML = acts();
+  }
+  const pick = (name, list, now) => `<fieldset class="ui-choices"><legend class="ui-label">${name}</legend>${list.map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="opt" value="${v}" ${v === now ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
+  const owner = () => S.people[0].n;
+  const JOBS = { // each: title, question, what happens, words on the button, what it does
+    later: () => S.state === 'Trial' ? { t: 'Give more trial days', go: 'Give 14 days', x: pick('How long', [['7', '7 days'], ['14', '14 days'], ['30', '30 days']], '14'), e: (v) => [`The trial ends in ${S.trial + +v} days`, 'Renske Calder gets an email about it'], go2: (v) => `Give ${v} days`, done: (v) => { S.trial += +v; return `Trial made ${v} days longer`; } }
+      : { t: 'Give more time to pay', x: pick('Try the card again', [['4 Jan', 'In a week, Monday 4 January'], ['11 Jan', 'In two weeks, Monday 11 January'], ['28 Jan', 'In a month, Thursday 28 January']], '4 Jan'), e: (v) => [`No charge before ${v}`, 'They can go on sending invoices until then', 'Renske Calder gets an email with the new date'], go2: (v) => 'Wait until ' + v, done: (v) => { S.until = v; return 'More time to pay, until ' + v; } },
+    credit: () => ({ t: 'Give a credit', x: `<div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="29.00"></div><p class="ui-help">You may give up to $300.00.</p></div>`, e: (v) => { const n = parseFloat(v) || 0, bill = PRICE[S.plan]; return [`The next bill is ${money(Math.max(0, bill - S.credit - n))} instead of ${money(Math.max(0, bill - S.credit))}`, 'No money goes back to the card', 'It shows on their next invoice as “Credit from Tallyroom”']; }, go2: (v) => 'Give ' + money(parseFloat(v) || 0), bad: (v) => (!/^\d+(\.\d\d?)?$/.test(v) || +v === 0 ? 'Write an amount, such as 29.00' : +v > 300 ? 'You may give up to $300.00. Ask an administrator for more.' : ''), done: (v) => { S.credit += +v; return 'Credit of ' + money(+v) + ' given'; } }),
+    plan: () => ({ t: 'Change plan', x: pick('New plan', ['Starter', 'Team', 'Business'].filter((p) => p !== S.plan).map((p) => [p, `${p}, ${money(PRICE[p])} a month`]), S.plan === 'Team' ? 'Starter' : 'Team'), e: (v) => { const cap = { Starter: 30, Team: 200, Business: 500 }[v], seats = { Starter: 2, Team: 10, Business: 25 }[v]; return ['Starts on 1 January, and today’s price stays until then', cap < 412 ? `They sent 412 invoices this month. ${v} allows ${cap}.` : `Up to ${cap} invoices a month`, seats < S.people.length ? `${S.people.length - seats} of 6 people lose access. The owner chooses who.` : `Up to ${seats} users`]; }, go2: (v) => 'Change to ' + v, done: (v) => { const w = S.plan; S.plan = v; S.seats = { Starter: 2, Team: 10, Business: 25 }[v]; return `Plan changed from ${w} to ${v}`; } }),
+    login: () => ({ t: 'Log in as ' + (who ?? owner()), x: '', e: () => ['You see what they see, for 30 minutes', 'Sending, paying and deleting are switched off', (who ?? owner()).split(' ')[0] + ' is told by email that you were there'], go2: () => 'Log in', done: () => 'Logged in as ' + (who ?? owner()), after: () => toast('Opens Tallyroom as ' + (who ?? owner()) + ' sees it', { kind: 'info' }) }),
+    reset: () => ({ t: 'Send a password reset to ' + (who ?? owner()), x: '', e: () => ['An email with a link goes to ' + (who ?? owner()).split(' ')[0].toLowerCase() + '@caldervoss.example', 'The link works for one hour', 'The old password works until they choose a new one'], go2: () => 'Send reset', done: () => { const p = S.people.find((x) => x.n === (who ?? owner())); if (/^Locked/.test(p.a)) p.a = 'Reset link sent'; return 'Password reset sent to ' + p.n; } }),
+    two: () => ({ t: 'Turn off two-step for ' + who, x: '', e: () => ['They sign in with the password only', 'They are asked to set it up again after 7 days', 'Check first that it is really them: call the number on file'], go2: () => 'Turn off two-step', done: () => { S.people.find((x) => x.n === who).a = 'Password only'; return 'Two-step turned off for ' + who; } }),
+    link: () => ({ t: 'Send a link to add a new card', x: '', e: () => ['Goes to renske@caldervoss.example', 'As soon as a card is added, $290.00 is charged'], go2: () => 'Send card link', done: () => 'Card link sent to Renske Calder' }),
+    stop: () => S.state === 'Suspended' ? { t: 'Switch this account on again?', x: '', e: () => ['Six people can sign in at once', 'The open $290.00 is charged on 30 Dec'], go2: () => 'Switch on', done: () => { S.state = 'Past due'; return 'Switched on again'; } }
+      : { t: 'Suspend Calder & Voss Architects?', x: '', danger: 1, e: () => ['Six people are signed out now and cannot sign in', 'Invoices they already sent can still be paid', 'Nothing is deleted, and you can switch it on again'], go2: () => 'Suspend account', done: (v, w) => { S.state = 'Suspended'; S.why = w; return 'Account suspended'; } }
+  };
+  const val = () => $('#do-x input[type=radio]:checked')?.value ?? $('#amt')?.value.trim() ?? '';
+  const effect = () => { $('#do-e').innerHTML = job.e(val()).map((t) => `<li>${icon('arrow-right', 'sm')}<span>${h(t)}</span></li>`).join(''); $('#do-go').textContent = job.go2(val()); };
+  function start(id, by) { job = JOBS[id](); $('#do-t').textContent = job.t; $('#do-x').innerHTML = job.x; $('#do-x').hidden = !job.x; $('#do-go').className = 'ui-btn ' + (job.danger ? 'ui-btn--danger' : 'ui-btn--primary'); $('#do-w').value = ''; $$('#do .ui-error').forEach((x) => x.remove()); $('#do-w').removeAttribute('aria-invalid'); effect(); ui.open('do', by); setTimeout(() => { ($('#do-x input:checked, #amt') ?? $('#do-w')).focus(); $('#amt')?.select(); }, 30); }
+  $('#do-x').addEventListener('input', () => { effect(); $('#do-x .ui-error')?.remove(); $('#amt')?.removeAttribute('aria-invalid'); }); $('#do-w').addEventListener('input', () => { $('#do-w').removeAttribute('aria-invalid'); $('#do-w').parentElement.querySelector('.ui-error')?.remove(); });
+  const fail = (el, t) => { el.setAttribute('aria-invalid', 'true'); const f = el.closest('.ui-field'); f.querySelector('.ui-error')?.remove(); f.insertAdjacentHTML('beforeend', `<p class="ui-error">${t}</p>`); el.focus(); };
+  $('#do-f').addEventListener('submit', (e) => { e.preventDefault(); const v = val(), w = $('#do-w').value.trim(), b = job.bad?.(v); if (b) return fail($('#amt'), b); if (!w) return fail($('#do-w'), 'Say why, in a few words');
+    const was = structuredClone(S), t = job.done(v, w); S.log.unshift([NOW, t, 'Ines Okoro: “' + w + '”']); ui.close('do'); draw(); setTimeout(() => { if (document.activeElement === document.body || document.activeElement?.dataset.act === 'wipe') $('#acts [data-act=start], #acts [data-act=stop]')?.focus(); }, 60); if (job.after) return void job.after();
+    const mail = /sent/.test(t); toast(t + '.', mail ? { kind: 'good' } : { action: 'Undo', ms: 10000, onAction() { S = was; S.log.unshift([NOW, 'Undone: ' + t.toLowerCase(), 'Ines Okoro']); draw(); } }); });
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-act]'))) { if (x.getAttribute('aria-disabled')) return void toast(x.dataset.act === 'wipe' && ui.state !== 'look-only' ? 'Deleting needs a second person. Ask an administrator.' : 'Your role may look, but not act', { kind: 'warn' }); who = null; const id = x.dataset.act, sheet = $('#sheet').open; if (sheet) ui.close('sheet'); setTimeout(() => start(id, sheet ? $('.open-acts button') : $(`#acts [data-act=${id}]`)), sheet ? 60 : 0); }
+    if ((x = on('[data-who]'))) { const p = S.people[+x.dataset.who]; who = p.n; $('#pm-t').textContent = p.n; $('#pm-two').hidden = p.a !== 'Two-step on'; $('#pm-two span').textContent = 'Turn off two-step'; }
+    if ((x = on('[data-p]'))) { ui.hide($('#pm')); start(x.dataset.p, $(`[data-who="${S.people.findIndex((p) => p.n === who)}"]`)); }
+    if (on('#again')) ui.setState('default'); });
+  document.addEventListener('ui:state', () => { for (const d of ['do', 'sheet']) if ($('#' + d).open) ui.close(d); S = structuredClone(FIRST); if (ui.state === 'trial') Object.assign(S, { state: 'Trial', trial: 5 }); if (ui.state === 'suspended') { S.state = 'Suspended'; S.why = 'Asked for by the owner while they change banks'; S.log.unshift(['Today, 8:55 am', 'Account suspended', 'Ines Okoro: “' + S.why + '”']); } draw(); if (ui.state === 'give-credit') start('credit', $('#acts [data-act=credit]')); });
+  S = structuredClone(FIRST); draw();
+}
+</script>
+</body>
+</html>

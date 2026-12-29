@@ -3,7 +3,7 @@
 
 Browse or search apps, read what each may read and change, then connect.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with more than about ten partners, where people come with a job and not a name.
@@ -91,6 +91,8 @@ Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/ways-to-be-paid.md): Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
 - Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.
 
 ## Tested by agents, not by people

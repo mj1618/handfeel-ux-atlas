@@ -3,7 +3,7 @@
  "name": "Search and results",
  "section": "inputs",
  "job": "Let someone type a few words and get to the right thing.",
- "summary": "Search field, live list filter, results page, autosuggest, global search, filter tokens, find in page.",
+ "summary": "Search field, live list filter, results page, autosuggest, global search, icon that opens, tokens, find in page.",
  "usefulness": 90,
  "aka": [
   "search bar",
@@ -18,7 +18,13 @@
   "autosuggest",
   "faceted search",
   "query tokens",
-  "find in page"
+  "find in page",
+  "expanding search",
+  "expandable search",
+  "collapsible search",
+  "search icon",
+  "search button",
+  "search toggle"
  ],
  "decide": [
   {
@@ -30,6 +36,11 @@
    "if": "The search has to leave the page, and results are simple",
    "use": "search-field",
    "because": "Everybody knows a box and Enter. Offer a near spelling when nothing is found."
+  },
+  {
+   "if": "The bar is full, or it is a phone header, and people search now and then",
+   "use": "expanding-search",
+   "because": "An icon takes no room and opens into a full field. Where a field fits, show the field."
   },
   {
    "if": "A shop or help site has thousands of things and visitors do not know your words",
@@ -107,6 +118,14 @@
     "A little",
     "Tabs scroll sideways"
    ],
+   "expanding-search": [
+    "In the list below",
+    "As you type",
+    "One list, to thousands",
+    "Yes, closing restores it",
+    "A little: find the icon",
+    "Covers the header"
+   ],
    "words-become-filters": [
     "In the list itself",
     "As you type",
@@ -129,7 +148,6 @@
   "Where it sits: header, toolbar, top of a list or centre of the page",
   "Shortcut key: / or Ctrl K, shown at the end of the field",
   "A Search button, or Enter alone",
-  "An icon that opens into a field when space is short",
   "A choice of where to look, at the start of the field",
   "Showing the last searches on focus",
   "Voice, camera or barcode button at the end of the field",
@@ -167,7 +185,8 @@
   "navbars",
   "data-tables",
   "comboboxes",
-  "saved-views"
+  "saved-views",
+  "toolbars"
  ],
  "sources": [
   {
@@ -256,6 +275,38 @@
    "publisher": "Microsoft",
    "howUsed": "Finding starts as you type, matches are also marked in the ruler at the side, Enter goes to the next and Shift+Enter to the one before",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "ExpandableSearch, source code",
+   "url": "https://github.com/carbon-design-system/carbon/blob/main/packages/react/src/components/ExpandableSearch/ExpandableSearch.tsx",
+   "publisher": "IBM Carbon",
+   "howUsed": "An icon that becomes a field with the focus in it, folds away on leaving only when empty, and Escape that closes an empty field. Basis for expanding-search.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Data Grid: quick filter",
+   "url": "https://mui.com/x/react-data-grid/components/quick-filter/",
+   "publisher": "MUI",
+   "howUsed": "A button that expands and collapses the filter field in a table toolbar.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Search",
+   "url": "https://m2.material.io/design/navigation/search.html",
+   "publisher": "Material Design",
+   "howUsed": "On a phone the field lies over the app bar with a back arrow and a clear button.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "The magnifying-glass icon in search design",
+   "url": "https://www.nngroup.com/articles/magnifying-glass-icon/",
+   "publisher": "Nielsen Norman Group",
+   "howUsed": "An icon alone suits phones; on a desktop it is overlooked and costs a press. Reason for the advice on when not to use it.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -380,7 +431,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "search-boxes/expanding-search",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/inputs/search-boxes/search-field.html",
    "preview": "web/inputs/search-boxes/previews/search-field.jpg",
@@ -519,7 +575,7 @@
      "as": "alternative"
     },
     {
-     "ref": "faq-pages/searchable-faq",
+     "ref": "search-boxes/expanding-search",
      "as": "alternative"
     }
    ],
@@ -966,6 +1022,130 @@
    "previewPhone": "web/inputs/search-boxes/previews/everything-by-kind-phone.jpg"
   },
   {
+   "id": "expanding-search",
+   "name": "Expanding search button",
+   "usefulness": 66,
+   "idea": "Only a magnifier shows; press it and a search field opens over the bar.",
+   "bestFor": "Phone headers, and toolbars that are full of other tools, when people search now and then.",
+   "avoidWhen": "Search is a main way to get around, or a wide screen has room for a field. A field in sight is found and used more.",
+   "tradeoffs": {
+    "gains": [
+     "Takes the space of one button",
+     "The field gets the width it needs once it is open",
+     "Nothing else in the bar moves"
+    ],
+    "costs": [
+     "One more press before typing",
+     "Overlooked more easily than a field, most of all on a wide screen",
+     "Covers links while it is open"
+    ]
+   },
+   "seenIn": [
+    "IBM Carbon (expandable search)",
+    "MUI X Data Grid (quick filter)",
+    "Material Design (search over the app bar)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Closed: a magnifier button among the other icons at the end of the bar, named Search items, with the key / in its tooltip",
+     "Open: a field up to 440 px wide whose end is where the icon was. Magnifier, text, and a cross at the end",
+     "The list below, with the number of results beside its title"
+    ],
+    "flow": [
+     "Press the magnifier or /. The field opens from the icon to the left in 0.2 seconds with the cursor in it",
+     "Type. The list below gets shorter with every letter, and says 12 items for \"stapler\"",
+     "The cross first clears the words, and the whole list is back. A second press closes the field",
+     "Left empty, the field closes by itself on a press elsewhere or when Tab leaves it"
+    ],
+    "behaviour": [
+     "It never closes with words in it: a hidden search would leave a short list that nobody can explain",
+     "The field lies over the bar, so the icons beside it stay where they are. Links it would cover are hidden meanwhile, not left cut in half",
+     "The magnifier is gone while the field is open; the cross stands in its place and takes no press for 0.4 seconds, so a double-click does not open and close it",
+     "Closing clears the search and returns the focus to the icon, unless something else was pressed",
+     "Every word must be found, in name, code, category or supplier. Best sellers first, 7 shown",
+     "Nothing found: the nearest spelling as a button, and Show all items",
+     "Below 640 px of width it covers the whole header",
+     "Give it a field in sight from the width where one fits; the two can change places at that width"
+    ],
+    "states": [
+     "Default: closed, with the three moments as pictures: closed, pressed, with words",
+     "Open: empty and in focus",
+     "Typed: the list is shorter, words are marked",
+     "No match: Nothing found for \"staplr\", with \"stapler\" as a button"
+    ],
+    "keyboard": [
+     "/: open, or go back into the open field",
+     "Escape: clear the words; when empty, close and go back to the icon",
+     "Tab: field, cross, then the next icon. Leaving it empty closes it"
+    ],
+    "phone": "The field covers the whole header: a back arrow at the left closes it in one press, the cross at the right clears it. The phone's keyboard opens at once with a Search key.",
+    "a11y": [
+     "The icon is a button named Search items that says whether the field is open",
+     "The field is in a form with the role search and has a name of its own",
+     "The number of results is announced, not the list",
+     "With reduced motion it opens without sliding"
+    ],
+    "copy": [
+     "Tooltip: Search items",
+     "Placeholder: Name, code or supplier",
+     "12 items for \"stapler\", the 7 best sellers shown"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "search-boxes-on-phone",
+     "how": "A magnifier in the header, or a field at the top of the list that comes back when you pull down."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "search-boxes-on-tablet",
+     "how": "A field in sight in the wide layout, the icon in a narrow split view."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "search-boxes-on-watch",
+     "how": "A round button that starts dictation at once."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "search-boxes-on-tv",
+     "how": "A magnifier at the top of the side menu that opens a page with letters and voice."
+    },
+    {
+     "formFactor": "car",
+     "ref": "search-boxes-on-car",
+     "how": "A magnifier that listens when pressed."
+    }
+   ],
+   "alternatives": [
+    "search-boxes/search-field",
+    "search-boxes/narrows-the-list",
+    "launchers/command-palette",
+    "navbars/search-in-the-middle"
+   ],
+   "states": [
+    "default",
+    "open",
+    "typed",
+    "no-match"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/search-boxes/expanding-search.html",
+   "preview": "web/inputs/search-boxes/previews/expanding-search.jpg",
+   "previewSize": [
+    1084,
+    628
+   ],
+   "previewPhone": "web/inputs/search-boxes/previews/expanding-search-phone.jpg"
+  },
+  {
    "id": "words-become-filters",
    "name": "Search with filter tokens",
    "usefulness": 52,
@@ -1224,7 +1404,12 @@
     "accounting",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "text-styles/highlighted-text",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/inputs/search-boxes/finds-in-place.html",
    "preview": "web/inputs/search-boxes/previews/finds-in-place.jpg",
@@ -1237,12 +1422,12 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "text-fields",
   "settings-pages",
   "phone-navigation",
   "list-and-detail",
   "section-headings",
-  "error-pages",
-  "search-results-pages"
+  "text-styles"
  ],
  "path": "web/inputs/search-boxes",
  "doc": "index/types/search-boxes.md",

@@ -89,6 +89,7 @@ One request fills the screen, with "All requests" on top. The calendar drops wee
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md): A row per person across four weeks, with a bar when they are away. Or a list by day.
 - Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
+- Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.
 
 ## Tested by agents, not by people
 

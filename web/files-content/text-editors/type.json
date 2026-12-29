@@ -3,7 +3,7 @@
   "name": "Text and block editors",
   "section": "files-content",
   "job": "Let someone write and format text, from a short field to a long page.",
-  "summary": "Rich text field, document editor, blocks, floating toolbar, placeholder check, template, Markdown, focus writing.",
+  "summary": "Text field, document editor, blocks, floating toolbar, links, placeholder check, template, Markdown, focus writing.",
   "usefulness": 72,
   "aka": [
     "rich text editor",
@@ -23,7 +23,16 @@
     "TK reminders",
     "placeholder text check",
     "unfinished text warning",
-    "fill in later"
+    "fill in later",
+    "link editor",
+    "insert link",
+    "add hyperlink",
+    "edit link",
+    "link popover",
+    "link bubble",
+    "paste link over text",
+    "internal link search",
+    "unlink"
   ],
   "tags": [
     "writing",
@@ -34,13 +43,19 @@
     "headings",
     "lists",
     "placeholders",
-    "publishing"
+    "publishing",
+    "links"
   ],
   "decide": [
     {
       "if": "The text is one field in a form, up to a few paragraphs",
       "use": "rich-text-field",
       "because": "Five tools cover it, and nobody has to learn anything."
+    },
+    {
+      "if": "Texts link to other pages of your site",
+      "use": "add-a-link",
+      "because": "Pages are found by name, and a link to a draft shows. Add it to any of these editors."
     },
     {
       "if": "Office staff write documents of several pages",
@@ -151,6 +166,14 @@
         "Cut and paste",
         "Good, gap count at the bottom",
         "Medium: marks and a check"
+      ],
+      "add-a-link": [
+        "In a bubble at the words",
+        "Any: it is one tool",
+        "High: page names, not addresses",
+        "Does not apply",
+        "Good, bubble at the bottom",
+        "Medium: needs a page search"
       ]
     }
   },
@@ -173,7 +196,8 @@
     "Tab trapped in the editor. Outside lists and tables, Tab must leave it.",
     "Losing words when the connection drops. Keep a copy on the device and say plainly that it is not saved yet.",
     "Text that moves when it gets the focus, because a hint or a toolbar opens above it. The second press of a double click then lands on other words.",
-    "A help list that keeps the focus after it closes. People look up a shortcut, press it, and nothing happens."
+    "A help list that keeps the focus after it closes. People look up a shortcut, press it, and nothing happens.",
+    "A press on a link that leaves the page while someone is writing. In an editor it only puts the cursor there."
   ],
   "usedIn": [
     "content-screen",
@@ -191,7 +215,8 @@
     "uploads",
     "launchers",
     "sync-presence",
-    "text-fields"
+    "text-fields",
+    "text-links"
   ],
   "sources": [
     {
@@ -354,6 +379,33 @@
       "howUsed": "Finds placeholders in brackets that were never replaced, and leads from a finding to its place in the text. Informed Go to it.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Link control",
+      "url": "https://wordpress.org/documentation/article/link-editing/",
+      "product": "WordPress",
+      "publisher": "WordPress.org",
+      "howUsed": "Searching pages by title, pasting an address on selected text, a preview with open, edit, remove and copy, and new tab as an advanced setting.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Links",
+      "url": "https://ckeditor.com/docs/ckeditor5/latest/features/link.html",
+      "product": "CKEditor",
+      "publisher": "CKSource",
+      "howUsed": "Bubble on a link with preview, edit, properties and unlink; https added by default; typed addresses become links.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Work with links and bookmarks",
+      "url": "https://support.google.com/docs/answer/45893?hl=en",
+      "product": "Google Docs",
+      "publisher": "Google",
+      "howUsed": "Words and address as two fields, Ctrl or Cmd+K, and changing or removing a link by pressing it.",
+      "accessed": "2026-12-29",
+      "verified": true
     }
   ],
   "variants": [
@@ -462,6 +514,127 @@
         "pasted"
       ],
       "height": 720,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "add-a-link",
+      "name": "Add or edit a link",
+      "usefulness": 68,
+      "idea": "Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.",
+      "bestFor": "Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements.",
+      "avoidWhen": "The text cannot hold links, or a button or picture is linked. That gets a normal field in its settings.",
+      "tradeoffs": {
+        "gains": [
+          "Own pages are found by name, so nobody copies addresses from another tab",
+          "A pasted address on marked words is enough",
+          "Links to drafts and missing pages show while writing"
+        ],
+        "costs": [
+          "Needs a search over your own pages",
+          "The bubble covers the line below while it is open",
+          "It appears whenever the cursor passes through a link, so it must never take the focus"
+        ]
+      },
+      "seenIn": [
+        "WordPress: search pages by title, paste an address on selected text, a preview with open, edit, remove and copy",
+        "CKEditor: a bubble on a link with preview, edit, properties and unlink",
+        "Google Docs: words and address, Ctrl or Cmd+K, change or remove from a bubble"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Adding, 392 px: one field, Find a page or paste an address, and a list under it",
+          "A result: icon, page name, its path under it, and Draft at the end when it is one",
+          "Three kinds of result: pages of this site, headings on this page, an address as typed",
+          "Seeing, one line: icon, name of the page, its address, then Open, Copy address, Change, Remove",
+          "Under that line a warning when the page is a draft or does not exist",
+          "Changing: Words, Links to, Open in a new tab, then Save, Cancel and Remove link"
+        ],
+        "flow": [
+          "Mark words and press Link or Ctrl or Cmd+K. The words stay marked, the bubble opens under them, the cursor is in the field",
+          "The last linked pages are there at once. Type part of a name for others, or paste an address",
+          "Press a result, or Enter for the first one. The words are a link, and the bubble shows where it goes",
+          "Or paste an address straight on the marked words: the same result without the field",
+          "Put the cursor in a link: the bubble shows page, address and the four actions",
+          "Press Change. Correct words, page and tab, and save them as one step"
+        ],
+        "behaviour": [
+          "A press on a link while editing puts the cursor there. It opens the page only with Open, or with Ctrl or Cmd held",
+          "Without marked words, the word under the cursor is taken. With no word there, the name of the chosen page becomes the text",
+          "An address of your own site pasted in empty text comes in with the page's name instead of the address",
+          "example.com gets https:// by itself, an email address becomes a mail link",
+          "With an empty field nothing is chosen, so Enter cannot link by accident. After typing, the first result is marked",
+          "Own pages are matched on every word of the name and on the path; headings of this page come after them",
+          "Your own page is shown by its name, another website by its domain",
+          "The bubble stands under the first line of the words, or above when there is no room, and never moves the text",
+          "Open in a new tab is off and stands only under Change",
+          "Remove takes the link and keeps the words, with Undo",
+          "Adding, changing and removing are one step each for Undo",
+          "Esc closes the bubble and brings the cursor back. It stays away until the cursor has left the link"
+        ],
+        "states": [
+          "Adding: words marked, last linked pages",
+          "Searching: matching pages, then headings on this page",
+          "No page by that name: a sentence that says what to type for another website",
+          "Cursor in a link: name, address and actions",
+          "Link to a draft: This page is a draft. Visitors cannot open it yet.",
+          "Link to nothing: There is no page at this address.",
+          "Changing: words, page and tab",
+          "Address not complete: the field is red and says how to end it"
+        ],
+        "keyboard": [
+          "Ctrl or Cmd+K: add a link, or change the one under the cursor",
+          "Down and Up: through the results. Enter: link",
+          "Alt+F10: from the text into the bubble; arrow keys move, Esc goes back",
+          "Esc: close, with the words still marked",
+          "Ctrl or Cmd+Z: take the link away again"
+        ],
+        "phone": "The bubble is a bar at the bottom, on top of the keyboard, as wide as the screen. The line with the marked words scrolls into view above it. Actions are 44 px.",
+        "a11y": [
+          "The bubble that shows a link never takes the focus; it is a toolbar named Link to Your orders",
+          "The field is a combobox with its results as options",
+          "The result is announced: Linked to Size guide",
+          "A warning has words and an icon, not only a colour"
+        ],
+        "copy": [
+          "Find a page or paste an address",
+          "No page called fitting room. For another website type the whole address, such as example.com.",
+          "Link removed. The words stay.",
+          "Remove, not Unlink"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Link in the system menu for selected words, then a sheet with the same field and page list."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same bubble, placed under the words so the system menu above them stays free."
+        }
+      ],
+      "alternatives": [
+        "text-editors/selection-toolbar",
+        "text-editors/rich-text-field",
+        "text-links",
+        "launchers"
+      ],
+      "states": [
+        "default",
+        "search",
+        "no-page",
+        "view",
+        "draft-page",
+        "change",
+        "no-words",
+        "pasted"
+      ],
+      "height": 600,
       "width": "container",
       "apps": [
         "any"

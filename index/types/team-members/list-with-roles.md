@@ -3,7 +3,7 @@
 
 Everyone in one table. Change a role in the row, and see open invitations on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of any size where each person has one role for the whole product.
@@ -94,8 +94,9 @@ Each row becomes a card: person on top with the menu at the right, below it last
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
+- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/pending-invites.md): Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
+- Alternative to [Seat pool](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.
 - Alternative to [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md): Choose who takes over the work and when access ends, then remove the person.
-- Alternative to [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
 
 ## Tested by agents, not by people
 

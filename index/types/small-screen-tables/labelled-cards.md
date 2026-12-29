@@ -94,6 +94,7 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 - [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Usual cell types](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/usual-cell-types.md) in Table cells: One table with a name, person, status, date, yes or no, number and amount, each lined up right.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "Invoice editors",
   "section": "accounting",
   "job": "Let someone make a correct invoice and send it to the customer.",
-  "summary": "Write, repeat or batch invoices with lines, tax, a deposit, and a safe way to send and correct them.",
+  "summary": "Write, repeat or batch invoices with lines, tax and a deposit, and send them now or later.",
   "usefulness": 74,
   "aka": [
     "create invoice",
@@ -23,7 +23,13 @@
     "bill for time",
     "unbilled hours",
     "credit note",
-    "tax invoice"
+    "tax invoice",
+    "send invoice",
+    "email invoice",
+    "send invoice dialog",
+    "schedule invoice",
+    "invoice email",
+    "send later"
   ],
   "tags": [
     "invoice",
@@ -36,7 +42,9 @@
     "send",
     "recurring",
     "batch",
-    "credit note"
+    "credit note",
+    "email",
+    "schedule"
   ],
   "decide": [
     {
@@ -48,6 +56,11 @@
       "if": "Small businesses send now and then and care how it looks",
       "use": "form-beside-the-paper",
       "because": "They see invoice, email and payment page change while they type."
+    },
+    {
+      "if": "The invoice is written and has to go out by email",
+      "use": "send-invoice-panel",
+      "because": "It is the last step after any of the editors: who gets it, with which words, now or later."
     },
     {
       "if": "Hours, products or costs are already logged in your product",
@@ -95,6 +108,14 @@
         "Medium: one line open",
         "Copy that cancels it",
         "Medium"
+      ],
+      "send-invoice-panel": [
+        "A finished invoice",
+        "Always, beside the panel",
+        "None, it only sends",
+        "One at a time",
+        "Not here: edit, then resend",
+        "Medium: timing, bounced emails"
       ],
       "write-on-the-invoice": [
         "The empty invoice",
@@ -152,7 +173,9 @@
     "Making people create a customer or product somewhere else first. Add them from the same field.",
     "Finding out that there is no email address after pressing Send. Ask for it in the send dialog and keep it.",
     "Cancelling the sent invoice as soon as somebody presses Correct. Let them write the new one first, and cancel the old one when the new one is sent.",
-    "Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure."
+    "Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure.",
+    "Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.",
+    "Showing “Sent” when the email came back. Say “Not delivered” and open the address."
   ],
   "usedIn": [
     "accounting-screen",
@@ -169,7 +192,10 @@
     "saving-changes",
     "popovers-tooltips",
     "time-tracking",
-    "order-confirmation-pages"
+    "order-confirmation-pages",
+    "transactional-emails",
+    "message-composers",
+    "drawers"
   ],
   "sources": [
     {
@@ -278,6 +304,22 @@
       "publisher": "CSS-Tricks",
       "howUsed": "A page that looks like the invoice and is edited by clicking it, made after the way FreshBooks did it. Informed write-on-the-invoice.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to email an invoice to your customer",
+      "url": "https://help.patriotsoftware.com/en/articles/15880851-how-to-email-an-invoice-to-your-customer",
+      "publisher": "Patriot Software",
+      "howUsed": "The address comes from the customer, up to five addresses, a preview of the email that can be changed, replies go to your own address, and each sending is kept in a history.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Schedule emails to send",
+      "url": "https://support.google.com/mail/answer/9214606",
+      "publisher": "Google",
+      "howUsed": "Send later as a second choice beside Send, with ready times and a picker, and how to change or cancel it before it goes.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -518,6 +560,139 @@
         "commerce",
         "booking",
         "projects"
+      ]
+    },
+    {
+      "id": "send-invoice-panel",
+      "name": "Send invoice panel",
+      "usefulness": 72,
+      "origin": "sourced",
+      "idea": "The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.",
+      "bestFor": "The step after any invoice editor, for quotes, statements and reminders too, when people want to see what goes out.",
+      "avoidWhen": "Dozens go out at once: use batch invoicing. Or the customer is always the same and nobody changes the email: one dialog with amount and address is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The last look and the sending are one step, so wrong amounts are seen in time",
+          "Attachment, copy and time are visible, not hidden in settings",
+          "After sending, the same place says what became of it"
+        ],
+        "costs": [
+          "One more step for people who send twenty a day",
+          "Takes a third of the width, so the invoice gets smaller",
+          "Send later needs a server that sends at that hour and tells you when it fails"
+        ]
+      },
+      "seenIn": [
+        "QuickBooks Online",
+        "Patriot Software",
+        "Xero"
+      ],
+      "spec": {
+        "anatomy": [
+          "Head: invoice number and its state: Ready to send, Goes out later, Sent, Not delivered",
+          "Left: the invoice as the customer gets it, with a switch between Invoice and Email",
+          "Right, 440 px: title “Send invoice” and a cross",
+          "To, with the address of the customer filled in. Under it one small button for each other person who has had invoices there, and Add Cc",
+          "Subject and message, filled in with number, amount and due date",
+          "Attached: the PDF with its size and a cross, and Add a file",
+          "Send me a copy, with your address",
+          "Foot that stays: “Send invoice” with an arrow for Send later"
+        ],
+        "flow": [
+          "Press Send invoice in the editor or on the invoice. The panel opens and everything is filled in",
+          "Look at the invoice at the left. Go into the message, and the left side shows the email instead",
+          "Add a person with one press, or type an address",
+          "Press Send invoice. The panel turns into “Sent” with who got it and its history. Undo is there for 10 seconds, and the email is held that long",
+          "Or press the arrow: Tomorrow 8:00 am, After the holidays, or choose day and time. The button then says “Send on Mon 4 January”",
+          "Before that hour you can send it now, change it or not send it"
+        ],
+        "behaviour": [
+          "Enter in a field does not send. Only the button and the shortcut do",
+          "Several addresses with a comma, a semicolon or a space. Checked on leaving the field; the message names the one that is wrong",
+          "No address yet: the field is empty and says that it is kept for next time",
+          "The message follows amount and due date until somebody writes in it. After that only the person changes it",
+          "Send later keeps the days to pay: with 14 days and sending on 4 January the due date moves to 18 January, on the invoice, in the message and in the panel. A box turns that off, and then it says how many days are left",
+          "A planned invoice that is changed is sent in its new version",
+          "Send me a copy is remembered for the next invoice. The copy is marked as one",
+          "Without the PDF the button in the email still opens the invoice",
+          "An address that does not exist: the state turns to Not delivered, and the main button is “Correct the address”",
+          "Closing the panel keeps what was typed. The head then has the button “Send invoice”"
+        ],
+        "states": [
+          "Default: all filled in",
+          "No address: what is missing and that it is kept",
+          "Email: the left side shows the email",
+          "Send later: day, hour, days to pay",
+          "Planned: when, to whom, three ways out",
+          "Sent: to whom, history with Sent, Opened, Paid",
+          "Not delivered: which address, that the customer has not seen it",
+          "Sending: the button waits, a second press does nothing"
+        ],
+        "keyboard": [
+          "Cmd or Ctrl + Enter: send, from anywhere in the panel",
+          "Tab: goes through the panel in reading order, the button last",
+          "Escape: closes the panel and gives the focus to “Send invoice”",
+          "Down in the Send later menu: next time"
+        ],
+        "phone": "The panel is the whole page. On top stand amount, customer and due date with “See it”, which opens invoice and email over the screen. The button stays at the bottom.",
+        "a11y": [
+          "The panel is a section named by its title. The focus goes to the title when its content changes",
+          "Errors stand under the field, are tied to it, and take the focus on sending",
+          "Buttons for people read “Add Dana Whitlock, dana@bellbird.example”",
+          "The arrow is named “Send later”"
+        ],
+        "copy": [
+          "“Send invoice”, then “Sent”. For later: “Send on Mon 4 January”",
+          "“Still give 14 days to pay”, with both dates under it",
+          "“ofice@bellbird.example does not exist”, not “Delivery failed (550)”",
+          "“Do not send” for a planned one, not “Cancel”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The share sheet of the phone with the PDF, for people who send from their own mail or chat"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same panel over the right third of the invoice"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Send Bellbird the invoice tomorrow at eight” reads back amount and address before it plans it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "confirmations-on-watch",
+          "how": "Amount and customer with Send and Later, for a finished draft"
+        }
+      ],
+      "alternatives": [
+        "invoice-editors/form-beside-the-paper",
+        "invoice-editors/many-in-one-go",
+        "message-composers",
+        "transactional-emails/receipt-email",
+        "getting-paid/reminder-check-before-sending"
+      ],
+      "states": [
+        "default",
+        "no-address",
+        "email",
+        "send-later",
+        "planned",
+        "sent",
+        "not-delivered"
+      ],
+      "height": 960,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "projects",
+        "property",
+        "logistics"
       ]
     },
     {

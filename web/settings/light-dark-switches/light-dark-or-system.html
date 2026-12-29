@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light, dark or system</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<script>
+  /* Before the first paint: which two looks there are, and which one this page opens in. */
+  const opened = hf.theme, openedDark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  const LOOKS = { light: openedDark ? 'plain' : opened, dark: openedDark ? opened : 'plain-dark' };
+  let byUs = false; const setLook = (look) => { byUs = true; hf.setTheme(LOOKS[look]); byUs = false; };
+  const lookNow = () => getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light';
+  if (/[?&]state=(device-)?dark/.test(location.search)) setLook('dark');
+</script>
+<style>
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1000px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+  .win { border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 2px); background: var(--surface); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+  .bar b { margin-right: 20px; font-weight: var(--fw-strong); } .bar .link { padding: 6px 10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; font-weight: var(--fw-medium); } .bar .link:hover { background: var(--wash-1); color: var(--text); } .bar .link[aria-current] { color: var(--text); } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .inside { padding: 20px 24px 8px; } .inside h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .inv { display: grid; grid-template-columns: minmax(0, 1fr) 96px 112px; gap: 4px 16px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .inv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .inv > .ui-num { text-align: right; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .bar { padding: 8px 12px 8px 16px; } .bar .link { display: none; } .inside { padding: 16px 16px 4px; } .inv { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; } }
+  .hero { display: grid; gap: 12px; justify-items: center; padding: 16px 0 4px; text-align: center; } .hero p { color: var(--text-muted); min-height: 20px; }
+  .three { padding: 4px; } .three button { min-height: 48px; padding-inline: 24px; font-size: var(--fs-16); gap: 10px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .form { display: grid; gap: 12px; align-content: space-between; justify-items: center; padding: 20px 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); text-align: center; } .form p { color: var(--text-muted); font-size: var(--fs-13); }
+  .form .ui-segment button { min-width: 40px; }
+  @media (max-width: 640px) { .hero { justify-items: stretch; } .three { display: flex; } .three button { flex: 1; min-width: 0; padding-inline: 6px; } .forms { grid-template-columns: minmax(0, 1fr); gap: 12px; } .form .ui-segment button { min-width: 56px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Light, dark or system</h1>
+  <div class="hero"><span class="ui-segment three" role="group" aria-label="Look" data-three><button data-value="light"><i data-ui-icon="sun"></i>Light</button><button data-value="dark"><i data-ui-icon="moon"></i>Dark</button><button data-value="system"><i data-ui-icon="monitor"></i>System</button></span><p id="says" role="status"></p></div>
+  <section class="win" aria-label="A product in the chosen look"><div class="bar"><b>Harrow Street</b><a class="link" href="#x" aria-current="page">Invoices</a><a class="link" href="#x">Customers</a><a class="link" href="#x">Reports</a><div class="end"><span class="ui-avatar ui-avatar--5">PR</span></div></div><div class="inside" data-invoices="3"></div></section>
+  <div class="forms">
+    <div class="form"><span class="ui-segment" role="group" aria-label="Look, icons only" data-three><button data-value="light" aria-label="Light" data-ui-tip="Light"><i data-ui-icon="sun"></i></button><button data-value="dark" aria-label="Dark" data-ui-tip="Dark"><i data-ui-icon="moon"></i></button><button data-value="system" aria-label="System" data-ui-tip="System"><i data-ui-icon="monitor"></i></button></span><p>Icons only, for a page footer</p></div>
+    <div class="form"><button class="ui-btn" data-ui-menu="looks" id="looks-b" aria-label="Look"></button><p>A button with a menu, for a full bar</p></div>
+    <div class="form"><span class="ui-select"><select aria-label="Look, as a list" id="pick"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></span><p>A list, for a settings form</p></div>
+  </div>
+  <div class="try"><span id="dev-l">Try it: your device is set to</span><span class="ui-segment" role="group" aria-labelledby="dev-l" id="device"><button aria-pressed="true" data-value="light">Light</button><button aria-pressed="false" data-value="dark">Dark</button></span></div>
+</main>
+<div class="ui-menu" id="looks" popover aria-label="Look"><button class="ui-menu__item" role="menuitemradio" data-value="light"><i data-ui-icon="sun"></i><span>Light</span></button><button class="ui-menu__item" role="menuitemradio" data-value="dark"><i data-ui-icon="moon"></i><span>Dark</span></button><button class="ui-menu__item" role="menuitemradio" data-value="system"><i data-ui-icon="monitor"></i><span>System</span></button></div>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], I = ui.icon;
+  const INV = [['Bellbird Primary School', 'Sent', '$4,290.00'], ['Okafor and Daughters', 'Late', '$1,860.50'], ['Marlow Street Dental', 'Sent', '$742.00'], ['Fernhill Property Management', 'Paid', '$12,480.00'], ['Castellano Catering', 'Paid', '$318.40']];
+  $$('[data-invoices]').forEach((el) => { el.innerHTML = '<h2>Invoices</h2>' + INV.slice(0, +el.dataset.invoices).map(([n, s, m]) => `<div class="inv"><span>${n}</span><span>${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : `<span class="ui-muted">${s}</span>`}</span><span class="ui-num">${m}</span></div>`).join(''); });
+
+  /* The device is played by the two buttons at the bottom, so you can see what happens when it changes. */
+  let device = openedDark ? 'dark' : 'light', choice = ['dark', 'light'].includes(ui.state) ? ui.state : null;
+  const showDevice = () => $$('#device button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === device));
+  $('#device').addEventListener('ui:change', (e) => { device = e.detail.value; draw(); });
+  hf.on('theme', () => { if (byUs) return; device = lookNow(); choice = null; draw(true); });
+
+  const ICON = { light: 'sun', dark: 'moon', system: 'monitor' }, NAME = { light: 'Light', dark: 'Dark', system: 'System' };
+  if (ui.state === 'device-dark') device = 'dark';
+  function draw(quiet) {
+    const set = choice ?? 'system'; if (!quiet) setLook(choice ?? device); showDevice();
+    $$('[data-three] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === set));
+    $$('#looks button').forEach((b) => b.setAttribute('aria-checked', b.dataset.value === set));
+    $('#looks-b').innerHTML = `${I(ICON[set])}<span>${NAME[set]}</span>${I('chevron-down', 'sm')}`; $('#pick').value = set;
+    $('#says').textContent = set === 'system' ? `Same as your device, which is ${device} now` : `Always ${set}, whatever your device does`;
+  }
+  const choose = (v) => { choice = v === 'system' ? null : v; draw(); };
+  $$('[data-three]').forEach((el) => el.addEventListener('ui:change', (e) => choose(e.detail.value)));
+  $('#looks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choose(b.dataset.value); });
+  $('#pick').onchange = (e) => choose(e.target.value);
+  draw();
+})();
+</script>
+</body>
+</html>

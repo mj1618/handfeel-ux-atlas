@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usual cell types</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1088px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .demo .ui-table thead th { height: 52px; padding-block: 6px; vertical-align: top; line-height: 20px; }
+  .kind { display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: 16px; }
+  .ui-table tbody th { font-weight: var(--fw-medium); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .yes { display: inline-flex; vertical-align: middle; align-items: center; gap: 6px; } .yes .ui-icon { color: var(--text-muted); }
+  .ui-person { white-space: nowrap; }
+  .wrap { display: inline-block; padding-block: 3px; overflow-wrap: anywhere; }
+  /* Room runs out: the least important facts go first. */
+  @media (min-width: 641px) and (max-width: 960px) { .rows :is(th, td):is(:nth-child(5), :nth-child(6)) { display: none; } .ui-person { white-space: normal; } }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px var(--sp-5); margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+  @media (max-width: 640px) { .rows tbody td.act { display: block; position: absolute; width: auto; right: 0; top: 8px; padding: 0; } .rows tbody td.act::before { content: none; } .rows tbody tr { position: relative; } .rows tbody th { padding-right: 52px; } .rows tbody .wrap { padding-block: 12px; margin-block: -6px; } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .rows, .rows tbody { display: block; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-press); }
+    .rows tbody tr:hover { background: none; }
+    .rows tbody :is(th, td), .rows tbody tr:has(.ui-two) > * { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: auto; min-height: 36px; padding: 4px 0; border: 0; text-align: right; }
+    .rows tbody th { font-size: var(--fs-16); text-align: left; }
+    .rows tbody td::before { content: attr(data-label); flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+    .rows tbody td > * { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Projects, one column for each usual kind of cell</h1>
+  <div class="ui-tablewrap"><table class="ui-table rows" id="t" data-ui-sort>
+    <thead><tr>
+      <th scope="col" aria-sort="none"><button class="ui-sort">Project<i data-ui-icon="arrow-down"></i></button><span class="kind">Name that opens it</span></th>
+      <th scope="col" aria-sort="none"><button class="ui-sort">Lead<i data-ui-icon="arrow-down"></i></button><span class="kind">Person</span></th>
+      <th scope="col" aria-sort="none"><button class="ui-sort">Status<i data-ui-icon="arrow-down"></i></button><span class="kind">Mark or badge</span></th>
+      <th scope="col" aria-sort="none"><button class="ui-sort">Due<i data-ui-icon="arrow-down"></i></button><span class="kind">Date</span></th>
+      <th scope="col" aria-sort="none"><button class="ui-sort">Billable<i data-ui-icon="arrow-down"></i></button><span class="kind">Yes or no</span></th>
+      <th scope="col" class="is-num" aria-sort="none"><button class="ui-sort">Hours<i data-ui-icon="arrow-down"></i></button><span class="kind">Number</span></th>
+      <th scope="col" class="is-num" aria-sort="none"><button class="ui-sort">Budget<i data-ui-icon="arrow-down"></i></button><span class="kind">Amount</span></th>
+      <th scope="col" class="is-tight"><span class="ui-sr">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item" data-do="open"><i data-ui-icon="eye"></i><span>Open</span></button>
+  <button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-do="archive"><i data-ui-icon="archive"></i><span>Archive</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="record">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="recTitle"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><dl class="facts" id="facts"></dl></div>
+</dialog>
+
+<script>
+  /* The same seven projects in every option of this type. */
+  const PEOPLE = { mo: ['Malik Osei', 'malik', 'Project manager'], pr: ['Priya Raghunathan', 'priya', 'Designer'], ik: ['Imogen Kerr', 'imogen', 'Finance'], tw: ['Tom Whitlock', 'tom', 'Developer'], sa: ['Sofia Almeida', 'sofia', 'Account manager'], jn: ['Jonas Nyberg', 'jonas', 'Developer'], hl: ['Hannah Lim', 'hannah', 'Researcher'], db: ['Dev Bhatt', 'dev', 'Writer'], ec: ['Elena Castellanos-Whitmore', 'elena', 'Producer'] };
+  const PROJECTS = [
+    { id: 1, name: 'Website redesign', client: 'Harbour Bakery', lead: 'mo', due: '2027-01-12', status: 'On track', hours: 148, budget: 24000, used: 62, invoiced: 14880, profit: 3920, billable: true, team: ['mo', 'pr', 'tw', 'sa', 'jn', 'hl', 'db'], tags: ['Web', 'Design', 'Content', 'Accessibility', 'Training'] },
+    { id: 2, name: 'Quarterly newsletter', client: 'Thornbury School', lead: 'pr', due: '2026-12-28', status: 'On track', hours: 22.5, budget: 3200, used: 71, invoiced: 2272, profit: 640, billable: true, team: ['pr', 'db'], tags: ['Email', 'Writing'] },
+    { id: 3, name: 'Booking system for clinics in the northern region', client: 'Northside Physiotherapy and Sports Medicine', lead: 'ec', due: '2026-12-18', status: 'Late', hours: 312, budget: 58500, used: 114, invoiced: 58500, profit: -4210.5, billable: true, team: ['ec', 'tw', 'jn', 'sa', 'hl'], tags: ['Web', 'Integration', 'Security', 'Migration'] },
+    { id: 4, name: 'Brand guidelines', client: 'Alder & Finch', lead: 'pr', due: '2027-02-05', status: 'On track', hours: 36, budget: 7400, used: 18, invoiced: 1332, profit: 410, billable: true, team: ['pr'], tags: ['Design'] },
+    { id: 5, name: 'Team intranet', client: 'Our own company', lead: 'tw', due: '2027-03-31', status: 'Paused', hours: 9, budget: 0, used: 0, invoiced: 0, profit: -1080, billable: false, team: ['tw', 'ik', 'hl', 'mo'], tags: ['Web', 'Internal'] },
+    { id: 6, name: 'Annual report', client: 'Marlow Community Trust', lead: 'sa', due: '2026-12-11', status: 'Done', hours: 84, budget: 12800, used: 93, invoiced: 11904, profit: 2150.25, billable: true, team: ['sa', 'db', 'pr'], tags: ['Print', 'Writing', 'Design'] },
+  ];
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const initials = (n) => n.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('');
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${Object.keys(PEOPLE).indexOf(k) % 6 + 1}" aria-hidden="true">${initials(PEOPLE[k][0])}</span>`;
+  const date = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const days = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+  const MARK = { 'On track': '<span class="ui-status ui-status--part">On track</span>', Late: '<span class="ui-badge ui-badge--bad">Late</span>', Paused: '<span class="ui-status ui-status--stopped">Paused</span>', Done: '<span class="ui-status ui-status--done">Done</span>' };
+  const ORDER = ['Late', 'On track', 'Paused', 'Done'];
+  const yes = (b) => b ? `<span class="yes">${ui.icon('check', 'sm')}Yes</span>` : '<span class="ui-muted">No</span>';
+  let list = PROJECTS.map((p) => ({ ...p })), current;
+  const row = (p) => `<tr data-id="${p.id}">
+      <th scope="row" data-value="${e(p.name)}"><a class="ui-link ui-link--quiet wrap" href="#project-${p.id}">${e(p.name)}</a></th>
+      <td data-label="Lead" data-value="${e(PEOPLE[p.lead][0])}"><span class="ui-person">${face(p.lead)}<span>${e(PEOPLE[p.lead][0])}</span></span></td>
+      <td data-label="Status" data-value="${ORDER.indexOf(p.status)}">${MARK[p.status]}</td>
+      <td data-label="Due" data-value="${p.due}"><span class="date">${date(p.due)}</span></td>
+      <td data-label="Billable" data-value="${p.billable ? 0 : 1}">${yes(p.billable)}</td>
+      <td data-label="Hours" class="is-num" data-value="${p.hours}"><span>${p.hours.toFixed(1)}</span></td>
+      <td data-label="Budget" class="is-num" data-value="${p.budget}">${p.budget ? `<span>${ui.money(p.budget)}</span>` : '<span class="ui-muted"><span aria-hidden="true">–</span><span class="ui-sr">Not set</span></span>'}</td>
+      <td class="act is-tight"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" aria-label="Actions for ${e(p.name)}">${ui.icon('more')}</button></td></tr>`;
+  const draw = () => { $('rows').innerHTML = list.map(row).join(''); };
+  if (ui.state === 'loading') { $('t').setAttribute('aria-busy', 'true'); $('rows').innerHTML = PROJECTS.map(() => `<tr>${[70, 60, 50, 60, 30, 40, 60, 0].map((w, i) => `<td${i > 4 ? ' class="is-num"' : ''}>${w ? `<span class="ui-skel" style="width:${w}%"></span>` : ''}</td>`).join('')}</tr>`).join(''); } else draw();
+  function open(p) {
+    $('recTitle').textContent = p.name;
+    $('facts').innerHTML = [['Client', e(p.client)], ['Lead', e(PEOPLE[p.lead][0])], ['Status', MARK[p.status]], ['Due', date(p.due)], ['Billable', p.billable ? 'Yes' : 'No'], ['Hours', p.hours.toFixed(1)], ['Budget', ui.money(p.budget)]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    ui.open('record', document.querySelector(`tr[data-id="${p.id}"] a`));
+  }
+  document.addEventListener('click', (ev) => {
+    const tr = ev.target.closest('tr[data-id]'); if (tr) current = list.find((p) => p.id === +tr.dataset.id);
+    if (ev.target.closest('th a')) { ev.preventDefault(); open(current); }
+    const what = ev.target.closest('#more [data-do]')?.dataset.do; if (!what) return;
+    const before = list, focus = (id) => document.querySelector(`tr[data-id="${id}"] .act button`)?.focus();
+    if (what === 'open') return open(current);
+    const at = list.indexOf(current), copy = { ...current, id: Math.max(...list.map((p) => p.id)) + 1, name: `${current.name} (copy)`, hours: 0 };
+    list = what === 'archive' ? list.filter((p) => p !== current) : list.toSpliced(at + 1, 0, copy);
+    draw(); queueMicrotask(() => focus(what === 'archive' ? (list[at] ?? list.at(-1))?.id : copy.id));
+    ui.toast(what === 'archive' ? `${current.name} archived` : `${current.name} duplicated`, { action: 'Undo', onAction() { list = before; draw(); } });
+  });
+</script>
+</body>
+</html>

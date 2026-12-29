@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortable column headings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; min-height: 40px; }
+  .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .head h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head[hidden] { display: none; }
+  .on { color: var(--text); font-weight: var(--fw-medium); }
+  .box { container-type: inline-size; }
+  .phone { display: none; }
+  .ui-table td.on { font-weight: var(--fw-medium); }
+  .ui-sort .ui-icon { opacity: .45; }
+  .line { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 12px 0 0; min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); }
+  @container (max-width: 640px) { .phone { display: block; margin-bottom: 12px; } }
+  
+  .onlyphone { display: none; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 32px; }
+  .kind { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 6px; margin: 0 -6px; border-radius: var(--r-sm); }
+  .kind .ui-icon { width: 14px; height: 14px; stroke-width: 2; opacity: .45; }
+  .kind.is-hover { background: var(--wash-2); color: var(--text); } .kind.is-hover .ui-icon { opacity: .8; }
+  .kind.is-on { color: var(--text); } .kind.is-on .ui-icon { opacity: 1; }
+  .ui-sort { min-height: 28px; }
+  .ui-sort .up { rotate: none !important; }
+  #wrap[data-long] { --max: 430px; }
+  @container (max-width: 640px) { .onlyphone { display: inline; } }
+  @media (max-width: 720px) { .kinds { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="head"><h2>Orders <span id="n"></span></h2></div>
+<div class="box">
+  <div class="phone"><div class="ui-field"><label class="ui-label" for="ps">Sort by</label><span class="ui-select"><select id="ps"></select></span></div></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="t"><caption class="ui-sr">Orders. Press a column heading to sort by it, press again to turn the order round.</caption><thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="line"><span id="said"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="back" hidden>Back to newest first</button></p>
+</div>
+<div class="kinds" id="kinds" aria-hidden="true">
+  <div><h3 class="cap">Not sorted</h3><span class="kind">Total<i data-ui-icon="up-down"></i></span></div>
+  <div><h3 class="cap">Pointed at</h3><span class="kind is-hover">Total<i data-ui-icon="up-down"></i></span></div>
+  <div><h3 class="cap">Lowest first</h3><span class="kind is-on">Total<i data-ui-icon="arrow-up"></i></span></div>
+  <div><h3 class="cap">Highest first</h3><span class="kind is-on">Total<i data-ui-icon="arrow-down"></i></span></div>
+  <div><h3 class="cap">Cannot be sorted</h3><span class="kind">Note</span></div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// Orders of one wholesaler, the same in every option of this type
+const ORDERS = [
+  { no: 4190, who: 'Bellbird Primary School', at: '2026-12-28T09:05', by: '2026-12-30', total: 4290, items: 36, status: 'To pack' },
+  { no: 4189, who: 'Okafor and Daughters', at: '2026-12-28T08:12', by: '2027-01-04', total: 318.4, items: 4, status: 'To pack' },
+  { no: 4188, who: 'Harbour Bakery', at: '2026-12-27T16:40', by: '2026-12-29', total: 1204, items: 12, status: 'Packed' },
+  { no: 4187, who: 'Nguyen Dental Group', at: '2026-12-27T10:21', by: '2026-12-31', total: 86.5, items: 1, status: 'Sent' },
+  { no: 4186, who: 'Margaux Oyelaran', at: '2026-12-24T14:14', by: '2026-12-26', total: 412.5, items: 5, status: 'To pack' },
+  { no: 4185, who: 'Association of Independent Community Libraries', at: '2026-12-24T09:30', by: '2026-12-31', total: 2760, items: 48, status: 'Packed' },
+  { no: 4184, who: 'Bellbird Trading', at: '2026-12-23T11:02', by: '2026-12-28', total: 1204, items: 12, status: 'Sent' },
+  { no: 4183, who: 'Élan Studio', at: '2026-12-22T15:55', by: '2027-01-08', total: null, items: 3, status: 'To pack' },
+  { no: 4182, who: 'Dunmore Council', at: '2026-12-18T13:20', by: '2026-12-24', total: 7815.2, items: 120, status: 'To pack' },
+];
+const STEP = { 'To pack': 0, Packed: 1, Sent: 2 };
+// One fact to sort by: its name, its two directions in words, and the direction people usually want
+const FACTS = {
+  at: { name: 'Order date', up: 'Oldest first', down: 'Newest first', usual: 'down', get: (o) => o.at },
+  by: { name: 'Promised date', up: 'Soonest first', down: 'Latest first', usual: 'up', get: (o) => o.by },
+  who: { name: 'Customer', up: 'A to Z', down: 'Z to A', usual: 'up', get: (o) => o.who },
+  total: { name: 'Total', up: 'Lowest first', down: 'Highest first', usual: 'down', get: (o) => o.total },
+  items: { name: 'Items', up: 'Fewest first', down: 'Most first', usual: 'down', get: (o) => o.items },
+  status: { name: 'Status', up: 'To pack first', down: 'Sent first', usual: 'up', get: (o) => STEP[o.status] },
+};
+const byText = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare;
+// levels: [[fact, 'up' | 'down'], ...]. A missing value goes last both ways; equal ones stay newest first.
+function sorted(list, levels) {
+  return [...list].sort((a, b) => {
+    for (const [f, dir] of levels) {
+      const x = FACTS[f].get(a), y = FACTS[f].get(b);
+      if (x === y) continue;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      const c = typeof x === 'string' ? byText(x, y) : x - y;
+      if (c) return dir === 'up' ? c : -c;
+    }
+    return b.no - a.no;
+  });
+}
+const shortDay = (iso) => { const d = ui.date.fromIso(iso.slice(0, 10)), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'today' : n === 1 ? 'yesterday' : d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const upper = (t) => t[0].toUpperCase() + t.slice(1);
+const stateMark = (s) => '<span class="ui-status' + (s === 'Packed' ? ' ui-status--part' : s === 'Sent' ? ' ui-status--done' : '') + '">' + s + '</span>';
+const money = (n) => n == null ? '<span class="ui-muted">Not priced</span>' : ui.money(n);
+
+const COLS = ['no', 'who', 'at', 'by', 'items', 'status', 'total'];
+FACTS.no = { name: 'Order', up: 'Lowest number first', down: 'Highest number first', usual: 'down', get: (o) => o.no };
+const NUM = { items: 1, total: 1 }; // where a cell goes on the card of a phone. Items take the place of the promised date when they decide the order
+const place = (c, by) => by.includes('items') && (c === 'items' || c === 'by') ? (c === 'items' ? 'meta-end' : '') : PLACE[c];
+const PLACE = { who: 'title', at: 'meta', by: 'meta-end', status: 'status', total: 'end' };
+const cell = { no: (o) => '#' + o.no, who: (o) => ui.escape(o.who), at: (o) => '<span class="onlyphone">#' + o.no + ', </span>' + upper(shortDay(o.at)) + ', ' + clock(o.at), by: (o) => '<span class="onlyphone">Promised: </span>' + upper(shortDay(o.by)), items: (o) => '<span class="onlyphone">Items: </span>' + o.items, status: (o) => stateMark(o.status), total: (o) => money(o.total) };
+
+const $ = (id) => document.getElementById(id);
+let rows = ORDERS, now = ui.state === 'usual-order' ? ['at', 'down'] : ['total', 'down'];
+if (ui.state === 'many-orders') {
+  const more = Array.from({ length: 111 }, (_, i) => { const o = ORDERS[(i * 7) % 9], d = ui.date.addDays(ui.date.fromIso('2026-12-17'), -Math.floor(i / 3)); return { ...o, no: 4181 - i, at: ui.date.iso(d) + 'T' + ['15:10', '11:45', '09:20'][i % 3], by: ui.date.iso(ui.date.addDays(d, 4 + (i % 5))), total: Math.round(((i * 7919) % 480000) + 2500) / 100, items: 1 + ((i * 13) % 47), status: 'Sent' }; });
+  rows = [...ORDERS, ...more]; $('wrap').classList.add('ui-tablewrap--scroll'); $('wrap').dataset.long = ''; $('wrap').tabIndex = 0; $('wrap').setAttribute('role', 'region'); $('wrap').setAttribute('aria-label', 'Orders'); $('t').classList.add('ui-table--sticky');
+}
+if (ui.state !== 'default') $('kinds').hidden = true;
+$('n').textContent = rows.length;
+$('hr').innerHTML = COLS.map((c) => '<th scope="col" aria-sort="none" data-c="' + c + '"' + (NUM[c] ? ' class="is-num"' : '') + '><button class="ui-sort">' + FACTS[c].name + '<i></i></button></th>').join('');
+$('ps').innerHTML = COLS.filter((c) => c !== 'no').map((c) => ['down', 'up'].sort((a) => a === FACTS[c].usual ? -1 : 1).map((d) => '<option value="' + c + ' ' + d + '">' + FACTS[c].name + ', ' + FACTS[c][d].replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase()) + '</option>').join('')).join('');
+function draw(tell) {
+  const [f, d] = now;
+  $('hr').querySelectorAll('th').forEach((th) => {
+    const on = th.dataset.c === f, svg = th.querySelector('svg, i');
+    th.setAttribute('aria-sort', on ? (d === 'up' ? 'ascending' : 'descending') : 'none');
+    svg.outerHTML = ui.icon(on ? (d === 'up' ? 'arrow-up' : 'arrow-down') : 'up-down').replace('ui-icon', 'ui-icon up');
+  });
+  $('tb').innerHTML = sorted(rows, [now]).map((o) => '<tr>' + COLS.map((c) => '<td class="' + (NUM[c] ? 'is-num ' : '') + (c === f ? 'on' : '') + '"' + (place(c, [f]) ? ' data-m="' + place(c, [f]) + '"' : '') + '>' + cell[c](o) + '</td>').join('') + '</tr>').join('');
+  $('said').textContent = 'Sorted by ' + FACTS[f].name.toLowerCase() + ', ' + FACTS[f][d].replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase()) + (f === 'total' ? '. Orders without a price come last.' : '.');
+  $('ps').value = f + ' ' + d; $('back').hidden = f === 'at' && d === 'down';
+  if (tell) { $('wrap').scrollTop = 0; ui.say($('said').textContent); }
+}
+$('hr').addEventListener('click', (e) => { const b = e.target.closest('.ui-sort'); if (!b) return; const c = b.closest('th').dataset.c; now = [c, c === now[0] ? (now[1] === 'up' ? 'down' : 'up') : FACTS[c].usual]; draw(true); });
+$('ps').addEventListener('change', (e) => { now = e.target.value.split(' '); draw(true); });
+$('back').addEventListener('click', () => { now = ['at', 'down']; draw(true); $('hr').querySelector('[data-c="at"] button').focus({ preventScroll: true }); });
+draw();
+</script>
+</body>
+</html>

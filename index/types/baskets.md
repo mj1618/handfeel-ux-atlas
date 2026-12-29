@@ -3,8 +3,8 @@
 
 See what you are buying and what it costs, change it, and go on to pay.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: cart, shopping cart, shopping basket, basket, shopping bag, mini cart, cart drawer, slide-out cart, side cart, added to cart, add to cart confirmation, cart page, multi-vendor cart, split cart, group order, shared cart.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: baskets/promo-code-field.
+8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: cart, shopping cart, shopping basket, basket, shopping bag, mini cart, cart drawer, slide-out cart, side cart, added to cart, add to cart confirmation, cart page, multi-vendor cart, split cart, group order, shared cart, promo code, coupon code field, discount code field, voucher code, coupon box, apply coupon, enter promo code, redeem code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you run any shop at all: **Full cart page** (`page-to-check`). Links, reloads, codes, long orders and putting things aside need a page. Build it first, then choose what adding does.
 - If adding should show the sum, with two to ten things per visit: **Cart drawer** (`drawer-after-adding`). People see that it worked and can correct it without leaving.
 - If people add many things in a row: **Added-to-cart popup** (`added-popup`). It confirms without covering the page or asking to be closed.
+- If you give out discount codes and need the place to type one, in any cart or checkout: **Promo code field** (`promo-code-field`). It is one part of the summary. A closed link keeps people without a code on the page.
 - If carts are kept for days: **Cart with issue resolution** (`sorts-out-trouble`). Prices and stock change. Settle it on top of the cart page, before the checkout.
 - If several sellers send their own parcels: **Cart grouped by seller** (`split-by-seller`). Each has its own delivery price, day and smallest order. Ticks also make it the easiest way to buy only a part.
 - If everything has to be there by a certain day: **Cart with a need-by date** (`by-arrival-day`). It finds the late things and fixes them for a known price.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Full cart page | All lines and the total | Left | On the line | Plenty | Medium |
 | Cart drawer | New thing, then all lines | Covered, same place | On the line | Little | Medium: focus and Back |
+| Promo code field | A link in the summary | Around it, nothing covered | Not its job | It is that room | Medium: a reason for each refusal |
 | Added-to-cart popup | Only the new thing | Stays usable | One more at the product | None | Small |
 | Cart with issue resolution | What needs a decision | Left | After the decision | Plenty | Large: live price, stock |
 | Cart grouped by seller | Sellers, with ticks | Left | On the line | A delivery price per seller | Large: split delivery |
@@ -41,27 +43,32 @@ All lines on one page, with delivery, discount code and total beside them. Best 
 Adding slides the whole cart in from the side, over the page you were on. Best for: Shops where people add two to ten things in one visit and like to see the sum grow. Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup. Take storefront-screen/product-listing-with-cart-drawer when you need the product page around it too; this one when you only need the cart. In the test: Quick proof that it worked, with the sum beside it. After the fifth add, closing it gets tiring.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/drawer-after-adding.html)
 
-### 3. Added-to-cart popup (`added-popup`)
+### 3. Promo code field (`promo-code-field`)
+
+A quiet link opens the field, which says what the code took off or exactly why not. Best for: The order summary of a cart or a checkout in a shop that gives out codes. Avoid when: You give no codes at the moment: take the link away. Or the offer is for everybody: apply it by itself and show it as a line.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/promo-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/promo-code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/promo-code-field.html)
+
+### 4. Added-to-cart popup (`added-popup`)
 
 A small note under the cart button shows what was added, then goes away. Best for: Shops where people add one thing after another, and pages that must not be covered. Avoid when: People often add the wrong version or number. The popup can only add one more; taking away needs the cart page. In the test: Light and out of the way. Good for adding, no help for changing your mind.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/added-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/added-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/added-popup.html)
 
-### 4. Cart with issue resolution (`sorts-out-trouble`)
+### 5. Cart with issue resolution (`sorts-out-trouble`)
 
 What changed since last time stands on top, each with buttons that settle it. Best for: Carts that are kept for days: office supplies, furniture, groceries, wholesale. Put it on top of the cart page. Avoid when: Things are bought minutes after adding. Then a note on the line is enough. In the test: Bad news told plainly, each with an answer to press. You feel looked after, not told off.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/sorts-out-trouble.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/sorts-out-trouble.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/sorts-out-trouble-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/sorts-out-trouble.html)
 
-### 5. Cart grouped by seller (`split-by-seller`)
+### 6. Cart grouped by seller (`split-by-seller`)
 
 Lines are grouped by seller; tick what to buy now, and the rest stays in the cart. Best for: Marketplaces, and any shop where parts of a cart come from different places with their own delivery. Avoid when: There is one seller and one parcel. Ticks then only add a way to forget something. In the test: Orderly. You see who sends what and what it costs, and unticking feels safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/split-by-seller.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/split-by-seller-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/split-by-seller.html)
 
-### 6. Group order cart (`ordering-for-several`)
+### 7. Group order cart (`ordering-for-several`)
 
 Several people add their own things to one order; one person closes it and pays. Best for: Offices, classes, clubs and families: lunches, supplies, uniforms, equipment for new staff. Avoid when: One person decides for all. A normal cart with a note per line is faster. In the test: Clear who wants what and who is missing. Heavy for one person, a relief for seven.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/ordering-for-several.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/ordering-for-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/ordering-for-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/ordering-for-several.html)
 
-### 7. Cart with a need-by date (`by-arrival-day`)
+### 8. Cart with a need-by date (`by-arrival-day`)
 
 New idea, not seen in a product yet. Say when you need it. The cart shows what comes too late and what fixes it. Best for: Orders for a day that will not move: a first day at work, an event, a birthday, a building site. Avoid when: All products leave the same store on the same day, or arrival days are only guesses. In the test: One press and it is all there in time, with the price on the button. Without a deadline it is only more to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/by-arrival-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/by-arrival-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/by-arrival-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/by-arrival-day.html)
@@ -80,6 +87,7 @@ New idea, not seen in a product yet. Say when you need it. The cart shows what c
 - Lines that jump when a number changes, so the next press hits another product.
 - Counting down a reserved cart when nothing is really reserved.
 - Using the cart page as the only answer to "Add to cart", so people have to find their way back each time.
+- "Invalid code" for everything. Say whether it ended, was used, needs a bigger order or does not exist.
 
 ## Test results
 
@@ -115,6 +123,6 @@ Goals:
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Main action on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md), [Shop home page designs](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md)
+[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md), [Main action on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=baskets. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.json

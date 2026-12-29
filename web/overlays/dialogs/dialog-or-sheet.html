@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Dialog that becomes a sheet: edit a task</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-5) var(--sp-6); } .back h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .list li { border-bottom: 1px solid var(--line); }
+  .task { display: grid; grid-template-columns: minmax(0, 1fr) 160px 160px; align-items: center; gap: 2px var(--sp-4); width: 100%; min-height: 48px; padding: 6px var(--sp-2); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .task:hover { background: var(--wash-1); } .task b { font-weight: var(--fw-medium); } .task span { color: var(--text-muted); } .task.is-new { animation: arrived 4s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+
+  /* The window: one piece of content. The kit's --sheet puts it in the middle, and under 640 px at the bottom edge. */
+  .edit { max-height: min(calc(100dvh - 40px), 680px); } .edit form { background: inherit; } .edit .ui-dialog__body { padding-top: var(--sp-3); gap: var(--sp-4); } .edit fieldset { min-width: 0; } .edit .ui-textarea { min-height: 64px; }
+  .foot { position: sticky; bottom: 0; background: inherit; border-radius: inherit; } .ask p { margin: 0 auto 0 0; font-weight: var(--fw-medium); }
+  .status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .task { grid-template-columns: minmax(0, 1fr) auto; } .task b { grid-column: 1 / -1; } .status { grid-template-columns: minmax(0, 1fr); gap: 0; } .status .ui-choice { min-height: 44px; align-items: center; } .ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; padding-bottom: 4px; } }
+
+  /* The same page at two widths, next to each other. Both are live. */
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px 32px; align-items: start; max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); } .both h1 { grid-column: 1 / -1; margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .both figure { display: grid; gap: 10px; margin: 0; min-width: 0; } .both figcaption { line-height: 20px; } .both figcaption b { font-weight: var(--fw-medium); } .both figcaption span { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .both iframe { display: block; width: 100%; height: 616px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .both figure + figure iframe { border-radius: 28px; }
+  body:has(.both:not([hidden])) { background: var(--bg); }
+</style>
+</head>
+<body>
+<section class="both" id="both" hidden>
+  <h1>One dialog, two places</h1>
+  <figure><figcaption><b>640 px and wider: a dialog</b><span>In the middle. Close it with the cross, Escape or a click beside it</span></figcaption><iframe title="The page on a wide screen" data-wide></iframe></figure>
+  <figure><figcaption><b>Narrower: a sheet</b><span>From the bottom edge. Pull the handle down to close</span></figcaption><iframe title="The page on a phone"></iframe></figure>
+</section>
+<main class="back" id="page" hidden><h1>Website redesign</h1><ul class="list" id="tasks"></ul></main>
+
+<dialog class="ui-dialog ui-dialog--sheet edit" id="edit">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="form" novalidate autocomplete="off">
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body" id="fields">
+      <fieldset class="ui-choices"><legend>Status</legend><div class="status" id="status"></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="who">Assigned to</label><span class="ui-select"><select id="who"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2"></textarea></div>
+    </div>
+    <div class="foot">
+      <div class="ui-dialog__foot" id="act"><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+      <div class="ui-dialog__foot ask" id="ask" role="group" aria-labelledby="ask-q" hidden><p id="ask-q">Discard your changes?</p><button class="ui-btn ui-btn--primary" type="button" id="keep">Keep editing</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="toss">Discard</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search), framed = params.has('screen');
+  const STATUS = ['To do', 'In progress', 'With the customer', 'Done'], PEOPLE = ['Nobody yet', 'Amara Whitlock', 'Clara Voss', 'Felix Baumann', 'Dimitri Kalas', 'Anastasia Papadopoulou-Bennett'];
+  const tasks = [['Write the brief', 3, 1], ['Collect logos and photos', 2, 2], ['Design the home page', 1, 2, 'Waiting for the new logo'], ['Design the product and checkout pages', 0, 3], ['Build and test', 0, 4], ['Move the old content', 0, 0]].map(([name, status, who, note = '']) => ({ name, status, who, note }));
+  let at = null, fresh = null;
+  const draw = () => { $('tasks').innerHTML = tasks.map((t, i) => `<li><button class="task${i === fresh ? ' is-new' : ''}" type="button" data-i="${i}" aria-haspopup="dialog"><b>${ui.escape(t.name)}</b><span>${STATUS[t.status]}</span><span>${t.who ? PEOPLE[t.who] : ''}</span></button></li>`).join(''); };
+  $('status').innerHTML = STATUS.map((s, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="status" value="${i}"><span>${s}</span></label>`).join(''); $('who').innerHTML = PEOPLE.map((p, i) => `<option value="${i}">${p}</option>`).join('');
+
+  const dlg = $('edit'), form = $('form'), now = () => ({ status: +form.elements.status.value, who: +$('who').value, note: $('note').value.trim() });
+  const changed = () => { const a = now(), t = tasks[at]; return a.status !== t.status || a.who !== t.who || a.note !== t.note; };
+  let askedAt = 0, from = null;
+  function asking(yes, focus = true) { if ($('ask').hidden === !yes) return; if (yes) { from = dlg.contains(document.activeElement) ? document.activeElement : null; askedAt = performance.now(); } $('ask').hidden = !yes; $('act').hidden = yes; if (yes) $('keep').focus(); else if (focus) (from?.matches('input, select, textarea') ? from : $('who')).focus(); }
+  function edit(i, by) { at = i; const t = tasks[i]; $('title').textContent = t.name; form.elements.status.value = t.status; $('who').value = t.who; $('note').value = t.note; asking(false, false); ui.open(dlg, by); (form.querySelector(':checked')).focus({ focusVisible: by?.matches(':focus-visible') ?? false }); }
+  /** Every way out comes through here: Cancel, the cross, Escape, a press outside and the handle. */
+  function leave() { if (!$('ask').hidden) return asking(false); if (changed()) return asking(true); ui.close(dlg); }
+  $('tasks').onclick = (e) => { const b = e.target.closest('.task'); if (b) edit(+b.dataset.i, b); };
+  $('x').onclick = $('cancel').onclick = leave; $('keep').onclick = () => asking(false); $('toss').onclick = () => { if (performance.now() - askedAt > 400) ui.close(dlg); }; // the second half of a double-click is not an answer
+  dlg.addEventListener('cancel', (e) => { if (e.target === dlg) { e.preventDefault(); leave(); } });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); leave(); } });
+  dlg.addEventListener('ui:dismiss', (e) => { if (changed()) { e.preventDefault(); if ($('ask').hidden) asking(true); } }); // the sheet springs back up with the question in it
+  $('fields').addEventListener('focusin', () => asking(false, false));
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (!$('ask').hidden) return; if (!changed()) return ui.close(dlg); const t = tasks[at], old = { ...t }, i = at; Object.assign(t, now()); fresh = i; ui.close(dlg); draw(); document.querySelector(`[data-i="${i}"]`).focus({ preventScroll: true });
+    ui.toast('Task saved.', { action: 'Undo', onAction: () => { Object.assign(t, old); fresh = null; draw(); document.querySelector(`[data-i="${i}"]`).focus(); } }); });
+  // On a phone the keyboard covers the bottom of the page: lift the sheet above it
+  window.visualViewport?.addEventListener('resize', () => { const v = visualViewport; dlg.style.marginBottom = innerWidth <= 640 && innerHeight - v.height > 80 ? `${innerHeight - v.height - v.offsetTop}px` : ''; });
+
+  /* Wide enough: show both forms side by side. Otherwise the page itself, in the form that fits this screen. */
+  function start() {
+    draw(); const both = ui.state === 'default' && !framed && innerWidth >= 1080; $('both').hidden = !both; $('page').hidden = both;
+    if (both) { const fill = () => document.querySelectorAll('iframe').forEach((f) => { const p = new URLSearchParams(location.search); p.set('state', 'open'); p.set('screen', '1'); p.set('theme', document.documentElement.dataset.theme); const src = `${location.pathname}?${p}`; if (f.getAttribute('src') !== src) f.src = src; }); fill(); window.hf?.on?.('theme', fill); return; }
+    if (ui.state === 'closed') return; edit(2, document.querySelector('[data-i="2"]'));
+    if (ui.state === 'unsaved') { form.elements.status.value = 2; leave(); }
+    if (ui.state === 'saved') { form.elements.status.value = 2; form.requestSubmit(); }
+  }
+  addEventListener('DOMContentLoaded', start);
+  let wide = innerWidth >= 1080; addEventListener('resize', () => { if (!framed && ui.state === 'default' && wide !== innerWidth >= 1080) { wide = !wide; if (wide && dlg.open) ui.close(dlg); start(); } });
+</script>
+</body>
+</html>

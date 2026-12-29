@@ -3,7 +3,7 @@
 
 On a wide screen a card; on a phone it fills the width and loses its sides.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with rows or tables in cards that are also used on phones

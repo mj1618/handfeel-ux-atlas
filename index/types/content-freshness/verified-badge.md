@@ -77,6 +77,6 @@ The list and the page are two screens with a way back. The panel comes up from t
 
 - [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
 - [Out-of-date warning banner](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/out-of-date-banner.md): A warning above the text says the page may be wrong, and which part.
-- [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, and whether somebody must act.
+- [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Last updated date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/last-updated-date.md): A quiet line under the title says when the page was changed and last checked.

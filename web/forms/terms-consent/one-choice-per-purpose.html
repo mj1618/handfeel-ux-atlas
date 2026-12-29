@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate consent for each purpose</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1[tabindex], h2[tabindex], p[tabindex] { outline: none; }
+  .ui-form__actions { flex-wrap: wrap; } button.ui-link { padding-block: 2px; margin-block: -2px; }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+  .legal h3 { margin: 20px 0 4px; font-size: var(--fs-14); line-height: var(--lh-14); } .legal p, .ui-dialog__body.legal p { margin: 0; color: var(--text); } .legal p.ui-muted { color: var(--text-muted); }
+  .ui-link { text-align: start; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } .ok > .ui-icon { color: var(--good); } .ok p { margin: 0; grid-column: 2; overflow-wrap: anywhere; } .ok h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .ok button { grid-column: 2; justify-self: start; margin-top: 8px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .stage { max-width: 688px; }
+  .grp { margin: 0; padding: 0; border: 0; min-width: 0; } .grp + .grp { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .grp legend { float: left; width: 100%; padding: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .grp legend + * { clear: both; }
+  .grp > .hint { margin: 0 0 12px; padding-top: 4px; }
+  .grp .ui-choice { align-items: start; } .opts { display: grid; gap: 16px; }
+  .acts { margin-top: 28px; }
+  .rows { margin: 20px 0; border-top: 1px solid var(--line); } .rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rows dt, .rows dd { margin: 0; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rows .no { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <form id="form" novalidate><h1 class="ui-title" style="margin:0 0 20px">Before we open your account</h1>
+    <fieldset class="grp"><legend>Needed</legend><p class="hint ui-muted">Without this we cannot open an account.</p>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="agree" aria-describedby="agree-e"><span>I agree to the <button class="ui-link" type="button" data-ui-dialog="terms">Terms of service</button> and have read the <button class="ui-link" type="button" data-ui-dialog="privacy">Privacy policy</button></span></label><p class="ui-error" id="agree-e" hidden><i data-ui-icon="alert sm"></i><span>Tick this box to agree to the terms. The boxes below can stay empty.</span></p></fieldset>
+    <fieldset class="grp"><legend>Your choice</legend><p class="hint ui-muted">Your account works the same whatever you choose. An empty box means no.</p>
+      <div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="news"><span class="ui-choice__text"><span>Email about new features</span><span class="ui-small ui-muted">About once a month, from Pellrowe only.</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="phone"><span class="ui-choice__text"><span>A phone call to help you set up</span><span class="ui-small ui-muted">One call in the first two weeks, on the number you gave.</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="share"><span class="ui-choice__text"><span>Share your company name with our partner banks</span><span class="ui-small ui-muted">Two banks may write to you with loan offers. They never see your records.</span></span></label></div></fieldset>
+    <div class="ui-form__actions acts"><button class="ui-btn ui-btn--primary" id="go">Create account</button></div></form>
+  <section id="done" hidden><div class="ok"><i data-ui-icon="check-circle"></i><h2 id="title" tabindex="-1">Account created</h2><p>This is what you said today at 2:41 pm.</p></div>
+    <dl class="rows" id="said"></dl><div class="ui-form__actions"><button class="ui-btn ui-btn--primary" type="button" id="goon">Go to my account</button><button class="ui-btn" type="button" id="change">Change my choices</button></div></section>
+  <section id="later" hidden><h1 class="ui-title" id="ltitle" tabindex="-1" style="margin:0">What you have said yes to</h1><p class="ui-muted" style="margin:4px 0 0">Settings, privacy. A change counts at once.</p>
+    <div class="rows"><div><span>Terms of service<small>Agreed 28 Dec 2026, version of 1 December 2026</small></span><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="terms">Read</button></div>
+    <div><span id="s-news-l">Email about new features<small></small></span><input class="ui-switch" type="checkbox" role="switch" id="s-news" aria-labelledby="s-news-l"></div><div><span id="s-phone-l">A phone call to help you set up<small></small></span><input class="ui-switch" type="checkbox" role="switch" id="s-phone" aria-labelledby="s-phone-l"></div><div><span id="s-share-l">Share your company name with our partner banks<small></small></span><input class="ui-switch" type="checkbox" role="switch" id="s-share" aria-labelledby="s-share-l"></div></div>
+    <button class="ui-btn" type="button" id="restart">Start again</button></section>
+</main><dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="terms"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Terms of service</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body legal" tabindex="0"><p class="ui-muted">Version of 1 December 2026</p><h3>1. What you get</h3><p>You may use Pellrowe to send invoices, record bills and run reports for the businesses you add. Everybody you invite works under these terms too.</p><h3>2. What you pay</h3><p>The plan is billed each month in advance. You can change or stop it at any time, and it then ends with the paid month. We tell you 30 days before a price changes.</p><h3>3. Your data</h3><p>What you enter stays yours. We store it in Australia, keep a daily copy for 35 days and never sell it. You can export all of it as files whenever you like.</p><h3>4. What you must not do</h3><p>Do not use Pellrowe for businesses you have no right to act for, do not share one login between people, and do not try to get at the data of others.</p><h3>5. If something breaks</h3><p>We aim to be reachable 99.9 percent of the time. If we miss that in a month, you get a tenth of that month back without asking.</p><h3>6. What we answer for</h3><p>We answer for damage we cause up to the amount you paid in the last 12 months. This limit does not apply where the law does not allow it.</p><h3>7. Ending it</h3><p>You can close the account in Settings. We may close it if a bill stays unpaid for 60 days, after two reminders. Your data can be downloaded for 90 days after that.</p><h3>8. When these terms change</h3><p>We write to you at least 30 days before an important change and show what is different. If you do not agree, you can close the account before the day it starts.</p><h3>9. Which law applies</h3><p>The law of New South Wales applies. If we disagree, talk to us first at terms@pellrowe.example. A person answers within two working days, before anybody goes to court.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to the form</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="privacy"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Privacy policy</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body legal" tabindex="0"><p class="ui-muted">Version of 1 December 2026</p><h3>1. What we collect</h3><p>Your name, work email, the records you enter, and which pages you open.</p><h3>2. What we use it for</h3><p>To run your account, to keep it safe, and to answer when you ask for help.</p><h3>3. Who else sees it</h3><p>The companies that store our data and send our email. A list is on the privacy page.</p><h3>4. How long we keep it</h3><p>While you have an account, and for 90 days after it is closed. Invoices are kept for as long as tax law asks.</p><h3>5. What you can ask for</h3><p>A copy, a correction or removal, at privacy@pellrowe.example.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to the form</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = id => document.getElementById(id);
+const okMail = v => /^\S+@\S+\.\S+$/.test(v.trim());
+function fault(el, on) { el.setAttribute('aria-invalid', on ? 'true' : 'false'); $(el.id + '-e').hidden = !on; return on; }
+function busy(b, done) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); }
+const WHAT = [["news","Email about new features"],["phone","A phone call to help you set up"],["share","Share your company name with our partner banks"]];
+const views = ['form', 'done', 'later'], view = (v, f) => { for (const x of views) $(x).hidden = x !== v; if (f) { scrollTo(0, 0); $(f).focus(); ui.settle($(v)); } };
+$('agree').onchange = () => fault($('agree'), false);
+function done(move) {
+  $('said').innerHTML = '<div><dt>Terms of service</dt><dd>Yes</dd></div>' + WHAT.map(([k, t]) => '<div><dt>' + t + '</dt><dd class="' + ($(k).checked ? '' : 'no') + '">' + ($(k).checked ? 'Yes' : 'No') + '</dd></div>').join('');
+  view('done', move && 'title');
+}
+const note = (k, when) => { $('s-' + k + '-l').querySelector('small').textContent = ($('s-' + k).checked ? 'Yes' : 'No') + ', since ' + when; };
+function later(move) { for (const [k] of WHAT) { $('s-' + k).checked = $(k).checked; note(k, '28 Dec 2026'); } view('later', move && 'ltitle'); }
+for (const [k] of WHAT) $('s-' + k).onchange = () => { note(k, 'today, 2:44 pm'); ui.say($('s-' + k).checked ? 'Yes, saved' : 'No, saved'); };
+$('form').onsubmit = e => { e.preventDefault(); if (fault($('agree'), !$('agree').checked)) return $('agree').focus(); busy($('go'), () => done(true)); };
+$('change').onclick = $('goon').onclick = () => later(true);
+function reset() { fault($('agree'), false); for (const k of ['agree', 'news', 'phone', 'share']) $(k).checked = false; view('form'); }
+$('restart').onclick = () => { reset(); $('agree').focus(); };
+document.addEventListener('ui:state', () => { reset(); const s = ui.state; if (s === 'forgotten') { $('news').checked = true; fault($('agree'), true); } if (s === 'answered' || s === 'in-settings') { $('agree').checked = $('news').checked = true; s === 'answered' ? done() : later(); } });
+</script>
+</body>
+</html>

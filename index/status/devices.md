@@ -7,7 +7,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Watch settings `watch-settings` | screen | 58 | reviewed | `settings-pages-on-watch` | 0 of 2 | The four or five settings that matter on the wrist |
 | TV toast `tv-toast` | component | 52 | reviewed | `toasts-on-tv` | 0 of 0 | A card in the corner that never takes the remote away |
 | Watch app layout `watch-app-layout` | layout | 52 | reviewed | `app-shells-on-watch` | 0 of 3 | The few full pages of a watch app, turned with the crown or swiped |
-| TV focus state `tv-focus-state` | component | 51 | mapped |  | 0 of 4 | Shows which item the remote will act on |
+| TV focus state `tv-focus-state` | component | 51 | built | `keyboard-focus` | 2 of 4 | Shows which item the remote will act on |
 | Watch notification centre `watch-notification-centre` | screen | 51 | reviewed | `notification-centres-on-watch` | 0 of 2 | Waiting notices as a short list of cards |
 | Watch agenda `watch-agenda` | screen | 50 | reviewed | `calendars-on-watch` | 0 of 2 | The next event and the free time around it |
 | TV confirm and undo `tv-confirm-and-undo` | component | 48 | reviewed | `confirmations-on-tv` | 0 of 0 | Ask before a loss, or undo with the same key, by remote only |
