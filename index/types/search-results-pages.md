@@ -99,7 +99,7 @@ List at the left, pins at the right; move the map and the list follows. Best for
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One result page for a product, built once and used everywhere: **Simple results list**. Four of five goals in 2 to 6 presses without a wrong turn, the same at both widths. The least to build.
 - Best for Getting from hundreds of results to exactly the right few: **Results with filter sidebar**. One tick left exactly the three orders to pack out of 178. On a phone the same filter took two presses more.

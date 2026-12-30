@@ -83,7 +83,7 @@ Plain text says what it does, time, cost and what you need, then one Start butto
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Visitors who have never heard of you and have doubts: **Long scrolling landing page**. All five goals were reached at ease 5 or more, and it was the only page with every price in a table and with figures of a customer. The safe choice.
 - Best for Software that one picture explains: **Product screenshot landing page**. One press in the picture showed how a sick shift is filled, ease 7 at both widths. The long page and the audience page told it in words, ease 5 to 6.

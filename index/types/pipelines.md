@@ -75,7 +75,7 @@ A chart from last week's total to today's. Press a step to see its deals. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One view for a sales team: **Pipeline board**. Five of seven goals reached at both widths in one to five presses, and moving a deal was one drag.
 - Best for Never forgetting a customer: **Deal list by next activity**. Four presses at both widths, and the filter names exactly those deals. Ease 7 of 7.

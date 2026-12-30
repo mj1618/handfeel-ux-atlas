@@ -174,13 +174,15 @@ Building and testing are separate jobs and may be weeks apart. A type is publish
 
 A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type** (an option added later may bring goals of its own, up to 9 in all, tried on it and its nearest neighbours), from screenshots and presses, at 1280 and 390 px, and
 records per option: reached or not, presses, wrong turns, first press right, ease out of 7, one honest sentence on how it feels, easy, hard.
+It judges as a person would, by [people.md](../skills/handfeel-ux-library/references/people.md): `glance` says what the eye lands on first, second and third, whether that answers the main goal within five seconds, how many words are on the first screen at 1280 px (from `glance.mjs`) and what was or could be taken away. `foundBy` says how each goal was found: `glance`, `scan` or `read`. `read` is a fault, with ease 4 at most. Reviews since 31 December 2026 have both.
 Then it fixes what is broken, re-tests what it fixed, and corrects `decide`, `compare` and `tradeoffs` to match what it saw: opinions give way to evidence.
 Agents test in real browser engines; never say or imply that people did.
 
 ```jsonc
 { "method": "agent-driven browser session, same goals on every option", "date": "", "tester": "",
   "goals": [""],
-  "options": { "action-panel": { "results": [{ "goal": 0, "width": 1280, "reached": true, "presses": 3, "wrongTurns": 0, "firstPressRight": true, "ease": 6 }],
+  "options": { "action-panel": { "glance": { "sees": ["", "", ""], "answers": true, "words": 120, "tooMuch": [""] },
+      "results": [{ "goal": 0, "width": 1280, "reached": true, "foundBy": "glance|scan|read", "presses": 3, "wrongTurns": 0, "firstPressRight": true, "ease": 6 }],
       "feel": "max 160 chars", "easy": [""], "hard": [""], "verdict": "ship|ship-with-caveats|needs-work", "openIssues": [] } },
   "best": [{ "for": "a situation", "option": "", "why": "from the results" }],
   "fixed": [{ "option": "", "severity": "blocker|major|minor", "what": "", "fix": "" }] }

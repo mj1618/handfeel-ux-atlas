@@ -95,7 +95,7 @@ Apply in steps, then follow a status page until someone approves you. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses are clicks, taps and Enter. Typing and Tab are not counted: Tab was used between fields at 1280, a tap on every field at 390. Goals 1, 3 and 4 count from the moment the trouble is noticed, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses are clicks, taps and Enter. Typing and Tab are not counted: Tab was used between fields at 1280, a tap on every field at 390. Goals 1, 3 and 4 count from the moment the trouble is noticed, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Anyone can sign up, and most people come alone: **Single-page sign-up**. Two presses at 1280 and three at 390 to the first screen, and a known email became sign-in with the address filled in.
 - Best for Someone in the team sent for this person: **Invitation sign-up**. Fewest presses to colleagues: two at both widths, against three and a code in team discovery.

@@ -83,7 +83,7 @@ Say when you are free and see only the events you can reach and be back from in 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, two for a dropdown or a menu, and not typing, scrolling or swiping. A goal counts as reached when the answer stands on the screen; the hard goal when the right date is saved, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, two for a dropdown or a menu, and not typing, scrolling or swiping. A goal counts as reached when the answer stands on the screen; the hard goal when the right date is saved, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People come with a day in mind, or you are not sure: **Event list by day**. All five goals reached, none with more than three presses, and the free places stand in the row
 - Best for People know what they like but not when: **Event cards by category**. This weekend and Family took two presses and gave three cards with pictures; for a certain day it needed three or four

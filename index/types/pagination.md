@@ -69,7 +69,7 @@ Scrolling loads more by itself, and a rail shows the month you are at and lets y
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Tables and search results in daily work: **Numbered pages**. 1 press to go on, 1 to the far end on a desktop, and the page survived Back and a reload. Only a date was slow: 8 presses
 - Best for Short browsing lists, above all on phones and above a footer: **Load more button**. 1 press for more and the exact place after Back. It failed both far goals, so not for long lists

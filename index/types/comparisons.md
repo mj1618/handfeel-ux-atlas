@@ -96,7 +96,7 @@ A numbered list with scores on top, then a short review of each. Best for: Revie
 
 ## Test results
 
-agent-driven browser session, same goals on every option, in two rounds by different agents. Goals 1 to 5 were measured in the first round and looked at again on every option that changed. Goals 6 to 8 come from the second round and were done on the final version. Goal 9 is only for records that disagree, tried on that option and its two nearest neighbours. Presses are clicks, taps and swipes; typing is not counted., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, in two rounds by different agents. Goals 1 to 5 were measured in the first round and looked at again on every option that changed. Goals 6 to 8 come from the second round and were done on the final version. Goal 9 is only for records that disagree, tried on that option and its two nearest neighbours. Presses are clicks, taps and swipes; typing is not counted., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Checking two to four things on many facts: **Comparison table**. Every product goal but the ten-second answer. A need nobody planned for took one press at 1280 px and two at 390 px, against six when only two are on screen. It gives no advice by itself.
 - Best for Giving an answer fast: **Verdict-first comparison page**. Answer, reason and price without a press at both widths, and the catch of any other pick after one press. A need outside its four took a look in the table.

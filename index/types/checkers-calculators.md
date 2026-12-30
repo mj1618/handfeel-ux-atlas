@@ -85,7 +85,7 @@ Type the result you can live with and see which inputs would get you there. Best
 
 ## Test results
 
-agent-driven browser session, same goals on every option. A press is a tap, a click or a key such as Enter; typing an amount is not counted. Choosing from a system list counts as two and was set directly. The numbers are for the final version, so the way was already known, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. A press is a tap, a click or a key such as Enter; typing an amount is not counted. Choosing from a system list counts as two and was set directly. The numbers are for the final version, so the way was already known, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One figure, and people want to try values: **Calculator with live result**. The full monthly amount in two presses at both widths, ease 7. It is the fastest start of the seven.
 - Best for Yes or no, with questions that depend on earlier answers, above all on a phone: **Eligibility checker**. Reached without a wrong turn, and the no offered changes that turned it into a yes with one press. It costs 13 to 16 presses.

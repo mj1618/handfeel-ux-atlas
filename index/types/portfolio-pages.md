@@ -75,7 +75,7 @@ A sortable list of project names; the picture beside it follows the row you are 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most studios and makers, above all when range and taste are what sells: **Project thumbnail grid**. Range and taste were clear without a press at both widths (ease 7, the highest). The slideshow needed five turns for the same.
 - Best for Expensive work, where a client must be convinced before calling: **Selected case studies**. The only page with proof on the first screen: no press, ease 7 at both widths. Every other page needed a press and a scroll.

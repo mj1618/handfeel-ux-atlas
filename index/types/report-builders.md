@@ -90,7 +90,7 @@ New idea, not seen in a product yet. Paste the table you make by hand; its figur
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An answer in under a minute, for people who build reports rarely: **Report templates by question**. Three presses at both widths to a sentence with the answer, two more for the web shop alone. Nothing to learn first.
 - Best for People who make their own reports every month: **Metric and dimension report builder**. Two presses to last month and four to the web shop alone, with every change visible and undoable. It covers more questions than the ready-made ones.

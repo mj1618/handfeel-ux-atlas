@@ -80,7 +80,7 @@ New idea, not seen in a product yet. Type what you can spend, and see which line
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, and Enter where it takes an answer; typed letters, the press into a field that is already chosen, and scrolling are not counted. Goals changed by a repair were done again by the same agent, who knew the way by then. Every page was also used by keyboard alone, seen in a dark and a loud colour scheme, and opened at 360 px. The quote builder is the seller's screen, so goals of the customer end there early., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, and Enter where it takes an answer; typed letters, the press into a field that is already chosen, and scrolling are not counted. Goals changed by a repair were done again by the same agent, who knew the way by then. Every page was also used by keyboard alone, seen in a dark and a loud colour scheme, and opened at 360 px. The quote builder is the seller's screen, so goals of the customer end there early., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One price, and you want a yes today: **Quote with e-signature**. Total and end date in view at once, signed with three presses, and the page becomes the record.
 - Best for The customer says it is about $2,000 too much: **Quote that fits a budget**. The only page where the customer got to the sum alone: one entry, a firm $14,949, and what each saving costs them.

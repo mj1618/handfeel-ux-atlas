@@ -75,7 +75,7 @@ Hold Alt and every button shows its letter. Press the letter to use the button. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Icon buttons on a computer: **Tooltip**. The purpose was clear with 0 presses. On a phone the first tap acted before the name was seen, so print names there.
 - Best for Explaining a term, a rule or a total, on any device: **Help popover**. 1 press on both screens, 7 of 7. It was the only option that could say where a figure comes from.

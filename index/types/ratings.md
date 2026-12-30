@@ -92,7 +92,7 @@ A short table: rate each named quality from 1 to 5, or say you are not sure. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One score in a form or an order list: **Star rating**. Two presses with Submit, one to change it and one to take it back, no wrong turns at either width.
 - Best for A bad score that should end with somebody helping: **Star rating with follow-up**. Words, reason and contact went in with one form and five presses. In the review form, the in-app card and the helpful question support was a separate link afterwards.

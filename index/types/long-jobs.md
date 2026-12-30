@@ -90,7 +90,7 @@ New idea, not seen in a product yet. Failed ones show under the bar at once. Fix
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One job that people wait for: **Inline progress bar with count**. Waiting, halting and a standstill all reached with one press and ease 7. It has nothing for failed items.
 - Best for A batch where some fail: **Partial success result**. Two presses and an address repaired one, and the 1,233 good ones were left alone. Use it as the end of the other options.

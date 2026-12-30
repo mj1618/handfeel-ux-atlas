@@ -92,7 +92,7 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary form that fits on one or two screens: **Inline validation on blur**. The fault was read without a press and repaired with one. An own mistake was named on leaving the field, where the summary said nothing until Save.
 - Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared and saved in five presses at both widths, and none was missed. The list and Next one do the searching that inline messages leave to you.

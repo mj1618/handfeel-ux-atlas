@@ -78,7 +78,7 @@ A large search box and a size finder take the place of the banner. Best for: Par
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for First visits to a wide range: **Shop by category tiles**. The only page with all eight categories and a lowest price for each in the first screen at both widths. The others needed a swipe or up to 4.8 screens on a phone. No goal took more than 3 presses.
 - Best for A small shop, up to about 100 products: **All products grid**. No goal took more than 2 presses, and all six together took 9 at both widths. On a phone the others took 10 to 17.

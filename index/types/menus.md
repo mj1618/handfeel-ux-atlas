@@ -86,7 +86,7 @@ Right-click a row, or several selected rows, and the menu opens at the pointer. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A record or a page with three to eight actions: **Dropdown menu**. Two presses to act, one to undo, and no wrong turn at either width.
 - Best for A table where most rows need the same thing: **Row action with overflow menu**. The only one that did the everyday thing in one press. All others needed two.

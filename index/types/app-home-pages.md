@@ -99,7 +99,7 @@ Shows what your colleagues changed since your last visit, by project. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People return to the same files, projects or records: **Recent and starred**. Every option reopened the last thing with one press, but here it is one large button that also says where you stopped, and on a phone it needs no scrolling.
 - Best for People get tasks with dates from others: **My work today**. Two presses for the late job and one for a tick, at both widths and without scrolling. Recent, Search-first and Unfinished work took three and two.

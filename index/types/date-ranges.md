@@ -74,7 +74,7 @@ A rule, such as the last 14 days, that moves forward by itself every day. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, at 1280 and 390 px, by looking at pictures and pressing. This is a second round by a fresh tester; the numbers are for the final version. Going into a field, typing one value and Enter count as one press each. Report pickers and the stepper used past dates; the two pickers for plans used coming dates, because their past days are closed., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, at 1280 and 390 px, by looking at pictures and pressing. This is a second round by a fresh tester; the numbers are for the final version. Going into a field, typing one value and Enter count as one press each. Report pickers and the stepper used past dates; the two pickers for plans used coming dates, because their past days are closed., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A report, list or dashboard where people mostly want the usual periods: **Date range picker with presets**. A usual period took 2 presses and odd dates 4, or 6 on a phone. It reached four of the five goals.
 - Best for A form with a start and an end, or dates people correct later: **Start and end date fields**. It gave the eight days in 3 presses, and changed the end alone in 3, with nothing to apply.

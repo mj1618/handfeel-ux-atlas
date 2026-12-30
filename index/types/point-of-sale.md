@@ -74,7 +74,7 @@ Count notes and coins, then see if the drawer is short or over, and what goes to
 
 ## Test results
 
-agent-driven browser session, same goals on every option, at 1280 and 390 px. Presses count clicks and taps, and a typed number as one with the press before it. Goals follow one another, so the screen of the goal before is open. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, at 1280 and 390 px. Presses count clicks and taps, and a typed number as one with the press before it. Goals follow one another, so the screen of the goal before is open. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Cafes, bakeries and small shops: **Product tiles with cart**. One press for an item and one to take it back, at both widths. Nothing was faster for goods without a code.
 - Best for Full baskets with barcodes: **Barcode-first till**. A code and Enter add an item without a press, and an unknown code did not stop the sale.

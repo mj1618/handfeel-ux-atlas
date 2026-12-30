@@ -86,7 +86,7 @@ Ask somebody else for one answer. They reply from a link, and it lands in your f
 
 ## Test results
 
-agent-driven browser session, same goals on every option. “Delegate a question” was added and tested later by a third agent, with the wizard and the task list beside it. Goal 5 came with it and was tried on these three only, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. “Delegate a question” was added and tested later by a third agent, with the wizard and the task list beside it. Goal 5 came with it and was tried on these three only, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A form of 4 to 7 parts in a set order, done in one sitting: **Stepper wizard**. Step, total and minutes left are on every screen, and a changed answer led to the added step and straight back to Review: 6 presses, no wrong turn.
 - Best for 3 or 4 short parts, such as a checkout or a booking: **Accordion form**. 11 presses to the end against 13 in the wizard, and 5 for the hard case, as few as any. Earlier answers stay in sight.

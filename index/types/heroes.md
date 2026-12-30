@@ -81,7 +81,7 @@ New idea, not seen in a product yet. Beside the offer and its button, five commo
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The product is a screen people will recognise: **Hero with product screenshot**. Shows the screen and a worked price of $64 without a press. Expect presses on the picture: that was the first press for the total at both widths.
 - Best for One sentence explains the offer, or most visitors are on phones: **Text-only hero**. What, how much, the way on and the cancelling rule were all on the first phone screen; three goals at ease 7 there.

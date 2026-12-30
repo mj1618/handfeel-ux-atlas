@@ -95,7 +95,7 @@ An item appears in the menu only while something is waiting in it. Best for: Rar
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most business apps with up to about 18 pages: **Grouped sidebar**. At 1280 px three goals took one press and the buried one two, without a wrong turn, and nothing had to be opened or learned.
 - Best for All-day work beside wide tables: **Collapsible icon sidebar**. Gives 191 px back to the page and stays collapsed after a reload. As icons, unpaid invoices and low stock took two presses instead of one.

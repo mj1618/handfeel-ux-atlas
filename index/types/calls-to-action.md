@@ -84,7 +84,7 @@ Beside the main button, "Not today?" sends one reminder on the day you pick, the
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any page that ends with one thing to do: **CTA banner**. Three presses from the button to the link in the inbox, ease 7, and nothing to close or decline. It has nothing for people who want to wait or ask.
 - Best for Reaching a person when the problem needs a talk: **Book a call**. Three presses and it ends with a name and a minute, ease 7. The contact form took four and ends with a time to wait for.

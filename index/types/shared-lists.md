@@ -78,7 +78,7 @@ Tags that look alike are put side by side: choose the name to keep, then merge o
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A short, flat list that somebody adds to now and then: **Category list with side form**. 2 presses to add one, at both widths, and the cursor waits for the next. It warned about Cushions and throws while Cushion was being typed.
 - Best for Hundreds of tags that everybody types into: **Tag table with bulk actions**. The only one that merged two tags of our own choice without a detour, in 6 presses, and it reached four of the five goals at both widths.

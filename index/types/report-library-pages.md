@@ -74,7 +74,7 @@ Reports are listed as questions. Press one and the answer opens under it. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A fixed set of 20 to 80 reports, for everybody: **Reports by category**. Four of five goals took one press at 1280, and none more than two at either width. The safe first choice.
 - Best for The same few reports every week: **Pinned and recent reports**. What customers owe and the official margin were on the page as figures before the first press. A report out of sight needed a search.

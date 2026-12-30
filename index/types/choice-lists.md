@@ -110,7 +110,7 @@ Click answers in the order you like them, or drag them. A number shows the place
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary form field with clear labels: **Radio button list**. Two presses and no wrong turns at either width. It failed only when the labels had to explain themselves.
 - Best for Some people will want something that is not listed: **Radio button list**. Other took one press and then typing. Cards, conditional fields and auto-advance had no place to say it.

@@ -92,7 +92,7 @@ Several feeds side by side, each scrolling on its own; you choose the columns. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A normal community or team feed, and whenever you are not sure: **Single-column feed**. All five goals at both widths. Answering took 2 presses, one group 2, and the end says honestly whether anything is left.
 - Best for A community with several groups, or one where questions must not be missed: **Three-column social layout**. The unanswered question was one press away and one group too. Saved and found again in 2. The end clears every number.

@@ -76,7 +76,7 @@ One conversation with your contact. Requests and files appear in it as cards. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Routes were found from pictures first and then repeated on the final version at 1280 and 390 px. Typing and scrolling are not counted as presses, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Routes were found from pictures first and then repeated on the final version at 1280 and 390 px. Typing and scrolling are not counted as presses, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Clients who come from an email to do one thing: **Next step first**. The urgent request was answered in 2 presses, 3 everywhere else, and nothing had to be opened first.
 - Best for Many kinds of things over years: **Portal with tabs**. State and end date were in view at both sizes on every tab, no goal took more than 3 presses, and no goal was harder on a phone.

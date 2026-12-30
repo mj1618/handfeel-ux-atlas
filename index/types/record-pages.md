@@ -100,7 +100,7 @@ A bar with Previous, Next and "7 of 23" walks through the list you came from. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A default for customers, cases, orders and jobs: **Main column with details sidebar**. No goal took more than two presses at 1280 or 390 px, and none had a wrong turn.
 - Best for Jobs and orders that end in an invoice and a payment: **Record page with related documents bar**. The part that was not bought was found and ordered with one press at both widths. It is the only option where a missing invoice shows, and making and sending it took two presses.

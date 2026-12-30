@@ -90,7 +90,7 @@ The first press turns it red and asks. The second press does it. Best for: Small
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any page, form or dialog: **Primary, secondary and quiet buttons**. Main action done with one press at both widths. It is the only one that shows which of several actions matters most.
 - Best for Sending, saving or paying over a network: **Loading button**. The failed send was explained and done again on the same button, and a double press or held key sent once.

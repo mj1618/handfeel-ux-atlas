@@ -89,7 +89,7 @@ A list of steps gets one yes. Untick what you do not want; final steps are marke
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and keys that act; typing one text counts as one press, scrolling is not counted., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and keys that act; typing one text counts as one press, scrolling is not counted., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One request that needs a careful answer: **Approve, reject or ask**. Consequence, question and reason took no more than three presses, on a phone too
 - Best for Several different requests a day: **Approvals inbox**. One press per request, and the next one opens by itself

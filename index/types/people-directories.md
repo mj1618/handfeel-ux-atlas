@@ -69,7 +69,7 @@ Large photos with name and job, grouped by team, your own team first. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typing, Enter or scrolling. Goals 5 and 6 are about one record and were tried on the profile and on its nearest neighbour, the directory. A goal that cannot start on an option has 0 presses and is not reached, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typing, Enter or scrolling. Goals 5 and 6 are about one record and were tried on the profile and on its nearest neighbour, the directory. A goal that cannot start on an option has 0 presses and is not reached, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One people page for the whole company: **Searchable staff directory**. The only option that reached all five search goals with three presses at most, four of them with an ease of 6 or 7
 - Best for Changing somebody’s pay or job, and controlling who sees what: **Employee profile**. A raise with its start day took three presses, and one press showed what everyone else sees. The panel in the directory offers neither

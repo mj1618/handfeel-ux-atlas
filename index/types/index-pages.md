@@ -74,7 +74,7 @@ Rows grouped under their status, each with a button for the next step. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A team that asks the same questions every day: **Table with saved view tabs**. One press for a known question, and four presses to give six orders to somebody else.
 - Best for A first version, a short list or mostly phones: **Simple list with search and filters**. Read at first sight, and the phone page is nearly the same page. Changing six orders took 22 presses, so add ticks when that happens often.

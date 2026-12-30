@@ -103,7 +103,7 @@ A few very large numbers that update by themselves, for a screen on the wall. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A daily look: is everything normal, and if not, why?: **KPI overview dashboard**. Income against last week took 0 presses, and 1 press named the class behind the no-shows. No other option did both.
 - Best for People who open the product to get work done: **Task-first dashboard**. The only one where the urgent class was settled on the page itself, with 1 press. Four others hand over to another page, three do not get there.

@@ -81,7 +81,7 @@ Shows who has the page open right now; press an avatar to follow them. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any table, list or detail page that names a person: **Avatar with name and detail**. The only one that gave name, role and "away" with 0 presses at both widths. Start here; it cannot change an owner.
 - Best for Work that changes hands often: **Assignee picker**. The only one that could change an existing owner: 2 presses at both widths, with Undo. It does not lead to the person.

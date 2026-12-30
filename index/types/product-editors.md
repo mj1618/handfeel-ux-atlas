@@ -82,7 +82,7 @@ New idea, not seen in a product yet. Copy a similar product, then see what must 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter or paste where it takes an answer; choosing from a list counts as two; typed letters, keys that select text and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then, so wrong turns are low. A goal an option has no place for is recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter or paste where it takes an answer; choosing from a list counts as two; typed letters, keys that select text and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then, so wrong turns are low. A goal an option has no place for is recorded as not reached., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One editor for an ordinary shop: **Two-column product editor**. Reached adding, repricing, one count and the repair, with 3 to 6 presses each. Its weak spots, many versions and the phone view, are what the grid and the preview add
 - Best for Prices or stock across many sizes and colours: **Variant matrix editor**. 4 presses for one price in twelve colours, 38 on the page. One count took 3, without scrolling

@@ -89,7 +89,7 @@ All your companies stay in a strip at the left, with a count of what is new in e
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Two to ten companies, changed now and then: **Workspace dropdown**. Two presses to the right one of two equal names, on the same page, and a half typed invoice was one press away. The best start for most products.
 - Best for One owner of several companies who asks what waits in any of them: **Switcher with All workspaces**. The total of four companies took no press, against six and adding up in the dropdown. A customer of a forgotten company took one search, against four presses and a wrong visit.

@@ -69,7 +69,7 @@ After days away, a few sentences say what changed and what needs you. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most products, with a few notifications a day: **Notification bell dropdown**. One press to the task, one to clear all, and no wrong turn in any goal. Its weak spot was keeping something for tomorrow: four presses for a small dot
 - Best for Dozens a day that all have to be dealt with: **Notification inbox page**. The only one that brings an item back at a time you choose, in three presses. The next item opens by itself after Done

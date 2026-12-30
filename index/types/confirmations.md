@@ -100,7 +100,7 @@ It is erased on a set date, and anyone can stop it until then. Best for: Account
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Cancel dialog with reason and refund and Interruption page were added later and tried by a third agent with the same goals, counted from the list. The standard confirm dialog was used again beside them and gave the same presses., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Cancel dialog with reason and refund and Interruption page were added later and tried by a third agent with the same goals, counted from the list. The standard confirm dialog was used again beside them and gave the same presses., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Everyday deleting of things that can be put back: **Undo instead of confirm**. 1 press every time, where a question makes it 2 to 4, and 1 press to get it back after it was done. Confirm only when unusual matched it on ordinary projects, but it needs limits to be set.
 - Best for Deleting something other people depend on: **Confirm dialog with consequences**. 1 press showed tasks, meeting and members and what each is told, the easiest of all to read (7 of 7). It also adds up several projects in one dialog.

@@ -99,7 +99,7 @@ Type two values by hand and the rest of the column is suggested in grey. Best fo
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A value now and then: **Inline cell editing**. Two presses, nothing to learn, and Undo in one
 - Best for One new value in every row: **Always-open input column**. Ten values in 11 presses, with the old ones beside them and a count of what is left

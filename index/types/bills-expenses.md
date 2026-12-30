@@ -90,7 +90,7 @@ Set a limit for a supplier and see which past bills it would have approved. Best
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Many different bills from paper or email: **Bill capture with document view**. Five bills with four different problems were cleared in seven presses, and a copy and a new bank account were caught.
 - Best for One receipt, right after paying: **Receipt photo expense claim**. One press at both widths, with the limit and the payday in view.

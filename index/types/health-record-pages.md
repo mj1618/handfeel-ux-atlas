@@ -77,7 +77,7 @@ Today's tasks to tick off, what the clinic does and when, and how close the goal
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Patients who open a message about new results, or when you are not sure: **Test results in plain words**. Seeing what is wrong and booking the follow-up took 2 presses without scrolling, ease 7 at both widths. The past of that value was one press more.
 - Best for A dentist, a new doctor, or any treatment: **Health summary by topic**. The only layout with the drug to avoid and its reaction in view at 0 presses, at both widths.

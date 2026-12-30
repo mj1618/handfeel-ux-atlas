@@ -76,7 +76,7 @@ Shows only the most urgent notice. "2 more" opens the rest underneath. Best for:
 
 ## Test results
 
-agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px. A double press counts as one press, scrolling does not count, 0 presses means the answer was already on the screen. The numbers are for the final version. This is the second round, by a fresh agent., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px. A double press counts as one press, scrolling does not count, 0 presses means the answer was already on the screen. The numbers are for the final version. This is the second round, by a fresh agent., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An outage, a mode or a trial that ends: **Basic banner**. Understood with 0 presses and answered in the same line after 1 or 2. It fails "look it up again", so do not give a cross to anything people need later.
 - Best for Work stops on a date unless somebody pays or confirms: **Required action banner**. Solved in 2 presses from any page, and it can always be found again with 0. It fails "get it out of my way" on purpose.

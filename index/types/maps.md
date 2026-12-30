@@ -75,7 +75,7 @@ Districts are shaded by a figure, and a ranking beside the map says the same. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option; each option was built for one of the goals, and the others were judged from its first screen or tried where something looked promising; scrolling and typing are not counted as presses, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; each option was built for one of the goals, and the others were judged from its first screen or tried where something looked promising; scrolling and typing are not counted as presses, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One address that people have to reach: **Location card with directions**. The way from the train and the right door were found without a press at both widths. The list with a map took four presses and then left it to another app.
 - Best for Choosing the nearest of many places: **Split list and map**. Four presses from an address to a chosen place at both widths, with distance and closing time in each row.

@@ -89,7 +89,7 @@ A month that marks the days nobody filled in; save one and the next opens. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Days made of appointments, on a wide screen: **Week time grid**. Two hours were booked in 2 presses and a visit moved to another day and hour in 1 drag, against 3 to 5 presses elsewhere.
 - Best for Whole-day things and an overview of the month: **Month view**. The busiest day opened in 1 press and an empty fortnight showed as two empty rows, at both sizes.

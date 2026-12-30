@@ -82,7 +82,7 @@ What happens right now, minute by minute, with today beside last Monday. Best fo
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A small team that reads its own numbers: **One-page overview**. It reached the first five goals at both widths with at most 2 presses, and three of them without any. Only targets and names are missing.
 - Best for Finding out why one main figure moved: **Metric tree**. The first sentence named the cause and its price in dollars without a press. Small parts cost more: 3 presses for the newsletter.

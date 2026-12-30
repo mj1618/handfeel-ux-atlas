@@ -86,7 +86,7 @@ Lists what the product cannot run without; for each, add one that fits or say yo
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Buying a product that does not run by itself: **Required accessory check**. The only one that reached the hard goal: it said the owned battery fits and sold only the charger, $234 instead of $338. Buying everything took 3 presses.
 - Best for The fastest way to a complete set: **Frequently bought together**. Tool, battery and charger in 2 presses at both widths, with the total shown before. Required accessory check needed 3.

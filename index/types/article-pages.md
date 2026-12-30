@@ -76,7 +76,7 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Reading one piece from top to bottom: **Single-column article**. Every goal was reached without a wrong turn and nothing stands beside the text. The price is scrolling 2,800 to 4,600 px to anything that is not at the top.
 - Best for Somebody comes for one part of a long piece: **Article with sticky table of contents**. The advice took one press and no scrolling at both sizes. The plain column needed 2,800 px and more. A vague heading spoils it: the outcome was looked for under the wrong one first.

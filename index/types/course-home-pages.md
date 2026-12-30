@@ -74,7 +74,7 @@ Lessons are stops on one path. Each opens the next, and a check opens the next l
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A course that mixes lessons, classes and tasks, or when you are not sure: **Course modules list**. No goal took more than 3 presses, there was no wrong turn, and an old lesson was two presses away. No ease below 5.
 - Best for People who learn alone and only want to go on: **Continue where you left off**. One press on the largest button, ease 7 at both widths, and after a lesson the next one is in the same place. A later class was among the slowest: ease 3 on a phone.

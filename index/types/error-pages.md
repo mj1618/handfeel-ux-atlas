@@ -94,7 +94,7 @@ Says what this browser or screen lacks, how to update, and how to go on elsewher
 
 ## Test results
 
-agent-driven Chromium session with mouse, touch and keyboard, same goals on every option, at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people.
+agent-driven Chromium session with mouse, touch and keyboard, same goals on every option, at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The first version, one page for all errors: **Simple error page**. One template with four texts, support in 1 press. It is the only one that lost typed work, so add the 500 page where people fill in forms.
 - Best for Wrong, old and deleted links: **404 page with suggestions**. The right invoice took 1 press. The simple page took 3, and 4 on a phone.

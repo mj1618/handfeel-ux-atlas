@@ -104,7 +104,7 @@ New idea, not seen in a product yet. Shows when each person last opened it. Afte
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses are counted from the open dialog, typing is not counted, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses are counted from the open dialog, typing is not counted, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Sharing with people you can name: **Invite people with roles**. A colleague added in two presses, one person’s role changed in two, and everybody else in view the whole time.
 - Best for Sending to one customer without an account: **Share link with expiry and password**. Two presses, with an end date and a password already set. It scored 7 of 7 where an invitation scored 5.

@@ -67,7 +67,7 @@ Shows the switch week by week: what was done, by whom, and what went wrong. Best
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A reader who must justify the price: **Results-first case study**. The only option where gain, period and who counted were all read on the first screen, at both widths, without a press. The figures can be copied with their sources.
 - Best for Finding a customer like yourself: **Customer story index with filters**. The only option that found the dental practice: one press on Clinics. All others hold a single story.

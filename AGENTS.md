@@ -71,8 +71,9 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 
 1. Read the contract: [docs/webkit-spec.md](docs/webkit-spec.md) for `web/`, [docs/component-spec.md](docs/component-spec.md) for `components/`. It wins over every other document. Read [docs/PRINCIPLES.md](docs/PRINCIPLES.md) too.
 2. Search first. An option must be a different UX: another structure, flow, input or order of information. A different look is a line in `smallVariations`.
-3. Test side by side: a fresh agent does the same goals on every option, and `decide`, `compare` and `tradeoffs` are corrected to match.
-4. For components follow [docs/PROCESS.md](docs/PROCESS.md), with a prompt per step in [prompts/](prompts/). `components/watch/crown-value-scrubber/` is the worked example.
+3. **Judge as a person, not as a bot**, when you build and when you review: people look at two or three spots and take the first thing that seems right. How: [people.md](skills/handfeel-ux-library/references/people.md).
+4. Test side by side: a fresh agent does the same goals on every option, and `decide`, `compare` and `tradeoffs` are corrected to match.
+5. For components follow [docs/PROCESS.md](docs/PROCESS.md), with a prompt per step in [prompts/](prompts/). `components/watch/crown-value-scrubber/` is the worked example.
 
 `<id>` below is a component id, a type id, or `<type>/<option>`.
 
@@ -82,6 +83,7 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 | `npm run dev` | The site and all demos on http://127.0.0.1:4173/ |
 | `node scripts/check.mjs <id>` | After every change. `--static` skips the browser |
 | `node scripts/shots.mjs <id>` | After a visual change, writes `preview.jpg` |
+| `node scripts/glance.mjs <id> --out <dir>` | The first look: blurred picture, first screen, count of words and buttons |
 | `node scripts/drive.mjs <id> <steps> --out <dir>` | Use the demo with real input |
 | `node scripts/measure.mjs <id>` | Numbers for `review.json` |
 | `npm run index` | Integrator only: regenerates `index/`, `llms.txt`, `llms-full.txt` |

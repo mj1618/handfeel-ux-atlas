@@ -70,7 +70,7 @@ Each journey is a bar on the hours of the day; a line marks when you must be the
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A fixed day, and people want a good or cheap answer fast: **Results list with Best, Cheapest, Fastest**. Cheapest direct flight held in 3 presses with ease 7 at both widths. Works for 156 flights as for 14.
 - Best for Conditions decide: a refund, a bag, one seller with named rates: **Fare and room rate table**. 2 presses for the cheapest refundable flight at 1280, and 2 for a bag at both widths, without any filter. The others took 3 to 7.

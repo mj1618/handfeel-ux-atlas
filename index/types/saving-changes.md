@@ -86,7 +86,7 @@ A colleague saved first: see both versions side by side and choose which to keep
 
 ## Test results
 
-agent-driven browser session (Chromium), same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session (Chromium), same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to put one thing right and 1 to drop two changes. After saving nothing is offered to go back: the old value had to be typed again.
 - Best for A settings page or a record with many fields: **Unsaved changes bar**. The best all round: 1 press dropped two changes, 1 took back a save, 1 got through after a failure. It only costs a question on leaving.

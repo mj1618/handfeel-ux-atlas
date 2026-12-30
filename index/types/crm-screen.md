@@ -69,7 +69,7 @@ One person fills the screen; press a number for the result and the next call sta
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The page a salesperson has open all day: **Sales task list with contact panel**. It reached all five goals, with the whole history beside the form and the order left to you. A note costs 6 presses, more than elsewhere, but it never saves without a next step.
 - Best for Getting ready for a talk with a customer of many years: **Account record page**. What two contacts want stood side by side without a press, and a note took 2 presses. It reached every goal except choosing whom to contact.

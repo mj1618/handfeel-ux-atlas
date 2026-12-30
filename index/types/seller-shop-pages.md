@@ -74,7 +74,7 @@ The workshop and how things are made come first, with products in the story. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most marketplaces, sellers with many ready-made products: **Storefront with product grid**. A cheap extra thing took three presses, the bad reviews two, and the return terms one. It asks nothing of the seller.
 - Best for Sellers of every kind on one site: goods, services, stories: **Seller page with tabs**. Each of the five goals had a tab or a line with its own name, and none took more than three presses. Empty tabs go away.

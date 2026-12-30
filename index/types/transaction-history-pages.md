@@ -70,7 +70,7 @@ One line per payee: how often, usual amount, twelve small bars and what comes ne
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People look up a payment now and then, also on a phone: **Transactions grouped by day**. Every look-up took 1 to 6 presses at both widths with an ease of 5 or 6, and the phone now keeps the totals per month. Pick it when no other line here fits.
 - Best for Checking the balance, or explaining it: **Transaction table with running balance**. The balance at the end of September was a figure on top after choosing the month, ease 7. Elsewhere it is inside a payment, and you have to know that.

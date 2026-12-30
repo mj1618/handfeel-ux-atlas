@@ -72,7 +72,7 @@ The teacher’s screen large, questions and people beside it, the recording ther
 
 ## Test results
 
-agent-driven browser session, same goals on every option. First use by position from pictures, then every goal again on the final version. Presses count clicks and taps, not typed letters or scrolling. Wrong turns in the last pass are those of somebody who had seen the page once; what misled the first pass is under fixed. The live class was measured during the class., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. First use by position from pictures, then every goal again on the final version. Presses count clicks and taps, not typed letters or scrolling. Wrong turns in the last pass are those of somebody who had seen the page once; what misled the first pass is under fixed. The live class was measured during the class., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Rules, theory and anything people look up again: **Reading lesson page**. No press to find reason and cure, and 4 presses for the whole lesson with a break. The cards needed 18.
 - Best for A skill that is practised on the screen, at a computer: **Split-screen lesson with exercise**. The first press is already the exercise. Reason and cure came after 2 presses, and help was 2 presses away.

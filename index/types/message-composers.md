@@ -108,7 +108,7 @@ New idea, not seen in a product yet. Beside your text: what does not match the o
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Short messages back and forth: **Auto-growing chat input**. Text and Enter, nothing else. Build this first; the other options add to a box like it.
 - Best for A new email while looking something up: **Email compose window**. The order stays readable behind it, and it noticed the missing invoice and offered it.

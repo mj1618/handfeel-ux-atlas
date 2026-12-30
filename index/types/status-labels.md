@@ -88,7 +88,7 @@ Says what is watched and until when. Then it changes to Decide now. Best for: Th
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing; 0 means it could be read without a press. The status badge was tested in its list state. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing; 0 means it could be read without a press. The status badge was tested in its list state. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any list or page that shows a status: **Status badge**. The late order was found with no press, and it takes the least room.
 - Best for People keep asking why something waits: **Status badge with reason**. Reason and date were read with no press. It is the only option that reached all five goals.

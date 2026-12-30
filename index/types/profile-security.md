@@ -78,7 +78,7 @@ See what is deleted and what stays, confirm, then have 30 days to come back. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second round by a fresh agent, all six options at 1280 and 390 px. A press is a click, a tap or Enter; typing is not counted. The six are parts of one account area, so most goals belong to one or two of them. Where a page does not hold a goal, it is marked as not reached, with 0 presses and ease 1. That pulls the average down and says nothing about how the page does its own job, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second round by a fresh agent, all six options at 1280 and 390 px. A press is a click, a tap or Enter; typing is not counted. The six are parts of one account area, so most goals belong to one or two of them. Where a page does not hold a goal, it is marked as not reached, with 0 presses and ease 1. That pulls the average down and says nothing about how the page does its own job, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Changing your own phone, name or email: **Account details with inline edit**. 2 presses for a new number, ease 7 of 7 at both widths, with a tick on the row. It says who uses the number
 - Best for A profile that other people look at: **Profile form with preview**. It alone showed that the new number was still hidden from the team, before and after Save

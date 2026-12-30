@@ -109,7 +109,7 @@ Give each company directory group a role. People come, change and go with the gr
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The one members page of a normal product: **Members table with roles**. The only option that reached four of the five goals, at both widths. Roles and single invitations took 2 or 3 presses. Handing over work is missing.
 - Best for Many people at once, from an email or a spreadsheet: **Bulk invite from a pasted list**. The same messy list of eight took 5 presses here and in the table, but here all mistakes stood together with a button each. In the table they came one by one in a single line.

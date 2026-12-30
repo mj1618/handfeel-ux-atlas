@@ -71,7 +71,7 @@ Steps on the left, the whole file on the right with the new lines marked. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A docs site of many pages, read mostly at a desk: **Three-column docs**. Fewest presses at 1280 px: 8 for all five goals, against 9 to 11 for the others. On a phone it took 11, as few as the how-to page, but two look-ups start in one menu and one in the other.
 - Best for Looking up exact calls, and trying one before writing code: **Two-column API reference**. Three of the five answers took one press at a desk, with the example beside the text. A wrong date sent from the form came back with status 400 and how to write it. On a phone it took 15 presses.

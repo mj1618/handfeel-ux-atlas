@@ -97,7 +97,7 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second, fresh round: pictures first, then presses on places, then all five goals again on the final version at 1280 and 390 px. The navbar with dropdown menus was added later: a fresh agent did all goals on it and on its two neighbours, and goal 6 only on these three, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: pictures first, then presses on places, then all five goals again on the final version at 1280 and 390 px. The navbar with dropdown menus was added later: a fresh agent did all goals on it and on its two neighbours, and goal 6 only on these three, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Three to six main pages, any product: **Simple navbar**. Every page took one press at 1280 px and two on a phone. Nothing to open or learn.
 - Best for Eight to 25 pages in a few clear groups: **Navbar with dropdown menus**. Two clicks to four chairs, like the mega menu, with far less of the page covered. On a phone three taps instead of four.

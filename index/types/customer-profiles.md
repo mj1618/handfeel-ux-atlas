@@ -99,7 +99,7 @@ New idea, not seen in a product yet. During a call, asks you to check the three 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Every press, key and choice is counted from the open page; typing one text counts as one press; scrolling is not counted. The numbers are from the final version, after the fixes below, so the way was already known. A goal that an option does not offer is recorded as not reached, with the first press that somebody would try. The last goal was only done on the two options for duplicates., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Every press, key and choice is counted from the open page; typing one text counts as one press; scrolling is not counted. The numbers are from the final version, after the fixes below, so the way was already known. A goal that an option does not offer is recorded as not reached, with the first press that somebody would try. The last goal was only done on the two options for duplicates., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The page behind a customer’s name: **Customer profile with highlights**. The day and the amount were read without a press at both widths, with warnings and history on the same page.
 - Best for Answering messages and calls: **Customer context panel**. The same facts without leaving the message, and one press puts them into the reply. The phone needs one press for the amount.

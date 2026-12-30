@@ -78,7 +78,7 @@ It fits the effort to the task: a wording change gets a quick look, a new checko
 | The same, with a recent GitHub CLI | `gh skill install mj1618/handfeel-ux-library handfeel-ux-library --agent claude-code`, or another agent |
 
 ```
-curl -fsSL --create-dirs -o ".claude/skills/handfeel-ux-library/#1" "https://raw.githubusercontent.com/mj1618/handfeel-ux-library/main/skills/handfeel-ux-library/{SKILL.md,references/lookup.md,references/testing.md,references/report.md,references/contribute.md}"
+curl -fsSL --create-dirs -o ".claude/skills/handfeel-ux-library/#1" "https://raw.githubusercontent.com/mj1618/handfeel-ux-library/main/skills/handfeel-ux-library/{SKILL.md,references/people.md,references/lookup.md,references/testing.md,references/report.md,references/contribute.md}"
 ```
 
 Claude Code reads `.claude/skills/`. Codex, Cursor, Copilot, Gemini CLI and OpenCode read `.agents/skills/`: change the folder in the line above for those. For all your projects instead of one, use the same folder in your home directory, `~/.claude/skills/` or `~/.agents/skills/`.

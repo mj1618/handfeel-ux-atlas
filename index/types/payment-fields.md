@@ -86,7 +86,7 @@ Enter your mobile number, then approve the payment in your own bank app. Best fo
 
 ## Test results
 
-agent-driven browser session, same goals on every option. A tap, a key such as Tab, and typing one value are one press each. Goal 1 is counted from the moment the slip was made, goal 2 from the moment the bank had said no. The refused cards were filled in with the test links of the demo. The numbers are from the final version, so the way was already known., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. A tap, a key such as Tab, and typing one value are one press each. Goal 1 is counted from the moment the slip was made, goal 2 from the moment the bank had said no. The refused cards were filled in with the test links of the demo. The numbers are from the final version, so the way was already known., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for one card form in almost any product: **Card details form**. The most presses (nine), but a slip was named at its field and put right with two, and nothing had to be typed twice.
 - Best for customers who come back: **Saved cards with new card option**. One press to finish, and two after a refused card. No other option was as short in both.

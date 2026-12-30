@@ -70,7 +70,7 @@ Doors side by side by the hour, with a list of trucks that wait, are late or com
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Steering several vans while they are on the road: **Dispatch board with map**. One press moved two orders so that both arrive on time, and a caller got a time after one press and a few letters. The only page that did all five goals for deliveries on the road.
 - Best for The person who stands at the door with the goods: **Driver stop-by-stop view**. The next step was right every time at both widths, and a closed door was dealt with in 4 presses with its cost in view. A proof takes 5 presses.

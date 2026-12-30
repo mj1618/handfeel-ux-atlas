@@ -85,7 +85,7 @@ Tick rows, press Move, then click the gap where they should go. Nothing is dragg
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks, taps and drags, not typed letters, Enter or scrolling. For goals 1 and 2 any row in the middle and at the far end was used. Goals that failed at first were done again after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks, taps and drags, not typed letters, Enter or scrolling. For goals 1 and 2 any row in the middle and at the far end was used. Goals that failed at first were done again after the fixes., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding something in a structure: **Tree view**. One press showed where the hanging lamps are and that there are 17. In the move dialog and the nested list the place was found, but not the number.
 - Best for An everyday list of a dozen or so: **Drag-and-drop list with move buttons**. Every move in the test was one drag, at both sizes, right at the first try. All other flat lists took more presses for the first place, except typing at a desk.

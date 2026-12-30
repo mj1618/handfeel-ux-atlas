@@ -85,7 +85,7 @@ One page lists every policy with its purpose, its readers and its date. Best for
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One long legal text and people who look for a certain clause: **Policy with table of contents**. Two presses to copy a quoted clause on a wide screen. The others took three, unless the clause had just changed. Ease 5 to 6 on every goal.
 - Best for The public must understand all of it before agreeing: **Plain summary beside legal text**. Every section has its plain sentence. It made the hard question clear at ease 7, and never fell below 6 on any goal.

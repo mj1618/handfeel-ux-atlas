@@ -74,7 +74,7 @@ New idea, not seen in a product yet. Only the lines that changed in pages you kn
 
 ## Test results
 
-agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px, starting from the screen the option opens with. Presses count clicks, taps, Enter and the double press that selects a word; typing and scrolling do not count. 0 presses means the answer was already on the screen. The numbers are for the final version., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px, starting from the screen the option opens with. Presses count clicks, taps, Enter and the double press that selects a word; typing and scrolling do not count. 0 presses means the answer was already on the screen. The numbers are for the final version., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A team that writes together, or when in doubt: **Wiki page with page tree**. Five of six goals in at most 3 presses at both widths, and correcting the open page took 3, the fewest.
 - Best for Many readers who come seldom, and newcomers: **Wiki home by topic**. An urgent page was one press away at both widths (ease 7), without a search and without knowing any structure.

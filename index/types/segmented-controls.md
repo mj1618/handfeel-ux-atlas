@@ -67,7 +67,7 @@ One button shows the current value; each click moves to the next one. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A few short choices, exactly one on: **Single-select segmented control**. One press there and one back at both widths, and every choice readable with none.
 - Best for Things people combine: **Multi-select toggle group**. The only option where a second thing could be added, in one press. Swapping took two.

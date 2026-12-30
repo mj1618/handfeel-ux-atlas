@@ -75,7 +75,7 @@ Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One form for everything, new and changed: **Full event form**. The only one that reached all four goals at both widths, in 4 to 9 presses
 - Best for Your own entries, with a calendar on a wide screen: **Quick event popover**. 2 presses to add, one pull to move. On a phone the same took 5 and 7

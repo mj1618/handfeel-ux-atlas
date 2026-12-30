@@ -84,7 +84,7 @@ Shows that it is connected, when to expect data, and how to test it. Best for: P
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any list, page or card that people fill by hand: **First-use empty state**. The first item was in after 2 presses, the first press was always right, and it got the highest ease on that goal.
 - Best for A list with search or filters: **No results state**. One press led to results, and their number was known before pressing.

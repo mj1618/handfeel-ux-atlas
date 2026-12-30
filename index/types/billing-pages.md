@@ -86,7 +86,7 @@ All open invoices to tick and pay together, and a running balance of everything 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The one billing page to build first: **Billing overview**. Three of five goals were finished here: the next payment without a press, October's invoice in one, a refused payment in two. The other two start here and end one page further.
 - Best for A payment was refused: **Failed payment recovery**. One press with a card that works already chosen, against two on the overview, and the only page that says day by day what happens if nobody pays.

@@ -79,7 +79,7 @@ A row per home across 15 months: who lives there, when it ends, and where it is 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for the people who manage homes: **Property list with detail**. The only page that reached all five goals, at both widths, with four presses at most.
 - Best for Tenants who should not have to ring: **Tenant portal**. Four of five goals with three presses at most. When help comes needs none.

@@ -80,7 +80,7 @@ A small window you can move and minimise while you keep using the page. Best for
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Adding or editing one thing with a few fields: **Small form dialog**. 4 presses at both widths and 5 keys without a mouse. A wrong date took one correction, with the cursor already in the field.
 - Best for People must check the page while they write: **Floating window (non-modal)**. The only one where looking at the page took no press on a wide screen and cost nothing. The small form failed the same goal there.

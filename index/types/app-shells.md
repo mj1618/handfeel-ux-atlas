@@ -101,7 +101,7 @@ A button that stays on top clears the screen at once and opens a harmless websit
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most business tools, at a desk: **Sidebar layout**. All five goals in one or two presses, and the only one with every place in view that could also make room: 984 to 1152 px.
 - Best for People who work on a phone as well: **Responsive sidebar and bottom bar**. On a phone it needed one press to another place and two to look something up and return. The others needed two to three and three to six.

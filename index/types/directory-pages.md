@@ -74,7 +74,7 @@ Entries are numbered by votes, for the week, the month or the year. Best for: La
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most directories: people know the kind of thing, not the name: **Category directory**. The first press was right for every goal with a clear trade, and each took 2 to 5 presses, the same on a phone.
 - Best for People with several limits at once, such as price, place, day and rating: **Filterable directory list**. Five choices left 4 of 1,800 entries, and all 4 met every limit. No other layout could show that nobody was missed.

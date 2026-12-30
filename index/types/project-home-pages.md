@@ -75,7 +75,7 @@ Folders and files come first, and the readme below them explains where to start.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People who are new to the project, or when you do not know who will visit: **Project brief with key links**. Purpose and checks were on the first desktop screen without a press, and drawings and money were one press away at both widths.
 - Best for A team that works in the project every day: **Task list with a details panel**. The open tasks are there when the page opens, and one press on Late named who is furthest behind, on a phone too. It was the weakest for a newcomer on a phone.

@@ -104,7 +104,7 @@ Press the topics you like; your home page fills with more of the same. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Different trades or teams share one product: **Onboarding questions with live preview**. Fitting menu after 5 presses, in at once with 1, and answers survived going back and skipping the rest
 - Best for Most value for the least effort, when accounts of one kind look alike: **Template picker**. 3 presses to a list of six priced services; no other option ended with as much for so little

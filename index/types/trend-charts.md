@@ -109,7 +109,7 @@ A slim chart of all the data below; drag its handles, or drag on the chart, to z
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Business figures with seasons: **Period comparison line chart**. Better or worse needed no press, one exact month needed one, at both widths, ease 7. It showed that July was out of line, not why.
 - Best for One number on a dashboard or a record: **Line chart**. The best month needed no press and an exact month one, ease 7. It cannot say whether that is good.

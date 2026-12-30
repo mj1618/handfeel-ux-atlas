@@ -99,7 +99,7 @@ Each folder opens as a new column to the right, so the whole way stays in view. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Goal 6 came with storage cleanup, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Goal 6 came with storage cleanup, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Keeping the files of a team in order: **Folder tree with file table**. The only option that could find, open, move and put back files and warn before deleting one in use. Three files were moved with five presses and could be put back.
 - Best for Fetching one file: **Recent files with search**. The contract was one press away here, and four or five presses away through folders.

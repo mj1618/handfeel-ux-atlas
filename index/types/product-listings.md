@@ -107,7 +107,7 @@ New idea, not seen in a product yet. All products at one scale on a ruled shelf.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary shop where people choose by eye: **Product grid with filters**. Reached all five goals, and it is what people know. Weak only where figures have to be compared.
 - Best for Choosing by figures: **Product list with specs**. Also reached all five. Sorting by height took 1 press, and the comparison names the brightest and the cheapest.

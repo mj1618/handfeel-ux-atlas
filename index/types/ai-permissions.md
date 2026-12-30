@@ -76,7 +76,7 @@ The assistant offers one sentence to remember. You keep it, reword it or refuse 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A chat assistant with tools, and a first version: **Allow once or always**. The only small question that reached all five goals: a no in 1 press, the routine question off in 2, back on in 1.
 - Best for Words that somebody outside will read: **Action preview and approval**. The full email was open with 0 presses, ease 7. The others needed 1 to 3 presses to show it.

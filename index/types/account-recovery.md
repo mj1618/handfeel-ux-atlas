@@ -70,7 +70,7 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option at both widths. Presses are clicks, taps and Enter. Typing on the keyboard is not counted, taps on an on-screen number pad are. Waiting was simulated with the clock buttons in the demo bar, which are not counted. The numbers are from the last run, after the fixes, when the way was already known, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option at both widths. Presses are clicks, taps and Enter. Typing on the keyboard is not counted, taps on an on-screen number pad are. Waiting was simulated with the clock buttons in the demo bar, which are not counted. The numbers are from the last run, after the fixes, when the way was already known, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A forgotten password in almost any product: **Password reset by email link**. Every goal was reached, also with an hour-old link. It is what people expect, so build it first.
 - Best for A session that ends while somebody fills in a form: **Session expired dialog**. One press and the page carries on. Nothing typed was lost, not even after Not now.

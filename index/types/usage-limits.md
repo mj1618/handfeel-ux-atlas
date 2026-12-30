@@ -86,7 +86,7 @@ New idea, not seen in a product yet. Put your automations in order. A line shows
 
 ## Test results
 
-agent-driven browser session, same goals on every option "Cost estimate before you run it" was added and tested later, with the prepaid credit and the upload warning beside it. Goal 5 came with it and was tried on these three only. Its goal 4 starts with $1.20 left, because it has no state at zero., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option "Cost estimate before you run it" was added and tested later, with the prepaid credit and the upload warning beside it. Goal 5 came with it and was tried on these three only. Its goal 4 starts with $1.20 left, because it has no state at zero., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A plan with several allowances, and people asking whether it lasts: **Usage meters with reset date**. The day it runs out is there without a press, with a free way (3 presses) and a paid way (2) on the same page.
 - Best for One action that can go over the limit, such as an upload or an import: **Limit warning in context**. One press finished the job for free, because it names what to leave out. It says nothing about the month, so pair it with the meters.

@@ -95,7 +95,7 @@ One question at a time leads to the likely cause and its cure, or to a person. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version, second round. Presses count clicks, taps and Enter, not typed letters. Buttons were mostly pressed by name after the page had been looked at., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version, second round. Presses count clicks, taps and Enter, not typed letters. Buttons were mostly pressed by name after the page had been looked at., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One start page for many articles: **Search-first help centre**. Three goals were answered after one press and a few everyday words, at both widths, without opening an article.
 - Best for People who do not know the word, or want to see what there is: **Help topics grid**. Three goals took one press each at 1280 px and two on a phone, with no typing.

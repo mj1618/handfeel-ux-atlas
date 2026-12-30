@@ -98,7 +98,7 @@ New idea, not seen in a product yet. Set the time that suits you; every day show
 
 ## Test results
 
-Agent-driven browser session with real presses in Chromium, same goals on every option, at 1280 and 390 px. A goal counts as reached when the right time or place is held and named on the details page; the form after it is the same everywhere and is not counted, and neither is typing. The numbers are for the final version. The sixth goal is only possible on the seat map., 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session with real presses in Chromium, same goals on every option, at 1280 and 390 px. A goal counts as reached when the right time or place is held and named on the details page; the form after it is the same everywhere and is not counted, and neither is typing. The numbers are for the final version. The sixth goal is only possible on the seat map., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Somebody who wants to be seen as soon as possible: **Next available slots**. One press at both widths, and it says so: the soonest time is the first row. The calendar also needs one press, but only because it opens on the first free day.
 - Best for A visit on a day people already have in mind: **Calendar then time slots**. Two presses to a morning three weeks away, against three on the week grid and six with the steps.

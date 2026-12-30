@@ -91,7 +91,7 @@ Scroll through one reason at a time. The price and buy button stay on top. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The quantity calculator came later and sells floor tiles, not desks: goal 1 does not apply to it, goals 2 to 4 were asked with floor colours and boxes, and goal 5 was only possible there, because no other page turns a room into a number. Goal 4 was done again beside it on the gallery and the order table, and goal 2 on the gallery, with the same numbers as before, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The quantity calculator came later and sells floor tiles, not desks: goal 1 does not apply to it, goals 2 to 4 were asked with floor colours and boxes, and goal 5 was only possible there, because no other page turns a room into a number. Goal 4 was done again beside it on the gallery and the order table, and goal 2 on the gallery, with the same numbers as before, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary shop, one thing at a time: **Gallery with sticky buy box**. Three presses to a chosen version at both widths, with price, arrival day and button in one block. Nothing had to be learnt.
 - Best for Several versions in one order: **Variant order table**. The only one that showed both versions, the discount for five and one total before adding. Every other option needed a round per version.

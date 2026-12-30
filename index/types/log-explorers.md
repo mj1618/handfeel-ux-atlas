@@ -83,7 +83,7 @@ Choose the bad requests, and see which facts they share that the others do not. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typed letters or scrolling. The histogram was started from its whole span, because its default already has the right minutes chosen. The job log tells of a failed export and not of failed payments, so goals were read as orders there. Goals that failed for a fault of the demo were done again after the fix., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typed letters or scrolling. The histogram was started from its whole span, because its default already has the right minutes chosen. The job log tells of a failed export and not of failed payments, so goals were read as orders there. Goals that failed for a fault of the demo were done again after the fix., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One customer or order has a problem and somebody asks what happened: **Request log with detail panel**. Name in the search and the reason is on the screen: 1 press at 1280 px, 2 on a phone, ease 7 and 6.
 - Best for Deciding what to repair, and how many people it hits: **Grouped error list**. All five goals reached in 0 to 2 presses at both widths. Of the options for a running service it is the only one that counts people and not lines.

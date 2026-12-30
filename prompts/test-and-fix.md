@@ -8,7 +8,9 @@ You are the first tester of some new components in handfeel-ux-library, a public
 
 Repo: `{{REPO}}`. Components: {{IDS}}.
 
-Read first: `docs/component-spec.md` (sections 4 and 7) and `scripts/README.md` (`drive.mjs` and `measure.mjs`).
+Judge as a person, not as a bot: read `skills/handfeel-ux-library/references/people.md` first, and do its look (`node scripts/glance.mjs <id> --out {{SCRATCH}}/glance`) before you use the piece. The eye landing on the wrong thing, or an answer found only by reading everything, is a `major`. Fix it by taking away.
+
+Then read: `docs/component-spec.md` (sections 4 and 7) and `scripts/README.md` (`drive.mjs` and `measure.mjs`).
 
 **For each component**
 

@@ -123,7 +123,7 @@ New idea, not seen in a product yet. Ask the same question again and see then, n
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Any question, and a first version: **AI chat answer**. All five goals reached, no wrong turn, and nothing to learn. Stop and Carry on lose nothing.
 - Best for Facts that somebody else will check: **Answer with citations**. The marked words are one press away, the 31 against 12 conflict is shown, and Copy takes the sources along.

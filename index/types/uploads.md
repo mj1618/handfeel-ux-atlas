@@ -104,7 +104,7 @@ Uploads run in a small corner panel while you keep working on other pages. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One known file in a form: **File upload button**. 2 presses to add and 2 to swap, the same at 1280 and 390 px. No other option was as short for both without a drag.
 - Best for A handful of files for one record: **Dropzone with file list**. Six files went in at once; the bad one stayed in the list with its reason until Save and was then counted as left out.

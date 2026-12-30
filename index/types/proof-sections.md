@@ -112,7 +112,7 @@ Press the customer most like you; one large quote and one figure change below. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling. Zero presses means the answer could be read without one. A goal that asks for something the option does not hold is recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling. Zero presses means the answer could be read without one. A goal that asks for something the option does not hold is recorded as not reached., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Visitors from a few different trades: **Testimonial tabs**. One press to a full quote and a figure from the same trade, ease 7 at both widths; the logo strip needed one press too but gave one line.
 - Best for Visitors who suspect that only praise is shown: **Testimonial wall with topic filter**. One press to three named critics and what was done for each. Ease 7 on a desktop; the only option with more than one critic.

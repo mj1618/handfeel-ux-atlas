@@ -90,7 +90,7 @@ New idea, not seen in a product yet. Today’s routine actions run at 5 pm by th
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A home page that has to clear several different kinds of work: **Next best action cards**. Every goal reached at both widths. Doing it took two presses, refusing two, taking it back one, and nothing opened another page.
 - Best for Advice people will doubt, about one customer or order: **Contextual suggestion on a record**. One press marked the five bookings behind it on the same screen. It scored 7 of 7 for trust and for acting.

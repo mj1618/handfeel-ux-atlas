@@ -76,7 +76,7 @@ The footer links stand in the sidebar, in sight while the list keeps loading. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The place to press was chosen from the screenshot and pressed with a real mouse or touch event. Goals touched by a fix were done again on the final version. Presses count clicks and taps, not scrolling or typed letters. This is the second round, by another tester with new goals., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The place to press was chosen from the screenshot and pressed with a real mouse or touch event. Goals touched by a fix were done again on the final version. Presses count clicks and taps, not scrolling or typed letters. This is the second round, by another tester with new goals., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A public website or shop with many pages to link: **Multi-column footer**. Every goal was reached without a wrong turn: none or one press on a computer, two at most on a phone.
 - Best for Customers who call or come by: **Contact and opening hours footer**. The only option that showed the closed Friday and the Saturday hours without a press at 1280 px, and with one on a phone.

@@ -107,7 +107,7 @@ New idea, not seen in a product yet. Check three finished records and fix what i
 
 ## Test results
 
-agent-driven browser session. The type holds two opposite jobs, so goals 1 to 6 were tried on the five ways in, and goals 7 to 9 on the two ways out, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session. The type holds two opposite jobs, so goals 1 to 6 were tried on the five ways in, and goals 7 to 9 on the two ways out, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most products that take in spreadsheets: **Column mapping import**. It coped with every file tried, and gave codes, dates and leftover columns a clear place. It took 3 presses, and 12 bad rows did not hold up 628 good ones.
 - Best for Files that change a few dozen records, or that need repair on the spot: **Import preview**. Old and new value side by side for each of 28 records, one press away, and a wrong value or column is repaired where it stands. Two presses for the whole import.

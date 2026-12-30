@@ -138,7 +138,7 @@ Figures change by themselves and are marked; rows only move when you press Sort 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Everyday lists where people look one record up: **Simple table with clickable rows**. One press gave price and supplier at a desk, and nothing had to be learned. It gave no sums and no action for several records.
 - Best for The same step for many records: **Table with row selection and bulk actions**. The only one that took three products off sale together: 4 presses at both widths, with Undo. It cannot sort.

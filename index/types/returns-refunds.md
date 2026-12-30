@@ -82,7 +82,7 @@ Check each item as it arrives. Its condition sets the refund and the shelf. Best
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Refunding goods from an order: **Item-by-item refund**. Two items took three presses and one faulty item four, with the right sum each time.
 - Best for A small sum with nothing coming back: **Refund by amount**. The only one that pays such a sum itself. Four presses, with the reason.

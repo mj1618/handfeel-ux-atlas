@@ -103,6 +103,8 @@ export function checkType(t, { types, componentIds, refs, fail, warn, broken }) 
       const lost = arr(o?.results).filter((x) => x?.goal >= arr(r.goals).length).length;
       if (lost) fail(`review.json ${id}: ${lost} result(s) point at a goal that is not in "goals"`);
     }
+    const noLook = r.date > '2026-12-30' ? Object.entries(tested).filter(([, o]) => !o?.glance || arr(o.results).some((x) => !x?.foundBy)).map(([id]) => id) : [];
+    if (noLook.length) warn(`review.json without the look of a person (glance, foundBy): ${some(noLook)}`);
     const untested = listed.filter((id) => !(id in tested));
     if (untested.length) warn(`not tested yet: ${some(untested)}`); // building and testing are separate jobs, see scripts/status.mjs
     arr(r.best).forEach((b) => { if (b?.option) look('review.json best', b.option); });

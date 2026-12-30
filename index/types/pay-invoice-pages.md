@@ -82,7 +82,7 @@ New idea, not seen in a product yet. Check the invoice, add a note, and send it 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second, fresh round: all options first, then goals 1, 3 and 4 again on the final version. Presses count clicks and taps, not typed letters or Tab. On the phone each card field is tapped. Goal 4 counts from the refusal. Goal 6 came with the dispute option, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: all options first, then goals 1, 3 and 4 again on the final version. Presses count clicks and taps, not typed letters or Tab. On the phone each card field is tapped. Goal 4 counts from the refusal. Goal 6 came with the dispute option, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for most business invoices: **Invoice with payment panel**. Lines, tax number, what is left and the way to pay were in view with no press, and a card payment took two. The dispute page was as quick, but it needs somebody to answer questions. The forward page needed four.
 - Best for Consumers, phones and returning customers: **Payment link page**. Two taps on a phone with a saved card. The others took four to eight, with card fields to fill in.

@@ -75,7 +75,7 @@ One order in several parcels: each has its own date, progress and contents. Best
 
 ## Test results
 
-agent-driven browser session in Chromium, same goals on every option, on the final version. Goals 1 to 4 on the normal state, goal 5 on a state where it goes wrong. Presses were first placed from a picture, later ones in a flow by name. Keyboard and dark theme were tried at 1280, long text in the fields, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session in Chromium, same goals on every option, on the final version. Goals 1 to 4 on the normal state, goal 5 on a state where it goes wrong. Presses were first placed from a picture, later ones in a flow by name. Keyboard and dark theme were tried at 1280, long text in the fields, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One order, repair or application of your own: **Milestone tracker with dates**. The day, what is finished and how fresh it is were all read without a press, ease 7 at both widths. No other option managed all three.
 - Best for Staff who watch many at once: **Order list with progress bars**. Late orders stand on top of 12, and the courier was asked in 2 presses. For one order of your own it is slower: ease 5 on a phone, with a search.

@@ -71,7 +71,7 @@ Small windows at the bottom edge stay open while you go from page to page. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Reading and answering a pile, one after another: **Master-detail**. Three presses for the next three messages and one press for an item far down. No option needed fewer, and the list never moved.
 - Best for Comparing figures in a wide table and opening only a few rows: **Table with side peek**. The only one where the sums could be read under each other. One press on the column head sorted them.

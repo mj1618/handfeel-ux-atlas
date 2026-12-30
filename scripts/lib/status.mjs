@@ -17,7 +17,7 @@ export function readStatus() {
     const r = read(`web/${section}/${id}/review.json`), options = arr(t.variants).map((v) => v.id);
     const untested = options.filter((o) => !r?.options?.[o]);
     const open = options.reduce((n, o) => n + arr(r?.options?.[o]?.openIssues).length, 0);
-    types.push({ id, section, usefulness: t.usefulness ?? 0, options: options.length, untested, test: !r ? 'none' : untested.length ? 'part' : 'done', openIssues: open, devices: [] });
+    types.push({ id, section, usefulness: t.usefulness ?? 0, options: options.length, untested, asPerson: !!r && options.every((o) => !r.options?.[o] || r.options[o].glance), test: !r ? 'none' : untested.length ? 'part' : 'done', openIssues: open, devices: [] });
   }
   const byId = new Map(types.map((t) => [t.id, t]));
   for (const form of dirs('components')) for (const id of dirs(`components/${form}`)) {

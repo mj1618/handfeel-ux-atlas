@@ -81,7 +81,7 @@ Press No thanks, then choose how far it goes: this time, until October, or alway
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Mixed work for one person: **Queue with reasons**. The reason was readable without a press, and the most urgent row was done in two.
 - Best for Many decisions of the same kind: **One-at-a-time review**. One press finished a case, the fewest together with suggestions, and the buttons never moved.

@@ -71,7 +71,7 @@ Shows names and one figure. A menu switches which figure. Best for: Ranking ques
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count taps and clicks; typing and scrolling are not counted, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count taps and clicks; typing and scrolling are not counted, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding one record and opening it: **Two-line mobile rows**. Two presses to the right one of four invoices and its contact, with the number, date, amount and status on the row to choose by. Ease 7 at both widths.
 - Best for Comparing figures between rows, or a table nobody has designed for a phone yet: **Horizontal scroll with fixed column**. The hard goal took one press, against two to four elsewhere, and ranking took one or two. Finding a contact was slower than in the lists.

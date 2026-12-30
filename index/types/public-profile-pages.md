@@ -79,7 +79,7 @@ One narrow column: picture, one line and a short list of large links. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A member page with several kinds of things: the safe default: **Profile header with tabs**. Pictures, reviews and prices took one or two presses at both widths, and no press was wrong. Finding something from June took two presses on Show older and a long scroll.
 - Best for Deciding whether to hire, rent from or pay a stranger: **Trust profile**. The least happy customer took one press at both widths, against two or three elsewhere, and the checks need none. Her work took two to three screens of scrolling, so it is not for people who come to look.

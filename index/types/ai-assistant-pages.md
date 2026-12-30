@@ -79,7 +79,7 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Giving an assistant to a product people already use: **Assistant side panel**. It was the only one that knew who "him" was, because the order was open. The change showed on the page, with Undo on the card.
 - Best for A general assistant asked about many things: **Chat with a history sidebar**. On a wide screen no goal took more presses than in the other chat layouts, and old chats are always in view. On a phone the list is one press further away.

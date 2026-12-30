@@ -69,7 +69,7 @@ One page lists every country site by continent, with its languages as links. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The agent used each option from pictures before reading its code. Presses are from the final version: clicks, taps, and Enter or a pick in a list. Typed text is not counted. The country page starts on the list itself. Goals that an option does not cover are recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The agent used each option from pictures before reading its code. Presses are from the final version: clicks, taps, and Enter or a pick in a list. Typed text is not counted. The country page starts on the list itself. Goals that an option does not cover are recorded as not reached., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Only the language differs: **Language menu**. Two presses at both widths, and price and delivery stayed as they were. The banner and the country page changed the shop and the currency as well.
 - Best for People who live in one country and read the language of another: **Country, language and currency dialog**. The only option that reached all four goals about language, country and money. It took four to five presses and showed the price before Save.

@@ -67,7 +67,7 @@ One page behind a link: how it goes, what the client must do, and what comes nex
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The numbers are from the final version, after the fixes below, so the way was already known. A drag counts as one press. On the client report the goals were tried as the client., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The numbers are from the final version, after the fixes below, so the way was already known. A drag counts as one press. On the client report the goals were tried as the client., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One shared page for a team: **Team board with task panel**. All five goals were done here, at both widths, in a form people know.
 - Best for One person's day: **My tasks with calendar**. What to do first took no press, finishing took one.

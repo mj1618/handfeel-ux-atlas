@@ -82,7 +82,7 @@ New idea, not seen in a product yet. A line in the packing queue shows which ord
 
 ## Test results
 
-agent-driven browser session, same goals on every option, at 1280 and 390 px. A press is a click, a tap, Enter or one typed entry, counted from the open screen. The numbers are from the final version, after the fixes below, so the way was already known. Where a goal was not reached, presses count what was tried., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, at 1280 and 390 px. A press is a click, a tap, Enter or one typed entry, counted from the open screen. The numbers are from the final version, after the fixes below, so the way was already known. Where a goal was not reached, presses count what was tried., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The one orders screen a shop starts with: **Order list by next action**. Reached four of the five goals, more than any other. Only the time before the van is missing.
 - Best for Sending a part, changing or refunding one order: **Order detail page**. A part went out in three presses, and the page said what the customer would be told.

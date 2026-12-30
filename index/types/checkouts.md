@@ -83,7 +83,7 @@ Companies give an order number instead of a card, and a manager approves. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary shop, first-time guests, one parcel: **One-page checkout**. Ten fields and one button: paid in 4 presses, against 6 on separate steps and 7 in the accordion.
 - Best for Phones and people in a hurry: **Express wallet checkout**. Paid in 2 presses with nothing typed, at both widths. Put it on top of any other checkout and keep a form below.

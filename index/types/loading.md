@@ -77,7 +77,7 @@ After 5 seconds it says how long it usually takes, with Cancel and Notify me. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Filters, sorting and refreshing rows that are already there: **Stale content while refreshing**. The answer could be read during the wait, and going back while it was loading was instant. Spinner, skeleton, progressive and long-wait took a new 10 s for the same press.
 - Best for The first opening of a table or page: **Skeleton screen**. It showed what was coming from the first moment, and nothing moved when the rows arrived. The spinner only said that something was coming.

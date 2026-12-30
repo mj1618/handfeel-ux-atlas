@@ -74,7 +74,7 @@ Bars lead from last year’s profit to this one; you write why each large change
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. On the phone the order of the entries in the expandable statement was set by a script. Goals not reached show the presses made until nothing more could be done; 0 means the page offers nothing to try., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. On the phone the order of the entries in the expandable statement was set by a script. Goals not reached show the presses made until nothing more could be done; 0 means the page offers nothing to try., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Better or worse than last year, at a glance: **Comparative statement**. Answered without a press at both widths, with the three largest reasons in one sentence.
 - Best for From a figure to its document: **Expandable financial statement**. One press to the dearest bill. The account ledger took two, and the largest had to be found by eye.

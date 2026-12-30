@@ -107,7 +107,7 @@ The wrong figure stays, struck through, beside the new one, with the reason unde
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One record, and people ask who changed it: **Record history panel**. Who, when, old value and reason without a press, and one press put the phone number back. The best all-round choice for a single record.
 - Best for A price, rate or date that gets questioned: **Field history popover**. The only one that prints from when to when a value applied, so "what was it in August" took one press. Putting a value back took two.

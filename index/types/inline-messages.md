@@ -61,7 +61,7 @@ One line says how many failed. Open it to see each one with its reason and fix. 
 
 ## Test results
 
-agent-driven browser session (Chromium), same goals on every option. Presses count clicks, taps and command keys, not typed letters or scrolling. 0 presses means the answer was already on the screen. Presses were made partly by position, partly by name. The hard goal used the state with the most problems: several, failed, the normal list, long., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session (Chromium), same goals on every option. Presses count clicks, taps and command keys, not typed letters or scrolling. 0 presses means the answer was already on the screen. Presses were made partly by position, partly by name. The hard goal used the state with the most problems: several, failed, the normal list, long., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A message about a whole page, form or list: **Alert box**. The only option where all five goals were reached at both widths. Several problems fit in one box with a count.
 - Best for The result of a button somebody has just pressed: **Message beside the button**. Fixing and undoing took one press each at both widths, on the same line as the button.

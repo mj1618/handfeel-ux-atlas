@@ -91,7 +91,7 @@ New idea, not seen in a product yet. Say when you need it. The cart shows what c
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps from the first screen of the option, not typed keys. Goals 5 to 7 belong to one special option each and were tried on it and on the full cart page. Goals that failed at first were done again after the repair by the same agent, who knew the way by then., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps from the first screen of the option, not typed keys. Goals 5 to 7 belong to one special option each and were tried on it and on the full cart page. Goals that failed at first were done again after the repair by the same agent, who knew the way by then., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Nearly every shop, and the page everything else leads to: **Full cart page**. Every everyday goal reached with one to three presses, and the only plain cart that can put a thing aside
 - Best for Seeing that it worked and correcting it on the spot: **Cart drawer**. Number, removal and undo without leaving the shop, all with the first press right

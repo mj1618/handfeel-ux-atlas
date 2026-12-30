@@ -16,6 +16,7 @@ All from 2026-12-28, the first day. The reason settles the cases nobody thought 
 
 ## Pieces, mapping and statuses (owner, 2026-12-28)
 
+- **Review as a person, not as a bot** (the owner, 2026-12-30): the reviewing agents did a bad job, because they are happy with a lot of information. People need it very simple, with the eye drawn to the right place. The method and the research are in `skills/handfeel-ux-library/references/people.md`. The 209 type reviews from before that have no `glance`; do them again, most useful first (`status.mjs --again`), when the owner's token limit allows it.
 - The word for any UI thing is **piece**. Three statuses: mapped, built, reviewed. They live in the repo so that others can take part.
 - **Map everything first**, then set priorities: only who knows the whole list can say what is left. Obscure and niche pieces belong in it just as much. Pieces mainly for show are mapped and marked `showy`, and built later.
 - Nobody can prove that a map is complete. We measure it: agents take sources nobody used for the map and count how many of the pieces there it already has. The number stands in `map/README.md`.

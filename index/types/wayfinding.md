@@ -90,7 +90,7 @@ One part per page, with a list of parts on top and the next part named at the en
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Many levels, and people who land deep inside: **Breadcrumbs**. It showed every level above at once, and one step out took one press at both widths. It takes the least room of all
 - Best for Looking something up in one long page: **Sticky table of contents**. Any of 14 parts and its subheadings one press away, and Back returned to the same line

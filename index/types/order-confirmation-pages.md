@@ -87,7 +87,7 @@ After the order facts comes one extra that you add or decline with one press. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Proof for work, tax or a partner: **Receipt confirmation page**. The only page where the receipt is the first button: one press, ease 7 at both widths. On a phone it stood 990 to 1,940 px down on the other paid pages.
 - Best for Several days, or something asked of the customer: **What happens next page**. The only heading that says whether anything is expected: ease 7 on that goal, 3 to 6 on the others.

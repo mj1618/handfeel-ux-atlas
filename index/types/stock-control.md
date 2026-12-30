@@ -81,7 +81,7 @@ New idea, not seen in a product yet. For each count that differs it names the li
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One stock screen for daily questions: **Stock by location**. The only one that answered what there is and where, for all places, with one word typed.
 - Best for Correcting one product: **Stock adjustment with reason**. Three presses with a reason, against eight in the stocktake. The stock list takes three too, but keeps no reason.

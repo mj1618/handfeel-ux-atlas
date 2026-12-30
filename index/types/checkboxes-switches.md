@@ -81,7 +81,7 @@ A separate last box says no to all of them, and unticks the rest. Best for: Safe
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or keys. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or keys. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Choices inside a form: **Checkbox**. Every goal reached in 2 or 3 presses with no wrong turn, and nothing was sent before Save.
 - Best for A setting that should work now: **Toggle switch**. Turning one on, and putting it back, took 1 press each. The checkbox list took 2 each, because of Save.

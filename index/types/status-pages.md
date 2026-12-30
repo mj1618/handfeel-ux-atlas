@@ -83,7 +83,7 @@ Coming work in a month calendar, with what stops, how long, and Add to calendar.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One public status page for a normal product: **Overall status with component list**. Whose fault, until when and what buyers can do took no press at either width, and no goal was rated below 5 out of 7 on a computer.
 - Best for The hours in which something is broken: **Incident timeline page**. At 1280 px the only option with 7 out of 7 both for when it ends and what to tell buyers, and for being told when it is over.

@@ -85,7 +85,7 @@ One page with a name, a date and a code. Anybody can scan it and see if it is re
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A document with lines and a total for one customer: **Invoice PDF**. One press to print with nothing to set, and it held the longest customer and a slipping total without cutting anything.
 - Best for A customer who asks what is still open: **Account statement**. "jan to dec" typed in the period gave 3 pages with carried balances. The slip only appears when the balance is current.

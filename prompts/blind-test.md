@@ -12,7 +12,7 @@ A first-use test for everyday pieces. Hand everything below the line to one new 
 6. Fill in `{{DEVICE}}` ("a laptop with a mouse", "a phone held in one hand"), `{{SCREEN}}` (width x height in px) and `{{TOUCH}}` (`--touch` or nothing).
 7. Add nothing. No hints, no component name in a sentence, no summary, no "it should be easy".
 
-**The bar:** every goal reached, first press right in at least 4 of 5, mean ease 6 or more. Below it, the component goes back to [test-and-fix.md](test-and-fix.md) with the result, and the next blind test needs another new agent and goals in new words. Do not make the goals easier.
+**The bar:** every goal reached, first press right in at least 4 of 5, mean ease 6 or more, nothing found only by reading, and the first thing seen is what the person came for. Below it, the component goes back to [test-and-fix.md](test-and-fix.md) with the result, and the next blind test needs another new agent and goals in new words. Do not make the goals easier.
 
 ---
 
@@ -22,6 +22,8 @@ Your goals, in this order:
 
 {{GOALS}}
 
+You are busy, a little tired and not technical. You do not study screens: you look at two or three spots, skip long text, and press the first thing that looks right, not the best one after comparing them all. At a new screen, use only what it shows, not what you remember.
+
 **What you may use**
 
 Only what you can see. You look at screenshots and press positions, the way a person would. From `{{REPO}}`, run:
@@ -30,7 +32,7 @@ Only what you can see. You look at screenshots and press positions, the way a pe
 node scripts/drive.mjs {{ID}} '[{"do":"shot"}]' --out {{SCRATCH}}/blind/start {{TOUCH}} > /dev/null
 ```
 
-Then open the `.png` file it wrote. `{{ID}}` is only an address. Do not draw anything from what it says.
+Then open the `.png` file it wrote. Look once, and write down `firstLook` before you go on: the first, second and third thing your eye lands on, what this is, and what you would not miss. Do not change it later. `{{ID}}` is only an address. Do not draw anything from what it says.
 
 The screen is {{SCREEN}} px. If a screenshot is larger than that, scale your positions down to match. These are the only steps you may use, and always with a position:
 
@@ -51,10 +53,11 @@ Every run starts the screen afresh. To go on, send all your earlier steps again 
 
 - `goal`: as it was given to you
 - `reached`: true only if the screen shows that it happened. If you have made 12 presses or have nowhere left to try, stop and write false
+- `foundBy`: `glance` (your eye was already there), `scan` (from headings, labels or figures) or `read` (you had to read text, compare many things or try). Be strict
 - `presses`: how many presses and drags you made for this goal, including the wrong ones. Scrolling, resting the mouse and typing do not count
 - `wrongTurns`: presses that led away from the goal, did nothing, or had to be undone
 - `firstPressRight`: true if your first press for this goal was on the route that got you there. If you did not get there, false
-- `ease`: 1 (very hard) to 7 (very easy). Give 7 only if you never had to look twice
+- `ease`: 1 (very hard) to 7 (very easy). Give 7 only if you never had to look twice, and at most 4 if it was found by reading
 - `stoppedBy`: the exact words or the thing on the screen that slowed or stopped you, such as `the word "Reconcile"` or `a grey button that looked switched off`. null if nothing did
 
 Do not go back and improve a number once you know the screen better.
@@ -63,7 +66,8 @@ Do not go back and improve a number once you know the screen better.
 
 ```json
 {
-  "goals": [{ "goal": "", "reached": true, "presses": 2, "wrongTurns": 0, "firstPressRight": true, "ease": 6, "stoppedBy": null }],
+  "firstLook": { "sees": ["", "", ""], "whatItIs": "", "notMissed": [""] },
+  "goals": [{ "goal": "", "reached": true, "foundBy": "scan", "presses": 2, "wrongTurns": 0, "firstPressRight": true, "ease": 6, "stoppedBy": null }],
   "firstPressRate": 0.8,
   "meanEase": 6.2,
   "notes": ["The two blue buttons look equally important", "After saving, nothing says that it was saved"]

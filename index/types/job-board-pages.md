@@ -91,7 +91,7 @@ New idea, not seen in a product yet. Tick when you are free, and see each job’
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. The hard goal counts as reached when an email alert is on for the town, even if it could not be narrowed to evenings or shops, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. The hard goal counts as reached when an email alert is on for the town, even if it could not be narrowed to evenings or shops, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One company with up to about a hundred jobs: **Open roles by department**. Two presses to any job by its team, no wrong turn on any goal, and nothing to keep up. The safe default.
 - Best for Reading and comparing many jobs at a desk: **Job list with detail panel**. One word typed opened the right job. Two jobs were put aside in four presses, against six on the department page and seven on the culture page.

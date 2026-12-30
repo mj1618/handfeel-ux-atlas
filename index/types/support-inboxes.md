@@ -89,7 +89,7 @@ New idea, not seen in a product yet. A long message is split into its questions,
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count from the opened page and leave out typed letters. Goals whose flow was changed by a fix were done again on the final version., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count from the opened page and leave out typed letters. Goals whose flow was changed by a fix were done again on the final version., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A team that answers customers all day: **Three-pane support inbox**. Five of the six goals worked at both widths, with the order in sight, two presses to the most urgent person, and no tabs or panels to open first.
 - Best for Seeing what is late and sharing out the work: **Ticket table for managers**. It showed the person waiting longest in the whole team, and four tickets of somebody away moved with three presses.

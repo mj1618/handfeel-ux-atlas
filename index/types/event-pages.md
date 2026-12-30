@@ -79,7 +79,7 @@ The programme by time and room fills the page; mark the talks you want. Best for
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One event on one date with paid tickets: **Event details with ticket box**. Day, price and button in one box: a place in 2 presses, and the same box carried sold out, moved, cancelled, the ticket and the refund
 - Best for Guests you know, at no cost to them: **Event invitation page**. 1 press to say yes, 1 to drop out, 1 for the wait list: the fewest of all at both widths

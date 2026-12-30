@@ -77,7 +77,7 @@ Upload your logo and choose from the colours found in it. Best for: First set-up
 
 ## Test results
 
-Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. Second round, with new goals. Presses count clicks and taps, not typing; an upload counts as one, and was done by script. The options were used before their code was read. Where something was fixed, the numbers are from the fixed version, by the same agent, who knew the screens by then., 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. Second round, with new goals. Presses count clicks and taps, not typing; an upload counts as one, and was done by script. The options were used before their code was read. Where something was fixed, the numbers are from the fixed version, by the same agent, who knew the screens by then., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Labels, calendars, rows: the colour only tells things apart: **Swatch palette**. 1 press to change and 1 to change back, ease 7 at both widths. An exact colour and the lemon were out of reach.
 - Best for Somebody has the exact code: **Colour field with hex input and picker**. 1 press and the code, ease 7, in one line of a form. It also read rgb() and a colour name.

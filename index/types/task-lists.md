@@ -115,7 +115,7 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Writing something down before it is forgotten: **Quick-add to-do list**. Two presses, and it showed "Thu 31 Dec" before saving. The lists by status, by due date and with levels also read a day at the end of the words.
 - Best for Knowing what to do first, for one person: **Tasks grouped by due date**. Overdue and Today answered it without a press. A new day took two presses, giving the task away three.

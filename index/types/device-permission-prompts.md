@@ -76,7 +76,7 @@ A page before the call shows your picture and sound level, and names what does n
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A button that says by itself what the device is for: **Permission on click**. Two presses to the result and nothing extra to read, ease 7 at both widths
 - Best for Notifications, or anything people refuse when they do not see the point: **Pre-permission prompt**. A no took one press and the browser was never asked, so it can be offered again

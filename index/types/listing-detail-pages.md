@@ -90,7 +90,7 @@ Starts with your own list: what fits, what does not, and what is not stated. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most listings, and anything booked by date: **Photo gallery with booking box**. The total for new dates took 3 presses on the page itself, 4 in every other layout, and it stays beside the text.
 - Best for Homes and cars nobody takes without seeing them: **Viewing request listing**. An evening visit took 2 presses, 3 in every other layout, and the ticket prepares people for it.

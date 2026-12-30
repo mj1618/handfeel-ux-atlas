@@ -75,7 +75,7 @@ New idea, not seen in a product yet. Saved things sort themselves by need; pick 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most shops: come back and buy one or a few saved things: **Saved list with add to basket**. One press bought the chair that had come down, one asked for the sold out one, two put a wrong removal back. The same on a phone.
 - Best for Saving for several rooms, trips or persons: **Named collections**. The only one that could say what was put aside for somebody: one press. Everything else costs one press more than in the plain list.

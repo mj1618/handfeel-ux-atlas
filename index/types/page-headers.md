@@ -74,7 +74,7 @@ Press the title to change the view, press the month to change the period. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary page with one obvious action and a few others: **Title with primary action**. The only one with the file one press away on a desktop, and the lowest header: 32 px, or 40 px on a phone.
 - Best for One subject with several sections: **Page header with tabs**. Each section, with its own main button, was one press away. No other option leads to another section.

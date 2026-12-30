@@ -79,7 +79,7 @@ Five weeks as a calendar with your bookings in it. Press a day to see them besid
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for people with several bookings: **Upcoming and past list**. No goal took more than 3 presses, 13 in all, and it is the only one with search over past and cancelled ones.
 - Best for People who open the page to check the next time and place: **Next booking first**. Time and place took 0 presses, the way there 1. Fewest presses over all five goals: 12, against 13 for the list and 14 for the trip.

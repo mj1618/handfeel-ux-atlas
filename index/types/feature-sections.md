@@ -91,7 +91,7 @@ Texts scroll past while one picture stays in place and changes with them. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling or typed letters. Zero presses means the answer could be read; the first press then counts as right., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling or typed letters. Zero presses means the answer could be read; the first press then counts as right., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A first overview of several features, also on a phone: **Feature grid**. The rough picture got ease 7 at both widths, and all six features fit about one phone screen (852 px).
 - Best for A claim people doubt, such as a fee or how fast the money comes: **Alternating feature rows**. The only option where time and fee were both read without a press, at both widths.

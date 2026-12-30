@@ -76,7 +76,7 @@ Who is calling, why they probably call, what to say, and notes to type while you
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The numbers are from the final version, after the fixes below, so the way was already known. Typing does not count as a press. A choice in a system list was set by script and counts as two presses. Where a page shows only one case, the goals were tried on that customer., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The numbers are from the final version, after the fixes below, so the way was already known. Typing does not count as a press. A choice in a system list was set by script and counts as two presses. Where a page shows only one case, the goals were tried on that customer., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Email and forms for most of the day: **Three-pane agent workspace**. The only page where all five goals were reached, at both widths. Refund and reply went out together.
 - Best for A case that runs for days: **Full ticket page**. What was left to do was in view without reading. News for the customer went into the reply with one press.

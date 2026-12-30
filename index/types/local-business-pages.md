@@ -79,7 +79,7 @@ Shows the wait at each branch now, and lets you join the queue from home. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People who come to your door and ask: are you open, where are you?: **Opening hours and address first**. Weekend hours without a press and the way to the right branch with 1. The other five needed 1 or 2 presses for the hours, and four of them 2 or 3 for the way.
 - Best for More than a handful of services at fixed prices: **Service and price list page**. The exact price of a cut stood there without a press, and the page adds services up. The four pages with a price range needed 2 presses, on a phone up to 3.

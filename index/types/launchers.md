@@ -91,7 +91,7 @@ Pick a command, and the same box asks for each detail in turn. Best for: Short f
 
 ## Test results
 
-agent-driven browser session, same goals on every option. A second, fresh round by an agent that had not seen the first record. Counted from the closed launcher: opening it, typing a phrase, and each key or tap are one press each. The numbers are from the final version, after the fixes below, so the way was already known. Goals 5 and 6 belong to one option each; on the others they were only tried where that made sense., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. A second, fresh round by an agent that had not seen the first record. Counted from the closed launcher: opening it, typing a phrase, and each key or tap are one press each. The numbers are from the final version, after the fixes below, so the way was already known. Goals 5 and 6 belong to one option each; on the others they were only tried where that made sense., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for one launcher for a product people use all day: **Command palette**. The five everyday goals took two to five presses each, at both widths, and a verb with a name was enough to act.
 - Best for finding records, with new or occasional people: **Global search in the top bar**. Three presses to the right invoice, like the palette, with its state in the row and nothing to learn. Acting took one or two presses more.

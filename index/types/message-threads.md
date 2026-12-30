@@ -89,7 +89,7 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 
 ## Test results
 
-agent-driven browser session, same goals on every option. First by position after looking at a picture, which gave the wrong turns and the first press; then the final version was run again with real input at both widths, which gave the presses. Presses count clicks, taps and the Enter that sends; typed letters, hovering and scrolling are not counted. Goals 6 to 8 are for the option made for them and its neighbours., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. First by position after looking at a picture, which gave the wrong turns and the first press; then the final version was run again with real input at both widths, which gave the presses. Presses count clicks, taps and the Enter that sends; typed letters, hovering and scrolling are not counted. Goals 6 to 8 are for the option made for them and its neighbours., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Two to five people, short messages: **Chat bubbles**. New messages and the settled date were in view with no press, at both widths.
 - Best for Not missing people who wait for you: **Chat with open questions on top**. Both were listed on opening and one was answered in 2 presses; side threads took 7, and 12 on a phone.

@@ -68,7 +68,7 @@ Everything open in the books as one list, each with proof, a button, or "Ask Rut
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The home page for an owner who looks in for two minutes: **Business owner dashboard**. Four of the five goals, more than any other, with no more than 2 presses each. It was the only one that answered what is owed both ways, and it did so without a press.
 - Best for Getting late invoices paid, day after day: **Invoice list with detail**. The reminder took 3 presses against 2 on the dashboard, but only here were the earlier reminders and the customer's promise in view while writing.

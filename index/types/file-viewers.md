@@ -90,7 +90,7 @@ Personal details are marked for you; untick, add, check the preview, save a copy
 
 ## Test results
 
-agent-driven browser session, same goals on every option, plus one goal that belongs to the redaction option and was tried on it and its two nearest neighbours. Counted from the picture each demo opens with; the locked, failed and empty cases start from their own state. Typing a phrase, a swipe, a scroll and a double tap are one press each. The numbers are from the final version, after the fixes below., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, plus one goal that belongs to the redaction option and was tried on it and its two nearest neighbours. Counted from the picture each demo opens with; the locked, failed and empty cases start from their own state. Typing a phrase, a swipe, a scroll and a double tap are one press each. The numbers are from the final version, after the fixes below., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for photos in a grid that people want to see properly: **Image lightbox**. One press on the sticker made it readable, and closing landed on the same tile every time. Any other photo costs three presses.
 - Best for several pictures of one thing, beside its price and facts: **Image gallery with thumbnails**. The last picture and the washing machines took one press each at 1280, against three in the lightbox.

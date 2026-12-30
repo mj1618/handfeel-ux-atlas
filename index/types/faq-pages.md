@@ -72,7 +72,7 @@ A search field on top narrows the questions as you type and marks the words. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, at 1280 and 390 px. First by looking and pressing, before reading any code; after the repairs all goals were done again on all five options. Presses count clicks and taps, not scrolling and not typed letters. Then keyboard only, double presses, wrong and odd input, Escape, Back, every state by its address, a link to one question opened cold, and the dark theme., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, at 1280 and 390 px. First by looking and pressing, before reading any code; after the repairs all goals were done again on all five options. Presses count clicks and taps, not scrolling and not typed letters. Then keyboard only, double presses, wrong and odd input, Escape, Back, every state by its address, a link to one question opened cold, and the dark theme., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for 8 to 30 short answers on an ordinary site: **FAQ accordion**. One press to every answer at both widths, and nothing to learn. The price is up to two screens of scrolling to a later topic.
 - Best for Visitors on a desktop with short answers, or a page that is read or printed: **FAQ with all answers open**. Easiest of the five at 1280 px: all 30 questions in one window and one press to each answer. At 390 px the same answers took two presses.

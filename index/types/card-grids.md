@@ -86,7 +86,7 @@ Uncropped pictures of any height fill columns without gaps. Best for: Photo libr
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Choosing among things of one kind by their look: **Uniform card grid**. One press opened the right thing at both widths, and going back landed on the same card, even 36 products down. It has the least to learn and to build.
 - Best for Up to about 30 things that each need a next step: **Cards with actions**. What had run out was read without a press, and it was ordered on the spot with one. No other option lets a single thing be changed in place.

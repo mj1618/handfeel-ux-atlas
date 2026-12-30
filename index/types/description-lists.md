@@ -84,7 +84,7 @@ New idea, not seen in a product yet. Details show when they were last confirmed.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Reading a normal record, with a change now and then: **Grouped description list**. 19 values on one screen without a press. One changed number took 3 presses and a scroll through the form.
 - Best for One small correction at a time, all day: **Click-to-edit values**. 2 presses and ease 7 at both sizes, against 3 presses with a section or the full form.

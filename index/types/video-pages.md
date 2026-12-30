@@ -76,7 +76,7 @@ The video fills the whole width on a dark ground. Everything else is below it. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Find something that was said, from one remembered word: **Player with transcript**. One word and one press played the sentence at both sizes. On the other pages it took reading, guessing a part and listening, or a comment that happened to hang there.
 - Best for Watch one thing after another: **Watch page with up next list**. The next one was one press on the right without scrolling. In the theatre page it was at the far end, in three others one small row or link.

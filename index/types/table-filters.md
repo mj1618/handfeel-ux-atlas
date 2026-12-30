@@ -107,7 +107,7 @@ The filter is a readable sentence, and its underlined words are menus. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A list that everybody narrows by the same few fields: **Filter dropdown bar**. First press right on every goal, 4 to 6 presses for two filters on a desktop, and nothing to learn.
 - Best for Many fields, or filters with "is not": **Add-filter chips**. "milton" Enter, "overdue" Enter found the one company, and "Status is not Lost" is said outright. With the mouse it is slower.

@@ -68,7 +68,7 @@ Each record you open gets a tab you can close, pin, move and reopen. Best for: P
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most records and pages with two to six parts: **Horizontal tabs**. Every part took 1 press at both widths, with no wrong turn and nothing to learn
 - Best for Records that are read on phones as much as on desks: **Tabs that become an accordion**. On a phone the amount owed took 0 presses, and checking another part while typing took 3, against 4 to 7 in the others

@@ -76,7 +76,7 @@ Several toasts pile up; open the pile to undo any one of them. Best for: Clearin
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Working down a list that stays on the screen: **Inline confirmation**. The only one that did all five goals. Reversing the third of five took 6 presses in all, and 1 press after 30 seconds.
 - Best for Reversible actions whose item leaves the screen: **Toast with undo**. 1 press to do it and 1 to take it back, in the same place every time. After 8 seconds it took 2 presses through the Paid tab.

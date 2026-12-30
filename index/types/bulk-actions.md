@@ -75,7 +75,7 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Ticking some rows and doing one simple thing: **Bulk action bar with select all**. One press for the ticked orders and one to put them back. The bulk edit form needed three for one change. Build this first.
 - Best for Everything in a long list, across pages: **Bulk action bar with select all**. All 230 orders took four presses, with a count, Stop, and an Undo that stays until Done. The bulk edit form could not reach them at all.

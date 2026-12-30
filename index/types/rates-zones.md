@@ -73,7 +73,7 @@ New idea, not seen in a product yet. Type a new price and see what last month's 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter, Tab or select all; typing a value and scrolling are not counted. The numbers are from the final version, after the fixes below, so the way was already known., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter, Tab or select all; typing a value and scrolling are not counted. The numbers are from the final version, after the fixes below, so the way was already known., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The delivery page of most shops: **Zones with rates**. A new price took 2 presses and a country with no rate 3, at both widths, and it was the only one that listed the countries left out. It cannot plan a change for a later day.
 - Best for Sales tax, VAT and GST in several countries: **Automatic rates with overrides**. The rates are filled in, and starting in a new country took 2 presses and a number. Changing the tax on one product group took 4.

@@ -81,7 +81,7 @@ For the approver: one press for all weeks that match the plan, a closer look at 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Office people who report hours by job: **Weekly timesheet**. Two presses to add or correct hours, and it names every gap and wants an answer before the week is sent.
 - Best for Billing work that changes every hour: **Timer with idle correction**. The times are measured, and a timer left on was put right in two presses. Pair it with a week view, it never says that hours are missing.

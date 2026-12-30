@@ -70,7 +70,7 @@ Bright flat colours, big round shapes and drawn characters that react when you p
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A shop or practice people visit: **Warm local business page**. Hours, address and phone were in the first desktop screen, and the look alone named the business correctly (ease 7).
 - Best for The offer has one price and one short form: **Big type landing page**. Price found with no press at both widths, and the form done in two presses, mistake included. The page is also the shortest on a phone.

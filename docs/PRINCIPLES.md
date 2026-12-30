@@ -5,6 +5,8 @@ Read this before you build anything everyday: a layout, a menu, a form, a list, 
 **1. Show what they came for, and nothing else.**
 Name the one question this screen answers. Anything that does not help to answer it goes to another screen, or goes away. Counts, tips, badges and "last synced" lines all have to earn their place.
 
+A person looks at two or three spots and reads about a fifth of the words. Decide what those spots are: one thing is the loudest, and it is what they came for. How people look, with the research: [people.md](../skills/handfeel-ux-library/references/people.md).
+
 **2. Different kinds of thing look different at a glance.**
 Something to do, something to know and something finished should not share one card style. A button never looks like a label. Test it by squinting: you should still see which is which.
 
@@ -31,6 +33,7 @@ A deadline does not belong in a tooltip, an error does not belong under a banner
 
 ## Before you call it done
 
+- Blur it (`node scripts/glance.mjs <id> --out <dir>`). Is the first thing the eye lands on what the person came for?
 - Can a stranger say what the screen is for after two seconds?
 - Read only the titles and the buttons. Do they make sense without the rest?
 - Look at it with nothing in it, one thing, two hundred things, and a name that is sixty characters long.

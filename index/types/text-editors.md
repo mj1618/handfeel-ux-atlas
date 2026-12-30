@@ -120,7 +120,7 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 
 ## Test results
 
-agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine. Goal 5 came with the placeholder check and was tried on it and its two nearest neighbours, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine. Goal 5 came with the placeholder check and was tried on it and its two nearest neighbours, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One text field in a form: **Basic rich text field**. Bold in 2 presses and a link in 3, with every tool in sight. It has no headings, so it ends where topics begin.
 - Best for Office staff, or when in doubt about a full editor: **Document editor with toolbar**. Reached all five goals at both widths without a wrong turn, and every tool could be seen.

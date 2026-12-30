@@ -69,7 +69,7 @@ New idea, not seen in a product yet. The day in five steps, from stuck orders to
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for the whole job at a desk: **Order table with detail panel**. All five goals worked, most in the fewest screens. Problems, messages and labels are in one panel, and the list stays. Build this first.
 - Best for A small shop, or packing with a phone beside the parcels: **Order cards by ship-by date**. All five goals worked with nothing to open, and the page is nearly the same on a phone. Too long above about 40 orders a day.

@@ -122,7 +122,7 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An ordinary product, or when you are not sure: **Email and password sign-in**. Two presses every morning, one when the browser has filled it in. Three presses by email when the password was no use.
 - Best for Several kinds of account in one product: passwords, companies, other accounts: **Email-first sign-in**. Every address led to the page with its own way in. It cost one press more than the single form when things went wrong, and none for a regular.

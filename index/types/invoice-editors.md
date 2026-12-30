@@ -85,7 +85,7 @@ Bill all customers together: look at the few odd ones first, then send the rest.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, not typed keys such as Tab and Enter. Choosing from a list counts as two. Goal 5 started from an invoice already sent. Goals that failed at first were done again after the repair by the same agent, who knew the way by then., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, not typed keys such as Tab and Enter. Choosing from a list counts as two. Goal 5 started from an invoice already sent. Goals that failed at first were done again after the repair by the same agent, who knew the way by then., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Invoices all day, with accounts, tax and discounts per line: **Full-page invoice form**. One press and typing for a number, an extra line or a new date. A wrong price after sending took one amount on a credit note.
 - Best for Sending now and then, and wanting to see what the customer gets: **Invoice form with live preview**. Seeing and sending took two presses, because page, email and payment page are already on the screen.

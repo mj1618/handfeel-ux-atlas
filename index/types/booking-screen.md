@@ -70,7 +70,7 @@ Tomorrow’s bookings that are not certain yet, with a call card for each person
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Only one page for the staff: **Resource day schedule**. The only one that reached all five goals, at both widths, in 2 to 5 presses each.
 - Best for Customers who book by themselves: **Public booking page**. Booked in four presses and six fields, and a time that was just taken cost two presses more, without typing again.

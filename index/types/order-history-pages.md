@@ -73,7 +73,7 @@ Months fold open to their orders; each shows a bar and what was spent, refunds o
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most shops, and when you can only build one: **Order cards by date**. Shortest return (5 presses, straight from the card), every arrival day on the page, and an order from 2024 found in 3. It only failed at sums.
 - Best for "Where is my parcel?": **Open orders first, then past orders**. The only one that sorts by arrival. No press, nothing to compare, also on a phone.

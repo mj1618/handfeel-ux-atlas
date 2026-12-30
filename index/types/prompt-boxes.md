@@ -102,7 +102,7 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An assistant beside records in a business app: **Context-aware prompt box**. One ticked row was enough to limit it (ease 7), and a request without a name went to the right customer. The wider question costs one more press.
 - Best for General chat, or the first version of any assistant: **Prompt box**. Reached all five goals with one to four presses and no wrong turn. A question that failed to send came back with one press.

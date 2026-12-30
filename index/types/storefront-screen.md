@@ -75,7 +75,7 @@ Paste a list in your own words. Each line becomes a product; correct what is wro
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The numbers are for the final version, after the fixes below; the way was already known by then. Typing is not counted as a press, scrolling neither. Address and saved card are filled in, as for a returning customer., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The numbers are for the final version, after the fixes below; the way was already known by then. Typing is not counted as a press, scrolling neither. Address and saved card are filled in, as for a returning customer., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A shop with more than about ten products, where people look around: **Product listing with cart drawer**. The only page where a new visitor could find a product by taste, by property and by word. Total and arrival day were there after the first add.
 - Best for One product that has to convince, or visitors from search and adverts: **Product detail page**. Three presses from landing to paid, and the best answer to "is it bitter?". It cannot serve somebody who wants something else: the goal without caffeine was not reached.

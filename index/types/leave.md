@@ -75,7 +75,7 @@ Say how long you want to be away; get dates that use the fewest leave days and f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. On the phone the months in Suggested leave dates were set by script and counted as two dropdowns. A goal the option is not made for counts as not reached, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. On the phone the months in Suggested leave dates were set by script and counted as two dropdowns. A goal the option is not made for counts as not reached, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One screen for time off, for people who know their dates: **Leave request with balance**. Three presses from nothing to sent, at both widths, with the cost, what is left and the team beside it. The only form that also answered the balance and the "who is missing" goals, though less directly.
 - Best for Knowing who is away before planning something: **Team absence calendar**. Answered without a single press. The form needed two dates and the others could not answer it.

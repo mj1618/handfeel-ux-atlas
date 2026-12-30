@@ -96,7 +96,7 @@ People in order of their score: the top five, then your own place with its neigh
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding a record and opening it: **Two-line list**. Right on the first press at both widths. A half-remembered name took 3 presses and three letters; the grouped list needed 4 presses and a wrong turn.
 - Best for Long lists by date or by first letter: **Grouped list with sticky headings**. A day and its count took 1 press (ease 7 at a desk, 6 on a phone). The two-line list took 2 presses, scrolling and counting sixteen rows (ease 3).

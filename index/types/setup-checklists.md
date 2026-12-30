@@ -74,7 +74,7 @@ Every task has a person and a date, and both companies see the same page. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most products: a handful of short steps: **Checklist card on the home page**. All five goals without a wrong turn. The first job took 2 presses, and it is the only one whose locked step opens, explains itself and links to what it needs.
 - Best for A clear minimum before people can start: **Required steps, then optional ones**. The title alone says what is left and how long it takes. Inviting a colleague early took 2 presses, once optional steps were no longer locked.

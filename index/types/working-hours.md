@@ -89,7 +89,7 @@ Write the hours in one text, as on a door sign, and check the week it makes. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The one page every booking product needs: **Weekly hours form**. A change to one day was 2 presses at both sizes, and even half past midnight went in without help.
 - Best for Holidays and other single days: **Special hours and holidays**. Closing Australia Day and texting three patients was 3 presses. No weekly page could do it.

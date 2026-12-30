@@ -76,7 +76,7 @@ New idea, not seen in a product yet. First say where the picture will go; then s
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One library page for everyday work: **Thumbnail grid with details panel**. Reached all five goals at both widths, and licence and pages are one press away with the grid still in view
 - Best for Finding by what is in the picture among many thousands: **Faceted media search**. Reached all five goals; one tick left 295 of 18,720, another exactly the four ended licences, off their pages in 4 presses at 1280

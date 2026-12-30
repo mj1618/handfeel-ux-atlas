@@ -86,7 +86,7 @@ Pick the plan, then send a link so the person with the company card can pay. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Choosing between two to four plans for the first time: **Pricing cards**. The plan that fits was marked with a reason and paid in 2 presses at both widths, ease 7 and 6. The feature the boss wanted was readable with 0 presses at 1280.
 - Best for A paying customer who wants to move up, move down or leave: **Plan change with proration**. The amount now and the next one were on the page with 0 presses, ease 7. The others needed 1 press, except the trial line.

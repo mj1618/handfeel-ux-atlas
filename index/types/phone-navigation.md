@@ -68,7 +68,7 @@ All places in one row at the top. Scroll the row or swipe the page to the next. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An app used all day with three to five main places: **Bottom tab bar**. Opening an order, checking stock and returning to it took 4 presses. The menu and the menu as home screen took 8.
 - Best for Six to twelve places, used by people with different jobs: **Bottom tab bar with More**. As few presses as the plain bar on all five goals, with all eight places by name, and people can swap places into the bar.

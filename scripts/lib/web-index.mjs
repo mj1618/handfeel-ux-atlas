@@ -192,7 +192,7 @@ ${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${bloc
     const table = t.variants.map((v) => [v, tested(v.review)]).filter(([, n]) => n);
     const widths = [...new Set(table.flatMap(([, n]) => Object.keys(n.byWidth)))].sort((a, b) => b - a);
     results = [
-      `${line(r.method)}${r.date ? `, ${line(r.date)}` : ''}. Tests were done by agents, not by people.`,
+      `${line(r.method)}${r.date ? `, ${line(r.date)}` : ''}. Tests were done by agents, not by people.${t.variants.some((v) => v.review && !v.review.glance) ? ' Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.' : ''}`,
       arr(r.best).filter((b) => b?.option).map((b) => `- Best for ${line(b.for)}: **${line(nameOf(b.option))}**. ${line(b.why)}`).join('\n'),
       strings(r.goals).length && `Goals:\n${steps(r.goals)}`,
       table.length && [`| Option | ${widths.map((w) => `${w} px: reached | presses | first press right | ease /7`).join(' | ')} | Wrong turns |`, `|---|${widths.map(() => '---|---|---|---|').join('')}---|`,

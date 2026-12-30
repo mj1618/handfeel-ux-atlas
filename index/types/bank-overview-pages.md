@@ -76,7 +76,7 @@ Everything you have less everything you owe, month by month, with each part belo
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second round by another agent, on the final version. Goals that failed at first were done again after the fixes. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was looked for by the name of a client who has one paid and one unpaid invoice., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second round by another agent, on the final version. Goals that failed at first were done again after the fixes. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was looked for by the name of a client who has one paid and one unpaid invoice., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Several accounts, and people come for different ones: **Accounts list page**. The total and every balance were read without a press at both widths, and one press opened the right account.
 - Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. At 1280 the total took no press and the old payment one. The accounts list and the pages with a side panel needed two for the payment.

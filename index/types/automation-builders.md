@@ -74,7 +74,7 @@ Boxes and lines on a large map; drag from a box to link it, even where paths mee
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Getting a usual automation going today: **Automation templates**. 2 presses from the gallery to on. The step builder needed 5 from nothing, the AI builder 4.
 - Best for One builder for everything else: **Vertical step builder**. Reached the start, the longer wait and the exception at both widths, with no wrong turn.

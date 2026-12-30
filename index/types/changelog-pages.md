@@ -79,7 +79,7 @@ Pick the version you have and the one you want, and get one checklist for the ju
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for a product that changes every few weeks: **Changelog stream by date**. Five of six goals in 4 presses at both widths, and the only page that marks what is new since the last visit.
 - Best for Installed software, an API, or support staff who ask which version did what: **Version list by change type**. Five of six goals in 2 presses, the fewest of all. It has no mark for the last visit, so catching up was harder (ease 5 against 7).

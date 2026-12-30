@@ -83,7 +83,7 @@ New idea, not seen in a product yet. Move a slider and see what the discount wou
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typed keys. The system's own list of choices counts as two. Goals that a page has no place for are recorded as not reached, with 0 presses. After the repairs the same agent did the changed goals again and knew the way by then, so wrong turns are lower than for a newcomer., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typed keys. The system's own list of choices counts as two. Goals that a page has no place for are recorded as not reached, with 0 presses. After the repairs the same agent did the changed goals again and knew the way by then, so wrong turns are lower than for a newcomer., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One discount page for an ordinary shop: **Discount form with summary**. Reached 5 of 7 goals at both widths, more than any other, and showed the loss and the 32% by itself.
 - Best for Lower prices that everybody sees: **Sale price list**. Six presses for five products, and it shows what is left on each one.

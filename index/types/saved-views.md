@@ -90,7 +90,7 @@ New idea, not seen in a product yet. Every filter and layout you use is kept by 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The option that marks changes was added later: another tester, who had not built it, used it for the same goals, with one more goal tried on it and its two nearest neighbours, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The option that marks changes was added later: another tester, who had not built it, used it for the same goals, with one more goal tried on it and its two nearest neighbours, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A team that uses three to eight views every day: **Saved view tabs**. One press and the names are always in sight; the dropdown needed two. Start with this one.
 - Best for Choosing, ordering and pinning columns in a big table: **Column chooser panel**. Four presses to put one column beside the name and remove another, with all 22 in sight. The column header menu took five, and the display menu could not do it.

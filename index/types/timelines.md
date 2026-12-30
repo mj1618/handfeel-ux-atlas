@@ -89,7 +89,7 @@ One email or call shows on several records, with links to each of them. Best for
 
 ## Test results
 
-agent-driven browser session, same goals on every option; scrolling is not counted as a press; the basic timeline was used in its page form, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; scrolling is not counted as a press; the basic timeline was used in its page form, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People ask what to do next: **Timeline with upcoming events**. The only one that gave the next task with its hour and a button to finish it, without a press at 1280 and 390 px. In four others it was only in a note, in the plain timeline not at all.
 - Best for Reading what happened, on any screen: **Basic vertical timeline**. Delivery, deposit and delay were found with 0 presses at both widths, all on the first screen, with the least to build.

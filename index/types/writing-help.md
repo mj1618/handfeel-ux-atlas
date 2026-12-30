@@ -74,7 +74,7 @@ Marks which passages you typed, AI wrote or you pasted, and which nobody has che
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for An empty text field that people do not know how to fill: **Write with AI button**. The only one that gave a whole text: three presses and a few words. What it did not know became a marked question instead of a guess.
 - Best for A paragraph that is correct but clumsy: **Rewrite selected text**. Four presses changed one paragraph and nothing else, with old and new side by side. It did not notice a wrong year.

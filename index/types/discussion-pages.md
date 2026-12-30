@@ -78,7 +78,7 @@ New idea, not seen in a product yet. Each suggestion once, with how many tried i
 
 ## Test results
 
-agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A visitor from a search who wants the answer and to know that it works: **Best answer first (Q&A)**. Advice and result stood together, without a press, at both widths. In time order, nested, split and grouped it took one or two.
 - Best for People who come back to the same talk: **Chronological thread**. One press for all nine new posts, one below the other. Best answer first, nested, split and grouped took two to five.

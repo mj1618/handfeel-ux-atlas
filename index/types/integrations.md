@@ -114,7 +114,7 @@ Every message sent to another system: open it, read the answer, send it again. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Knowing at a glance that something stopped, and getting it going: **Connection status list**. The only one that named the broken connection, its cause and the money held up with no press, then repaired it in 3 presses.
 - Best for Connecting something new: **Integration directory**. The only one that let an app in with its rights in plain words, in 5 presses. A key does it too in 6, but only for people who write code.

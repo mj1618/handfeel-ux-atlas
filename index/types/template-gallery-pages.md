@@ -84,7 +84,7 @@ Say what you need in a sentence, get three drafts, with close templates under th
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most products, and any number of templates: **Template grid with filters**. All five goals in 3 to 5 presses, the same on a phone, where two pictures still stand side by side. What is not in the first rows takes a word in the search.
 - Best for People who know their task but not the name of a template: **Template categories sidebar**. Four of the five goals without typing, in 2 to 5 presses at 1280 px. On a phone it takes a press more for three of them, and swipes to the last purposes.

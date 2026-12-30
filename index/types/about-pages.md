@@ -67,7 +67,7 @@ A signed letter in one column says why the company exists; plain facts follow. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One page for every kind of visitor: **Company summary with sections**. The only one where every goal scored 6 or 7 out of 7 at both widths, with no more than two presses and no wrong turn.
 - Best for Visitors who want to reach the right person: **Team page**. The person for bills, with face and address, was one press from the first screen, ease 7. It was slowest to show history.

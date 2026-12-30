@@ -14,6 +14,7 @@ Every browser script starts its own server on a free port and its own browser, s
 | `node scripts/check-themes.mjs [--table]` | Prove the contrast of every colour scheme |
 | `node scripts/shots.mjs [address...] [--missing] [--wait ms]` | Write `preview.jpg`, or `previews/<option>.jpg` and `<option>-phone.jpg` |
 | `node scripts/build-index.mjs [--check] [--strict]` | Generate `index/` with a page per type and per option in `index/types/`, `llms.txt`, `llms-full.txt` |
+| `node scripts/glance.mjs <address...> --out <dir> [--state key]` | The first look of a review: the first screen blurred and sharp, with a count of words and things to press |
 | `node scripts/drive.mjs <address> <steps> --out <dir>` | Use a demo with real input and record it |
 | `node scripts/measure.mjs <address>` | Numbers for `review.json` |
 

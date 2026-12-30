@@ -8,7 +8,9 @@ You are the final user tester for handfeel-ux-library, a public library of UI co
 
 Repo: `{{REPO}}`. Components: {{IDS}}. Blind test results: {{BLIND}}.
 
-Read first: `docs/component-spec.md`, section 7, and `scripts/README.md` (`drive.mjs` and `measure.mjs`).
+Judge as a person, not as a bot: read `skills/handfeel-ux-library/references/people.md` first, and do its look (`node scripts/glance.mjs <id> --out {{SCRATCH}}/glance`) before you use the piece. Say in `feel` or `hard` what a person sees first and where they would hesitate. `learnability` is 3 at most if something was found only by reading.
+
+Then read: `docs/component-spec.md`, section 7, and `scripts/README.md` (`drive.mjs` and `measure.mjs`).
 
 **For each component**
 
@@ -17,7 +19,7 @@ Read first: `docs/component-spec.md`, section 7, and `scripts/README.md` (`drive
 3. Do every task with `node scripts/drive.mjs <id> <steps> --out {{SCRATCH}}/<id>`. Look at the screenshots. Use `--touch` on touch devices. Count the steps you needed, including the wrong ones. Then wander: do something that is not in the tasks, make a mistake and recover from it, and do one task with only the keyboard.
 4. Run `node scripts/measure.mjs <id>` and copy `measured`. Set `keyboardOnly` to true only if you finished the tasks without a pointer. Use null for anything you did not measure.
 5. Now read `rounds`. Check that what was marked as fixed is fixed.
-6. If there is a blind test result for this component ([blind-test.md](blind-test.md)), read it now, not earlier. Copy `goals`, `firstPressRate` and `meanEase` into `final.blind` exactly as they are, and check the two totals against the goals. Leave its `notes` out, and use them for `hard` and `openIssues` where you saw the same thing. If there is no result, leave `blind` out. Never fill it in yourself: you have read the metadata, so you are not blind.
+6. If there is a blind test result for this component ([blind-test.md](blind-test.md)), read it now, not earlier. Copy `goals` (without `foundBy`), `firstPressRate` and `meanEase` into `final.blind` exactly as they are, and check the two totals against the goals. Leave its `notes` out, and use them for `hard` and `openIssues` where you saw the same thing. If there is no result, leave `blind` out. Never fill it in yourself: you have read the metadata, so you are not blind.
 7. Write `final` into `review.json`, and keep `method` and `rounds` exactly as they are.
 
 ```json

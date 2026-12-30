@@ -78,7 +78,7 @@ Stories in different sizes, placed by an editor: the biggest matters most. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for A company blog with pictures and one post to push: **Featured post with card grid**. The chosen post fills the first screen, and topic tabs keep the look: two presses to a post by topic. It is weaker for what is new (ease 4), because the largest post is not the newest.
 - Best for Readers who follow along, or posts without pictures: **Blog list by year**. Newest post in one press at ease 7, and no wrong turn in any goal at either width. The post from early 2023 took two presses and no search.

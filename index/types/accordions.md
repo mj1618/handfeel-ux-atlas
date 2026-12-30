@@ -62,7 +62,7 @@ Each closed row shows its current value; open it to change that value. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Many topics, each person needs one or two: **Accordion**. All five goals reached at both widths without a wrong turn. Two answers were in view together on a phone after one more press, and the pressed heading never moved.
 - Best for One explanation or optional field at one spot: **Show details link**. One press at the spot, ease 7 at both widths, and an optional field opens with the cursor in it. It gives no overview (ease 5), so do not use it for a list of topics.

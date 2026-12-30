@@ -77,7 +77,7 @@ A list of rooms at the left; each opens as a running chat, with threads and kept
 
 ## Test results
 
-agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Members come back often, or you are not sure: **Latest discussions list**. A line shows what is new without a press, and one chain of 8 presses read all of it. Its small state, 12 members and 4 topics, still looks like a place in use.
 - Best for Newcomers and regulars on one page, at a desk: **Categories with latest topics**. At a desk it was fastest, or level with the fastest, in four of five goals: the person still waiting took 3 presses, the right board 1.

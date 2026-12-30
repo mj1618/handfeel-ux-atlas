@@ -74,7 +74,7 @@ Available on the left, selected on the right; move items across and put them in 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks, taps and special keys, not typed text, and not closing the panel. A paste counts as one. Each goal starts from the closed option, and the numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks, taps and special keys, not typed text, and not closing the panel. A paste counts as one. Each goal starts from the closed option, and the numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Taking a whole department or many at once: **Checkbox dropdown**. Six people with two presses, three on a phone. Chips and rows needed seven and six, and the same search typed each time.
 - Best for A few people whose names you know: **Multi-select with chips**. Three names with four presses, read back with none, and one press took a mistake back.

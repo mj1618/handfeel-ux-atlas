@@ -122,7 +122,7 @@ Old and new price side by side, from which day, why, and what you can do about i
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One task on a page, asked for by the person: **Email with one button**. Understood in one look at both widths, done in three presses, and the used link offered a new one.
 - Best for A payment the person may need again later: **Receipt email**. The amount was answered in the inbox line and everything else in the email. It never went out of date.

@@ -84,7 +84,7 @@ Whom to call today and why. Note what they said, and they come back on the promi
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typed letters. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typed letters. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Every product with invoices, as the first thing to build: **Record a payment on an invoice**. One press for the full amount, and three for a sum that was 20.00 short. Allocating took four for the same kind of case.
 - Best for Seeing who is late, and how badly: **Aged receivables table**. The oldest debt was in view with no press on a desktop and one on a phone. The call list shows it too, but not in order.

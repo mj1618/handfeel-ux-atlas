@@ -77,7 +77,7 @@ Say where you need to be and how fast. The map shows every place that works. Bes
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding what is nearest to a known place, and most visits by phone: **List first with map toggle**. 3 presses at both widths, and it is the only layout with a column that says how far and from where
 - Best for Comparing price and place at a desk: **Split map and list**. No goal took more presses than in any other layout except the area question, with four homes and the whole map in view

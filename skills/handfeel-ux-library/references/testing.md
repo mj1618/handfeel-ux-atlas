@@ -27,7 +27,15 @@ Your goals, in this order:
 Open: {address}
 How you look and press: {the browser tool to use, or the press.mjs command}. The screen is {1280x800 | 390x844}.
 
+You are busy, a little tired and not technical. You want this done and to get back to something else. You do not study screens: you look at two or three spots, skip long text, and press the first thing that looks right.
+
+Before the first goal, look once at the first screen{, blurred: the first step is {"glance":true}}, and then once at the sharp picture. Write down, and never change it later:
+- First look: the first, second and third thing your eye lands on
+- What this is, what matters most on it, and what you would press
+- What is too much: things you would not miss
+
 Use only what you can see, the way a person would: look at a screenshot, press a position, type, scroll, look again.
+Go from the big, strong and high things to the small ones. Do not compare everything and work out the best answer. At a new screen, use only what it shows, not what you remember.
 Do not read the source code, the page's HTML or accessibility tree, the console, or any file of the project, and do not change the address.
 If you see any of these by accident, say so.
 Make one press at a time, and look before the next one. For a new goal, carry on from where you are or open the address again. If you have made 12 presses for a goal or have nowhere left to try, stop and go on to the next.
@@ -42,23 +50,28 @@ Write short usability notes about the screen as you go. For each press:
 After each goal:
 - Answer: what you found out or got done
 - Reached: yes or no, and what on the screen shows it
+- Found by: glance (your eye was already there), scan (headings, labels, figures) or read (you had to read text, compare many things or try). Be strict
+- A person would hesitate: where, and why
 - Presses: all presses, including wrong ones. Typing and scrolling do not count
 - Wrong turns: presses that led away, told you nothing new or had to be undone. Closing a window that helped you is not one
 - First press right: yes or no, or "no press needed"
-- Ease: 1 (very hard) to 7 (very easy). 7 only if you never had to look twice
+- Ease: 1 (very hard) to 7 (very easy). 7 only if you never had to look twice. At most 4 if it was found by reading
 - Stopped by: the exact words or thing that slowed you down, or nothing
 
-At the end: the three things on this screen you would change first, and what worked at once.
+At the end: three things you would take away or make quieter, the one thing that should be louder, and what worked at once.
 
 Report only what you saw. Do not go back and improve a number. Write about the screen, not about yourself. Keep the whole answer under 500 words.
 ```
+
+The counts of the glance step are for you, to compare options; they are no result of the tester.
 
 The notes are about the screen. Do not ask a tester for its private reasoning, and do not help it while it works.
 
 ## Notes, in short form
 
 ```
-Goal 1: reached yes | presses 3 | wrong turns 1 | first press right no | ease 4 | stopped by: the word "Fulfilment"
+First look: 1 a blue banner, 2 the table, 3 "Export". Too much: the tip, four of nine columns
+Goal 1: reached yes | found by read | presses 3 | wrong turns 1 | first press right no | ease 4 | stopped by: the word "Fulfilment"
   1. Shown: 40 orders, newest first. Expected: "Fulfilment" opens deliveries. Result: a settings page. Note: unclear word
 ```
 
@@ -72,7 +85,8 @@ Otherwise, with Playwright in the project, save this as `press.mjs` in a tempora
 
 ```js
 // node press.mjs <address> <picture.png> <width>x<height> '<steps as JSON>'
-// Steps: {"press":[x,y]}  {"type":"text"}  {"key":"Enter"}  {"scroll":400}  {"scroll":400,"at":[x,y]}  {"across":200,"at":[x,y]}
+// Steps: {"glance":true} blurs the picture and counts what is on the screen
+//        {"press":[x,y]}  {"type":"text"}  {"key":"Enter"}  {"scroll":400}  {"scroll":400,"at":[x,y]}  {"across":200,"at":[x,y]}
 import { createRequire } from 'node:module';
 const load = createRequire(process.cwd() + '/');
 let pw; for (const name of ['playwright', '@playwright/test', 'playwright-core']) { try { pw ??= load(name); } catch {} }
@@ -85,12 +99,25 @@ const browser = await pw.chromium.launch();
 const page = await browser.newPage({ viewport: { width, height }, hasTouch: phone, isMobile: phone });
 await page.goto(address, { waitUntil: 'load' });
 await page.waitForTimeout(500);
+let glance = false;
 for (const s of JSON.parse(json)) {
   if (s.press) await (phone ? page.touchscreen.tap(...s.press) : page.mouse.click(...s.press));
+  if (s.glance) glance = true;
   if (s.type) await page.keyboard.type(s.type);
   if (s.key) await page.keyboard.press(s.key);
   if (s.scroll || s.across) { await page.mouse.move(...(s.at ?? [width / 2, height / 2])); await page.mouse.wheel(s.across ?? 0, s.scroll ?? 0); }
   await page.waitForTimeout(350);
+}
+if (glance) {
+  console.log(await page.evaluate(() => {
+    const seen = (r) => r.width > 1 && r.height > 1 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+    const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+    let words = 0; for (let n; (n = walk.nextNode());) { range.selectNodeContents(n); if (shown(n.parentElement) && seen(range.getBoundingClientRect())) words += n.data.split(/\s+/).filter(Boolean).length; }
+    const press = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=menuitem]')].filter((e) => shown(e) && seen(e.getBoundingClientRect())).length;
+    return `On this screen: about ${words} words, ${press} things to press`;
+  }));
+  await page.addStyleTag({ content: 'html{filter:blur(7px)!important}' });
 }
 await page.screenshot({ path: picture });
 await browser.close();

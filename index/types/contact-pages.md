@@ -70,7 +70,7 @@ Pick a free time with a named person, and they call you. Best for: Sales, advice
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for One team answers everything: **Contact form with details beside**. Writing took 4 presses with the form already on the page, and the New Year hours were read in the first screen without a press, ease 7.
 - Best for Several teams, and messages that must reach the right one: **Contact by topic**. The only layout that named the accounts team before and after sending. It cost 5 presses, the others 4.

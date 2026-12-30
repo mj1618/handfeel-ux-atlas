@@ -74,7 +74,7 @@ Support opens as a column beside the page, so you follow steps while reading. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count from a closed widget on the order page (the fourth goal: from an open chat); Enter to send counts, typed letters and choosing the file do not. Second round, by another agent than the first. Counts are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count from a closed widget on the order page (the fourth goal: from an open chat); Enter to send counts, typed letters and choosing the file do not. Second round, by another agent than the first. Counts are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for People are there to answer, and questions can be about anything: **Chat bubble with messenger window**. Every goal took one to four presses with your own words, and at 1280 px the chat came along to other pages. The safest first choice.
 - Best for Most questions repeat, or you want fewer chats: **Help widget with search first**. The new date showed after one press, the fewest of the corner widgets, and "smashed" led to the right article and on to a person.

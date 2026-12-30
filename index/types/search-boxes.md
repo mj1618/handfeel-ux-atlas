@@ -116,7 +116,7 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter; typing words is not counted. Clearing the words already in a field is counted. Numbers are for the version after the fixes, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter; typing words is not counted. Clearing the words already in a field is counted. Numbers are for the version after the fixes, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding one record in the list on the page: **Live list filter**. One press at both widths, no Enter, and a misspelt name was put right by itself
 - Best for A business app with customers, orders and items: **Grouped global search**. "harlow" showed 2 customers, 41 orders and 1 supplier; adding "unpaid" left the 4 orders to chase, in one press

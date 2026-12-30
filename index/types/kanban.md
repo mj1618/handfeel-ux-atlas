@@ -77,7 +77,7 @@ Each column shows its limit, turns red when over it, and says what to finish fir
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps, drags, sideways swipes and choices from a list. Typed letters, Enter after typing, and scrolling up or down are not counted., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps, drags, sideways swipes and choices from a list. Typed letters, Enter after typing, and scrolling up or down are not counted., 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Seeing the whole project and keeping it up to date on a laptop: **Kanban board**. Every column is in view, sending a task on was one drag, and it is the only one with a search and a person filter over the whole board.
 - Best for Updating tasks on a phone: **Mobile board, one column at a time**. Sending a task on took 1 press at 390 px. The others took 2 to 4.

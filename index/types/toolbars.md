@@ -85,7 +85,7 @@ Tabs such as Home and Insert, each showing large named tools in labelled groups.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most products: a text field, a record or a list with up to nine tools: **Basic toolbar**. Every tool it has took one press at 1280 and 390 px, with no wrong turn. Two presses for a link.
 - Best for More tools than fit, or a width that changes: **Overflow toolbar**. The common tools were still one press at 390 px. A folded one took two, plus one swipe on a phone.

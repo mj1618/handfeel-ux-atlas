@@ -72,7 +72,7 @@ Press a number to see the sum behind it, down to single orders. Best for: Number
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The first row of a dashboard or report: **Stat with comparison**. Amount, verdict and both bad figures were read with no press at either width.
 - Best for An overview that also has to show when it happened: **Metric tabs over a chart**. The only option that answered three of the five goals: verdict without a press, the strongest day with one.

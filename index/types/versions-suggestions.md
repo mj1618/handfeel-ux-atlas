@@ -76,7 +76,7 @@ Old version left, new version right, line by line, with unchanged lines folded a
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Answering a long document that came back changed: **Summary of changes**. The only one that shows the days to pay on the first view at both widths, with what they mean. All five goals reached, 11 presses from the first answer to the sent reply.
 - Best for Agreeing on exact words with several people: **Track changes**. All five goals reached. Ten changes in ten presses, each in its own sentence, and Undo always in the same place.

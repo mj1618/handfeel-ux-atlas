@@ -121,7 +121,7 @@ New idea, not seen in a product yet. Striped parts are single large orders. Swit
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Finding the largest, the smallest and the share of one thing: **Ranked bar chart**. All three were on the page with 0 presses at both widths, ease 6 to 7.
 - Best for Showing how one total is split into a few parts: **Stacked share bar**. The split is seen without reading; the share of one category took 1 press, ease 6.

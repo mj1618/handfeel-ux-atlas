@@ -88,7 +88,7 @@ The screen shows a number; press the same number in the app on your phone. Best 
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for The second step at every sign-in: **One-time code input**. One entry on a computer and one press on a phone. A wrong code was put right with one more entry.
 - Best for A few risky changes in a long session: **Step-up authentication**. Two presses, the change is shown before it is made, and closing left everything as it was.

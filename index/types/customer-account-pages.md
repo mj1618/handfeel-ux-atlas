@@ -70,7 +70,7 @@ Opens on the next delivery: swap, skip, reschedule or pause it, and see the pric
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people. Older test, made before we judged by what a person sees at a glance: it shows what works, not how easy it is for people.
 
 - Best for Most shops, and accounts that will grow: **Account overview with sidebar**. Tracking and skipping took one press at both widths, an old receipt two on a desktop. Weakest point: the same receipt took three presses on a phone.
 - Best for Most visits ask where the parcel is: **Latest order first**. The only layout where day and progress needed no press. An old receipt took two presses at both widths, the fewest. Skipping took two, against one everywhere else.
